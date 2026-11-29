@@ -28,7 +28,9 @@
     "src",
     "server",
     "scripts",
-    "vite.config.ts"
+    "vite.config.ts",
+    "vite.kotakpos.config.ts",
+    "apps"
   ],
   "exclude": [
     "node_modules",
