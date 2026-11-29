@@ -256,3 +256,19 @@ test('Perencana: kartu anotasi selalu berada di dalam panggung dan di dalam pand
     }
   }
 });
+
+test('Halus: frame pecahan valid dan kontinu; batas scene tidak melompat', () => {
+  const exp = plan().explanation!;
+  const { offsets } = getTimeline(exp);
+  // frame pecahan deterministik
+  assert.equal(JSON.stringify(evaluateFrame(exp, 61.37)), JSON.stringify(evaluateFrame(exp, 61.37)));
+  // kamera di awal scene = kamera di akhir scene sebelumnya (tanpa lompatan)
+  for (let i = 1; i < offsets.length; i++) {
+    const before = evaluateFrame(exp, offsets[i] - 1e-6).camera;
+    const after = evaluateFrame(exp, offsets[i]).camera;
+    assert.ok(Math.abs(before.x - after.x) < 1 && Math.abs(before.zoom - after.zoom) < 0.01, `lompatan kamera di scene ${i}`);
+  }
+  // selama peralihan kamera bergerak monoton menuju target (tanpa melampaui)
+  const z = [0, 4, 8, 12, 16].map(d => evaluateFrame(exp, offsets[1] + d).camera.zoom);
+  for (let i = 1; i < z.length; i++) assert.ok(z[i] >= z[i - 1] - 1e-9);
+});

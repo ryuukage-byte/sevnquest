@@ -65,24 +65,19 @@ export const ExplainerView: React.FC<{ soundEnabled?: boolean }> = () => {
 
   // ------------------------------------------------ pemutar (waktu hanya menggerakkan indeks frame)
   const raf = useRef<number | null>(null);
-  const last = useRef(0);
-  const acc = useRef(0);
   useEffect(() => {
     if (!playing || !current) return;
-    last.current = performance.now();
-    acc.current = 0;
+    let prev = performance.now();
     const tick = (now: number) => {
-      acc.current += ((now - last.current) / 1000) * FPS * speed;
-      last.current = now;
-      const step = Math.floor(acc.current);
-      if (step > 0) {
-        acc.current -= step;
-        setFrame(f => {
-          const nf = f + step;
-          if (nf >= total - 1) { setPlaying(false); return total - 1; }
-          return nf;
-        });
-      }
+      // Frame pecahan: gerak mengikuti refresh layar (60 Hz+), bukan dikunci 30 fps. dt dibatasi agar tab yang
+      // sempat tidak aktif tidak melompat jauh.
+      const dt = Math.min(0.1, (now - prev) / 1000);
+      prev = now;
+      setFrame(f => {
+        const nf = f + dt * FPS * speed;
+        if (nf >= total - 1) { setPlaying(false); return total - 1; }
+        return nf;
+      });
       raf.current = requestAnimationFrame(tick);
     };
     raf.current = requestAnimationFrame(tick);
@@ -235,7 +230,7 @@ export const ExplainerView: React.FC<{ soundEnabled?: boolean }> = () => {
                 : <button type="button" className={btn} onClick={play}><Play className="w-4 h-4" aria-hidden /> {frame >= total - 1 ? 'Ulangi' : 'Lanjut'}</button>}
               <button type="button" className={btn} onClick={() => jumpScene(1)} aria-label="Scene berikutnya"><SkipForward className="w-4 h-4" aria-hidden /></button>
               <input
-                type="range" min={0} max={Math.max(0, total - 1)} value={frame} aria-label="Posisi pemutaran"
+                type="range" min={0} max={Math.max(0, total - 1)} value={Math.round(frame)} aria-label="Posisi pemutaran"
                 onChange={e => { pause(); setFrame(Number(e.target.value)); setUserCam(null); }}
                 className="flex-1 min-w-[120px] accent-[var(--gold,#e0b050)]"
               />

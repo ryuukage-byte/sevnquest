@@ -321,7 +321,8 @@ export function evaluateScene(
   sceneIndex = 0,
 ): FrameState {
   const c = compile(scene, stage);
-  const f = Math.max(0, Math.min(scene.duration - 1, Math.round(localFrame)));
+  // Frame boleh pecahan: pemutar interaktif berjalan di 60 fps+, ekspor video memakai bilangan bulat.
+  const f = Math.max(0, Math.min(scene.duration - 1, localFrame));
   const v = (k: string) => trackValue(c.tracks.get(k)!, f);
   const layerOp = (id: string) => (c.tracks.has(`l:${id}:op`) ? v(`l:${id}:op`)[0] : 1);
 
@@ -406,14 +407,51 @@ export function getTimeline(exp: Explanation): TimelineIndex {
 
 export function locateFrame(exp: Explanation, frame: number): { sceneIndex: number; localFrame: number } {
   const { offsets, total } = getTimeline(exp);
-  const f = Math.max(0, Math.min(total - 1, Math.round(frame)));
+  const f = Math.max(0, Math.min(total - 1, frame));
   let i = offsets.length - 1;
   while (i > 0 && offsets[i] > f) i--;
   return { sceneIndex: i, localFrame: f - offsets[i] };
 }
 
+/** Lamanya peralihan antar-scene (frame). Kamera, posisi, dan opasitas dicampur dari akhir scene sebelumnya. */
+export const TRANSITION_FRAMES = 14;
+
+const mix = (a: number, b: number, k: number) => a + (b - a) * k;
+
+/** Campur dua FrameState (a = akhir scene lama, b = scene baru) dengan k 0..1. Murni & deterministik. */
+function blendStates(a: FrameState, b: FrameState, k: number): FrameState {
+  const bIds = new Map(b.objects.map(o => [o.id, o] as const));
+  const aIds = new Map(a.objects.map(o => [o.id, o] as const));
+  const objects: RenderObject[] = b.objects.map(o => {
+    const p = aIds.get(o.id);
+    if (!p) return { ...o, opacity: o.opacity * k };
+    return { ...o, x: mix(p.x, o.x, k), y: mix(p.y, o.y, k), scale: mix(p.scale, o.scale, k), rotation: mix(p.rotation, o.rotation, k), opacity: mix(p.opacity, o.opacity, k) };
+  });
+  for (const p of a.objects) if (!bIds.has(p.id)) objects.push({ ...p, opacity: p.opacity * (1 - k) });
+  objects.sort((x, y) => x.zIndex - y.zIndex);
+  const fade = <T extends { alpha: number; id: string }>(old: T[], cur: T[]): T[] => [
+    ...old.map(x => ({ ...x, id: `prev:${x.id}`, alpha: x.alpha * (1 - k) })),
+    ...cur.map(x => ({ ...x, alpha: x.alpha * k })),
+  ];
+  return {
+    ...b,
+    camera: { x: mix(a.camera.x, b.camera.x, k), y: mix(a.camera.y, b.camera.y, k), zoom: mix(a.camera.zoom, b.camera.zoom, k) },
+    cursor: a.cursor.visible && b.cursor.visible
+      ? { ...b.cursor, x: mix(a.cursor.x, b.cursor.x, k), y: mix(a.cursor.y, b.cursor.y, k) }
+      : b.cursor,
+    objects,
+    highlights: fade(a.highlights, b.highlights),
+    annotations: fade(a.annotations, b.annotations),
+    connectors: fade(a.connectors, b.connectors),
+  };
+}
+
 /** Titik masuk tunggal untuk pemutar interaktif DAN renderer video. */
 export function evaluateFrame(exp: Explanation, frame: number): FrameState {
   const { sceneIndex, localFrame } = locateFrame(exp, frame);
-  return evaluateScene(exp.scenes[sceneIndex], exp.stage, localFrame, sceneIndex);
+  const cur = evaluateScene(exp.scenes[sceneIndex], exp.stage, localFrame, sceneIndex);
+  if (sceneIndex === 0 || localFrame >= TRANSITION_FRAMES) return cur;
+  const prevScene = exp.scenes[sceneIndex - 1];
+  const prev = evaluateScene(prevScene, exp.stage, prevScene.duration - 1, sceneIndex - 1);
+  return blendStates(prev, cur, ease('easeInOut', localFrame / TRANSITION_FRAMES));
 }
