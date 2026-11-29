@@ -6,11 +6,12 @@ import { QuestionLibraryView } from './QuestionLibraryView';
 import { DokkaiLibraryView } from './DokkaiLibraryView';
 import { ChoukaiLibraryView } from './ChoukaiLibraryView';
 import { WritingCompanionView } from './WritingCompanionView';
+import { ExplainerView } from '../explainer/ExplainerView';
 import { playSound } from '../../utils/audio';
 import { UserDeck, DeckItemCategory } from '../../types/rpg';
 import { ItemMasteryRecord } from '../../types/content';
 
-export type LibraryTab = 'kotoba' | 'kanji' | 'bunpou' | 'dokkai' | 'choukai' | 'soal' | 'menulis';
+export type LibraryTab = 'kotoba' | 'kanji' | 'bunpou' | 'dokkai' | 'choukai' | 'soal' | 'menulis' | 'explainer';
 
 interface LibraryViewProps {
   soundEnabled?: boolean;
@@ -61,6 +62,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
     choukai: false,
     soal: false,
     menulis: false,
+    explainer: false,
   });
 
   useEffect(() => {
@@ -204,6 +206,21 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                 <span className="text-[10px] opacity-70 font-mono">Jilid VII</span>
               </div>
             </button>
+            {/* Jilid VIII: SevnExplainer (penjelasan visual interaktif) */}
+            <button
+              onClick={() => handleTabChange('explainer')}
+              className={`book-tab-btn ${
+                libraryTab === 'explainer' ? 'active' : 'inactive'
+              }`}
+            >
+              <div className="w-6 h-6 rounded-lg bg-surface-inset border border-border-subtle flex items-center justify-center text-xs font-jp font-bold text-text-primary">
+                説
+              </div>
+              <div className="text-left">
+                <span className="block text-xs leading-none font-bold">Explainer</span>
+                <span className="text-[10px] opacity-70 font-mono">Jilid VIII</span>
+              </div>
+            </button>
           </div>
         </div>
       </div>
@@ -283,6 +300,11 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
       {visitedTabs.menulis && (
         <div className={libraryTab === 'menulis' ? 'block' : 'hidden'}>
           <WritingCompanionView soundEnabled={soundEnabled} />
+        </div>
+      )}
+      {visitedTabs.explainer && (
+        <div className={libraryTab === 'explainer' ? 'block' : 'hidden'}>
+          <ExplainerView soundEnabled={soundEnabled} />
         </div>
       )}
     </div>
