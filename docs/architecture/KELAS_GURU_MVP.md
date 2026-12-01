@@ -1,7 +1,8 @@
 # Rancangan Teknis — Ruang Kelas (Mode Guru) MVP
 
 Status: tahap 1 (database) selesai di `supabase/migrations/20261201_classroom.sql`, diuji lokal dengan
-`npm run test:db`. **Belum diterapkan ke proyek live.** Tahap 2 dan seterusnya belum dikerjakan.
+`npm run test:db`. **Belum diterapkan ke proyek live.** Tahap 2 (logika klien) selesai; tahap 3 dan
+seterusnya (UI) belum dikerjakan.
 Tanggal: 2026-12-01.
 
 ## 1. Tujuan & ruang lingkup
@@ -265,3 +266,16 @@ Total sekitar 3–4 minggu untuk satu pengembang.
   batas percobaan/waktu/kelas/tebak kode, tugas ditutup, kelas diarsip, hapus data saat keluar.
 - Sebelum diterapkan ke proyek live: jalankan di branch Supabase atau proyek staging, cek
   `get_advisors` (keamanan), lalu terapkan atas persetujuan pemilik.
+
+## 11. Status tahap 2
+
+- `src/lib/classroomCore.ts`: tipe, batas, kode gabung (normalisasi, link `?kelas=`), PRNG mulberry32,
+  normalisasi jawaban, penilaian kuis/menulis, `gradeSubmission`, `normalizeSettings`, `validateItems`,
+  status tugas untuk siswa. Penilaian adalah cermin fungsi SQL; server tetap sumber kebenaran.
+- `src/engine/classroom/quizBuilder.ts`: `buildQuiz` (urutan, arah, pilihan ganda deterministik dari seed;
+  pengecoh dari level/jenis kata yang sama dan tidak pernah berupa sinonim yang juga dinilai benar),
+  `buildWritePlan`, `aggregateWriteResults`. Soal "Apa bahasa Jepangnya?" untuk kanji selalu pilihan ganda.
+- `src/engine/classroom/snapshot.ts` (kosakata, kanji, kana) dan `pool.ts` (pengecoh dari kamus, di-cache).
+- Kesamaan klien dan server dijaga `supabase/tests/classroom_grading_cases.json`, diuji di
+  `src/lib/classroomCore.test.ts` (`npm test`) dan `supabase/tests/classroom_test.sql` (`npm run test:db`).
+

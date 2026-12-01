@@ -4,6 +4,7 @@
 set -euo pipefail
 export PGOPTIONS="--client-min-messages=warning"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"   # classroom_test.sql membaca supabase/tests/classroom_grading_cases.json relatif ke sini
 PGBIN="${PGBIN:-$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)}"
 WORK="$(mktemp -d)"; chmod 777 "$WORK"
 RUN=(); [ "$(id -u)" = 0 ] && RUN=(runuser -u postgres --)

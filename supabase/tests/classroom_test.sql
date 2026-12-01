@@ -277,4 +277,16 @@ set role authenticated;
 select t.ok((public.join_class(:'code2', 'Budi', null, true))->>'error' = 'invalid_code', 'kelas diarsip tidak bisa dimasuki');
 reset role;
 
+-- ----------------------------------------------------------------- 8. Kasus penilaian bersama (klien = server)
+\set cases `cat supabase/tests/classroom_grading_cases.json`
+select t.ok(jsonb_array_length((:'cases')::jsonb->'quiz') >= 20 and jsonb_array_length((:'cases')::jsonb->'write') >= 5, 'file kasus terbaca');
+select t.ok(public.classroom_grade_quiz_item(c->>'kind', c->'payload', c->>'dir', c->>'answer') = (c->>'expected')::boolean,
+            'kasus kuis: ' || c::text)
+  from jsonb_array_elements((:'cases')::jsonb->'quiz') c;
+select t.ok(abs(public.classroom_grade_write_item((c->>'strokeCount')::int, (c->>'reps')::int,
+                                                  (c->>'mistakes')::numeric::int, (c->>'completed')::boolean)
+                - (c->>'expected')::numeric) < 0.000001,
+            'kasus menulis: ' || c::text)
+  from jsonb_array_elements((:'cases')::jsonb->'write') c;
+
 select 'semua uji lulus' as hasil;
