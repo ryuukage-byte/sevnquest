@@ -474,3 +474,165 @@ export function joinErrorMessage(err: JoinError | string): string {
   if (err === 'too_many_attempts') return 'Terlalu banyak kode salah. Coba lagi dalam 1 jam.';
   return 'Gagal bergabung ke kelas.';
 }
+
+// ----------------------------------------------------------------------------- Bentuk data RPC
+
+export interface TeachingClass {
+  id: string;
+  name: string;
+  level: string | null;
+  teacherName: string | null;
+  joinCode: string;
+  joinOpen: boolean;
+  archivedAt: string | null;
+  createdAt: string;
+  memberCount: number;
+  publishedCount: number;
+}
+
+export interface StudyingClass {
+  id: string;
+  name: string;
+  level: string | null;
+  teacherName: string | null;
+  displayName: string;
+  joinedAt: string;
+  pendingCount: number;
+}
+
+export interface MyClasses {
+  teaching: TeachingClass[];
+  studying: StudyingClass[];
+}
+
+export interface ClassMember {
+  userId: string;
+  displayName: string;
+  studentNo: string | null;
+  joinedAt: string;
+}
+
+export interface AssignmentSummary {
+  id: string;
+  kind: AssignmentKind;
+  title: string;
+  instructions: string | null;
+  itemCount: number;
+  opensAt: string;
+  dueAt: string | null;
+  maxAttempts: number;
+  status: 'draft' | 'published' | 'closed';
+  createdAt: string;
+  /** Guru: jumlah siswa yang sudah mengumpulkan. */
+  submittedCount?: number;
+  /** Siswa: */
+  attemptsUsed?: number;
+  bestScore?: number | null;
+  submitted?: boolean;
+  inProgressId?: string | null;
+}
+
+type Row = Record<string, unknown>;
+
+const str = (v: unknown, def = ''): string => (typeof v === 'string' ? v : def);
+const strOrNull = (v: unknown): string | null => (typeof v === 'string' && v !== '' ? v : null);
+const int = (v: unknown): number => Math.max(0, Math.trunc(Number(v) || 0));
+const rows = (v: unknown): Row[] => (Array.isArray(v) ? v.filter((r): r is Row => !!r && typeof r === 'object') : []);
+
+export function parseMyClasses(data: unknown): MyClasses {
+  const d = (data && typeof data === 'object' ? data : {}) as Row;
+  return {
+    teaching: rows(d.teaching).map(r => ({
+      id: str(r.id),
+      name: str(r.name),
+      level: strOrNull(r.level),
+      teacherName: strOrNull(r.teacher_name),
+      joinCode: str(r.join_code),
+      joinOpen: r.join_open !== false,
+      archivedAt: strOrNull(r.archived_at),
+      createdAt: str(r.created_at),
+      memberCount: int(r.member_count),
+      publishedCount: int(r.published_count),
+    })).filter(c => c.id),
+    studying: rows(d.studying).map(r => ({
+      id: str(r.id),
+      name: str(r.name),
+      level: strOrNull(r.level),
+      teacherName: strOrNull(r.teacher_name),
+      displayName: str(r.display_name),
+      joinedAt: str(r.joined_at),
+      pendingCount: int(r.pending_count),
+    })).filter(c => c.id),
+  };
+}
+
+export function parseMembers(data: unknown): ClassMember[] {
+  return rows(data).map(r => ({
+    userId: str(r.user_id),
+    displayName: str(r.display_name),
+    studentNo: strOrNull(r.student_no),
+    joinedAt: str(r.joined_at),
+  })).filter(m => m.userId);
+}
+
+export function parseAssignments(data: unknown): AssignmentSummary[] {
+  return rows(data).map(r => {
+    const kind = (ASSIGNMENT_KINDS as readonly string[]).includes(str(r.kind)) ? (r.kind as AssignmentKind) : 'kotoba_quiz';
+    const status = r.status === 'published' || r.status === 'closed' ? r.status : 'draft';
+    const a: AssignmentSummary = {
+      id: str(r.id),
+      kind,
+      title: str(r.title),
+      instructions: strOrNull(r.instructions),
+      itemCount: int(r.item_count),
+      opensAt: str(r.opens_at),
+      dueAt: strOrNull(r.due_at),
+      maxAttempts: Math.max(1, int(r.max_attempts)),
+      status,
+      createdAt: str(r.created_at),
+    };
+    if ('submitted_count' in r) a.submittedCount = int(r.submitted_count);
+    if ('attempts_used' in r) {
+      a.attemptsUsed = int(r.attempts_used);
+      a.bestScore = r.best_score == null ? null : Number(r.best_score);
+      a.submitted = r.submitted === true;
+      a.inProgressId = strOrNull(r.in_progress_id);
+    }
+    return a;
+  }).filter(a => a.id);
+}
+
+/** Total tugas tertunda di semua kelas yang diikuti (untuk lencana di Home). */
+export function totalPending(classes: MyClasses): number {
+  return classes.studying.reduce((sum, c) => sum + c.pendingCount, 0);
+}
+
+/** Pesan error RPC kelas yang ramah. */
+export function classroomError(err: { code?: string; message?: string } | null | undefined): string {
+  if (!err) return 'Terjadi kesalahan.';
+  const msg = err.message || '';
+  if (
+    err.code === '42P01' || err.code === 'PGRST205' || err.code === 'PGRST202' || err.code === '42883' ||
+    /does not exist|schema cache|Could not find the (table|function)/i.test(msg)
+  ) {
+    return 'Fitur Kelas belum aktif di server.';
+  }
+  if (err.code === 'P0001' || err.code === 'P0002' || err.code === '22023') return msg || 'Permintaan ditolak.';
+  if (/Harus login/i.test(msg)) return 'Masuk ke akun dulu untuk memakai fitur Kelas.';
+  if (err.code === '42501' || /row-level security|permission denied/i.test(msg)) return msg && !/permission denied|row-level/i.test(msg) ? msg : 'Akses ditolak.';
+  if (/Failed to fetch|NetworkError|timeout|aborted/i.test(msg)) return 'Tidak dapat terhubung ke server. Periksa koneksi lalu coba lagi.';
+  return msg || 'Terjadi kesalahan.';
+}
+
+export const ASSIGNMENT_KIND_LABEL: Record<AssignmentKind, string> = {
+  kotoba_quiz: 'Hafalan kosakata',
+  kanji_quiz: 'Hafalan kanji',
+  kanji_write: 'Menulis kanji/kana',
+};
+
+export const CLASS_LEVELS = ['Kana', 'N5', 'N4', 'N3', 'N2', 'N1', 'Kaigo', 'SSW', 'Lainnya'] as const;
+
+/** Teks persetujuan data yang ditampilkan saat bergabung (lihat keputusan privasi di dokumen rancangan). */
+export const JOIN_CONSENT_TEXT =
+  'Saya setuju nama tampilan, nomor absen, dan nilai tugas saya di kelas ini dapat dilihat oleh guru kelas. ' +
+  'Bila saya keluar atau dikeluarkan dari kelas, data pengerjaan saya di kelas ini dihapus.';

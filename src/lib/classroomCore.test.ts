@@ -10,6 +10,11 @@ import {
   applicableDirections,
   buildJoinLink,
   canStartAttempt,
+  classroomError,
+  parseAssignments,
+  parseMembers,
+  parseMyClasses,
+  totalPending,
   deriveSeed,
   formatJoinCode,
   gradeQuizItem,
@@ -196,4 +201,41 @@ test('status tugas dari sisi siswa', () => {
   assert.ok(!canStartAttempt({ ...base, status: 'closed' }, now));
   assert.ok(withinSubmitWindow('2026-12-10T09:40:00Z', now));
   assert.ok(!withinSubmitWindow('2026-12-10T09:20:00Z', now));
+});
+
+
+test('parse data RPC kelas', () => {
+  const mc = parseMyClasses({
+    teaching: [{ id: 'c1', name: 'Kelas A', level: 'N5', teacher_name: 'Bu Sari', join_code: 'ABC23K', join_open: true,
+                 archived_at: null, created_at: '2026-12-01T00:00:00Z', member_count: 3, published_count: '2' }, null],
+    studying: [{ id: 'c2', name: 'Kelas B', display_name: 'Andi', joined_at: 'x', pending_count: 2 },
+               { id: 'c3', name: 'Kelas C', pending_count: 1 }, { name: 'tanpa id' }],
+  });
+  assert.equal(mc.teaching.length, 1);
+  assert.equal(mc.teaching[0].publishedCount, 2);
+  assert.equal(mc.studying.length, 2);
+  assert.equal(totalPending(mc), 3);
+  assert.deepEqual(parseMyClasses(null), { teaching: [], studying: [] });
+
+  assert.deepEqual(parseMembers([{ user_id: 'u1', display_name: 'Andi', student_no: '', joined_at: 't' }]),
+    [{ userId: 'u1', displayName: 'Andi', studentNo: null, joinedAt: 't' }]);
+
+  const [t] = parseAssignments([{ id: 'a1', kind: 'kanji_write', title: 'T', item_count: 5, opens_at: 'o', max_attempts: 2,
+                                  status: 'published', created_at: 'c', submitted_count: 4 }]);
+  assert.equal(t.submittedCount, 4);
+  assert.equal(t.attemptsUsed, undefined);
+  const [s] = parseAssignments([{ id: 'a1', kind: 'aneh', title: 'T', status: 'closed', attempts_used: 1, best_score: '87.5',
+                                  submitted: true, in_progress_id: null }]);
+  assert.equal(s.kind, 'kotoba_quiz');
+  assert.equal(s.bestScore, 87.5);
+  assert.equal(s.maxAttempts, 1);
+});
+
+test('pesan error RPC kelas', () => {
+  assert.match(classroomError({ code: 'PGRST202', message: 'Could not find the function' }), /belum aktif/);
+  assert.equal(classroomError({ code: 'P0001', message: 'Kelas sudah penuh (maks 60 siswa).' }), 'Kelas sudah penuh (maks 60 siswa).');
+  assert.match(classroomError({ code: '42501', message: 'Harus login untuk memakai fitur Kelas.' }), /Masuk ke akun/);
+  assert.equal(classroomError({ code: '42501', message: 'Kelas tidak ditemukan atau kamu bukan gurunya.' }), 'Kelas tidak ditemukan atau kamu bukan gurunya.');
+  assert.equal(classroomError({ code: '42501', message: 'permission denied for function x' }), 'Akses ditolak.');
+  assert.match(classroomError({ message: 'TypeError: Failed to fetch' }), /koneksi/);
 });

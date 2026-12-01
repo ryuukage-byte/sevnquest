@@ -11,3 +11,10 @@ export const CHOUKAI_ENABLED = false;
 
 /** Naga Pemandu (maskot + pemandu fitur, lokal tanpa AI). */
 export const DRAGON_ENABLED = true;
+
+/**
+ * Ruang Kelas (Mode Guru). Mati sampai migrasi supabase/migrations/20261201_classroom.sql diterapkan
+ * ke proyek live. Untuk menguji di preview tanpa mengubah saklar ini, buka aplikasi dengan
+ * `?fitur=kelas` sekali (tersimpan di perangkat itu) atau `?fitur=-kelas` untuk mematikannya lagi.
+ */
+export const CLASSROOM_ENABLED = false;

@@ -1,8 +1,8 @@
 # Rancangan Teknis — Ruang Kelas (Mode Guru) MVP
 
 Status: tahap 1 (database) selesai di `supabase/migrations/20261201_classroom.sql`, diuji lokal dengan
-`npm run test:db`. **Belum diterapkan ke proyek live.** Tahap 2 (logika klien) selesai; tahap 3 dan
-seterusnya (UI) belum dikerjakan.
+`npm run test:db`. **Belum diterapkan ke proyek live.** Tahap 2 (logika klien) dan tahap 3 (kelas &
+gabung) selesai, di balik saklar `CLASSROOM_ENABLED` (mati). Tahap 4 dan seterusnya belum dikerjakan.
 Tanggal: 2026-12-01.
 
 ## 1. Tujuan & ruang lingkup
@@ -278,4 +278,20 @@ Total sekitar 3–4 minggu untuk satu pengembang.
 - `src/engine/classroom/snapshot.ts` (kosakata, kanji, kana) dan `pool.ts` (pengecoh dari kamus, di-cache).
 - Kesamaan klien dan server dijaga `supabase/tests/classroom_grading_cases.json`, diuji di
   `src/lib/classroomCore.test.ts` (`npm test`) dan `supabase/tests/classroom_test.sql` (`npm run test:db`).
+
+## 12. Status tahap 3
+
+- Saklar: `CLASSROOM_ENABLED = false` di `src/data/featureFlags.ts` sampai migrasi diterapkan. Untuk uji di
+  preview: buka aplikasi dengan `?fitur=kelas` sekali (tersimpan di perangkat), `?fitur=-kelas` untuk mematikan.
+- `src/lib/classroomLaunch.ts`: menangkap `?kelas=KODE` dan `?fitur=` di `main.tsx`, lalu menghapusnya dari URL.
+- `src/lib/classroom.ts`: pembungkus RPC (tidak pernah melempar) + store status untuk lencana tugas tertunda.
+- UI `src/components/classroom/`: ubin **Kelas** di Castle (grid 2×2 di HP bila aktif), layar Kelas
+  (daftar diikuti/diajar/arsip), detail guru (kode + QR + salin/bagikan link, buka/tutup pendaftaran,
+  ganti kode, daftar siswa + keluarkan, daftar tugas, arsip/pulihkan), detail siswa (daftar tugas + status,
+  keluar kelas), dialog gabung (dengan persetujuan data) dan buat kelas. Link `?kelas=` membuka dialog
+  gabung otomatis setelah login.
+- Diuji di build produksi dengan Supabase tiruan (Playwright): HP, desktop, landscape pendek, setelah
+  halaman digulir ke bawah, buka-tutup berulang (kunci gulir dilepas), tombol back sistem.
+  Catatan: di mode dev (StrictMode) `useBackButton` bisa mundur terlalu jauh saat riwayat browser pendek;
+  ini perilaku hook yang sudah ada dan tidak terjadi di build produksi.
 

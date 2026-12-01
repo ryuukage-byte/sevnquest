@@ -18,6 +18,8 @@ import { AnnouncementBanners } from '../announcements/AnnouncementBanners';
 import { MailboxCard } from '../mailbox/MailboxCard';
 import { SupportCard } from './SupportCard';
 import { CommunityCard } from './CommunityCard';
+import { ClassroomCard } from '../classroom/ClassroomCard';
+import { isClassroomEnabled } from '../../lib/classroomLaunch';
 
 export interface HomeViewProps {
   stats: PlayerStats;
@@ -46,6 +48,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
     : 100;
 
   const isNewcomer = stats.totalExp === 0;
+  const [classroomEnabled] = useState(isClassroomEnabled);
 
   // "Due" = jatah Recall hari ini (dibatasi kuota sesi/harian/materi baru), bukan seluruh antrean.
   const recallPlan = planRecallSession(stats.recallQueue || [], stats.recallDaily, getTodayLocalDate());
@@ -349,8 +352,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <FeatureSearch onSelect={handleFeatureSelect} />
       </div>
 
-      {/* 5. KOTAK POS + DONASI + KOMUNITAS: tiga ubin kecil sebaris */}
-      <div data-tour="castle-tiles" className="grid grid-cols-3 gap-2.5 sm:gap-3 md:gap-4">
+      {/* 5. KELAS (bila aktif) + KOTAK POS + DONASI + KOMUNITAS: ubin kecil */}
+      <div data-tour="castle-tiles" className={`grid ${classroomEnabled ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'} gap-2.5 sm:gap-3 md:gap-4`}>
+        {classroomEnabled && (
+          <ClassroomCard playerName={stats.playerName || ''} soundEnabled={stats.soundEnabled} onOpenAuth={onOpenAuth} />
+        )}
         <MailboxCard playerName={stats.playerName || ''} soundEnabled={stats.soundEnabled} onOpenAuth={onOpenAuth} />
         <SupportCard soundEnabled={stats.soundEnabled} />
         <CommunityCard soundEnabled={stats.soundEnabled} />
