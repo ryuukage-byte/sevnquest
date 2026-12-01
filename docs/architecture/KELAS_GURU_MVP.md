@@ -1,6 +1,7 @@
 # Rancangan Teknis — Ruang Kelas (Mode Guru) MVP
 
-Status: **RANCANGAN** (belum diimplementasikan, migrasi belum diterapkan ke proyek live).
+Status: tahap 1 (database) selesai di `supabase/migrations/20261201_classroom.sql`, diuji lokal dengan
+`npm run test:db`. **Belum diterapkan ke proyek live.** Tahap 2 dan seterusnya belum dikerjakan.
 Tanggal: 2026-12-01.
 
 ## 1. Tujuan & ruang lingkup
@@ -47,75 +48,16 @@ banyak guru per kelas, notifikasi push, tugas dari deck buatan guru sendiri.
 
 ## 3. Model data (Supabase)
 
-File migrasi baru: `supabase/migrations/20261201_classroom.sql` (idempoten, gaya sama dengan migrasi lain).
+Sumber kebenaran: `supabase/migrations/20261201_classroom.sql` (idempoten, gaya sama dengan migrasi lain).
 
-```sql
--- Kelas
-create table public.classes (
-  id           uuid primary key default gen_random_uuid(),
-  teacher_id   uuid not null references auth.users(id) on delete cascade,
-  teacher_name text check (teacher_name is null or char_length(teacher_name) <= 60),
-  name         text not null check (char_length(btrim(name)) between 1 and 60),
-  level        text,                       -- 'N5'..'N1', 'Kaigo', bebas
-  join_code    text not null unique check (join_code ~ '^[A-HJ-NP-Z2-9]{6}$'),
-  join_open    boolean not null default true,  -- guru bisa menutup pendaftaran
-  archived_at  timestamptz,
-  created_at   timestamptz not null default now()
-);
-
--- Anggota (siswa)
-create table public.class_members (
-  class_id     uuid not null references public.classes(id) on delete cascade,
-  user_id      uuid not null references auth.users(id) on delete cascade,
-  display_name text not null check (char_length(btrim(display_name)) between 1 and 60),
-  student_no   text check (student_no is null or char_length(student_no) <= 20), -- no. absen, opsional
-  joined_at    timestamptz not null default now(),
-  removed_at   timestamptz,
-  primary key (class_id, user_id)
-);
-
--- Tugas
-create table public.assignments (
-  id           uuid primary key default gen_random_uuid(),
-  class_id     uuid not null references public.classes(id) on delete cascade,
-  kind         text not null check (kind in ('kotoba_quiz','kanji_quiz','kanji_write')),
-  title        text not null check (char_length(btrim(title)) between 1 and 80),
-  instructions text check (instructions is null or char_length(instructions) <= 500),
-  settings     jsonb not null default '{}'::jsonb,  -- lihat 3.1
-  opens_at     timestamptz not null default now(),
-  due_at       timestamptz,
-  max_attempts int not null default 1 check (max_attempts between 1 and 10),
-  status       text not null default 'draft' check (status in ('draft','published','closed')),
-  created_at   timestamptz not null default now()
-);
-
--- Snapshot item tugas (+ kunci jawaban)
-create table public.assignment_items (
-  assignment_id uuid not null references public.assignments(id) on delete cascade,
-  position      int  not null,
-  ref_id        text not null,   -- id di kotoba.json / kanji.json
-  payload       jsonb not null,  -- {word, reading, meaningId} atau {character, onyomi, kunyomi, meaningId, strokeCount}
-  primary key (assignment_id, position)
-);
-
--- Pengerjaan
-create table public.submissions (
-  id            uuid primary key default gen_random_uuid(),
-  assignment_id uuid not null references public.assignments(id) on delete cascade,
-  user_id       uuid not null references auth.users(id) on delete cascade,
-  attempt_no    int  not null,
-  seed          int  not null,            -- untuk mengacak soal/pilihan, dibuat server
-  started_at    timestamptz not null default now(),
-  submitted_at  timestamptz,
-  score         numeric(5,2),             -- 0..100, diisi server
-  item_results  jsonb,                    -- [{pos, correct, answer, mistakes?, ms}]
-  focus_lost    int not null default 0,   -- berapa kali keluar aplikasi saat mengerjakan
-  late          boolean not null default false,
-  unique (assignment_id, user_id, attempt_no)
-);
-create index on public.submissions (assignment_id, user_id);
-create index on public.class_members (user_id);
-```
+| Tabel | Isi |
+|---|---|
+| `classes` | `teacher_id`, `teacher_name`, `name`, `level`, `join_code` (6 karakter tanpa 0/O/1/I), `join_open`, `archived_at` |
+| `class_members` | `(class_id, user_id)`, `display_name`, `student_no`, `consented_at`, `joined_at` |
+| `assignments` | `kind`, `title`, `instructions`, `settings` (dinormalisasi server), `item_count`, `opens_at`, `due_at`, `max_attempts`, `status` |
+| `assignment_items` | `(assignment_id, position)`, `ref_id`, `payload` (snapshot + kunci) |
+| `submissions` | `attempt_no`, `seed`, `started_at`, `expires_at`, `submitted_at`, `score`, `item_results`, `total_ms`, `focus_lost`, `late` |
+| `class_join_failures` | log kode salah (tidak terbaca klien) |
 
 ### 3.1 `assignments.settings`
 
@@ -152,14 +94,14 @@ Fungsi pembantu: `public.is_class_teacher(p_class uuid)`, `public.is_class_membe
 | `create_class(p_name, p_level, p_teacher_name)` → `{id, join_code}` | login | Kode acak dari alfabet tanpa 0/O/1/I; ulangi bila bentrok. Batas 10 kelas aktif per guru. |
 | `regenerate_join_code(p_class)` / `set_join_open(p_class, p_open)` | guru | |
 | `archive_class(p_class)` | guru | |
-| `join_class(p_code, p_display_name, p_student_no)` → `{class_id, name}` | login | Kode dinormalisasi (huruf besar, tanpa spasi). Gagal bila kelas diarsip, `join_open = false`, atau anggota ≥ 60. Batas percobaan: 10 kode salah per jam per pengguna (anti tebak kode). |
-| `leave_class(p_class)` | siswa | set `removed_at` |
-| `remove_member(p_class, p_user)` | guru | |
+| `join_class(p_code, p_display_name, p_student_no, p_consent)` → `{ok, class_id, name}` atau `{ok:false, error}` | login | Kode dinormalisasi (huruf besar, tanpa spasi). Gagal bila kelas diarsip, `join_open = false`, atau anggota ≥ 60. Batas percobaan: 10 kode salah per jam per pengguna (anti tebak kode). |
+| `leave_class(p_class)` | siswa | Hapus keanggotaan **dan semua pengerjaan** siswa di kelas itu. |
+| `remove_member(p_class, p_user)` | guru | Sama seperti `leave_class`, untuk siswa lain. |
 | `save_assignment(p_class, p_id?, p_kind, p_title, p_instructions, p_settings, p_items jsonb, p_opens_at, p_due_at, p_max_attempts)` | guru | Membuat/mengubah draf. `p_items` = snapshot dari klien, divalidasi (1–50 item, ukuran payload). Item tidak bisa diubah setelah ada pengumpulan. |
 | `publish_assignment(p_id)` / `close_assignment(p_id)` / `delete_assignment(p_id)` | guru | Hapus hanya bila belum ada pengumpulan. |
 | `list_my_classes()` | login | Kelas sebagai guru + sebagai siswa, beserta jumlah tugas aktif yang belum dikerjakan. |
 | `list_class_assignments(p_class)` | guru/anggota | Untuk siswa: + status & nilai terbaiknya. |
-| `start_attempt(p_assignment)` → `{submission_id, seed, items[], settings, expires_at}` | anggota | Cek terbuka, tenggat, `max_attempts`. Untuk kuis, `items` tanpa field jawaban yang tidak perlu ditampilkan. Bila ada pengerjaan yang belum dikumpulkan, kembalikan yang itu (lanjut, tidak menambah percobaan). |
+| `start_attempt(p_assignment)` → `{submission_id, seed, items[], assignment, expires_at}` | anggota | Cek terbit, waktu buka, `max_attempts`. `items` berisi payload lengkap (klien butuh teks jawaban untuk menyusun pilihan ganda; kamus juga sudah ada di bundle). Bila ada pengerjaan yang belum dikumpulkan dan belum kedaluwarsa, kembalikan yang itu (lanjut, tidak menambah percobaan). `expires_at` = jumlah soal × detik per soal + 2 menit, atau 3 jam bila tanpa batas waktu; pengumpulan diterima sampai 30 menit setelahnya (antrean offline). |
 | `submit_attempt(p_submission, p_answers jsonb, p_focus_lost int)` → `{score, item_results?, first_completion bool}` | pemilik submission | Menilai di server (§4). Idempoten: memanggil ulang mengembalikan hasil yang sama. Tolak bila lewat `expires_at` + toleransi. |
 | `teacher_class_overview(p_class)` | guru | Matriks siswa × tugas: status, nilai terbaik, terlambat. |
 | `teacher_assignment_report(p_assignment)` | guru | Per siswa (nilai, durasi, `focus_lost`, percobaan) + per item (persentase benar, jawaban salah terbanyak). |
@@ -300,13 +242,26 @@ Total sekitar 3–4 minggu untuk satu pengembang.
   dua kali tidak menggandakan; lewat tenggat ditandai `late`; percobaan ke-(max+1) ditolak.
 - **Manual:** satu kelas uji 3 akun (guru + 2 siswa), di HP Android (Chrome, PWA) dan desktop.
 
-## 9. Pertanyaan terbuka
+## 9. Keputusan (disetujui pemilik, 2026-12-01)
 
-1. **Monetisasi:** apakah membuat kelas gratis untuk semua guru, atau gratis sampai batas tertentu
-   (misalnya 1 kelas / 40 siswa) dan selebihnya butuh tier Full? Rekomendasi: gratis di MVP untuk mencari
-   guru pertama, batasi lewat konstanta di RPC.
-2. **Akses konten di tugas (keputusan 5):** setuju membuka item N4–N1 untuk siswa basic di dalam tugas?
-   Alternatif: hanya bila gurunya tier Full.
-3. **Privasi siswa di bawah umur:** nama tampilan bebas (bukan nama akun Google), guru bisa melihat
-   nilai saja. Perlu kalimat persetujuan singkat saat bergabung dan kebijakan hapus data saat keluar kelas.
-4. **Pengingat tenggat:** cukup lencana di aplikasi, atau perlu surat otomatis lewat fitur Kotak Pos?
+1. **Monetisasi:** membuat kelas gratis untuk semua pengguna login di MVP. Batas dijaga di RPC:
+   10 kelas aktif per guru, 60 siswa per kelas, 200 tugas per kelas, 50 item per tugas.
+2. **Akses konten di tugas:** item yang ditugaskan guru boleh dikerjakan siswa tier `basic` di dalam
+   runner tugas, termasuk materi N4–N1. Di luar tugas, gerbang tier tetap berlaku.
+3. **Privasi:** siswa wajib menyetujui pemberian nama tampilan dan nilainya kepada guru saat bergabung
+   (`join_class(p_consent = true)`, dicatat di `consented_at`). Nama tampilan bebas, bukan nama akun.
+   Keluar kelas atau dikeluarkan guru menghapus keanggotaan dan semua pengerjaan di kelas itu.
+   Penghapusan akun menghapus semuanya lewat `on delete cascade`.
+4. **Pengingat tenggat:** cukup lencana jumlah tugas tertunda di aplikasi (`list_my_classes().studying[].pending_count`).
+   Surat otomatis lewat Kotak Pos ditunda ke fase berikutnya.
+
+## 10. Status tahap 1
+
+- Migrasi: `supabase/migrations/20261201_classroom.sql` (idempoten).
+- Uji: `supabase/tests/classroom_test.sql` + tiruan skema auth `supabase/tests/supabase_shim.sql`,
+  dijalankan oleh `npm run test:db` (`scripts/test_classroom_db.sh`) di PostgreSQL lokal sementara, dan ikut CI.
+  Mencakup: akses anon, RLS antarsiswa/antarguru, siswa tidak bisa membaca kunci jawaban, penilaian
+  kuis (makna, katakana→hiragana, okurigana/batang kunyomi) dan menulis (clamp), idempotensi pengumpulan,
+  batas percobaan/waktu/kelas/tebak kode, tugas ditutup, kelas diarsip, hapus data saat keluar.
+- Sebelum diterapkan ke proyek live: jalankan di branch Supabase atau proyek staging, cek
+  `get_advisors` (keamanan), lalu terapkan atas persetujuan pemilik.
