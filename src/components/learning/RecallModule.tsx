@@ -8,7 +8,7 @@ import { calcEngineExp, getEntityBaseExp } from '../../utils/rewards';
 import { RubyText } from './RubyText';
 import { planRecallSession, normalizeRecallDaily, RECALL_LIMITS, type RecallDaily } from '../../engine/recall/session';
 import { getTodayLocalDate } from '../../utils/time';
-import { DOKKAI_DATABASE } from '../../data/dokkai';
+import { resolveDokkai } from '../../engine/dokkaiStudy/resolve';
 import { CHOUKAI_DATABASE } from '../../data/choukai';
 import { KanjiWritingCanvas } from './KanjiWritingCanvas';
 import { KotobaWritingPractice } from './KotobaWritingPractice';
@@ -579,9 +579,9 @@ export const RecallModule: React.FC<RecallModuleProps> = ({
         )}
 
         {/* ENGINE DOKKAI: wacana ditampilkan, soal membaca di bawahnya */}
-        {currentItem.exerciseFormat === 'dokkai' && DOKKAI_DATABASE[currentItem.itemId] && (
+        {currentItem.exerciseFormat === 'dokkai' && resolveDokkai(currentItem.itemId) && (
           <div className="p-4 rounded-2xl bg-surface-inset border border-border-subtle max-h-64 overflow-y-auto text-xs sm:text-sm text-text-primary leading-relaxed whitespace-pre-line font-jp">
-            {DOKKAI_DATABASE[currentItem.itemId].text}
+            {resolveDokkai(currentItem.itemId)!.text}
           </div>
         )}
         {/* ENGINE CHOUKAI: audio diputar otomatis; transkrip baru terbuka setelah menjawab */}
