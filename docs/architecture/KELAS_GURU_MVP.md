@@ -417,3 +417,6 @@ buku (Buku Saku) masing-masing.
   dipertahankan), item kamus sebagai referensi ID + `customData` cadangan (kana tetap terbaca).
   Item diambil lewat RPC baru `student_assignment_items` (`supabase/migrations/20261203_classroom_student_items.sql`),
   yang hanya memberi item setelah siswa mengumpulkan atau tugas ditutup, agar kunci tidak bocor sebelum dikerjakan.
+
+Peluncuran: `20261203_classroom_student_items.sql` diterapkan ke live 2026-12-02 (`20261202090837_classroom_student_items`)
+bersama uji asapnya dalam satu transaksi (lulus, data uji bersih). Diverifikasi: anon tanpa EXECUTE, authenticated bisa.

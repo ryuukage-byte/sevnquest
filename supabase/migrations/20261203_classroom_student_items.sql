@@ -3,6 +3,8 @@
 -- Hanya setelah siswa mengumpulkan tugas itu, atau bila guru sudah menutup tugasnya, agar daftar kata/kunci
 -- tidak bocor sebelum dikerjakan. Hanya anggota kelas (kelas tidak diarsip). Idempoten.
 -- Rancangan: docs/architecture/KELAS_GURU_MVP.md bagian 19.
+-- STATUS: DITERAPKAN 2026-12-02 ke proyek iokhdhqnpslpwsxspvaj atas persetujuan pemilik, tercatat sebagai
+-- 20261202090837_classroom_student_items, bersama supabase/tests/classroom_student_items_smoke.sql (lulus, data uji bersih).
 -- ============================================================================
 
 create or replace function public.student_assignment_items(p_assignment uuid)
