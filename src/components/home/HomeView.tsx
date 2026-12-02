@@ -5,7 +5,7 @@ import { motion } from 'motion/react';
 import { Play, Flame, ChevronRight, Compass, HelpCircle, Castle } from 'lucide-react';
 import { TOWER_ENABLED } from '../../data/featureFlags';
 import { ScrollIcon } from '../ui/EngravingIcons';
-import { PlayerStats } from '../../types/rpg';
+import { PlayerStats, UserDeck } from '../../types/rpg';
 import { dayProgress } from '../../engine/curriculum/curriculum';
 import { getEffectiveTier } from '../../utils/ascension';
 import { TierAvatar } from '../avatar/TierAvatar';
@@ -30,6 +30,7 @@ export interface HomeViewProps {
   onOpenTower?: () => void;
   onOpenAuth?: () => void;
   onRewardPlayer?: RewardHandler;
+  onUpdateDecks?: (decks: UserDeck[]) => void;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({
@@ -40,6 +41,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onOpenTower,
   onOpenAuth,
   onRewardPlayer,
+  onUpdateDecks,
 }) => {
   const { effectiveTierIndex } = getEffectiveTier(stats);
   const displayTierIndex = Math.min(RPG_TIERS.length - 1, Math.max(0, effectiveTierIndex ?? stats.tierIndex ?? 0));
@@ -358,7 +360,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 5. KELAS (bila aktif) + KOTAK POS + DONASI + KOMUNITAS: ubin kecil */}
       <div data-tour="castle-tiles" className={`grid ${classroomEnabled ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'} gap-2.5 sm:gap-3 md:gap-4`}>
         {classroomEnabled && (
-          <ClassroomCard playerName={stats.playerName || ''} soundEnabled={stats.soundEnabled} onOpenAuth={onOpenAuth} onRewardPlayer={onRewardPlayer} />
+          <ClassroomCard playerName={stats.playerName || ''} soundEnabled={stats.soundEnabled} onOpenAuth={onOpenAuth} onRewardPlayer={onRewardPlayer}
+            userDecks={stats.userDecks} onUpdateDecks={onUpdateDecks} />
         )}
         <MailboxCard playerName={stats.playerName || ''} soundEnabled={stats.soundEnabled} onOpenAuth={onOpenAuth} />
         <SupportCard soundEnabled={stats.soundEnabled} />

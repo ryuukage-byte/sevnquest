@@ -5,6 +5,8 @@ import { clearPendingJoinCode, peekPendingJoinCode } from '../../lib/classroomLa
 import { playSound } from '../../utils/audio';
 import { CASTLE_TILE, CASTLE_TILE_LABEL } from '../home/castleTile';
 import type { RewardHandler } from '../../engine/reward/types';
+import type { UserDeck } from '../../types/rpg';
+import { ShelfProvider } from './ShelfContext';
 
 const ClassroomHub = lazy(() => import('./ClassroomHub').then(m => ({ default: m.ClassroomHub })));
 
@@ -13,10 +15,12 @@ interface ClassroomCardProps {
   soundEnabled?: boolean;
   onOpenAuth?: () => void;
   onRewardPlayer?: RewardHandler;
+  userDecks?: UserDeck[];
+  onUpdateDecks?: (decks: UserDeck[]) => void;
 }
 
 /** Ubin "Kelas" di Castle. Lencana = jumlah tugas yang belum dikerjakan. */
-export const ClassroomCard: React.FC<ClassroomCardProps> = ({ playerName, soundEnabled, onOpenAuth, onRewardPlayer }) => {
+export const ClassroomCard: React.FC<ClassroomCardProps> = ({ playerName, soundEnabled, onOpenAuth, onRewardPlayer, userDecks, onUpdateDecks }) => {
   const status = useClassroomStatus();
   const [open, setOpen] = useState(false);
   const [joinCode, setJoinCode] = useState<string | null>(null);
@@ -73,6 +77,7 @@ export const ClassroomCard: React.FC<ClassroomCardProps> = ({ playerName, soundE
       </button>
 
       {open && (
+        <ShelfProvider value={{ decks: userDecks, onUpdateDecks }}>
         <Suspense fallback={null}>
           <ClassroomHub
             playerName={playerName}
@@ -82,6 +87,7 @@ export const ClassroomCard: React.FC<ClassroomCardProps> = ({ playerName, soundE
             onClose={() => { setOpen(false); setJoinCode(null); }}
           />
         </Suspense>
+        </ShelfProvider>
       )}
     </>
   );

@@ -15,6 +15,8 @@ import {
   type SubmitResult,
   type SubmittedAnswer,
   isNetworkErrorMessage,
+  legacyToCustom,
+  normalizeSettings,
   parseStartedAttempt,
   type AssignmentReport,
   type ClassOverview,
@@ -351,3 +353,28 @@ export async function teacherAssignmentReport(assignmentId: string): Promise<Cla
 }
 
 export type { OutboxEntry, SubmittedAnswer };
+
+// --------------------------- Rak buku (Buku Saku) ---------------------------
+
+export interface StudentAssignmentItems {
+  title: string;
+  content: 'kotoba' | 'kanji';
+  items: AssignmentItem[];
+}
+
+/** Item tugas untuk disimpan ke Buku Saku (server hanya memberi setelah dikumpulkan / tugas ditutup). */
+export async function getStudentAssignmentItems(assignmentId: string): Promise<ClassroomResult<StudentAssignmentItems>> {
+  return rpc('student_assignment_items', { p_assignment: assignmentId }, data => {
+    const d = (data ?? {}) as { title?: string; kind?: string; settings?: Record<string, unknown>; items?: unknown[] };
+    const kind = (d.kind ?? 'kotoba_quiz') as AssignmentKind;
+    const settings = normalizeSettings(kind, d.settings ?? {});
+    return {
+      title: String(d.title ?? ''),
+      content: legacyToCustom(settings).content,
+      items: (Array.isArray(d.items) ? d.items : [])
+        .filter((r): r is { position: number; ref_id: string; payload: ItemPayload } =>
+          !!r && typeof (r as { ref_id?: unknown }).ref_id === 'string' && !!(r as { payload?: unknown }).payload)
+        .map(r => ({ position: Number(r.position) || 0, ref_id: r.ref_id, payload: r.payload })),
+    };
+  });
+}
