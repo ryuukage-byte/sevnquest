@@ -11,8 +11,11 @@ import {
   type QuizSettings,
   type WriteAnswer,
   type WriteSettings,
+  type ContentType,
+  type CustomSettings,
   applicableDirections,
   deriveSeed,
+  writeCharsOfWord,
   displayReading,
   gradeQuizItem,
   mulberry32,
@@ -193,9 +196,12 @@ export interface WriteStep {
   character: string;
   strokeCount: number;
   /** Arti & bacaan untuk soal (karakternya sendiri tidak ditampilkan). */
-  payload: KanjiPayload;
+  payload: KanjiPayload | KotobaPayload;
   /** Pengulangan ke- (1..repetitions). */
   rep: number;
+  /** Menulis kata: huruf ke- (0-based) dari charCount huruf. Untuk kanji/kana: 0 dari 1. */
+  charIndex: number;
+  charCount: number;
 }
 
 /** Urutan karakter yang ditulis: urutan item diacak dengan seed, pengulangan tiap karakter berurutan. */
@@ -208,7 +214,7 @@ export function buildWritePlan(seed: number, settings: WriteSettings, items: rea
   for (const item of order) {
     const p = item.payload as KanjiPayload;
     for (let rep = 1; rep <= settings.repetitions; rep++) {
-      steps.push({ position: item.position, refId: item.ref_id, character: p.character, strokeCount: p.strokeCount, payload: p, rep });
+      steps.push({ position: item.position, refId: item.ref_id, character: p.character, strokeCount: p.strokeCount, payload: p, rep, charIndex: 0, charCount: 1 });
     }
   }
   return steps;
@@ -245,5 +251,61 @@ export function aggregateWriteResults(plan: readonly WriteStep[], results: reado
       completed: (a?.done ?? 0) >= (need.get(position) ?? 1),
       ms: a?.ms ?? 0,
     };
+  });
+}
+
+// ----------------------------------------------------------------------------- Tugas kustom
+
+/**
+ * Rencana menulis untuk tugas kustom. Kanji/kana: satu karakter per item. Kosakata: seluruh huruf kata
+ * ditulis berurutan (食, べ, 物), lalu diulang sebanyak `repetitions`.
+ */
+export function buildContentWritePlan(seed: number, content: ContentType, repetitions: number, items: readonly AssignmentItem[]): WriteStep[] {
+  const order = seededShuffle(
+    items.slice().sort((a, b) => a.position - b.position),
+    mulberry32(deriveSeed(seed, 'order')),
+  );
+  const steps: WriteStep[] = [];
+  for (const item of order) {
+    const chars = content === 'kotoba'
+      ? writeCharsOfWord((item.payload as KotobaPayload).word)
+      : [(item.payload as KanjiPayload).character];
+    if (chars.length === 0) continue;
+    for (let rep = 1; rep <= repetitions; rep++) {
+      chars.forEach((ch, charIndex) => steps.push({
+        position: item.position, refId: item.ref_id, character: ch,
+        strokeCount: content === 'kanji' ? (item.payload as KanjiPayload).strokeCount : 0,
+        payload: item.payload as KanjiPayload | KotobaPayload, rep, charIndex, charCount: chars.length,
+      }));
+    }
+  }
+  return steps;
+}
+
+export type RunStep =
+  | { type: 'study'; stepIndex: number; cards: AssignmentItem[] }
+  | { type: 'write'; stepIndex: number; repetitions: number; plan: WriteStep[] }
+  | { type: 'quiz'; stepIndex: number; settings: QuizSettings; questions: QuizQuestion[] };
+
+/** Semua langkah pengerjaan tugas kustom, deterministik dari seed (tiap langkah punya aliran acak sendiri). */
+export function buildCustomPlan(
+  seed: number, settings: CustomSettings, items: readonly AssignmentItem[], pool: DistractorPool,
+  opts: { legacySeed?: boolean } = {},
+): RunStep[] {
+  const quizKind = settings.content === 'kanji' ? 'kanji_quiz' : 'kotoba_quiz';
+  return settings.steps.map((st, stepIndex): RunStep => {
+    // Tugas lama (satu langkah) memakai seed langsung agar urutannya sama dengan sebelum tugas kustom ada.
+    const stepSeed = opts.legacySeed ? seed : deriveSeed(seed, `step${stepIndex}`);
+    if (st.type === 'study') {
+      return { type: 'study', stepIndex, cards: seededShuffle(items.slice().sort((a, b) => a.position - b.position), mulberry32(stepSeed)) };
+    }
+    if (st.type === 'write') {
+      return { type: 'write', stepIndex, repetitions: st.repetitions, plan: buildContentWritePlan(stepSeed, settings.content, st.repetitions, items) };
+    }
+    const qs: QuizSettings = {
+      kind: quizKind, directions: st.directions, answerMode: st.answerMode,
+      secondsPerQuestion: st.secondsPerQuestion, showResultToStudent: settings.showResultToStudent,
+    };
+    return { type: 'quiz', stepIndex, settings: qs, questions: buildQuiz({ seed: stepSeed, settings: qs, items, pool }) };
   });
 }

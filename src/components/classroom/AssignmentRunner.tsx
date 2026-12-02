@@ -4,7 +4,7 @@
 // membuat urutan soal & pilihan sama persis saat dilanjutkan.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as wanakana from 'wanakana';
-import { AlertTriangle, ArrowRight, Check, ClipboardList, CloudOff, Play, RefreshCw, Timer, X } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, Check, ClipboardList, CloudOff, Play, RefreshCw, Timer, X } from 'lucide-react';
 import {
   ASSIGNMENT_KIND_LABEL,
   type AssignmentSummary,
@@ -12,14 +12,20 @@ import {
   type StartedAttempt,
   type SubmitResult,
   type SubmittedAnswer,
-  type WriteSettings,
+  type KotobaPayload,
+  type KanjiPayload,
+  type StepConfig,
+  describeAssignment,
+  describeStep,
+  legacyToCustom,
+  writeCharsOfWord,
   classroomRewardInputs,
   displayReading,
   expectedAnswerText,
 } from '../../lib/classroomCore';
 import { startAttempt, submitAttempt } from '../../lib/classroom';
 import { type AttemptProgress, loadProgress, saveProgress } from '../../lib/classroomAttemptStore';
-import { type QuizQuestion, type WriteStep, aggregateWriteResults, buildQuiz, buildWritePlan } from '../../engine/classroom/quizBuilder';
+import { type QuizQuestion, type RunStep, type WriteStep, aggregateWriteResults, buildCustomPlan } from '../../engine/classroom/quizBuilder';
 import { getDistractorPool } from '../../engine/classroom/pool';
 import { calculateQuizReward } from '../../utils/rewards';
 import type { RewardHandler } from '../../engine/reward/types';
@@ -83,15 +89,38 @@ export const AssignmentRunner: React.FC<AssignmentRunnerProps> = ({ summary, cla
 
   useBackButton(true, () => { askClose(); return working ? false : undefined; }, 'classroom_runner');
 
-  const questions = useMemo<QuizQuestion[] | null>(() => {
-    if (!attempt || attempt.assignment.settings.kind === 'kanji_write') return null;
-    return buildQuiz({ seed: attempt.seed, settings: attempt.assignment.settings as QuizSettings, items: attempt.items, pool: getDistractorPool() });
-  }, [attempt]);
+  // Semua jenis tugas dijalankan sebagai langkah (tugas lama = satu langkah). Seed dari server.
+  const custom = useMemo(() => (attempt ? legacyToCustom(attempt.assignment.settings) : null), [attempt]);
+  const runs = useMemo<RunStep[] | null>(() => {
+    if (!attempt || !custom) return null;
+    return buildCustomPlan(attempt.seed, custom, attempt.items, getDistractorPool(), { legacySeed: attempt.assignment.settings.kind !== 'custom' });
+  }, [attempt, custom]);
+  const isLegacy = attempt ? attempt.assignment.settings.kind !== 'custom' : false;
+  // Tugas lama memakai seed langsung (tanpa sub-seed langkah) agar sama dengan pengerjaan sebelum tugas kustom.
+  const allQuestions = useMemo(() => (runs ?? []).flatMap(r => (r.type === 'quiz' ? r.questions : [])), [runs]);
 
-  const plan = useMemo<WriteStep[] | null>(() => {
-    if (!attempt || attempt.assignment.settings.kind !== 'kanji_write') return null;
-    return buildWritePlan(attempt.seed, attempt.assignment.settings as WriteSettings, attempt.items);
-  }, [attempt]);
+  /** Jawaban akhir: kuis apa adanya, menulis digabung per item per langkah. */
+  const collectAnswers = useCallback((p: AttemptProgress): SubmittedAnswer[] => {
+    const out: SubmittedAnswer[] = p.answers.filter(a => typeof (a as { dir?: unknown }).dir === 'string' || 'answer' in a);
+    for (const r of runs ?? []) {
+      if (r.type !== 'write') continue;
+      const mine = (p.writeSteps ?? []).filter(w => (w.step ?? 0) === r.stepIndex);
+      out.push(...aggregateWriteResults(r.plan, mine).map(a => ({ ...a, step: r.stepIndex })));
+    }
+    return out;
+  }, [runs]);
+
+  /** Pindah ke langkah berikutnya, atau kumpulkan bila langkah terakhir selesai. */
+  const advanceStep = useCallback((p: AttemptProgress) => {
+    const nextStep = (p.stepIndex ?? 0) + 1;
+    if (!runs || nextStep >= runs.length) {
+      const done = { ...p, stepIndex: runs ? runs.length : nextStep, index: 0 };
+      update(done);
+      void submitRef.current(collectAnswers(done), done.focusLost);
+      return;
+    }
+    update({ ...p, stepIndex: nextStep, index: 0, questionStartedAt: Date.now() });
+  }, [runs, collectAnswers, update]);
 
   const begin = async () => {
     playSound('start_game', soundEnabled);
@@ -102,11 +131,12 @@ export const AssignmentRunner: React.FC<AssignmentRunnerProps> = ({ summary, cla
     const a = res.data;
     setAttempt(a);
     const saved = loadProgress(a.submissionId);
-    const p: AttemptProgress = saved ?? { submissionId: a.submissionId, answers: [], index: 0, questionStartedAt: Date.now(), focusLost: 0, writeSteps: [] };
+    const p: AttemptProgress = saved ?? { submissionId: a.submissionId, answers: [], stepIndex: 0, index: 0, questionStartedAt: Date.now(), focusLost: 0, writeSteps: [] };
     update(p);
     setPhase('working');
   };
 
+  const submitRef = useRef<(answers: SubmittedAnswer[], focusLost: number) => Promise<void>>(async () => {});
   const submit = useCallback(async (answers: SubmittedAnswer[], focusLost: number) => {
     if (!attempt) return;
     setPhase('submitting');
@@ -139,27 +169,35 @@ export const AssignmentRunner: React.FC<AssignmentRunnerProps> = ({ summary, cla
       if (decision && decision.granted) setReward({ exp: decision.exp, gold: decision.gold });
     }
   }, [attempt, classLevel, onFinished, onReward, soundEnabled]);
+  submitRef.current = submit;
 
   // --------------------------------------------------------------- isi per fase
   let body: React.ReactNode = null;
   let footer: React.ReactNode;
 
   if (phase === 'intro' || phase === 'loading') {
-    const s = summary.settings;
     const resume = Boolean(summary.inProgressId);
+    const introCustom = legacyToCustom(summary.settings);
+    const introSteps: StepConfig[] = introCustom.steps;
+    const introContent = introCustom.content;
     body = (
       <div className="space-y-4">
         <div className={`${STITCH_CARD} p-4 space-y-2`}>
-          <div className="text-[11px] font-bold uppercase tracking-wider text-text-secondary font-heading">{ASSIGNMENT_KIND_LABEL[summary.kind]}</div>
+          <div className="text-[11px] font-bold uppercase tracking-wider text-text-secondary font-heading">{introSteps.length > 1 ? `${introSteps.length} langkah` : ASSIGNMENT_KIND_LABEL[summary.kind]}</div>
           <div className="text-lg font-bold text-text-primary">{summary.title}</div>
           {summary.instructions && <p className="text-sm text-text-secondary whitespace-pre-line">{summary.instructions}</p>}
+          <ol className="text-xs text-text-secondary space-y-1 pt-1 list-decimal list-inside">
+            {introSteps.map((st, n) => (
+              <li key={n}>
+                <b className="text-text-primary">{describeStep(st)}</b>
+                {st.type === 'study' && ' (tidak dinilai)'}
+                {st.type === 'write' && ' · tanpa contoh garis, tulis dari ingatan'}
+                {st.type === 'quiz' && ` · ${st.secondsPerQuestion > 0 ? `${st.secondsPerQuestion} dtk/soal` : 'tanpa batas waktu'} · ${st.answerMode === 'typed' ? 'ketik' : 'pilihan ganda'}`}
+              </li>
+            ))}
+          </ol>
           <ul className="text-xs text-text-secondary space-y-1 pt-1">
-            <li>{summary.itemCount} {summary.kind === 'kanji_write' ? 'karakter' : 'soal'}
-              {s.kind === 'kanji_write' && s.repetitions > 1 ? `, masing-masing ditulis ${s.repetitions} kali` : ''}</li>
-            {s.kind !== 'kanji_write' && (
-              <li>{s.secondsPerQuestion > 0 ? `${s.secondsPerQuestion} detik per soal` : 'Tanpa batas waktu per soal'} · {s.answerMode === 'typed' ? 'ketik jawaban' : 'pilihan ganda'}</li>
-            )}
-            {s.kind === 'kanji_write' && <li>Tanpa contoh garis. Tulis dari ingatan sesuai arti dan bacaannya.</li>}
+            <li>{summary.itemCount} {introContent === 'kotoba' ? 'kata' : 'huruf'}</li>
             {summary.dueAt && <li>Tenggat {formatDate(summary.dueAt, true)}</li>}
             <li>Kesempatan: {summary.attemptsUsed ?? 0}/{summary.maxAttempts} terpakai</li>
           </ul>
@@ -176,42 +214,58 @@ export const AssignmentRunner: React.FC<AssignmentRunnerProps> = ({ summary, cla
         <Play className="w-4 h-4" /> {resume ? 'Lanjutkan' : 'Mulai'}
       </PrimaryButton>
     );
-  } else if (phase === 'working' && attempt && progress && questions) {
-    body = (
-      <QuizStage
-        questions={questions}
-        settings={attempt.assignment.settings as QuizSettings}
-        progress={progress}
-        soundEnabled={soundEnabled}
-        onAnswer={(q, answer) => {
-          const p = progressRef.current!;
-          const now = Date.now();
-          const next: AttemptProgress = {
-            ...p,
-            answers: [...p.answers, { position: q.position, dir: q.dir, answer, ms: now - p.questionStartedAt }],
-            index: p.index + 1,
-            questionStartedAt: now,
-          };
-          update(next);
-          if (next.index >= questions.length) void submit(next.answers, next.focusLost);
-        }}
-      />
-    );
-  } else if (phase === 'working' && attempt && progress && plan) {
-    body = (
-      <WriteStage
-        plan={plan}
-        progress={progress}
-        onStep={(step, r) => {
-          const p = progressRef.current!;
-          const writeSteps = [...(p.writeSteps ?? []), { position: step.position, mistakes: r.mistakes, completed: r.completed, ms: r.ms }];
-          const next: AttemptProgress = { ...p, writeSteps, index: p.index + 1, questionStartedAt: Date.now() };
-          update(next);
-          playSound(r.completed ? 'correct' : 'click', soundEnabled);
-          if (next.index >= plan.length) void submit(aggregateWriteResults(plan, writeSteps), next.focusLost);
-        }}
-      />
-    );
+  } else if (phase === 'working' && attempt && progress && runs) {
+    const run = runs[progress.stepIndex ?? 0];
+    if (!run) {
+      body = <Spinner label="Mengirim jawaban…" />;
+    } else if (run.type === 'study') {
+      body = (
+        <StudyStage
+          key={run.stepIndex}
+          cards={run.cards}
+          content={custom?.content ?? 'kotoba'}
+          onDone={() => { playSound('click', soundEnabled); advanceStep(progressRef.current!); }}
+        />
+      );
+    } else if (run.type === 'quiz') {
+      body = (
+        <QuizStage
+          key={run.stepIndex}
+          questions={run.questions}
+          settings={run.settings}
+          progress={progress}
+          soundEnabled={soundEnabled}
+          onAnswer={(q, answer) => {
+            const p = progressRef.current!;
+            const now = Date.now();
+            const next: AttemptProgress = {
+              ...p,
+              answers: [...p.answers, { step: run.stepIndex, position: q.position, dir: q.dir, answer, ms: now - p.questionStartedAt }],
+              index: p.index + 1,
+              questionStartedAt: now,
+            };
+            if (next.index >= run.questions.length) advanceStep(next);
+            else update(next);
+          }}
+        />
+      );
+    } else {
+      body = (
+        <WriteStage
+          key={run.stepIndex}
+          plan={run.plan}
+          progress={progress}
+          onStep={(step, r) => {
+            const p = progressRef.current!;
+            const writeSteps = [...(p.writeSteps ?? []), { step: run.stepIndex, position: step.position, mistakes: r.mistakes, completed: r.completed, ms: r.ms }];
+            const next: AttemptProgress = { ...p, writeSteps, index: p.index + 1, questionStartedAt: Date.now() };
+            playSound(r.completed ? 'correct' : 'click', soundEnabled);
+            if (next.index >= run.plan.length) advanceStep(next);
+            else update(next);
+          }}
+        />
+      );
+    }
   } else if (phase === 'submitting') {
     body = <Spinner label="Mengirim jawaban…" />;
   } else if (phase === 'queued' && attempt && progress) {
@@ -228,8 +282,7 @@ export const AssignmentRunner: React.FC<AssignmentRunnerProps> = ({ summary, cla
     footer = (
       <SecondaryButton className="w-full py-3 text-sm" onClick={() => {
         const p = progressRef.current!;
-        const answers = plan ? aggregateWriteResults(plan, p.writeSteps ?? []) : p.answers;
-        void submit(answers, p.focusLost);
+        void submit(collectAnswers(p), p.focusLost);
       }}>
         <RefreshCw className="w-4 h-4" /> Coba kirim lagi
       </SecondaryButton>
@@ -243,22 +296,24 @@ export const AssignmentRunner: React.FC<AssignmentRunnerProps> = ({ summary, cla
     );
     footer = <SecondaryButton className="w-full py-3 text-sm" onClick={onClose}>Tutup</SecondaryButton>;
   } else if (phase === 'result' && result && attempt) {
-    body = <ResultView attempt={attempt} result={result} questions={questions} reward={reward} />;
+    body = <ResultView attempt={attempt} result={result} questions={allQuestions} steps={custom?.steps ?? []} isLegacy={isLegacy} reward={reward} />;
     footer = <PrimaryButton type="button" onClick={onClose}>Selesai</PrimaryButton>;
   } else {
     body = <Spinner />;
   }
 
-  const total = questions?.length ?? plan?.length ?? 0;
-  const subtitle = working && progress
-    ? `${Math.min(progress.index + 1, total)} dari ${total}`
-    : ASSIGNMENT_KIND_LABEL[summary.kind];
+  const currentRun = working && progress && runs ? runs[progress.stepIndex ?? 0] : undefined;
+  const total = !currentRun ? 0 : currentRun.type === 'quiz' ? currentRun.questions.length
+    : currentRun.type === 'write' ? currentRun.plan.length : currentRun.cards.length;
+  const subtitle = currentRun && custom && progress
+    ? `Langkah ${currentRun.stepIndex + 1}/${runs!.length} · ${describeStep(custom.steps[currentRun.stepIndex])}${currentRun.type === 'study' ? '' : ` · ${Math.min(progress.index + 1, total)} dari ${total}`}`
+    : describeAssignment(summary.kind, summary.settings);
 
   return (
     <>
       <ScreenShell title={summary.title} subtitle={subtitle} icon={ClipboardList} onClose={askClose}
         titleId="classroom-runner-title" footer={footer} z="z-[100]">
-        {working && total > 0 && progress && (
+        {working && total > 0 && progress && currentRun?.type !== 'study' && (
           <div className="h-1.5 rounded-full bg-surface-inset overflow-hidden mb-4" role="progressbar"
             aria-valuemin={0} aria-valuemax={total} aria-valuenow={progress.index}>
             <div className="h-full bg-gold transition-all" style={{ width: `${(progress.index / total) * 100}%` }} />
@@ -381,28 +436,105 @@ function WriteStage({ plan, progress, onStep }: {
 
 function WritePrompt({ step }: { step: WriteStep }) {
   const p = step.payload;
+  if ('word' in p && typeof (p as KotobaPayload).word === 'string') {
+    const k = p as KotobaPayload;
+    const chars = writeCharsOfWord(k.word);
+    // Kata tanpa kanji: bacaan kana = jawabannya sendiri, jadi petunjuknya romaji (いぬ -> inu).
+    const kanaOnly = !chars.some(ch => /[\u3400-\u9fff]/.test(ch));
+    const hint = kanaOnly ? wanakana.toRomaji(k.reading) : k.reading;
+    return (
+      <div className={`${STITCH_CARD} px-4 py-3 text-center space-y-1`}>
+        <div className="text-[11px] text-text-secondary">
+          Tulis kata{step.rep > 1 ? ` (ulangan ke-${step.rep})` : ''} · huruf {step.charIndex + 1} dari {step.charCount}
+        </div>
+        <div className="text-lg font-bold text-text-primary">{k.meaningId}</div>
+        <div className="text-sm text-text-secondary" lang={kanaOnly ? 'id' : 'ja'}>{hint}</div>
+        <div className="flex justify-center gap-1.5 pt-1" aria-label="Huruf yang sudah ditulis" lang="ja">
+          {chars.map((ch, n) => (
+            <span key={n} className={`w-8 h-8 rounded-lg border flex items-center justify-center text-base font-bold ${
+              n < step.charIndex ? 'border-thread text-text-primary' : n === step.charIndex ? 'border-gold text-gold' : 'border-dashed border-thread text-transparent'}`}>
+              {n < step.charIndex ? ch : n === step.charIndex ? '?' : '・'}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  const kp = p as KanjiPayload;
+  const readings = [...(kp.onyomi ?? []), ...(kp.kunyomi ?? [])];
   return (
     <div className={`${STITCH_CARD} px-4 py-3 text-center space-y-0.5`}>
       <div className="text-[11px] text-text-secondary">Tulis karakter{step.rep > 1 ? ` (ulangan ke-${step.rep})` : ''}</div>
-      <div className="text-lg font-bold text-text-primary">{p.meaningId}</div>
-      {[...(p.onyomi ?? []), ...(p.kunyomi ?? [])].length > 0 && (
-        <div className="text-sm text-text-secondary" lang="ja">{[...(p.onyomi ?? []), ...(p.kunyomi ?? [])].map(displayReading).join('、')}</div>
-      )}
+      <div className="text-lg font-bold text-text-primary">{kp.meaningId}</div>
+      {readings.length > 0 && <div className="text-sm text-text-secondary" lang="ja">{readings.map(displayReading).join('、')}</div>}
+    </div>
+  );
+}
+
+// --------------------------------------------------------------------------- Hafalan
+
+function StudyStage({ cards, content, onDone }: { cards: StartedAttempt['items']; content: 'kotoba' | 'kanji'; onDone: () => void }) {
+  const [i, setI] = useState(0);
+  const [flipped, setFlipped] = useState(false);
+  const [seen, setSeen] = useState(() => new Set<number>([0]));
+  const card = cards[i];
+  if (!card) return null;
+  const p = card.payload;
+  const isWord = 'word' in p && typeof (p as KotobaPayload).word === 'string';
+  const front = isWord ? (p as KotobaPayload).word : (p as KanjiPayload).character;
+  const reading = isWord ? (p as KotobaPayload).reading
+    : [...((p as KanjiPayload).onyomi ?? []), ...((p as KanjiPayload).kunyomi ?? [])].map(displayReading).join('、');
+  const go = (d: number) => {
+    const n = Math.min(cards.length - 1, Math.max(0, i + d));
+    setI(n); setFlipped(false);
+    setSeen(prev => (prev.has(n) ? prev : new Set(prev).add(n)));
+  };
+  const allSeen = seen.size >= cards.length;
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between text-xs text-text-secondary">
+        <span className="inline-flex items-center gap-1.5"><BookOpen className="w-3.5 h-3.5" /> Hafalkan dulu, tidak dinilai</span>
+        <span>Kartu {i + 1}/{cards.length}</span>
+      </div>
+      <button type="button" onClick={() => setFlipped(f => !f)} aria-label={flipped ? 'Tampilkan depan kartu' : 'Balik kartu'}
+        className={`${STITCH_CARD} w-full px-4 py-10 text-center space-y-2 hover:bg-surface-elevated/40`}>
+        <div className={`font-bold text-text-primary ${front.length > 3 ? 'text-3xl' : 'text-5xl'}`} lang="ja">{front}</div>
+        {flipped ? (
+          <>
+            {reading && <div className="text-base text-text-secondary" lang="ja">{reading}</div>}
+            <div className="text-lg font-bold text-gold">{p.meaningId}</div>
+          </>
+        ) : <div className="text-[11px] text-text-muted">Ketuk untuk melihat {content === 'kotoba' ? 'bacaan & arti' : 'bacaan & arti'}</div>}
+      </button>
+      <div className="flex gap-2">
+        <SecondaryButton className="flex-1 py-3" disabled={i === 0} onClick={() => go(-1)}><ArrowLeft className="w-4 h-4" /> Sebelumnya</SecondaryButton>
+        {i < cards.length - 1 ? (
+          <SecondaryButton className="flex-1 py-3" onClick={() => go(1)}>Berikutnya <ArrowRight className="w-4 h-4" /></SecondaryButton>
+        ) : null}
+      </div>
+      <PrimaryButton type="button" disabled={!allSeen} onClick={onDone}>
+        {allSeen ? 'Sudah hafal, lanjut' : `Lihat semua kartu dulu (${seen.size}/${cards.length})`}
+      </PrimaryButton>
     </div>
   );
 }
 
 // --------------------------------------------------------------------------- Hasil
 
-function ResultView({ attempt, result, questions, reward }: {
+function ResultView({ attempt, result, questions, steps, isLegacy, reward }: {
   attempt: StartedAttempt;
   result: SubmitResult;
   questions: QuizQuestion[] | null;
+  steps: StepConfig[];
+  isLegacy: boolean;
   reward: { exp: number; gold: number } | null;
 }) {
-  const kind = attempt.assignment.kind;
+  const content = legacyToCustom(attempt.assignment.settings).content;
+  const quizKind = content === 'kotoba' ? 'kotoba_quiz' : 'kanji_quiz';
   const byPos = new Map(attempt.items.map(i => [i.position, i]));
   const qByPos = new Map((questions ?? []).map(q => [q.position, q]));
+  const stepOf = (r: { step?: number }) => (isLegacy ? 0 : r.step ?? 0);
+  let lastStep = -1;
   return (
     <div className="space-y-4">
       <div className={`${STITCH_CARD} p-5 text-center space-y-1`}>
@@ -417,13 +549,22 @@ function ResultView({ attempt, result, questions, reward }: {
 
       {result.itemResults ? (
         <ul className="space-y-1.5" aria-label="Rincian jawaban">
-          {result.itemResults.map(r => {
+          {result.itemResults.map((r, idx) => {
             const item = byPos.get(r.position);
             if (!item) return null;
+            const st = stepOf(r);
+            const header = st !== lastStep && steps.length > 1 ? (
+              <li key={`h${st}`} className="pt-2 text-[11px] font-bold uppercase tracking-wider text-text-secondary font-heading">
+                Langkah {st + 1} · {steps[st] ? describeStep(steps[st]) : ''}
+              </li>
+            ) : null;
+            lastStep = st;
             const ok = 'correct' in r ? r.correct : r.completed && r.score >= 0.5;
             const q = qByPos.get(r.position);
             return (
-              <li key={r.position} className={`${STITCH_CARD} px-3 py-2.5 flex items-start gap-2.5`}>
+              <React.Fragment key={idx}>
+              {header}
+              <li className={`${STITCH_CARD} px-3 py-2.5 flex items-start gap-2.5`}>
                 <span className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${ok ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}`}>
                   {ok ? <Check className="w-3.5 h-3.5" /> : <X className="w-3.5 h-3.5" />}
                 </span>
@@ -432,12 +573,12 @@ function ResultView({ attempt, result, questions, reward }: {
                     <>
                       <span className="block font-bold text-text-primary truncate" lang="ja">{q?.prompt ?? item.ref_id}</span>
                       <span className="block text-[11px] text-text-secondary">
-                        Jawabanmu: {r.answer ?? '(kosong)'}{!r.correct && <> · Benar: <b className="text-text-primary">{expectedAnswerText(kind, item.payload, r.dir)}</b></>}
+                        Jawabanmu: {r.answer ?? '(kosong)'}{!r.correct && <> · Benar: <b className="text-text-primary">{expectedAnswerText(quizKind, item.payload, r.dir)}</b></>}
                       </span>
                     </>
                   ) : (
                     <>
-                      <span className="block font-bold text-text-primary" lang="ja">{expectedAnswerText(kind, item.payload, null)}</span>
+                      <span className="block font-bold text-text-primary" lang="ja">{expectedAnswerText(content === 'kotoba' ? 'kotoba_quiz' : 'kanji_write', item.payload, null)}</span>
                       <span className="block text-[11px] text-text-secondary">
                         {r.completed ? `Salah goresan: ${r.mistakes} · skor ${Math.round(r.score * 100)}` : 'Dilewati'}
                       </span>
@@ -445,6 +586,7 @@ function ResultView({ attempt, result, questions, reward }: {
                   )}
                 </span>
               </li>
+              </React.Fragment>
             );
           })}
         </ul>

@@ -36,3 +36,15 @@ test('kana: 46 dasar + dakuten, tanpa kana kecil, item valid untuk server', () =
   assert.equal(validateItems('kanji_write', listItems({ source: 'kanji', level: 'N5', limit: 50 }).items), null);
   assert.equal(validateItems('kotoba_quiz', listItems({ source: 'kotoba', level: 'N1', limit: 50 }).items), null);
 });
+
+test('goresan kata untuk menulis kosakata', async () => {
+  const { wordWriteStrokes, withWriteStrokes, sourcesForContent } = await import('./itemSource');
+  assert.equal(wordWriteStrokes('あ'), 3);
+  assert.ok(wordWriteStrokes('食べ物') >= 15);
+  assert.equal(wordWriteStrokes('ー'), 1, 'minimal 1');
+  const p = withWriteStrokes({ word: '水', reading: 'みず', meaningId: 'air' }) as { writeStrokes?: number };
+  assert.equal(p.writeStrokes, 4);
+  const k = { character: '水', meaningId: 'air', strokeCount: 4 };
+  assert.equal(withWriteStrokes(k), k, 'kanji tidak diubah');
+  assert.deepEqual(sourcesForContent('kanji'), ['kanji', 'hiragana', 'katakana']);
+});

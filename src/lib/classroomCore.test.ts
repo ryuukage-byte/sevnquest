@@ -317,3 +317,57 @@ test('laporan guru: parse ringkasan kelas & laporan tugas, rangkuman', async () 
   assert.equal(m.formatDuration(65000), '1 mnt 5 dtk');
   assert.equal(m.formatDuration(null), '-');
 });
+
+test('tugas kustom: kasus penilaian bersama (sama dengan server)', async () => {
+  const m = await import('./classroomCore');
+  const cases = (CASES as unknown as { custom: { _name: string; settings: Record<string, unknown>; items: AssignmentItem[]; answers: never[]; expected: number }[] }).custom;
+  assert.ok(cases.length >= 3);
+  for (const c of cases) {
+    const settings = m.normalizeSettings('custom', c.settings) as import('./classroomCore').CustomSettings;
+    assert.equal(m.gradeSubmission(settings, c.items, c.answers).score, c.expected, c._name);
+  }
+});
+
+test('tugas kustom: normalisasi, masalah, saran, ringkasan, konversi tugas lama', async () => {
+  const m = await import('./classroomCore');
+  const s = m.normalizeCustom({ content: 'kanji', steps: [{ type: 'write', repetitions: 99 }, { type: 'lompat' }, { type: 'quiz', directions: ['x'] }] });
+  assert.deepEqual(s.steps, [{ type: 'write', repetitions: 10 }, { type: 'quiz', directions: ['jp_id'], answerMode: 'choice', secondsPerQuestion: 20 }]);
+  assert.match(m.customProblem(m.normalizeCustom({ steps: [{ type: 'study' }] }))!, /minimal satu/);
+  assert.match(m.customProblem(m.normalizeCustom({ steps: [] }))!, /1 sampai 6/);
+  assert.equal(m.customProblem(s), null);
+
+  assert.equal(m.suggestedRepetitions(10), 7, '10 kotoba -> 7x');
+  assert.equal(m.suggestedRepetitions(50), 2);
+  assert.equal(m.suggestedRepetitions(3), 10);
+  const sug = m.suggestSteps({ content: 'kotoba', itemCount: 10, hasKanji: true });
+  assert.deepEqual(sug.map(x => x.type), ['study', 'write', 'quiz', 'quiz']);
+  assert.equal(m.describeAssignment('custom', { kind: 'custom', content: 'kotoba', steps: sug, showResultToStudent: 'score' }),
+    'Hafalan · Menulis 7x · Kuis bahasa Jepang & arti · Kuis cara baca');
+  assert.deepEqual(m.suggestSteps({ content: 'kanji', itemCount: 46, hasKanji: false }).map(x => x.type), ['study', 'write']);
+  assert.ok(m.estimateMinutes(sug, [{ payload: { word: '食べ物', reading: 'たべもの', meaningId: 'm' } }]) >= 1);
+
+  assert.deepEqual(m.writeCharsOfWord('食べ物'), ['食', 'べ', '物']);
+  assert.deepEqual(m.writeCharsOfWord('コーヒー'), ['コ', 'ヒ']);
+  assert.deepEqual(m.writeCharsOfWord('人々'), ['人']);
+
+  const legacy = m.legacyToCustom(m.normalizeSettings('kanji_write', { repetitions: 3 }));
+  assert.deepEqual(legacy.steps, [{ type: 'write', repetitions: 3 }]);
+  assert.equal(legacy.content, 'kanji');
+  assert.equal(m.legacyToCustom(m.normalizeSettings('kotoba_quiz', {})).content, 'kotoba');
+  assert.ok(m.itemFitsContent('kotoba', { payload: { word: 'a', reading: 'a', meaningId: 'a' } }));
+  assert.ok(!m.itemFitsContent('kanji', { payload: { word: 'a', reading: 'a', meaningId: 'a' } }));
+});
+
+test('laporan: rata-rata per langkah tugas kustom', async () => {
+  const m = await import('./classroomCore');
+  const rep = m.parseAssignmentReport({
+    assignment: { id: 'a', title: 'T', kind: 'custom', status: 'published', max_attempts: 1 },
+    steps: [{ index: 0, type: 'study', config: { type: 'study' }, average: null },
+            { index: 1, type: 'write', config: { type: 'write', repetitions: 7 }, average: 87.5 }],
+    students: [], items: [],
+  })!;
+  assert.equal(rep.steps.length, 2);
+  assert.equal(m.describeStep(rep.steps[1].config), 'Menulis 7x');
+  assert.equal(rep.steps[1].average, 87.5);
+  assert.deepEqual(m.parseAssignmentReport({ assignment: { id: 'a', kind: 'kanji_write' } })!.steps, []);
+});

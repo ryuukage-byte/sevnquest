@@ -2,26 +2,26 @@
 // Dibuka dari editor tugas (z-[100]) sehingga berada di z-[110].
 import React, { useMemo, useState } from 'react';
 import { Check, ListChecks, Search } from 'lucide-react';
-import { type AssignmentKind, CLASSROOM_LIMITS } from '../../lib/classroomCore';
-import { type ItemSourceId, type PickItem, SOURCE_LABEL, SOURCE_LEVELS, listItems, sourcesFor } from '../../engine/classroom/itemSource';
+import { type ContentType, CLASSROOM_LIMITS } from '../../lib/classroomCore';
+import { type ItemSourceId, type PickItem, SOURCE_LABEL, SOURCE_LEVELS, listItems, sourcesForContent } from '../../engine/classroom/itemSource';
 import { DialogShell, INPUT, PrimaryButton, SecondaryButton } from './ClassroomUi';
 
 const SHOW_LIMIT = 80;
 
 export function ItemPicker({
-  kind,
+  content,
   defaultLevel,
   selected,
   onChange,
   onClose,
 }: {
-  kind: AssignmentKind;
+  content: ContentType;
   defaultLevel: string | null;
   selected: PickItem[];
   onChange: (next: PickItem[]) => void;
   onClose: () => void;
 }) {
-  const sources = sourcesFor(kind);
+  const sources = sourcesForContent(content);
   const [source, setSource] = useState<ItemSourceId>(sources[0]);
   const levels = SOURCE_LEVELS[source];
   const [level, setLevel] = useState<string | null>(defaultLevel && SOURCE_LEVELS[sources[0]].includes(defaultLevel) ? defaultLevel : levels[0] ?? null);
