@@ -239,3 +239,22 @@ test('pesan error RPC kelas', () => {
   assert.equal(classroomError({ code: '42501', message: 'permission denied for function x' }), 'Akses ditolak.');
   assert.match(classroomError({ message: 'TypeError: Failed to fetch' }), /koneksi/);
 });
+
+test('datetime-local <-> ISO, kecocokan item, validasi draf', async () => {
+  const { toLocalInput, fromLocalInput, itemFitsKind, draftProblem } = await import('./classroomCore');
+  const local = '2026-12-05T07:30';
+  assert.equal(toLocalInput(fromLocalInput(local)), local);
+  assert.equal(fromLocalInput(''), null);
+  assert.equal(fromLocalInput('kemarin'), null);
+  assert.equal(toLocalInput(null), '');
+  const kotoba = { ref_id: 'w', payload: { word: '水', reading: 'みず', meaningId: 'air' } };
+  const kanji = { ref_id: 'k', payload: { character: '水', meaningId: 'air', strokeCount: 4 } };
+  const kana = { ref_id: 'kana:あ', payload: { character: 'あ', meaningId: 'a', strokeCount: 3 } };
+  assert.ok(itemFitsKind('kotoba_quiz', kotoba) && !itemFitsKind('kotoba_quiz', kanji));
+  assert.ok(itemFitsKind('kanji_quiz', kanji) && !itemFitsKind('kanji_quiz', kana));
+  assert.ok(itemFitsKind('kanji_write', kana) && !itemFitsKind('kanji_write', kotoba));
+  assert.match(draftProblem({ title: ' ', itemCount: 3, opensAt: null, dueAt: null })!, /Judul/);
+  assert.match(draftProblem({ title: 'T', itemCount: 0, opensAt: null, dueAt: null })!, /minimal/);
+  assert.match(draftProblem({ title: 'T', itemCount: 3, opensAt: '2026-12-05T00:00:00Z', dueAt: '2026-12-04T00:00:00Z' })!, /Tenggat/);
+  assert.equal(draftProblem({ title: 'T', itemCount: 3, opensAt: null, dueAt: '2999-01-01T00:00:00Z' }), null);
+});

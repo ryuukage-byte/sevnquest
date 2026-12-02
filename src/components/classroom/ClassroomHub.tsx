@@ -1,5 +1,5 @@
 // Layar Kelas: daftar kelas (diikuti / diajar), detail kelas untuk guru dan siswa.
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import {
   Archive, ArchiveRestore, ChevronRight, ClipboardList, Lock, LogOut, PenLine, Plus, QrCode, RefreshCw,
   School, Unlock, UserMinus, UserPlus, Users,
@@ -31,6 +31,8 @@ import {
   type ConfirmState, ConfirmDialog, ErrorNote, InfoNote, STITCH_CARD, ScreenShell, SecondaryButton, Spinner, formatDate,
 } from './ClassroomUi';
 import { CreateClassDialog, JoinClassDialog, ShareCodeDialog } from './ClassDialogs';
+
+const AssignmentEditor = lazy(() => import('./AssignmentEditor').then(m => ({ default: m.AssignmentEditor })));
 
 type View = { type: 'list' } | { type: 'teach'; id: string } | { type: 'study'; id: string };
 type Dialog =
@@ -300,6 +302,7 @@ function TeacherClassView({
   const [assignments, setAssignments] = useState<AssignmentSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [editing, setEditing] = useState<AssignmentSummary | 'new' | null>(null);
 
   const loadMembers = useCallback(async () => {
     const res = await listMembers(cls.id);
@@ -405,13 +408,32 @@ function TeacherClassView({
       ) : (
         assignments === null ? <Spinner /> : (
           <div className="space-y-2">
-            <InfoNote>
-              <span className="inline-flex items-center gap-1.5 font-bold text-text-primary"><PenLine className="w-3.5 h-3.5" /> Pembuat tugas</span>{' '}
-              sedang disiapkan: kuis kosakata, kuis kanji, dan menulis kanji/kana yang dinilai otomatis.
-            </InfoNote>
-            {assignments.map(a => <AssignmentRow key={a.id} a={a} teacher />)}
+            {!archived && (
+              <SecondaryButton className="w-full py-3 text-sm" onClick={() => { playSound('open_modal', soundEnabled); setEditing('new'); }}>
+                <PenLine className="w-4 h-4" /> Buat tugas
+              </SecondaryButton>
+            )}
+            {assignments.length === 0 && (
+              <InfoNote>Belum ada tugas. Buat kuis kosakata, kuis kanji, atau tugas menulis kanji/kana yang dinilai otomatis.</InfoNote>
+            )}
+            {assignments.map(a => (
+              <AssignmentRow key={a.id} a={a} teacher onClick={archived ? undefined : () => { playSound('click', soundEnabled); setEditing(a); }} />
+            ))}
           </div>
         )
+      )}
+
+      {editing && (
+        <Suspense fallback={null}>
+          <AssignmentEditor
+            classId={cls.id}
+            classLevel={cls.level}
+            existing={editing === 'new' ? null : editing}
+            soundEnabled={soundEnabled}
+            onClose={() => setEditing(null)}
+            onChanged={() => { void loadAssignments(); onChanged(); }}
+          />
+        </Suspense>
       )}
 
       <div className="pt-2 border-t border-dashed border-thread">
@@ -479,13 +501,15 @@ function StudentClassView({ cls, notice, onLeave }: { cls: StudyingClass; notice
   );
 }
 
-function AssignmentRow({ a, teacher }: { a: AssignmentSummary; teacher?: boolean }) {
+function AssignmentRow({ a, teacher, onClick }: { a: AssignmentSummary; teacher?: boolean; onClick?: () => void }) {
   const studentStatus = !teacher ? studentAssignmentStatus({
     status: a.status, opens_at: a.opensAt, due_at: a.dueAt, max_attempts: a.maxAttempts,
     attempts_used: a.attemptsUsed ?? 0, submitted: Boolean(a.submitted), in_progress_id: a.inProgressId ?? null,
   }) : null;
+  const Tag = onClick ? 'button' : 'div';
   return (
-    <div className={`${STITCH_CARD} p-3 flex items-center gap-3`}>
+    <Tag {...(onClick ? { type: 'button' as const, onClick } : {})}
+      className={`${STITCH_CARD} w-full p-3 flex items-center gap-3 text-left ${onClick ? 'hover:bg-surface-elevated/60 transition-colors' : ''}`}>
       <span className="w-9 h-9 ui-icon-box rounded-xl text-gold shrink-0"><ClipboardList className="w-4 h-4" /></span>
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-bold text-text-primary truncate">{a.title}</span>
@@ -502,6 +526,7 @@ function AssignmentRow({ a, teacher }: { a: AssignmentSummary; teacher?: boolean
           {studentStatus === 'submitted' && a.bestScore != null ? `${Math.round(a.bestScore)}` : STATUS_LABEL[studentStatus]}
         </span>
       )}
-    </div>
+      {onClick && <ChevronRight className="w-4 h-4 text-text-muted shrink-0" />}
+    </Tag>
   );
 }

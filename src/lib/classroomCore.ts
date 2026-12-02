@@ -517,6 +517,7 @@ export interface AssignmentSummary {
   kind: AssignmentKind;
   title: string;
   instructions: string | null;
+  settings: AssignmentSettings;
   itemCount: number;
   opensAt: string;
   dueAt: string | null;
@@ -584,6 +585,7 @@ export function parseAssignments(data: unknown): AssignmentSummary[] {
       kind,
       title: str(r.title),
       instructions: strOrNull(r.instructions),
+      settings: normalizeSettings(kind, (r.settings && typeof r.settings === 'object' ? r.settings : {}) as Record<string, unknown>),
       itemCount: int(r.item_count),
       opensAt: str(r.opens_at),
       dueAt: strOrNull(r.due_at),
@@ -636,3 +638,53 @@ export const CLASS_LEVELS = ['Kana', 'N5', 'N4', 'N3', 'N2', 'N1', 'Kaigo', 'SSW
 export const JOIN_CONSENT_TEXT =
   'Saya setuju nama tampilan, nomor absen, dan nilai tugas saya di kelas ini dapat dilihat oleh guru kelas. ' +
   'Bila saya keluar atau dikeluarkan dari kelas, data pengerjaan saya di kelas ini dihapus.';
+
+// ----------------------------------------------------------------------------- Waktu untuk input datetime-local
+
+function pad2(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
+/** ISO -> nilai <input type="datetime-local"> di zona waktu perangkat ("2026-12-05T07:30"). */
+export function toLocalInput(iso: string | null | undefined): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+
+/** Nilai datetime-local (waktu perangkat) -> ISO UTC; kosong/tidak valid -> null. */
+export function fromLocalInput(value: string | null | undefined): string | null {
+  if (!value) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value);
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]));
+  return Number.isNaN(d.getTime()) ? null : d.toISOString();
+}
+
+/** Item cocok untuk jenis tugas? (dipakai saat guru mengganti jenis tugas) */
+export function itemFitsKind(kind: AssignmentKind, item: { ref_id: string; payload: ItemPayload }): boolean {
+  const isKotoba = typeof (item.payload as KotobaPayload).word === 'string';
+  if (kind === 'kotoba_quiz') return isKotoba;
+  if (isKotoba) return false;
+  if (kind === 'kanji_quiz') return !item.ref_id.startsWith('kana:');
+  return true;
+}
+
+export interface DraftCheck {
+  title: string;
+  itemCount: number;
+  opensAt: string | null;
+  dueAt: string | null;
+}
+
+/** Validasi ringan sebelum menyimpan tugas; null bila siap. */
+export function draftProblem(d: DraftCheck): string | null {
+  if (!d.title.trim()) return 'Judul tugas wajib diisi.';
+  if (d.itemCount < CLASSROOM_LIMITS.minItems) return 'Pilih minimal 1 item.';
+  if (d.itemCount > CLASSROOM_LIMITS.maxItems) return `Maksimal ${CLASSROOM_LIMITS.maxItems} item per tugas.`;
+  if (d.dueAt && new Date(d.dueAt).getTime() <= (d.opensAt ? new Date(d.opensAt).getTime() : Date.now())) {
+    return 'Tenggat harus setelah waktu buka.';
+  }
+  return null;
+}

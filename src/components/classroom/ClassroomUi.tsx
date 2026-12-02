@@ -5,6 +5,9 @@ import React from 'react';
 import { AlertCircle, ArrowLeft, Loader2, X } from 'lucide-react';
 import { ViewportPortal } from '../ui/ViewportPortal';
 
+/** Lapisan dialog: 90 dari layar Kelas, 95 dari dialog, 110 dari editor tugas (z-[100]). */
+export type DialogZ = 'z-[90]' | 'z-[95]' | 'z-[110]';
+
 export const INPUT =
   'w-full bg-surface-inset border border-border-subtle focus:border-border-primary rounded-xl px-3.5 py-2.5 text-sm ' +
   'text-text-primary placeholder:text-text-muted outline-none transition-colors shadow-[inset_1.5px_1.5px_4px_var(--neu-d)]';
@@ -45,12 +48,12 @@ function Header({ title, subtitle, icon: Icon, onClose, onBack, titleId }: Heade
 }
 
 /** Layar penuh di HP, jendela besar di desktop. Isi digulir di dalam panel. */
-export function ScreenShell(props: HeaderProps & { children: React.ReactNode; footer?: React.ReactNode }) {
-  const { children, footer, onClose, titleId } = props;
+export function ScreenShell(props: HeaderProps & { children: React.ReactNode; footer?: React.ReactNode; z?: 'z-[80]' | 'z-[100]' }) {
+  const { children, footer, onClose, titleId, z = 'z-[80]' } = props;
   return (
     <ViewportPortal>
       <div
-        className="fixed inset-0 z-[80] flex items-stretch sm:items-center justify-center sm:p-4 bg-slate-950/85 overflow-y-auto overscroll-contain"
+        className={`fixed inset-0 ${z} flex items-stretch sm:items-center justify-center sm:p-4 bg-slate-950/85 overflow-y-auto overscroll-contain`}
         role="dialog" aria-modal="true" aria-labelledby={titleId}
         onClick={onClose}
       >
@@ -73,8 +76,8 @@ export function ScreenShell(props: HeaderProps & { children: React.ReactNode; fo
 }
 
 /** Dialog tengah untuk formulir pendek. */
-export function DialogShell(props: HeaderProps & { children: React.ReactNode; z?: 'z-[90]' | 'z-[95]' }) {
-  const { children, onClose, titleId, z = 'z-[90]' } = props;
+export function DialogShell(props: HeaderProps & { children: React.ReactNode; z?: DialogZ; wide?: boolean }) {
+  const { children, onClose, titleId, z = 'z-[90]', wide } = props;
   return (
     <ViewportPortal>
       <div
@@ -84,7 +87,7 @@ export function DialogShell(props: HeaderProps & { children: React.ReactNode; z?
       >
         <div
           onClick={e => e.stopPropagation()}
-          className="relative my-auto w-full max-w-md panel panel-stitched !p-0 rounded-3xl overflow-hidden"
+          className={`relative my-auto w-full ${wide ? 'max-w-lg' : 'max-w-md'} panel panel-stitched !p-0 rounded-3xl overflow-hidden`}
         >
           <div className="skeuo-grain" />
           <Header {...props} />
@@ -154,7 +157,7 @@ export interface ConfirmState {
 }
 
 /** Konfirmasi aksi penting (keluar kelas, keluarkan siswa, ganti kode, arsip). */
-export function ConfirmDialog({ state, onDone, z = 'z-[90]' }: { state: ConfirmState; onDone: () => void; z?: 'z-[90]' | 'z-[95]' }) {
+export function ConfirmDialog({ state, onDone, z = 'z-[90]' }: { state: ConfirmState; onDone: () => void; z?: DialogZ }) {
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const go = async () => {

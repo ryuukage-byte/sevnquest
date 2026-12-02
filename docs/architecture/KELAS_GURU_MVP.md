@@ -1,8 +1,8 @@
 # Rancangan Teknis — Ruang Kelas (Mode Guru) MVP
 
 Status: tahap 1 (database) selesai di `supabase/migrations/20261201_classroom.sql`, diuji lokal dengan
-`npm run test:db`. **Belum diterapkan ke proyek live.** Tahap 2 (logika klien) dan tahap 3 (kelas &
-gabung) selesai, di balik saklar `CLASSROOM_ENABLED` (mati). Tahap 4 dan seterusnya belum dikerjakan.
+`npm run test:db`. **Belum diterapkan ke proyek live.** Tahap 2 (logika klien) tahap 3 (kelas &
+gabung), dan tahap 4 (pembuat tugas) selesai, di balik saklar `CLASSROOM_ENABLED` (mati). Tahap 5 dan seterusnya belum dikerjakan.
 Tanggal: 2026-12-01.
 
 ## 1. Tujuan & ruang lingkup
@@ -294,4 +294,20 @@ Total sekitar 3–4 minggu untuk satu pengembang.
   halaman digulir ke bawah, buka-tutup berulang (kunci gulir dilepas), tombol back sistem.
   Catatan: di mode dev (StrictMode) `useBackButton` bisa mundur terlalu jauh saat riwayat browser pendek;
   ini perilaku hook yang sudah ada dan tidak terjadi di build produksi.
+
+## 13. Status tahap 4
+
+- `src/engine/classroom/itemSource.ts`: cari & pilih item dari kamus lokal per sumber (kosakata, kanji,
+  hiragana, katakana) dengan filter level; kueri boleh kanji/kana, romaji (dicocokkan ke bacaan), atau arti.
+  Kana: 46 dasar + dakuten/handakuten per aksara (tanpa kana kecil, kana usang, tanda panjang).
+- `src/lib/classroom.ts`: `saveAssignment`, `setAssignmentStatus`, `deleteAssignment`, `getAssignmentItems`.
+- `src/lib/classroomCore.ts`: `toLocalInput`/`fromLocalInput` (datetime-local), `itemFitsKind`, `draftProblem`;
+  `AssignmentSummary` kini membawa `settings`.
+- UI: `AssignmentEditor` (z-[100]): jenis tugas, judul, instruksi, item, arah soal, cara menjawab, waktu per
+  soal / jumlah pengulangan menulis, hasil yang dilihat siswa, waktu buka, tenggat, jumlah percobaan,
+  pratinjau soal (memakai `buildQuiz` yang sama dengan siswa), simpan draf / terbitkan / tutup / buka lagi /
+  hapus. Tugas yang sudah dikerjakan siswa mengunci jenis, item, dan pengaturan soal (sama dengan server).
+  `ItemPicker` (z-[110]): tab sumber, chip level, pencarian, centang, "pilih semua yang tampil", batas 50.
+- Diuji di build produksi dengan Supabase tiruan: kuis kosakata 50 item terbit, tugas menulis 5 kana
+  tersimpan dengan jumlah goresan benar dan dimuat ulang dari server, layar landscape pendek.
 

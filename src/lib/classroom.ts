@@ -6,7 +6,11 @@
 import { useSyncExternalStore } from 'react';
 import { supabase } from './supabase';
 import {
+  type AssignmentItem,
+  type AssignmentKind,
+  type AssignmentSettings,
   type AssignmentSummary,
+  type ItemPayload,
   type ClassMember,
   type JoinError,
   type MyClasses,
@@ -205,3 +209,61 @@ export async function listMembers(classId: string): Promise<ClassroomResult<Clas
 export function listClassAssignments(classId: string): Promise<ClassroomResult<AssignmentSummary[]>> {
   return rpc('list_class_assignments', { p_class: classId }, parseAssignments);
 }
+
+// --------------------------- Tugas (guru) ---------------------------
+
+export interface AssignmentDraft {
+  id: string | null;
+  kind: AssignmentKind;
+  title: string;
+  instructions: string;
+  settings: AssignmentSettings;
+  items: { ref_id: string; payload: ItemPayload }[];
+  opensAt: string | null;
+  dueAt: string | null;
+  maxAttempts: number;
+}
+
+/** Simpan (buat/ubah) tugas. Mengembalikan id tugas. */
+export async function saveAssignment(classId: string, d: AssignmentDraft): Promise<ClassroomResult<string>> {
+  return afterWrite(await rpc('save_assignment', {
+    p_class: classId,
+    p_id: d.id,
+    p_kind: d.kind,
+    p_title: d.title.trim(),
+    p_instructions: d.instructions.trim() || null,
+    p_settings: d.settings,
+    p_items: d.items.map(i => ({ ref_id: i.ref_id, payload: i.payload })),
+    p_opens_at: d.opensAt,
+    p_due_at: d.dueAt,
+    p_max_attempts: d.maxAttempts,
+  }, data => String(data ?? '')));
+}
+
+export async function setAssignmentStatus(id: string, status: 'published' | 'closed'): Promise<ClassroomResult> {
+  return afterWrite(await rpc('set_assignment_status', { p_id: id, p_status: status }, () => undefined));
+}
+
+export async function deleteAssignment(id: string): Promise<ClassroomResult> {
+  return afterWrite(await rpc('delete_assignment', { p_id: id }, () => undefined));
+}
+
+/** Item snapshot sebuah tugas (hanya guru; RLS menolak siswa). */
+export async function getAssignmentItems(assignmentId: string): Promise<ClassroomResult<AssignmentItem[]>> {
+  try {
+    const { data, error } = await supabase
+      .from('assignment_items')
+      .select('position,ref_id,payload')
+      .eq('assignment_id', assignmentId)
+      .order('position', { ascending: true });
+    if (error) return { ok: false, error: classroomError(error) };
+    const items = (Array.isArray(data) ? data : [])
+      .filter((r): r is { position: number; ref_id: string; payload: ItemPayload } =>
+        !!r && typeof r.ref_id === 'string' && !!r.payload && typeof r.payload === 'object')
+      .map(r => ({ position: Number(r.position) || 0, ref_id: r.ref_id, payload: r.payload }));
+    return { ok: true, data: items };
+  } catch (e) {
+    return { ok: false, error: classroomError({ message: (e as Error)?.message }) };
+  }
+}
+
