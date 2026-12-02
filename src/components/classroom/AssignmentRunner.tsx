@@ -42,6 +42,9 @@ import { SaveToShelfButton } from './ShelfContext';
 
 type Phase = 'intro' | 'loading' | 'working' | 'submitting' | 'result' | 'queued' | 'failed';
 
+/** Tugas kustom & checklist memakai sub-seed per langkah; tugas lama memakai seed langsung. */
+const usesSteps = (s: { kind: string }) => s.kind === 'custom' || s.kind === 'checklist';
+
 export interface AssignmentRunnerProps {
   summary: AssignmentSummary;
   className?: string;
@@ -98,9 +101,9 @@ export const AssignmentRunner: React.FC<AssignmentRunnerProps> = ({ summary, cla
   const custom = useMemo(() => (attempt ? legacyToCustom(attempt.assignment.settings) : null), [attempt]);
   const runs = useMemo<RunStep[] | null>(() => {
     if (!attempt || !custom) return null;
-    return buildCustomPlan(attempt.seed, custom, attempt.items, getDistractorPool(), { legacySeed: attempt.assignment.settings.kind !== 'custom' });
+    return buildCustomPlan(attempt.seed, custom, attempt.items, getDistractorPool(), { legacySeed: !usesSteps(attempt.assignment.settings) });
   }, [attempt, custom]);
-  const isLegacy = attempt ? attempt.assignment.settings.kind !== 'custom' : false;
+  const isLegacy = attempt ? !usesSteps(attempt.assignment.settings) : false;
   // Tugas lama memakai seed langsung (tanpa sub-seed langkah) agar sama dengan pengerjaan sebelum tugas kustom.
   const allQuestions = useMemo(() => (runs ?? []).flatMap(r => (r.type === 'quiz' ? r.questions : [])), [runs]);
 

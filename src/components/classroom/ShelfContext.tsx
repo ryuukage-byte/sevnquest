@@ -2,14 +2,25 @@
 import React, { createContext, useContext, useState } from 'react';
 import { BookmarkCheck, BookmarkPlus, Loader2 } from 'lucide-react';
 import type { UserDeck } from '../../types/rpg';
+import type { RewardHandler } from '../../engine/reward/types';
+import type { DeckFlashcardRunner } from '../deck/DeckFlashcardRunner';
 import { ensureUserDecks } from '../../utils/decks';
 import { buildAssignmentDeck, hasAssignmentDeck, upsertAssignmentDeck } from '../../lib/classroomDeck';
 import { getStudentAssignmentItems } from '../../lib/classroom';
 import { playSound } from '../../utils/audio';
 
+/** Penanganan selesai belajar milik aplikasi (EXP/emas/Recall), sama dengan yang dipakai Library & Arcade. */
+export type StudyCompleteHandler = NonNullable<React.ComponentProps<typeof DeckFlashcardRunner>['onCompleteStudyItem']>;
+
 export interface ShelfApi {
   decks: UserDeck[] | undefined;
   onUpdateDecks?: (decks: UserDeck[]) => void;
+  /** Untuk membuka mode yang sudah ada (flashcard, menulis, arcade) dari checklist tugas. */
+  onCompleteStudyItem?: StudyCompleteHandler;
+  onReward?: RewardHandler;
+  playerLevel?: number;
+  playerTierIndex?: number;
+  soundEnabled?: boolean;
 }
 
 const ShelfContext = createContext<ShelfApi>({ decks: undefined });

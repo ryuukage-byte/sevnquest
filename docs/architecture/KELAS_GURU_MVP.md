@@ -420,3 +420,32 @@ buku (Buku Saku) masing-masing.
 
 Peluncuran: `20261203_classroom_student_items.sql` diterapkan ke live 2026-12-02 (`20261202090837_classroom_student_items`)
 bersama uji asapnya dalam satu transaksi (lulus, data uji bersih). Diverifikasi: anon tanpa EXECUTE, authenticated bisa.
+
+## 20. Tugas = perintah guru: checklist aktivitas (2026-12-02)
+
+Tugas baru tidak lagi menjalankan "langkah" di runner khusus. Guru memilih kotoba, lalu mencentang aktivitas dari
+mode yang **sudah ada** di aplikasi beserta targetnya. Siswa melihat checklist + deck tugas; tiap aktivitas membuka
+mode tersebut dengan deck tugas terpasang.
+
+- **Jenis tugas** `checklist` (migrasi `20261204_classroom_checklist.sql`). Pengaturan:
+  `{content, activities: [{type: flashcard|writing|kanji_speed|kotoba_guess, times 1..10} | {type: quiz, directions,
+  answerMode, secondsPerQuestion}], showResultToStudent}`; 1–6 aktivitas, maksimal satu kuis.
+- **Aktivitas → mode**: Flashcard = `DeckFlashcardRunner` (kartu flip Library), Menulis = `DeckWritingRunner`
+  (1 kali = satu sesi menulis semua kata; dihitung hanya bila semua kata ditulis), Kanji Speed Rush & Tebak Kotoba =
+  modal arcade dengan `initialDeckId` (Tebak Kotoba butuh ≥4 kata), Kuis = runner tugas (dinilai server, kesempatan
+  sesuai `max_attempts`). EXP/emas tetap lewat `handleStudyComplete` seperti biasa (diteruskan lewat `ShelfContext`).
+- **Progres**: `report_activity(assignment, activity, score)` menambah `classroom_progress.count` (abaikan ulangan < 5 dtk;
+  kuis tidak bisa dilaporkan langsung, dicatat oleh `submit_attempt`). Selesai = semua aktivitas mencapai target
+  (`classroom_student_done`), dipakai juga untuk lencana "belum dikerjakan" dan jumlah "selesai" di sisi guru.
+- **Penilaian oleh guru**: `set_student_grade(assignment, user, grade 0..100 | null, comment ≤500)` →
+  `classroom_grades`. Laporan menampilkan progres per aktivitas, nilai kuis otomatis, skor arcade terbaik, dan form nilai.
+  Siswa melihat nilai & catatan di checklist dan di daftar tugas. Ringkasan kelas memakai nilai guru bila ada.
+- **Kunci**: setelah ada pengerjaan *atau* progres (`classroom_has_work`), isi & aktivitas dikunci dan tugas tidak bisa
+  dihapus (indeks aktivitas = kunci progres).
+- **Deck tugas** otomatis disimpan ke Buku Saku saat checklist dibuka (`deck_kelas_<id>`); item checklist bisa dibaca
+  siswa sejak tugas dibuka.
+- **Editor**: "AI Task Maker" (topik/tema + level + jumlah → `buildDeckFromTopic`, kata kunci diperluas AI bila tersedia,
+  sama dengan pembuat deck otomatis) dan "Cari & pilih" memakai `searchJapanese` (mesin pencarian universal, semua level).
+  Saran aktivitas: Flashcard 1x, Menulis round(70/n) kali (2–10), Tebak Kotoba (≥4 kata), Kanji Speed Rush (bila ada kanji).
+- Tugas kustom/lama tetap bisa dibuka dan diubah seperti sebelumnya.
+- Uji: `classroom_checklist_smoke.sql` (ikut `npm run test:db`), `src/lib/classroomChecklist.test.ts`.

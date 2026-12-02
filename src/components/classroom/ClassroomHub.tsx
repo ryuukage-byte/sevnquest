@@ -12,8 +12,13 @@ import {
   type MyClasses,
   type StudyingClass,
   type TeachingClass,
+  type ChecklistSettings,
+  activityTarget,
   canStartAttempt,
+  checklistStudentStatus,
   classroomRewardInputs,
+  formatGrade,
+  progressFor,
   formatJoinCode,
   studentAssignmentStatus,
 } from '../../lib/classroomCore';
@@ -41,6 +46,7 @@ import { SaveToShelfButton } from './ShelfContext';
 const AssignmentRunner = lazy(() => import('./AssignmentRunner').then(m => ({ default: m.AssignmentRunner })));
 const ClassOverviewTable = lazy(() => import('./ClassReports').then(m => ({ default: m.ClassOverviewTable })));
 const AssignmentReportScreen = lazy(() => import('./ClassReports').then(m => ({ default: m.AssignmentReportScreen })));
+const ChecklistTask = lazy(() => import('./ChecklistTask').then(m => ({ default: m.ChecklistTask })));
 const AssignmentEditor = lazy(() => import('./AssignmentEditor').then(m => ({ default: m.AssignmentEditor })));
 
 type View = { type: 'list' } | { type: 'teach'; id: string } | { type: 'study'; id: string };
@@ -531,6 +537,8 @@ function StudentClassView({ cls, notice, soundEnabled, onReward, onLeave }: {
   const [assignments, setAssignments] = useState<AssignmentSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [running, setRunning] = useState<AssignmentSummary | null>(null);
+  const [checklistId, setChecklistId] = useState<string | null>(null);
+  const checklist = checklistId ? assignments?.find(a => a.id === checklistId) : undefined;
 
   const load = useCallback(async () => {
     const res = await listClassAssignments(cls.id);
@@ -549,6 +557,12 @@ function StudentClassView({ cls, notice, soundEnabled, onReward, onLeave }: {
         {assignments === null && !error ? <Spinner /> : assignments && assignments.length === 0 ? (
           <InfoNote>Belum ada tugas dari guru.</InfoNote>
         ) : assignments?.map(a => {
+          if (a.settings.kind === 'checklist') {
+            return (
+              <AssignmentRow key={a.id} a={a}
+                onClick={a.status === 'draft' ? undefined : () => { playSound('open_modal', soundEnabled); setChecklistId(a.id); }} />
+            );
+          }
           const startable = canStartAttempt({
             status: a.status, opens_at: a.opensAt, due_at: a.dueAt, max_attempts: a.maxAttempts,
             attempts_used: a.attemptsUsed ?? 0, submitted: Boolean(a.submitted), in_progress_id: a.inProgressId ?? null,
@@ -565,6 +579,17 @@ function StudentClassView({ cls, notice, soundEnabled, onReward, onLeave }: {
           );
         })}
       </section>
+      {checklist && checklist.settings.kind === 'checklist' && (
+        <Suspense fallback={null}>
+          <ChecklistTask
+            summary={checklist as AssignmentSummary & { settings: ChecklistSettings }}
+            className={cls.name}
+            classLevel={cls.level}
+            onClose={() => { setChecklistId(null); void load(); }}
+            onChanged={() => void load()}
+          />
+        </Suspense>
+      )}
       {running && (
         <Suspense fallback={null}>
           <AssignmentRunner
@@ -586,10 +611,19 @@ function StudentClassView({ cls, notice, soundEnabled, onReward, onLeave }: {
 }
 
 function AssignmentRow({ a, teacher, onClick }: { a: AssignmentSummary; teacher?: boolean; onClick?: () => void }) {
-  const studentStatus = !teacher ? studentAssignmentStatus({
+  const isChecklist = a.settings.kind === 'checklist';
+  const studentStatus = teacher ? null : isChecklist ? checklistStudentStatus(a) : studentAssignmentStatus({
     status: a.status, opens_at: a.opensAt, due_at: a.dueAt, max_attempts: a.maxAttempts,
     attempts_used: a.attemptsUsed ?? 0, submitted: Boolean(a.submitted), in_progress_id: a.inProgressId ?? null,
-  }) : null;
+  });
+  const checklistDoneCount = a.settings.kind === 'checklist'
+    ? a.settings.activities.filter((act, i) => progressFor(a.progress, i).count >= activityTarget(act)).length
+    : 0;
+  const studentBadge = !studentStatus ? null
+    : a.grade != null ? `Nilai ${formatGrade(a.grade)}`
+    : isChecklist ? (studentStatus === 'submitted' ? 'Selesai' : studentStatus === 'in_progress' || studentStatus === 'late_open'
+      ? `${checklistDoneCount}/${a.settings.kind === 'checklist' ? a.settings.activities.length : 0} aktivitas` : STATUS_LABEL[studentStatus])
+    : studentStatus === 'submitted' && a.bestScore != null ? `${Math.round(a.bestScore)}` : STATUS_LABEL[studentStatus];
   const Tag = onClick ? 'button' : 'div';
   return (
     <Tag {...(onClick ? { type: 'button' as const, onClick } : {})}
@@ -598,7 +632,7 @@ function AssignmentRow({ a, teacher, onClick }: { a: AssignmentSummary; teacher?
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-bold text-text-primary truncate">{a.title}</span>
         <span className="block text-[11px] text-text-secondary truncate">
-          {describeAssignment(a.kind, a.settings)} · {a.itemCount} item{a.dueAt ? ` · tenggat ${formatDate(a.dueAt, true)}` : ''}
+          {describeAssignment(a.kind, a.settings)} · {a.itemCount} {isChecklist ? (a.settings.kind === 'checklist' && a.settings.content === 'kanji' ? 'huruf' : 'kata') : 'item'}{a.dueAt ? ` · tenggat ${formatDate(a.dueAt, true)}` : ''}
         </span>
       </span>
       {teacher ? (
@@ -606,8 +640,8 @@ function AssignmentRow({ a, teacher, onClick }: { a: AssignmentSummary; teacher?
           {a.status === 'draft' ? 'Draf' : a.status === 'closed' ? 'Ditutup' : `${a.submittedCount ?? 0} selesai`}
         </span>
       ) : studentStatus && (
-        <span className={`${studentStatus === 'submitted' ? 'rpg-badge-reward' : 'rpg-badge-status'} shrink-0`}>
-          {studentStatus === 'submitted' && a.bestScore != null ? `${Math.round(a.bestScore)}` : STATUS_LABEL[studentStatus]}
+        <span className={`${studentStatus === 'submitted' || a.grade != null ? 'rpg-badge-reward' : 'rpg-badge-status'} shrink-0`}>
+          {studentBadge}
         </span>
       )}
       {onClick && <ChevronRight className="w-4 h-4 text-text-muted shrink-0" />}

@@ -99,6 +99,7 @@ export function MainContent(props: MainContentProps) {
                     onOpenAuth={() => setIsAuthModalOpen(true)}
                     onRewardPlayer={handleRewardPlayer}
                     onUpdateDecks={handleUpdateDecks}
+                    onCompleteStudyItem={handleStudyComplete}
                   />
                   </ModuleBoundary>
                 )}

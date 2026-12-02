@@ -1,10 +1,14 @@
 // Editor tugas (guru): isi (kosakata / kanji-kana), judul, item, langkah kustom + saran, jadwal, pratinjau,
 // simpan/terbitkan. Layar penuh di z-[100] (dibuka dari layar Kelas z-[80]); pemilih item & konfirmasi di z-[110].
 import React, { useEffect, useMemo, useState } from 'react';
-import { Eye, Lock, PenLine, Plus, Send, Trash2, X } from 'lucide-react';
+import { Bot, Eye, Lock, PenLine, Plus, Send, Trash2, X } from 'lucide-react';
 import {
   type AssignmentSummary,
+  type ChecklistActivity,
+  type ChecklistSettings,
   CLASSROOM_LIMITS,
+  checklistProblem,
+  suggestActivities,
   type ContentType,
   type CustomSettings,
   type KotobaPayload,
@@ -32,6 +36,8 @@ import {
 } from './ClassroomUi';
 import { ItemPicker } from './ItemPicker';
 import { StepsEditor, SuggestionCard } from './StepsEditor';
+import { ActivitiesEditor, ActivitySuggestion } from './ActivitiesEditor';
+import { AiTaskMaker } from './AiTaskMaker';
 
 const CONTENTS: { id: ContentType; label: string; hint: string }[] = [
   { id: 'kotoba', label: 'Kosakata', hint: 'Kata dari kamus: menulis kata utuh, kuis arti / bahasa Jepang / cara baca' },
@@ -52,7 +58,7 @@ function hasKanji(items: readonly PickItem[], content: ContentType): boolean {
     : !i.ref_id.startsWith('kana:')));
 }
 
-const sameSteps = (a: readonly StepConfig[], b: readonly StepConfig[]) => JSON.stringify(a) === JSON.stringify(b);
+const sameSteps = (a: readonly unknown[], b: readonly unknown[]) => JSON.stringify(a) === JSON.stringify(b);
 
 export interface AssignmentEditorProps {
   classId: string;
@@ -65,12 +71,17 @@ export interface AssignmentEditorProps {
 }
 
 export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, classLevel, existing, soundEnabled, onClose, onChanged }) => {
-  const locked = Boolean(existing && (existing.submittedCount ?? 0) > 0);
+  const locked = Boolean(existing && (existing.hasWork ?? (existing.submittedCount ?? 0) > 0));
   const [id, setId] = useState<string | null>(existing?.id ?? null);
   const [status, setStatus] = useState<AssignmentSummary['status']>(existing?.status ?? 'draft');
-  const initial = existing ? legacyToCustom(existing.settings) : null;
+  /** Tugas baru = checklist aktivitas. Tugas langkah (kustom/lama) tetap bisa dibuka dan diubah seperti dulu. */
+  const isChecklist = !existing || existing.settings.kind === 'checklist';
+  const existingChecklist = existing?.settings.kind === 'checklist' ? existing.settings : null;
+  const initial = existing ? (existingChecklist ?? legacyToCustom(existing.settings)) : null;
   const [content, setContent] = useState<ContentType>(initial?.content ?? 'kotoba');
-  const [steps, setSteps] = useState<StepConfig[]>(initial?.steps ?? []);
+  const [steps, setSteps] = useState<StepConfig[]>(existing && !existingChecklist ? legacyToCustom(existing.settings).steps : []);
+  const [activities, setActivities] = useState<ChecklistActivity[]>(existingChecklist?.activities ?? []);
+  const [aiOpen, setAiOpen] = useState(false);
   /** Guru sudah mengubah langkah sendiri: saran tidak lagi diterapkan otomatis saat item berubah. */
   const [stepsTouched, setStepsTouched] = useState(Boolean(existing));
   const [showResult, setShowResult] = useState<ResultVisibility>(initial?.showResultToStudent ?? 'score_and_answers');
@@ -90,6 +101,7 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
 
   useBackButton(true, () => { onClose(); }, 'classroom_editor');
   useBackButton(picker, () => { setPicker(false); }, 'classroom_picker');
+  useBackButton(aiOpen, () => { setAiOpen(false); }, 'classroom_ai_maker');
 
   useEffect(() => {
     if (!existing) return;
@@ -103,14 +115,20 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
     return () => { alive = false; };
   }, [existing]);
 
+  const itemsHaveKanji = useMemo(() => hasKanji(items, content), [items, content]);
   const suggestion = useMemo(
-    () => suggestSteps({ content, itemCount: items.length, hasKanji: hasKanji(items, content) }),
-    [content, items],
+    () => suggestSteps({ content, itemCount: items.length, hasKanji: itemsHaveKanji }),
+    [content, items.length, itemsHaveKanji],
   );
-  // Selama guru belum menyusun langkah sendiri, langkah mengikuti saran (berubah saat item bertambah/berkurang).
+  const activitySuggestion = useMemo(
+    () => suggestActivities({ content, itemCount: items.length, hasKanji: itemsHaveKanji }),
+    [content, items.length, itemsHaveKanji],
+  );
+  // Selama guru belum menyusun sendiri, langkah/aktivitas mengikuti saran (berubah saat item bertambah/berkurang).
   useEffect(() => {
-    if (!stepsTouched && items.length > 0) setSteps(suggestion);
-  }, [suggestion, stepsTouched, items.length]);
+    if (stepsTouched || items.length === 0) return;
+    if (isChecklist) setActivities(activitySuggestion); else setSteps(suggestion);
+  }, [suggestion, activitySuggestion, stepsTouched, items.length, isChecklist]);
 
   const changeContent = (c: ContentType) => {
     if (locked || c === content) return;
@@ -120,21 +138,24 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
   };
 
   const settings: CustomSettings = { kind: 'custom', content, steps, showResultToStudent: showResult };
+  const checklistSettings: ChecklistSettings = { kind: 'checklist', content, activities, showResultToStudent: showResult };
+  const hasQuiz = isChecklist ? activities.some(a => a.type === 'quiz') : true;
   const minutes = estimateMinutes(steps, items);
 
   const problem = draftProblem({ title, itemCount: items.length, opensAt: fromLocalInput(opensAt), dueAt: fromLocalInput(dueAt) })
-    ?? (locked ? null : customProblem(settings));
+    ?? (locked ? null : isChecklist ? checklistProblem(checklistSettings) : customProblem(settings));
 
   const save = async (publish: boolean): Promise<boolean> => {
     if (problem) { setError(problem); return false; }
     setBusy(true);
     setError(null);
     setSavedNote(null);
-    const needsStrokes = content === 'kotoba' && steps.some(st => st.type === 'write');
+    // Menulis di tugas langkah dinilai dari jumlah goresan; checklist memakai papan tulis Library.
+    const needsStrokes = !isChecklist && content === 'kotoba' && steps.some(st => st.type === 'write');
     const res = await saveAssignment(classId, {
       // Tugas yang sudah dikerjakan: server hanya memakai judul/instruksi/jadwal/percobaan.
-      id, kind: locked && existing ? existing.kind : 'custom', title, instructions,
-      settings: locked && existing ? existing.settings : settings,
+      id, kind: locked && existing ? existing.kind : isChecklist ? 'checklist' : 'custom', title, instructions,
+      settings: locked && existing ? existing.settings : isChecklist ? checklistSettings : settings,
       items: items.map(i => ({ ref_id: i.ref_id, payload: needsStrokes ? withWriteStrokes(i.payload) : i.payload })),
       opensAt: fromLocalInput(opensAt), dueAt: fromLocalInput(dueAt), maxAttempts,
     });
@@ -165,7 +186,7 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
   };
 
   const previewPlan = useMemo(() => {
-    if (!preview || items.length === 0 || steps.length === 0) return null;
+    if (isChecklist || !preview || items.length === 0 || steps.length === 0) return null;
     const asItems = items.map((i, position) => ({ position, ref_id: i.ref_id, payload: i.payload }));
     return buildCustomPlan(1, settings, asItems, getDistractorPool());
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -246,11 +267,14 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
             <div className="flex items-center justify-between gap-2">
               <span className={LABEL}>Item ({items.length}/{CLASSROOM_LIMITS.maxItems})</span>
               {!locked && (
-                <SecondaryButton onClick={() => setPicker(true)}><Plus className="w-3.5 h-3.5" /> Pilih item</SecondaryButton>
+                <span className="flex gap-1.5">
+                  <SecondaryButton onClick={() => setAiOpen(true)}><Bot className="w-3.5 h-3.5" /> AI Task Maker</SecondaryButton>
+                  <SecondaryButton onClick={() => setPicker(true)}><Plus className="w-3.5 h-3.5" /> Cari & pilih</SecondaryButton>
+                </span>
               )}
             </div>
             {itemsLoading ? <Spinner /> : items.length === 0 ? (
-              <InfoNote>Belum ada item. Tekan <b>Pilih item</b> untuk memilih dari kamus SevnQuest.</InfoNote>
+              <InfoNote>Belum ada item. Tekan <b>AI Task Maker</b> lalu ketik topik (mis. "makanan"), atau <b>Cari & pilih</b> untuk mencari satu per satu dari kamus SevnQuest.</InfoNote>
             ) : (
               <ul className="flex flex-wrap gap-1.5" aria-label="Item terpilih">
                 {items.map(i => (
@@ -268,8 +292,39 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
             )}
           </section>
 
+          {/* Aktivitas (checklist) */}
+          {isChecklist && (
+            <section className="space-y-2">
+              <span className={LABEL}>Yang harus dikerjakan siswa ({activities.length})</span>
+              {!locked && (
+                <ActivitySuggestion
+                  itemCount={items.length}
+                  content={content}
+                  suggestion={activitySuggestion}
+                  applied={sameSteps(activities, activitySuggestion)}
+                  onApply={() => { setActivities(activitySuggestion); setStepsTouched(false); }}
+                />
+              )}
+              <ActivitiesEditor content={content} hasKanji={itemsHaveKanji} itemCount={items.length} activities={activities} locked={locked}
+                onChange={next => { setActivities(next); setStepsTouched(true); }} />
+              {hasQuiz && (
+                <label className="block space-y-1.5 pt-1">
+                  <span className="text-xs text-text-secondary">Setelah kuis, siswa melihat</span>
+                  <select value={showResult} disabled={locked} onChange={e => setShowResult(e.target.value as ResultVisibility)} className={INPUT}>
+                    <option value="score_and_answers">Nilai + jawaban benar</option>
+                    <option value="score">Nilai saja</option>
+                  </select>
+                </label>
+              )}
+              <p className="text-[11px] text-text-muted">
+                Siswa melihat checklist ini dan deck tugas tersimpan di Buku Saku mereka. Tiap aktivitas membuka mode yang sudah ada
+                dengan deck tugas. Kamu melihat progres tiap siswa dan memberi nilai akhir di laporan.
+              </p>
+            </section>
+          )}
+
           {/* Langkah */}
-          <section className="space-y-2">
+          {!isChecklist && <section className="space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className={LABEL}>Langkah tugas ({steps.length})</span>
               {steps.length > 0 && items.length > 0 && <span className="text-[11px] text-text-muted">±{minutes} menit</span>}
@@ -294,7 +349,7 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
               </select>
             </label>
             <p className="text-[11px] text-text-muted">Nilai akhir = rata-rata langkah menulis dan kuis. Hafalan tidak dinilai.</p>
-          </section>
+          </section>}
 
           {/* Jadwal */}
           <section className="space-y-3">
@@ -309,19 +364,19 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
                 <input type="datetime-local" value={dueAt} onChange={e => setDueAt(e.target.value)} className={INPUT} />
               </label>
             </div>
-            <label className="block space-y-1.5">
-              <span className="text-xs text-text-secondary">Kesempatan mengerjakan</span>
+            {hasQuiz && <label className="block space-y-1.5">
+              <span className="text-xs text-text-secondary">{isChecklist ? 'Kesempatan mengerjakan kuis' : 'Kesempatan mengerjakan'}</span>
               <select value={maxAttempts} onChange={e => setMaxAttempts(Number(e.target.value))} className={INPUT}>
                 {[1, 2, 3, 5, 10].filter(n => !locked || n >= (existing?.maxAttempts ?? 1)).map(n => (
                   <option key={n} value={n}>{n === 1 ? '1 kali' : `${n} kali (nilai terbaik dipakai)`}</option>
                 ))}
               </select>
-            </label>
+            </label>}
             <p className="text-[11px] text-text-muted">Pengumpulan setelah tenggat tetap diterima dan ditandai terlambat, kecuali tugas ditutup.</p>
           </section>
 
           {/* Pratinjau */}
-          {items.length > 0 && (
+          {items.length > 0 && !isChecklist && (
             <section className="space-y-2">
               <SecondaryButton onClick={() => setPreview(p => !p)} aria-expanded={preview}>
                 <Eye className="w-3.5 h-3.5" /> {preview ? 'Sembunyikan pratinjau' : 'Pratinjau langkah'}
@@ -392,6 +447,23 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
           selected={items}
           onChange={setItems}
           onClose={() => setPicker(false)}
+        />
+      )}
+      {aiOpen && (
+        <AiTaskMaker
+          content={content}
+          defaultLevel={classLevel}
+          existingCount={items.length}
+          onClose={() => setAiOpen(false)}
+          onApply={(r, mode) => {
+            setItems(prev => {
+              if (mode === 'replace') return r.items;
+              const have = new Set(prev.map(p => p.ref_id));
+              return [...prev, ...r.items.filter(i => !have.has(i.ref_id))].slice(0, CLASSROOM_LIMITS.maxItems);
+            });
+            if (!title.trim()) setTitle(r.title);
+            setAiOpen(false);
+          }}
         />
       )}
       {confirm && <ConfirmDialog state={confirm} onDone={() => setConfirm(null)} z="z-[110]" />}

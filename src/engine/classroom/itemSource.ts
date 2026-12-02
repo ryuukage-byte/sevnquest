@@ -5,6 +5,7 @@ import type { AssignmentKind, ContentType, KanjiPayload, KotobaPayload } from '.
 import { normKana, writeCharsOfWord } from '../../lib/classroomCore';
 import { KANJI_DATABASE } from '../../data/kanji';
 import { getDistractorPool } from './pool';
+import { searchJapanese } from '../search/universalSearch';
 import { type SnapshotItem, kanaSnapshot } from './snapshot';
 
 export type ItemSourceId = 'kotoba' | 'kanji' | 'hiragana' | 'katakana';
@@ -126,10 +127,34 @@ export function listItems({ source, level, query = '', limit = 60 }: ListOptions
     const src = (source === 'kotoba' ? pool.kotoba : pool.kanji) as readonly SnapshotItem<KotobaPayload | KanjiPayload>[];
     base = src.filter(e => !level || e.payload.jlpt === level).map(toPick);
   }
+  if (q && (source === 'kotoba' || source === 'kanji')) {
+    // Mesin pencarian yang sama dengan pencarian global & Library (romaji, kana, kanji, arti; diurutkan relevansi).
+    const byId = new Map(base.map(p => [p.ref_id, p]));
+    const found: PickItem[] = [];
+    for (const r of searchJapanese(q, { entityTypes: [source], limit: 400 })) {
+      const hit = byId.get(r.entityId);
+      if (hit && !found.includes(hit)) found.push(hit);
+    }
+    if (found.length > 0) return { items: found.slice(0, limit), total: found.length };
+  }
   const filtered = q ? base.filter(p => matches(p, q, qKana)) : base;
   // Hasil yang persis sama dengan kueri tampil paling atas.
   if (q) {
     filtered.sort((a, b) => Number(b.label === q) - Number(a.label === q));
   }
   return { items: filtered.slice(0, limit), total: filtered.length };
+}
+
+/** ID kamus (mis. hasil pembuat deck otomatis) -> item tugas, urutan dipertahankan; yang tidak dikenal dilewati. */
+export function picksFromIds(content: ContentType, ids: readonly string[]): PickItem[] {
+  const pool = getDistractorPool();
+  const src = (content === 'kotoba' ? pool.kotoba : pool.kanji) as readonly SnapshotItem<KotobaPayload | KanjiPayload>[];
+  const byId = new Map(src.map(e => [e.ref_id, e]));
+  const out: PickItem[] = [];
+  const seen = new Set<string>();
+  for (const id of ids) {
+    const e = byId.get(id);
+    if (e && !seen.has(id)) { seen.add(id); out.push(toPick(e)); }
+  }
+  return out;
 }

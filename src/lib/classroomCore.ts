@@ -10,12 +10,12 @@
 
 // ----------------------------------------------------------------------------- Tipe
 
-export type AssignmentKind = 'kotoba_quiz' | 'kanji_quiz' | 'kanji_write' | 'custom';
+export type AssignmentKind = 'kotoba_quiz' | 'kanji_quiz' | 'kanji_write' | 'custom' | 'checklist';
 export type QuizDirection = 'jp_id' | 'id_jp' | 'kanji_reading';
 export type AnswerMode = 'choice' | 'typed';
 export type ResultVisibility = 'score' | 'score_and_answers';
 
-export const ASSIGNMENT_KINDS: readonly AssignmentKind[] = ['kotoba_quiz', 'kanji_quiz', 'kanji_write', 'custom'];
+export const ASSIGNMENT_KINDS: readonly AssignmentKind[] = ['kotoba_quiz', 'kanji_quiz', 'kanji_write', 'custom', 'checklist'];
 export const QUIZ_DIRECTIONS: readonly QuizDirection[] = ['jp_id', 'id_jp', 'kanji_reading'];
 
 export interface QuizSettings {
@@ -49,7 +49,21 @@ export interface CustomSettings {
   showResultToStudent: ResultVisibility;
 }
 
-export type AssignmentSettings = QuizSettings | WriteSettings | CustomSettings;
+/** Aktivitas tugas checklist: membuka mode yang sudah ada dengan deck tugas terpasang. */
+export type PracticeActivityType = 'flashcard' | 'writing' | 'kanji_speed' | 'kotoba_guess';
+export type PracticeActivity = { type: PracticeActivityType; times: number };
+export type QuizActivity = { type: 'quiz'; directions: QuizDirection[]; answerMode: AnswerMode; secondsPerQuestion: number };
+export type ChecklistActivity = PracticeActivity | QuizActivity;
+
+/** Tugas checklist (cermin classroom_normalize_checklist). */
+export interface ChecklistSettings {
+  kind: 'checklist';
+  content: ContentType;
+  activities: ChecklistActivity[];
+  showResultToStudent: ResultVisibility;
+}
+
+export type AssignmentSettings = QuizSettings | WriteSettings | CustomSettings | ChecklistSettings;
 
 export interface KotobaPayload {
   word: string;
@@ -334,6 +348,7 @@ export function gradeSubmission(
   answers: readonly SubmittedAnswer[],
 ): GradeResult {
   if (settings.kind === 'custom') return gradeCustomSubmission(settings, items, answers);
+  if (settings.kind === 'checklist') return gradeCustomSubmission(legacyToCustom(settings), items, answers);
   const ordered = items.slice().sort((a, b) => a.position - b.position);
   if (ordered.length === 0) return { score: 0, itemResults: [] };
   const byPos = dedupeAnswers(answers);
@@ -380,6 +395,7 @@ export function normalizeSettings(kind: AssignmentKind, raw: Partial<Record<stri
     return Number.isFinite(n) ? Math.round(n) : def;
   };
   if (kind === 'custom') return normalizeCustom(s);
+  if (kind === 'checklist') return normalizeChecklist(s);
   if (kind === 'kanji_write') {
     const reps = Math.min(Math.max(toInt(s.repetitions, 1), 1), CLASSROOM_LIMITS.maxRepetitions);
     return { kind, repetitions: reps, showOutline: false, showResultToStudent: show };
@@ -547,13 +563,26 @@ export interface AssignmentSummary {
   maxAttempts: number;
   status: 'draft' | 'published' | 'closed';
   createdAt: string;
-  /** Guru: jumlah siswa yang sudah mengumpulkan. */
+  /** Guru: jumlah siswa yang sudah mengumpulkan / menyelesaikan checklist. */
   submittedCount?: number;
+  /** Guru: sudah ada pengerjaan atau progres (isi & aktivitas dikunci). */
+  hasWork?: boolean;
   /** Siswa: */
   attemptsUsed?: number;
   bestScore?: number | null;
   submitted?: boolean;
   inProgressId?: string | null;
+  /** Siswa, tugas checklist: progres per aktivitas. */
+  progress?: ActivityProgress[];
+  /** Siswa: nilai & catatan dari guru. */
+  grade?: number | null;
+  gradeComment?: string | null;
+}
+
+export interface ActivityProgress {
+  activity: number;
+  count: number;
+  bestScore: number | null;
 }
 
 type Row = Record<string, unknown>;
@@ -617,11 +646,15 @@ export function parseAssignments(data: unknown): AssignmentSummary[] {
       createdAt: str(r.created_at),
     };
     if ('submitted_count' in r) a.submittedCount = int(r.submitted_count);
+    if ('has_work' in r) a.hasWork = r.has_work === true;
     if ('attempts_used' in r) {
       a.attemptsUsed = int(r.attempts_used);
       a.bestScore = r.best_score == null ? null : Number(r.best_score);
       a.submitted = r.submitted === true;
       a.inProgressId = strOrNull(r.in_progress_id);
+      a.progress = parseProgress(r.progress);
+      a.grade = r.grade == null ? null : Number(r.grade);
+      a.gradeComment = strOrNull(r.grade_comment);
     }
     return a;
   }).filter(a => a.id);
@@ -650,6 +683,7 @@ export function classroomError(err: { code?: string; message?: string } | null |
 }
 
 export const ASSIGNMENT_KIND_LABEL: Record<AssignmentKind, string> = {
+  checklist: 'Tugas',
   custom: 'Tugas kustom',
   kotoba_quiz: 'Hafalan kosakata',
   kanji_quiz: 'Hafalan kanji',
@@ -813,7 +847,7 @@ export function expectedAnswerText(kind: AssignmentKind, payload: ItemPayload, d
 // ----------------------------------------------------------------------------- Laporan guru
 
 export interface OverviewAssignment { id: string; title: string; kind: AssignmentKind; status: string; dueAt: string | null }
-export interface OverviewCell { attempts: number; bestScore: number | null; submitted: boolean; late: boolean }
+export interface OverviewCell { attempts: number; bestScore: number | null; submitted: boolean; late: boolean; grade: number | null }
 export interface ClassOverview {
   members: ClassMember[];
   assignments: OverviewAssignment[];
@@ -833,6 +867,7 @@ export function parseClassOverview(data: unknown): ClassOverview {
       bestScore: r.best_score == null ? null : Number(r.best_score),
       submitted: r.submitted === true,
       late: r.late === true,
+      grade: r.grade == null ? null : Number(r.grade),
     });
   }
   return {
@@ -858,6 +893,10 @@ export interface ReportStudent {
   late: boolean;
   totalMs: number | null;
   focusLost: number;
+  done: boolean;
+  progress: ActivityProgress[];
+  grade: number | null;
+  gradeComment: string | null;
 }
 
 export interface ReportItem {
@@ -878,7 +917,7 @@ export interface ReportStep {
 }
 
 export interface AssignmentReport {
-  assignment: { id: string; title: string; kind: AssignmentKind; dueAt: string | null; status: string; maxAttempts: number };
+  assignment: { id: string; title: string; kind: AssignmentKind; dueAt: string | null; status: string; maxAttempts: number; settings: AssignmentSettings };
   steps: ReportStep[];
   students: ReportStudent[];
   items: ReportItem[];
@@ -891,7 +930,10 @@ export function parseAssignmentReport(data: unknown): AssignmentReport | null {
   if (!a || !str(a.id)) return null;
   const kind = (ASSIGNMENT_KINDS as readonly string[]).includes(str(a.kind)) ? (a.kind as AssignmentKind) : 'kotoba_quiz';
   return {
-    assignment: { id: str(a.id), title: str(a.title), kind, dueAt: strOrNull(a.due_at), status: str(a.status), maxAttempts: Math.max(1, int(a.max_attempts)) },
+    assignment: {
+      id: str(a.id), title: str(a.title), kind, dueAt: strOrNull(a.due_at), status: str(a.status), maxAttempts: Math.max(1, int(a.max_attempts)),
+      settings: normalizeSettings(kind, (a.settings && typeof a.settings === 'object' ? a.settings : {}) as Record<string, unknown>),
+    },
     steps: rows(d.steps).map(r => {
       const config = normalizeCustom({ steps: [r.config ?? { type: r.type }] }).steps[0];
       return config ? { index: int(r.index), config, average: r.average == null ? null : Number(r.average) } : null;
@@ -906,6 +948,10 @@ export function parseAssignmentReport(data: unknown): AssignmentReport | null {
       late: r.late === true,
       totalMs: r.total_ms == null ? null : int(r.total_ms),
       focusLost: int(r.focus_lost),
+      done: r.done === true,
+      progress: parseProgress(r.progress),
+      grade: r.grade == null ? null : Number(r.grade),
+      gradeComment: strOrNull(r.grade_comment),
     })).filter(s => s.userId),
     items: rows(d.items)
       .filter(r => r.payload && typeof r.payload === 'object')
@@ -1066,6 +1112,14 @@ export function gradeCustomSubmission(
 /** Tugas lama (satu jenis) sebagai tugas kustom satu langkah, untuk editor & runner. */
 export function legacyToCustom(settings: AssignmentSettings): CustomSettings {
   if (settings.kind === 'custom') return settings;
+  if (settings.kind === 'checklist') {
+    // Hanya kuis yang dijalankan runner tugas; aktivitas lain membuka mode masing-masing.
+    const quiz = settings.activities.find((a): a is QuizActivity => a.type === 'quiz');
+    return {
+      kind: 'custom', content: settings.content, showResultToStudent: settings.showResultToStudent,
+      steps: quiz ? [{ type: 'quiz', directions: quiz.directions, answerMode: quiz.answerMode, secondsPerQuestion: quiz.secondsPerQuestion }] : [],
+    };
+  }
   if (settings.kind === 'kanji_write') {
     return { kind: 'custom', content: 'kanji', steps: [{ type: 'write', repetitions: settings.repetitions }], showResultToStudent: settings.showResultToStudent };
   }
@@ -1138,6 +1192,175 @@ export function describeStep(st: StepConfig): string {
 }
 
 export function describeAssignment(kind: AssignmentKind, settings: AssignmentSettings): string {
+  if (settings.kind === 'checklist') return settings.activities.map(describeActivity).join(' · ');
   if (settings.kind !== 'custom') return ASSIGNMENT_KIND_LABEL[kind];
   return settings.steps.map(describeStep).join(' · ');
+}
+
+// ----------------------------------------------------------------------------- Tugas checklist
+
+export const ACTIVITY_LABEL: Record<ChecklistActivity['type'], string> = {
+  flashcard: 'Flashcard',
+  writing: 'Menulis',
+  kanji_speed: 'Kanji Speed Rush',
+  kotoba_guess: 'Tebak Kotoba',
+  quiz: 'Kuis',
+};
+
+export const ACTIVITY_HINT: Record<ChecklistActivity['type'], string> = {
+  flashcard: 'Buka kartu deck tugas sampai habis',
+  writing: 'Tulis semua kata di papan tulis Library',
+  kanji_speed: 'Arcade: tulis kanji dari deck secepatnya (60 detik)',
+  kotoba_guess: 'Arcade: tebak arti kosakata dari deck',
+  quiz: 'Kuis dinilai otomatis, nilainya terlihat guru',
+};
+
+export const CHECKLIST_LIMITS = { maxActivities: 6, maxTimes: 10 } as const;
+
+function parseProgress(v: unknown): ActivityProgress[] {
+  return rows(v).map(r => ({
+    activity: Math.trunc(Number(r.activity) || 0),
+    count: int(r.count),
+    bestScore: r.best_score == null ? null : Number(r.best_score),
+  }));
+}
+
+/** Cermin classroom_normalize_checklist (tanpa melempar; masalah dilaporkan checklistProblem). */
+export function normalizeChecklist(raw: Partial<Record<string, unknown>> | null | undefined): ChecklistSettings {
+  const s = raw ?? {};
+  const toInt = (v: unknown, def: number) => {
+    const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN;
+    return Number.isFinite(n) ? Math.round(n) : def;
+  };
+  const list = Array.isArray(s.activities) ? (s.activities as Record<string, unknown>[]) : [];
+  const activities: ChecklistActivity[] = [];
+  for (const a of list.slice(0, CHECKLIST_LIMITS.maxActivities)) {
+    if (!a || typeof a !== 'object') continue;
+    if (a.type === 'flashcard' || a.type === 'writing' || a.type === 'kanji_speed' || a.type === 'kotoba_guess') {
+      activities.push({ type: a.type, times: Math.min(Math.max(toInt(a.times, 1), 1), CHECKLIST_LIMITS.maxTimes) });
+    } else if (a.type === 'quiz') {
+      const dirsIn = Array.isArray(a.directions) ? a.directions : [];
+      const dirs = QUIZ_DIRECTIONS.filter(d => dirsIn.includes(d)).sort();
+      activities.push({
+        type: 'quiz',
+        directions: dirs.length ? dirs : ['jp_id'],
+        answerMode: a.answerMode === 'typed' ? 'typed' : 'choice',
+        secondsPerQuestion: Math.min(Math.max(toInt(a.secondsPerQuestion, CLASSROOM_LIMITS.defaultSecondsPerQuestion), 0),
+                                     CLASSROOM_LIMITS.maxSecondsPerQuestion),
+      });
+    }
+  }
+  return {
+    kind: 'checklist',
+    content: s.content === 'kanji' ? 'kanji' : 'kotoba',
+    activities,
+    showResultToStudent: s.showResultToStudent === 'score' ? 'score' : 'score_and_answers',
+  };
+}
+
+export function checklistProblem(settings: ChecklistSettings): string | null {
+  if (settings.activities.length < 1 || settings.activities.length > CHECKLIST_LIMITS.maxActivities) {
+    return `Pilih 1 sampai ${CHECKLIST_LIMITS.maxActivities} aktivitas.`;
+  }
+  if (settings.activities.filter(a => a.type === 'quiz').length > 1) return 'Maksimal satu kuis per tugas.';
+  return null;
+}
+
+/** Target selesai sebuah aktivitas (jumlah sesi). Kuis: sekali dikumpulkan. */
+export function activityTarget(a: ChecklistActivity): number {
+  return a.type === 'quiz' ? 1 : a.times;
+}
+
+export function describeActivity(a: ChecklistActivity): string {
+  if (a.type === 'quiz') return `Kuis ${a.directions.map(d => DIRECTION_LABEL[d]).join(' & ')}`;
+  if (a.type === 'writing') return `Menulis ${a.times}x`;
+  return a.times > 1 ? `${ACTIVITY_LABEL[a.type]} ${a.times}x` : ACTIVITY_LABEL[a.type];
+}
+
+export function progressFor(progress: readonly ActivityProgress[] | undefined, index: number): ActivityProgress {
+  return progress?.find(p => p.activity === index) ?? { activity: index, count: 0, bestScore: null };
+}
+
+/** Cermin classroom_student_done untuk checklist. */
+export function checklistDone(settings: ChecklistSettings, progress: readonly ActivityProgress[] | undefined): boolean {
+  return settings.activities.every((a, i) => progressFor(progress, i).count >= activityTarget(a));
+}
+
+/** Tebak Kotoba butuh minimal sekian kata (pilihan jawaban diambil dari deck). */
+export const KOTOBA_GUESS_MIN_ITEMS = 4;
+
+/** Aktivitas yang cocok untuk isi tugas (Kanji Speed Rush butuh kanji; Tebak Kotoba butuh ≥4 kosakata). */
+export function activityAvailable(type: ChecklistActivity['type'], content: ContentType, hasKanji: boolean, itemCount = Infinity): boolean {
+  if (type === 'kanji_speed') return hasKanji;
+  if (type === 'kotoba_guess') return content === 'kotoba' && itemCount >= KOTOBA_GUESS_MIN_ITEMS;
+  return true;
+}
+
+/** Saran aktivitas: Flashcard 1x, Menulis N kali (±70 tulisan per tugas), lalu arcade yang cocok. */
+export function suggestActivities({ content, itemCount, hasKanji }: SuggestionInput): ChecklistActivity[] {
+  const out: ChecklistActivity[] = [
+    { type: 'flashcard', times: 1 },
+    { type: 'writing', times: suggestedRepetitions(itemCount) },
+  ];
+  if (activityAvailable('kotoba_guess', content, hasKanji, itemCount)) out.push({ type: 'kotoba_guess', times: 1 });
+  if (hasKanji) out.push({ type: 'kanji_speed', times: 1 });
+  return out;
+}
+
+/** Status tugas checklist untuk siswa (kuis hanya salah satu aktivitas, jadi kesempatan habis bukan status). */
+export function checklistStudentStatus(
+  a: { status: AssignmentSummary['status']; opensAt: string; dueAt: string | null; submitted?: boolean; progress?: ActivityProgress[] },
+  now: Date = new Date(),
+): AssignmentStatusForStudent {
+  if (a.submitted) return 'submitted';
+  if (a.status === 'closed') return 'closed';
+  if (new Date(a.opensAt).getTime() > now.getTime()) return 'upcoming';
+  if (a.dueAt && new Date(a.dueAt).getTime() < now.getTime()) return 'late_open';
+  return (a.progress ?? []).some(p => p.count > 0) ? 'in_progress' : 'open';
+}
+
+export interface ChecklistReportSummary {
+  done: number;
+  total: number;
+  graded: number;
+  /** Rata-rata nilai guru (yang sudah dinilai). */
+  gradeAverage: number | null;
+  /** Rata-rata nilai kuis (siswa yang sudah mengerjakan kuis). */
+  quizAverage: number | null;
+  /** Per aktivitas: jumlah siswa yang mencapai target. */
+  perActivity: { index: number; activity: ChecklistActivity; reached: number }[];
+}
+
+export function summarizeChecklistReport(r: AssignmentReport): ChecklistReportSummary | null {
+  const st = r.assignment.settings;
+  if (st.kind !== 'checklist') return null;
+  const graded = r.students.filter(s => s.grade != null);
+  const quizIdx = st.activities.findIndex(a => a.type === 'quiz');
+  const quizScores = quizIdx < 0 ? [] : r.students.map(s => progressFor(s.progress, quizIdx).bestScore).filter((x): x is number => x != null);
+  const avg = (xs: number[]) => (xs.length ? roundHalfAway(xs.reduce((a, b) => a + b, 0) / xs.length, 1) : null);
+  return {
+    done: r.students.filter(s => s.done).length,
+    total: r.students.length,
+    graded: graded.length,
+    gradeAverage: avg(graded.map(s => s.grade as number)),
+    quizAverage: avg(quizScores),
+    perActivity: st.activities.map((activity, index) => ({
+      index, activity,
+      reached: r.students.filter(s => progressFor(s.progress, index).count >= activityTarget(activity)).length,
+    })),
+  };
+}
+
+/** Input nilai guru: kosong -> null; selain itu 0..100 dengan maksimal 2 desimal. 'invalid' bila tidak valid. */
+export function parseGradeInput(text: string): number | null | 'invalid' {
+  const t = text.trim().replace(',', '.');
+  if (t === '') return null;
+  if (!/^\d{1,3}(\.\d{1,2})?$/.test(t)) return 'invalid';
+  const n = Number(t);
+  return n >= 0 && n <= 100 ? n : 'invalid';
+}
+
+/** Nilai guru untuk ditampilkan: 88.5 -> "88,5", 90 -> "90". */
+export function formatGrade(n: number): string {
+  return Number.isInteger(n) ? String(n) : String(Math.round(n * 10) / 10).replace('.', ',');
 }

@@ -21,6 +21,7 @@ import { CommunityCard } from './CommunityCard';
 import { ClassroomCard } from '../classroom/ClassroomCard';
 import { isClassroomEnabled } from '../../lib/classroomLaunch';
 import type { RewardHandler } from '../../engine/reward/types';
+import type { StudyCompleteHandler } from '../classroom/ShelfContext';
 
 export interface HomeViewProps {
   stats: PlayerStats;
@@ -31,6 +32,7 @@ export interface HomeViewProps {
   onOpenAuth?: () => void;
   onRewardPlayer?: RewardHandler;
   onUpdateDecks?: (decks: UserDeck[]) => void;
+  onCompleteStudyItem?: StudyCompleteHandler;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({
@@ -42,6 +44,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onOpenAuth,
   onRewardPlayer,
   onUpdateDecks,
+  onCompleteStudyItem,
 }) => {
   const { effectiveTierIndex } = getEffectiveTier(stats);
   const displayTierIndex = Math.min(RPG_TIERS.length - 1, Math.max(0, effectiveTierIndex ?? stats.tierIndex ?? 0));
@@ -361,7 +364,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <div data-tour="castle-tiles" className={`grid ${classroomEnabled ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'} gap-2.5 sm:gap-3 md:gap-4`}>
         {classroomEnabled && (
           <ClassroomCard playerName={stats.playerName || ''} soundEnabled={stats.soundEnabled} onOpenAuth={onOpenAuth} onRewardPlayer={onRewardPlayer}
-            userDecks={stats.userDecks} onUpdateDecks={onUpdateDecks} />
+            userDecks={stats.userDecks} onUpdateDecks={onUpdateDecks} onCompleteStudyItem={onCompleteStudyItem}
+            playerLevel={stats.level} playerTierIndex={stats.tierIndex} />
         )}
         <MailboxCard playerName={stats.playerName || ''} soundEnabled={stats.soundEnabled} onOpenAuth={onOpenAuth} />
         <SupportCard soundEnabled={stats.soundEnabled} />
