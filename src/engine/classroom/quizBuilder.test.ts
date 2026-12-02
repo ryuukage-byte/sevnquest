@@ -166,12 +166,12 @@ test('tugas kustom: rencana per langkah, menulis kata utuh, nilai klien = server
   assert.deepEqual(plan.map(p => p.type), ['study', 'write', 'quiz']);
   const write = plan[1];
   assert.ok(write.type === 'write');
-  assert.equal(write.plan.length, (3 + 1) * 2, '食べ物 3 huruf + 水 1 huruf, 2x');
+  assert.equal(write.plan.length, 2 * 2, 'satu langkah per kata per ulangan');
   const word = write.plan.filter(s => s.position === 0);
-  assert.deepEqual(word.map(s => s.character), ['食', 'べ', '物', '食', 'べ', '物'], 'huruf berurutan, lalu diulang');
-  assert.deepEqual(word.map(s => s.charIndex), [0, 1, 2, 0, 1, 2]);
+  assert.deepEqual(word.map(s => s.character), ['食べ物', '食べ物'], 'kata utuh, diulang');
+  assert.deepEqual(word.map(s => s.charCount), [3, 3]);
 
-  const writeAnswers = aggregateWriteResults(write.plan, write.plan.map(s => ({ position: s.position, mistakes: s.character === '食' ? 1 : 0, completed: true })))
+  const writeAnswers = aggregateWriteResults(write.plan, write.plan.map(s => ({ position: s.position, mistakes: s.character === '食べ物' ? 1 : 0, completed: true })))
     .map(a => ({ ...a, step: 1 }));
   assert.equal(writeAnswers.find(a => a.position === 0)!.mistakes, 2);
   const quiz = plan[2];

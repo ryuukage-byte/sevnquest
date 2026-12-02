@@ -17,6 +17,8 @@ interface KotobaWritingPracticeProps {
   onCancel?: () => void;
   soundEnabled?: boolean;
   nextButtonLabel?: string;
+  /** Hasil mentah satu kata (dipakai tugas Kelas): total goresan salah dan bantuan (animasi/watermark). */
+  onWordResult?: (result: { mistakes: number; hintsUsed: number; elapsedSeconds: number }) => void;
 }
 
 export const KotobaWritingPractice: React.FC<KotobaWritingPracticeProps> = ({
@@ -26,6 +28,7 @@ export const KotobaWritingPractice: React.FC<KotobaWritingPracticeProps> = ({
   onCancel,
   soundEnabled = true,
   nextButtonLabel,
+  onWordResult,
 }) => {
   const characters = useMemo(() => Array.from(kotoba.word), [kotoba.word]);
   const readingVariations = useMemo(() => parseReadingVariations(kotoba.reading), [kotoba.reading]);
@@ -49,6 +52,8 @@ export const KotobaWritingPractice: React.FC<KotobaWritingPracticeProps> = ({
 
   // Award guard to prevent duplicate rewards for the same completion
   const hasAwardedRef = React.useRef(false);
+  // Akumulasi hasil mentah per huruf untuk onWordResult.
+  const rawRef = React.useRef({ mistakes: 0, hintsUsed: 0 });
 
   // Master Kotoba Stopwatch: persists across all syllables/characters
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
@@ -67,6 +72,7 @@ export const KotobaWritingPractice: React.FC<KotobaWritingPracticeProps> = ({
     setElapsedSeconds(0);
     setIsTimerRunning(false);
     hasAwardedRef.current = false;
+    rawRef.current = { mistakes: 0, hintsUsed: 0 };
     // Preload all stroke data in the background!
     preloadStrokeData(kotoba.word);
   }, [kotoba.word]);
@@ -105,6 +111,7 @@ export const KotobaWritingPractice: React.FC<KotobaWritingPracticeProps> = ({
     setElapsedSeconds(0); // Reset stopwatch from the beginning of the syllables
     setIsTimerRunning(true);
     hasAwardedRef.current = false;
+    rawRef.current = { mistakes: 0, hintsUsed: 0 };
     playSound('click', soundEnabled);
   };
 
@@ -118,6 +125,7 @@ export const KotobaWritingPractice: React.FC<KotobaWritingPracticeProps> = ({
     } else {
       // Final character completed
       setIsTimerRunning(false); // Stop stopwatch on word completion
+      onWordResult?.({ ...rawRef.current, elapsedSeconds });
       playSound('fanfare', soundEnabled);
       speakJapanese(displayPracticeReading || kotoba.reading || kotoba.word);
       const baseExp = getKotobaBaseExp(kotoba);
@@ -239,6 +247,12 @@ export const KotobaWritingPractice: React.FC<KotobaWritingPracticeProps> = ({
                   if (!isWordFinished) {
                     setIsTimerRunning(true);
                   }
+                }}
+                onSheetResult={r => {
+                  rawRef.current = {
+                    mistakes: rawRef.current.mistakes + r.mistakes,
+                    hintsUsed: rawRef.current.hintsUsed + r.animationCount + (r.watermarkUsed ? 1 : 0),
+                  };
                 }}
                 onCompleteSheet={(_sheet, sheetScore, reward) => {
                   if (sheetScore < 100) {

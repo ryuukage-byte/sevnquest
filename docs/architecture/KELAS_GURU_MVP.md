@@ -397,3 +397,23 @@ Peluncuran: migrasi `20261202_classroom_custom.sql` diterapkan ke live 2026-12-0
 bersama `classroom_custom_live_smoke.sql` dalam satu transaksi (lulus; data uji bersih). Diverifikasi: constraint jenis
 menerima `custom`, anon tanpa EXECUTE `save_assignment`, fungsi penilai internal tidak bisa dipanggil klien.
 
+
+## 19. Memakai mesin Library + simpan ke Buku Saku (2026-12-02)
+
+Masukan pemilik: runner tugas harus memakai komponen yang sudah ada, dan tiap tugas bisa dimasukkan siswa ke rak
+buku (Buku Saku) masing-masing.
+
+- **Hafalan** memakai `UniversalFlashcard` (animasi flip, audio, data kamus lengkap), sama dengan Buku Saku/Dungeon.
+- **Menulis kosakata** memakai `KotobaWritingPractice` (Active Recall per huruf, layar selesai, tombol Lanjut);
+  **menulis kanji/kana** memakai `KanjiWritingCanvas` seperti di Library. Watermark dan animasi tetap tersedia,
+  tetapi masing-masing dihitung 1 kesalahan. Satu langkah menulis kosakata = satu kata utuh per ulangan.
+- `KanjiWritingCanvas` mendapat callback `onSheetResult` (kesalahan & bantuan mentah) dan `KotobaWritingPractice`
+  mendapat `onWordResult`. Sekalian diperbaiki: callback kuis goresan membaca jumlah kesalahan dari state lama
+  (selalu 0), sekarang dari ref sehingga skor & EXP latihan menulis di Library juga benar.
+- `src/engine/classroom/resolve.ts`: item snapshot → item kamus (bila ada) atau objek setara.
+- `ExamWritingPad` dihapus (diganti komponen Library).
+- **Buku Saku:** tombol "Simpan ke Buku Saku" di daftar tugas (setelah dikumpulkan / tugas ditutup), halaman awal
+  tugas, dan layar hasil. Deck berid tetap `deck_kelas_<id tugas>` (simpan ulang = perbarui, catatan item
+  dipertahankan), item kamus sebagai referensi ID + `customData` cadangan (kana tetap terbaca).
+  Item diambil lewat RPC baru `student_assignment_items` (`supabase/migrations/20261203_classroom_student_items.sql`),
+  yang hanya memberi item setelah siswa mengumpulkan atau tugas ditutup, agar kunci tidak bocor sebelum dikerjakan.

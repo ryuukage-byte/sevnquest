@@ -199,8 +199,9 @@ export interface WriteStep {
   payload: KanjiPayload | KotobaPayload;
   /** Pengulangan ke- (1..repetitions). */
   rep: number;
-  /** Menulis kata: huruf ke- (0-based) dari charCount huruf. Untuk kanji/kana: 0 dari 1. */
+  /** Selalu 0 (dipertahankan untuk kompatibilitas progres tersimpan). */
   charIndex: number;
+  /** Jumlah huruf yang ditulis (kata) atau 1 (kanji/kana). */
   charCount: number;
 }
 
@@ -257,8 +258,8 @@ export function aggregateWriteResults(plan: readonly WriteStep[], results: reado
 // ----------------------------------------------------------------------------- Tugas kustom
 
 /**
- * Rencana menulis untuk tugas kustom. Kanji/kana: satu karakter per item. Kosakata: seluruh huruf kata
- * ditulis berurutan (食, べ, 物), lalu diulang sebanyak `repetitions`.
+ * Rencana menulis untuk tugas kustom. Kanji/kana: satu langkah = satu karakter. Kosakata: satu langkah =
+ * satu kata utuh (ditulis huruf demi huruf oleh papan tulis kosakata Library). Diulang `repetitions` kali.
  */
 export function buildContentWritePlan(seed: number, content: ContentType, repetitions: number, items: readonly AssignmentItem[]): WriteStep[] {
   const order = seededShuffle(
@@ -267,16 +268,15 @@ export function buildContentWritePlan(seed: number, content: ContentType, repeti
   );
   const steps: WriteStep[] = [];
   for (const item of order) {
-    const chars = content === 'kotoba'
-      ? writeCharsOfWord((item.payload as KotobaPayload).word)
-      : [(item.payload as KanjiPayload).character];
-    if (chars.length === 0) continue;
+    const word = content === 'kotoba' ? (item.payload as KotobaPayload).word : (item.payload as KanjiPayload).character;
+    const charCount = content === 'kotoba' ? writeCharsOfWord(word).length : 1;
+    if (!word || charCount === 0) continue;
     for (let rep = 1; rep <= repetitions; rep++) {
-      chars.forEach((ch, charIndex) => steps.push({
-        position: item.position, refId: item.ref_id, character: ch,
+      steps.push({
+        position: item.position, refId: item.ref_id, character: word,
         strokeCount: content === 'kanji' ? (item.payload as KanjiPayload).strokeCount : 0,
-        payload: item.payload as KanjiPayload | KotobaPayload, rep, charIndex, charCount: chars.length,
-      }));
+        payload: item.payload as KanjiPayload | KotobaPayload, rep, charIndex: 0, charCount,
+      });
     }
   }
   return steps;

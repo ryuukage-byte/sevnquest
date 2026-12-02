@@ -34,12 +34,17 @@ import { playSound } from '../../utils/audio';
 import {
   type ConfirmState, ConfirmDialog, ErrorNote, INPUT, InfoNote, PrimaryButton, STITCH_CARD, ScreenShell, SecondaryButton, Spinner, formatDate,
 } from './ClassroomUi';
-import { ExamWritingPad } from './ExamWritingPad';
+import { UniversalFlashcard } from '../learning/UniversalFlashcard';
+import { KanjiWritingCanvas } from '../learning/KanjiWritingCanvas';
+import { KotobaWritingPractice } from '../learning/KotobaWritingPractice';
+import { toFlashcardItem, toKotobaItem } from '../../engine/classroom/resolve';
+import { SaveToShelfButton } from './ShelfContext';
 
 type Phase = 'intro' | 'loading' | 'working' | 'submitting' | 'result' | 'queued' | 'failed';
 
 export interface AssignmentRunnerProps {
   summary: AssignmentSummary;
+  className?: string;
   classLevel: string | null;
   soundEnabled?: boolean;
   onReward?: RewardHandler;
@@ -48,7 +53,7 @@ export interface AssignmentRunnerProps {
   onFinished: () => void;
 }
 
-export const AssignmentRunner: React.FC<AssignmentRunnerProps> = ({ summary, classLevel, soundEnabled, onReward, onClose, onFinished }) => {
+export const AssignmentRunner: React.FC<AssignmentRunnerProps> = ({ summary, className = 'Kelas', classLevel, soundEnabled, onReward, onClose, onFinished }) => {
   const [phase, setPhase] = useState<Phase>('intro');
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState<StartedAttempt | null>(null);
@@ -206,6 +211,9 @@ export const AssignmentRunner: React.FC<AssignmentRunnerProps> = ({ summary, cla
           <span className="inline-flex items-center gap-1.5 font-bold text-text-primary"><AlertTriangle className="w-3.5 h-3.5" /> Kerjakan sampai selesai.</span>{' '}
           Soal tidak bisa diulang. Bila kamu keluar dari aplikasi saat mengerjakan, gurumu bisa melihatnya.
         </InfoNote>
+        {(summary.submitted || summary.status === 'closed') && (
+          <SaveToShelfButton assignmentId={summary.id} className={className} soundEnabled={soundEnabled} full />
+        )}
         <ErrorNote message={error} />
       </div>
     );
@@ -224,6 +232,7 @@ export const AssignmentRunner: React.FC<AssignmentRunnerProps> = ({ summary, cla
           key={run.stepIndex}
           cards={run.cards}
           content={custom?.content ?? 'kotoba'}
+          soundEnabled={soundEnabled}
           onDone={() => { playSound('click', soundEnabled); advanceStep(progressRef.current!); }}
         />
       );
@@ -255,6 +264,7 @@ export const AssignmentRunner: React.FC<AssignmentRunnerProps> = ({ summary, cla
           key={run.stepIndex}
           plan={run.plan}
           progress={progress}
+          soundEnabled={soundEnabled}
           onStep={(step, r) => {
             const p = progressRef.current!;
             const writeSteps = [...(p.writeSteps ?? []), { step: run.stepIndex, position: step.position, mistakes: r.mistakes, completed: r.completed, ms: r.ms }];
@@ -296,7 +306,12 @@ export const AssignmentRunner: React.FC<AssignmentRunnerProps> = ({ summary, cla
     );
     footer = <SecondaryButton className="w-full py-3 text-sm" onClick={onClose}>Tutup</SecondaryButton>;
   } else if (phase === 'result' && result && attempt) {
-    body = <ResultView attempt={attempt} result={result} questions={allQuestions} steps={custom?.steps ?? []} isLegacy={isLegacy} reward={reward} />;
+    body = (
+      <div className="space-y-4">
+        <ResultView attempt={attempt} result={result} questions={allQuestions} steps={custom?.steps ?? []} isLegacy={isLegacy} reward={reward} />
+        <SaveToShelfButton assignmentId={attempt.assignment.id} className={className} soundEnabled={soundEnabled} full />
+      </div>
+    );
     footer = <PrimaryButton type="button" onClick={onClose}>Selesai</PrimaryButton>;
   } else {
     body = <Spinner />;
@@ -419,71 +434,75 @@ function QuizStage({
 
 // --------------------------------------------------------------------------- Menulis
 
-function WriteStage({ plan, progress, onStep }: {
+/**
+ * Menulis memakai papan tulis yang sama dengan Library: kosakata lewat KotobaWritingPractice (huruf demi huruf),
+ * kanji/kana lewat KanjiWritingCanvas. Kesalahan = goresan salah + bantuan yang dipakai (animasi/watermark).
+ */
+function WriteStage({ plan, progress, soundEnabled, onStep }: {
   plan: WriteStep[];
   progress: AttemptProgress;
+  soundEnabled?: boolean;
   onStep: (step: WriteStep, r: { mistakes: number; completed: boolean; ms: number }) => void;
 }) {
   const step = plan[progress.index];
+  const startedRef = useRef(Date.now());
+  const resultRef = useRef<{ mistakes: number } | null>(null);
+  const doneRef = useRef(false);
+  useEffect(() => { startedRef.current = Date.now(); resultRef.current = null; doneRef.current = false; }, [progress.index]);
   if (!step) return <Spinner label="Mengirim jawaban…" />;
+
+  const finish = (completed: boolean) => {
+    if (doneRef.current) return;
+    doneRef.current = true;
+    onStep(step, { mistakes: completed ? resultRef.current?.mistakes ?? 0 : 0, completed, ms: Date.now() - startedRef.current });
+  };
+  const isWord = 'word' in step.payload && typeof (step.payload as KotobaPayload).word === 'string';
+  const key = `${progress.stepIndex ?? 0}-${progress.index}`;
+
   return (
     <div className="space-y-3">
-      <WritePrompt step={step} />
-      <ExamWritingPad key={`${progress.index}-${step.character}`} character={step.character} onDone={r => onStep(step, r)} />
-    </div>
-  );
-}
-
-function WritePrompt({ step }: { step: WriteStep }) {
-  const p = step.payload;
-  if ('word' in p && typeof (p as KotobaPayload).word === 'string') {
-    const k = p as KotobaPayload;
-    const chars = writeCharsOfWord(k.word);
-    // Kata tanpa kanji: bacaan kana = jawabannya sendiri, jadi petunjuknya romaji (いぬ -> inu).
-    const kanaOnly = !chars.some(ch => /[\u3400-\u9fff]/.test(ch));
-    const hint = kanaOnly ? wanakana.toRomaji(k.reading) : k.reading;
-    return (
-      <div className={`${STITCH_CARD} px-4 py-3 text-center space-y-1`}>
-        <div className="text-[11px] text-text-secondary">
-          Tulis kata{step.rep > 1 ? ` (ulangan ke-${step.rep})` : ''} · huruf {step.charIndex + 1} dari {step.charCount}
-        </div>
-        <div className="text-lg font-bold text-text-primary">{k.meaningId}</div>
-        <div className="text-sm text-text-secondary" lang={kanaOnly ? 'id' : 'ja'}>{hint}</div>
-        <div className="flex justify-center gap-1.5 pt-1" aria-label="Huruf yang sudah ditulis" lang="ja">
-          {chars.map((ch, n) => (
-            <span key={n} className={`w-8 h-8 rounded-lg border flex items-center justify-center text-base font-bold ${
-              n < step.charIndex ? 'border-thread text-text-primary' : n === step.charIndex ? 'border-gold text-gold' : 'border-dashed border-thread text-transparent'}`}>
-              {n < step.charIndex ? ch : n === step.charIndex ? '?' : '・'}
-            </span>
-          ))}
-        </div>
+      <div className="text-center text-[11px] text-text-secondary">
+        {isWord ? 'Tulis kata' : 'Tulis huruf'} · ulangan ke-{step.rep}
       </div>
-    );
-  }
-  const kp = p as KanjiPayload;
-  const readings = [...(kp.onyomi ?? []), ...(kp.kunyomi ?? [])];
-  return (
-    <div className={`${STITCH_CARD} px-4 py-3 text-center space-y-0.5`}>
-      <div className="text-[11px] text-text-secondary">Tulis karakter{step.rep > 1 ? ` (ulangan ke-${step.rep})` : ''}</div>
-      <div className="text-lg font-bold text-text-primary">{kp.meaningId}</div>
-      {readings.length > 0 && <div className="text-sm text-text-secondary" lang="ja">{readings.map(displayReading).join('、')}</div>}
+      {isWord ? (
+        <KotobaWritingPractice
+          key={key}
+          kotoba={toKotobaItem(step.refId, step.payload as KotobaPayload)}
+          soundEnabled={soundEnabled}
+          nextButtonLabel="Lanjut"
+          onWordResult={r => { resultRef.current = { mistakes: r.mistakes + r.hintsUsed }; }}
+          onFinishWord={() => finish(true)}
+        />
+      ) : (
+        <div className="flex justify-center" key={key}>
+          <KanjiWritingCanvas
+            kanjiChar={step.character}
+            totalSheets={1}
+            autoAdvance
+            soundEnabled={soundEnabled}
+            level={(step.payload as KanjiPayload).jlpt}
+            meaning={(step.payload as KanjiPayload).meaningId}
+            onyomi={(step.payload as KanjiPayload).onyomi ?? []}
+            kunyomi={(step.payload as KanjiPayload).kunyomi ?? []}
+            onSheetResult={r => { resultRef.current = { mistakes: r.mistakes + r.animationCount + (r.watermarkUsed ? 1 : 0) }; }}
+            onFinish={() => finish(true)}
+          />
+        </div>
+      )}
+      <p className="text-center text-[11px] text-text-muted">Animasi dan watermark boleh dipakai, tapi masing-masing dihitung 1 kesalahan.</p>
+      <SecondaryButton className="w-full py-2.5" onClick={() => finish(false)}>Lewati (nilai 0)</SecondaryButton>
     </div>
   );
 }
 
 // --------------------------------------------------------------------------- Hafalan
 
-function StudyStage({ cards, content, onDone }: { cards: StartedAttempt['items']; content: 'kotoba' | 'kanji'; onDone: () => void }) {
+function StudyStage({ cards, onDone, soundEnabled }: { cards: StartedAttempt['items']; content: 'kotoba' | 'kanji'; onDone: () => void; soundEnabled?: boolean }) {
   const [i, setI] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [seen, setSeen] = useState(() => new Set<number>([0]));
-  const card = cards[i];
-  if (!card) return null;
-  const p = card.payload;
-  const isWord = 'word' in p && typeof (p as KotobaPayload).word === 'string';
-  const front = isWord ? (p as KotobaPayload).word : (p as KanjiPayload).character;
-  const reading = isWord ? (p as KotobaPayload).reading
-    : [...((p as KanjiPayload).onyomi ?? []), ...((p as KanjiPayload).kunyomi ?? [])].map(displayReading).join('、');
+  const items = useMemo(() => cards.map(c => toFlashcardItem(c.ref_id, c.payload)), [cards]);
+  if (!cards[i]) return null;
   const go = (d: number) => {
     const n = Math.min(cards.length - 1, Math.max(0, i + d));
     setI(n); setFlipped(false);
@@ -496,21 +515,18 @@ function StudyStage({ cards, content, onDone }: { cards: StartedAttempt['items']
         <span className="inline-flex items-center gap-1.5"><BookOpen className="w-3.5 h-3.5" /> Hafalkan dulu, tidak dinilai</span>
         <span>Kartu {i + 1}/{cards.length}</span>
       </div>
-      <button type="button" onClick={() => setFlipped(f => !f)} aria-label={flipped ? 'Tampilkan depan kartu' : 'Balik kartu'}
-        className={`${STITCH_CARD} w-full px-4 py-10 text-center space-y-2 hover:bg-surface-elevated/40`}>
-        <div className={`font-bold text-text-primary ${front.length > 3 ? 'text-3xl' : 'text-5xl'}`} lang="ja">{front}</div>
-        {flipped ? (
-          <>
-            {reading && <div className="text-base text-text-secondary" lang="ja">{reading}</div>}
-            <div className="text-lg font-bold text-gold">{p.meaningId}</div>
-          </>
-        ) : <div className="text-[11px] text-text-muted">Ketuk untuk melihat {content === 'kotoba' ? 'bacaan & arti' : 'bacaan & arti'}</div>}
-      </button>
+      <UniversalFlashcard
+        key={i}
+        item={items[i] as React.ComponentProps<typeof UniversalFlashcard>['item']}
+        isFlipped={flipped}
+        onFlip={() => setFlipped(f => !f)}
+        soundEnabled={soundEnabled}
+      />
       <div className="flex gap-2">
         <SecondaryButton className="flex-1 py-3" disabled={i === 0} onClick={() => go(-1)}><ArrowLeft className="w-4 h-4" /> Sebelumnya</SecondaryButton>
-        {i < cards.length - 1 ? (
+        {i < cards.length - 1 && (
           <SecondaryButton className="flex-1 py-3" onClick={() => go(1)}>Berikutnya <ArrowRight className="w-4 h-4" /></SecondaryButton>
-        ) : null}
+        )}
       </div>
       <PrimaryButton type="button" disabled={!allSeen} onClick={onDone}>
         {allSeen ? 'Sudah hafal, lanjut' : `Lihat semua kartu dulu (${seen.size}/${cards.length})`}

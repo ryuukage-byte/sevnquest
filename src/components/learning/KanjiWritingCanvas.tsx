@@ -420,12 +420,24 @@ export const preloadStrokeData = (word: string): Promise<any[]> => {
   return Promise.all(chars.map(c => fetchSingleCharStrokeData(c).catch(() => null)));
 };
 
+/** Hasil satu lembar tulis (dipakai tugas Kelas untuk penilaian). */
+export interface WritingSheetResult {
+  /** Goresan salah selama kuis goresan. */
+  mistakes: number;
+  watermarkUsed: boolean;
+  /** Berapa kali animasi goresan diputar. */
+  animationCount: number;
+  elapsedSeconds: number;
+}
+
 export interface KanjiWritingCanvasProps {
   kanjiChar?: string;
   character?: string; // Backwards compatible alias
   level?: string;
   totalSheets?: number; // default: 1 (sandbox mode)
   onCompleteSheet?: (sheetNumber: number, score: number, reward?: WritingRewardResult) => void;
+  /** Dipanggil bersama onCompleteSheet dengan angka mentah (kesalahan, bantuan yang dipakai). */
+  onSheetResult?: (result: WritingSheetResult) => void;
   onFinish?: (reward?: WritingRewardResult) => void; // Callback when sheet is completed and user finishes
   onComplete?: () => void; // Backwards compatible alias for onFinish
   soundEnabled?: boolean;
@@ -485,6 +497,7 @@ export const KanjiWritingCanvas: React.FC<KanjiWritingCanvasProps> = ({
   level,
   totalSheets = 1,
   onCompleteSheet,
+  onSheetResult,
   onFinish,
   onComplete,
   soundEnabled = true,
@@ -589,6 +602,10 @@ export const KanjiWritingCanvas: React.FC<KanjiWritingCanvasProps> = ({
   const [showGuide, setShowGuide] = useState(false);
   const [isQuizComplete, setIsQuizComplete] = useState(false);
   const [mistakesCount, setMistakesCount] = useState(0);
+  // Ref cermin state: callback kuis HanziWriter dibuat sekali saat kuis dimulai, jadi membaca state
+  // langsung akan mendapat nilai lama (selalu 0 kesalahan). Ref selalu terbaru.
+  const mistakesRef = useRef(0);
+  mistakesRef.current = mistakesCount;
   const [isAnimating, setIsAnimating] = useState(false);
   const [isLoading, setIsLoading] = useState(() => !getCachedStrokeData(kanjiChar));
   const [canvasSize, setCanvasSize] = useState(() => {
@@ -609,6 +626,8 @@ export const KanjiWritingCanvas: React.FC<KanjiWritingCanvasProps> = ({
 
   // Stopwatch State per Canvas Sheet (1 canvas = 1 sheet)
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const liveRef = useRef({ watermarkEverUsed: false, showGuide: false, animationCount: 0, elapsedSeconds: 0 });
+  liveRef.current = { watermarkEverUsed, showGuide, animationCount, elapsedSeconds };
   const [isTimerRunning, setIsTimerRunning] = useState(false);
   const [showDetailReview, setShowDetailReview] = useState(false);
 
@@ -920,7 +939,9 @@ export const KanjiWritingCanvas: React.FC<KanjiWritingCanvasProps> = ({
           if (!hasRewardedRef.current[currentSheet]) {
             hasRewardedRef.current[currentSheet] = true;
             setCompletedSheets(prev => prev.includes(currentSheet) ? prev : [...prev, currentSheet]);
-            const score = Math.max(0, 100 - (mistakesCount * 15));
+            const live = liveRef.current;
+            const mistakesNow = mistakesRef.current;
+            const score = Math.max(0, 100 - (mistakesNow * 15));
             const baseExp = getKanjiBaseExp({
               character: kanjiChar,
               strokeCount: totalCharStrokes || strokeCount,
@@ -928,13 +949,19 @@ export const KanjiWritingCanvas: React.FC<KanjiWritingCanvasProps> = ({
             });
             const reward = calculateWritingReward({
               baseExp,
-              mistakesCount,
-              watermarkUsed: watermarkEverUsed || showGuide,
-              animationCount,
-              elapsedSeconds,
+              mistakesCount: mistakesNow,
+              watermarkUsed: live.watermarkEverUsed || live.showGuide,
+              animationCount: live.animationCount,
+              elapsedSeconds: live.elapsedSeconds,
               strokeCount: totalCharStrokes || strokeCount,
             });
             setLastReward(reward);
+            onSheetResult?.({
+              mistakes: mistakesNow,
+              watermarkUsed: live.watermarkEverUsed || live.showGuide,
+              animationCount: live.animationCount,
+              elapsedSeconds: live.elapsedSeconds,
+            });
             onCompleteSheet?.(currentSheet, score, reward);
             if (score >= 60) {
               sendScoreEvent('kanji_write', `${kanjiChar}_sheet_${currentSheet}`, true);
@@ -1095,6 +1122,7 @@ export const KanjiWritingCanvas: React.FC<KanjiWritingCanvasProps> = ({
         strokeCount: totalCharStrokes || strokeCount,
       });
       setLastReward(reward);
+      onSheetResult?.({ mistakes: mistakesCount, watermarkUsed: watermarkEverUsed || showGuide, animationCount, elapsedSeconds });
       onCompleteSheet?.(currentSheet, score, reward);
 
       if (score >= 60) {

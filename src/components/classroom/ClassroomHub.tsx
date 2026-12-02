@@ -36,6 +36,7 @@ import {
   type ConfirmState, ConfirmDialog, ErrorNote, InfoNote, STITCH_CARD, ScreenShell, SecondaryButton, Spinner, formatDate,
 } from './ClassroomUi';
 import { CreateClassDialog, JoinClassDialog, ShareCodeDialog } from './ClassDialogs';
+import { SaveToShelfButton } from './ShelfContext';
 
 const AssignmentRunner = lazy(() => import('./AssignmentRunner').then(m => ({ default: m.AssignmentRunner })));
 const ClassOverviewTable = lazy(() => import('./ClassReports').then(m => ({ default: m.ClassOverviewTable })));
@@ -552,9 +553,15 @@ function StudentClassView({ cls, notice, soundEnabled, onReward, onLeave }: {
             status: a.status, opens_at: a.opensAt, due_at: a.dueAt, max_attempts: a.maxAttempts,
             attempts_used: a.attemptsUsed ?? 0, submitted: Boolean(a.submitted), in_progress_id: a.inProgressId ?? null,
           });
+          const canSave = Boolean(a.submitted) || a.status === 'closed';
           return (
-            <AssignmentRow key={a.id} a={a}
-              onClick={startable ? () => { playSound('open_modal', soundEnabled); setRunning(a); } : undefined} />
+            <div key={a.id} className="space-y-1.5">
+              <AssignmentRow a={a}
+                onClick={startable ? () => { playSound('open_modal', soundEnabled); setRunning(a); } : undefined} />
+              {canSave && (
+                <div className="flex justify-end"><SaveToShelfButton assignmentId={a.id} className={cls.name} soundEnabled={soundEnabled} /></div>
+              )}
+            </div>
           );
         })}
       </section>
@@ -562,6 +569,7 @@ function StudentClassView({ cls, notice, soundEnabled, onReward, onLeave }: {
         <Suspense fallback={null}>
           <AssignmentRunner
             summary={running}
+            className={cls.name}
             classLevel={cls.level}
             soundEnabled={soundEnabled}
             onReward={onReward}
