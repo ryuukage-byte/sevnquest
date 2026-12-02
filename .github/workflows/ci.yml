@@ -24,5 +24,7 @@ jobs:
         run: npm run lint
       - name: Tests
         run: npm test
+      - name: Database tests (Ruang Kelas)
+        run: npm run test:db
       - name: Build
         run: npm run build
