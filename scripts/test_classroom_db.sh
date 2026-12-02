@@ -18,4 +18,12 @@ PSQL=("${RUN[@]}" "$PGBIN/psql" -h "$WORK" -p 54329 -U postgres -d postgres -v O
 "${PSQL[@]}" -f "$ROOT/supabase/migrations/20261201_classroom.sql"
 "${PSQL[@]}" -f "$ROOT/supabase/migrations/20261201_classroom.sql"   # idempoten
 "${PSQL[@]}" -f "$ROOT/supabase/tests/classroom_test.sql"
+# Uji asap (dipakai saat deploy ke Supabase sungguhan) di database bersih: migrasi + uji + bersih, lalu rollback.
+"${PSQL[@]}" -c "create database smoke"
+PSQL_SMOKE=("${RUN[@]}" "$PGBIN/psql" -h "$WORK" -p 54329 -U postgres -d smoke -v ON_ERROR_STOP=1 -q -X -t -o /dev/null)
+"${PSQL_SMOKE[@]}" -f "$ROOT/supabase/tests/supabase_shim.sql"
+"${PSQL_SMOKE[@]}" -c "alter table auth.users add column if not exists aud text, add column if not exists role text, add column if not exists email text"
+{ echo "begin;"; cat "$ROOT/supabase/migrations/20261201_classroom.sql" "$ROOT/supabase/tests/classroom_live_smoke.sql"; echo "rollback;"; } > "$WORK/smoke.sql"
+chmod 644 "$WORK/smoke.sql"
+"${PSQL_SMOKE[@]}" -f "$WORK/smoke.sql"
 echo "classroom db tests: OK"

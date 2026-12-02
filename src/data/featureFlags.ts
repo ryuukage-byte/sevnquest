@@ -13,8 +13,7 @@ export const CHOUKAI_ENABLED = false;
 export const DRAGON_ENABLED = true;
 
 /**
- * Ruang Kelas (Mode Guru). Mati sampai migrasi supabase/migrations/20261201_classroom.sql diterapkan
- * ke proyek live. Untuk menguji di preview tanpa mengubah saklar ini, buka aplikasi dengan
- * `?fitur=kelas` sekali (tersimpan di perangkat itu) atau `?fitur=-kelas` untuk mematikannya lagi.
+ * Ruang Kelas (Mode Guru). Migrasi supabase/migrations/20261201_classroom.sql sudah diterapkan ke live
+ * (2026-12-02). Ubah ke false untuk menyembunyikan pintu masuknya lagi (data di server tetap utuh).
  */
-export const CLASSROOM_ENABLED = false;
+export const CLASSROOM_ENABLED = true;

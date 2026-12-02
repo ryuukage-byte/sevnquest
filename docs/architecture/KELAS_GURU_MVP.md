@@ -1,8 +1,7 @@
 # Rancangan Teknis — Ruang Kelas (Mode Guru) MVP
 
-Status: **MVP selesai (tahap 1-6)** di balik saklar `CLASSROOM_ENABLED = false`. Migrasi
-`supabase/migrations/20261201_classroom.sql` **belum diterapkan** ke proyek live; lihat bagian 16 untuk langkah
-peluncuran.
+Status: **MVP selesai (tahap 1-6) dan diluncurkan.** Migrasi diterapkan ke proyek live 2026-12-02
+(`20261202054420_classroom`) bersama uji asap dalam satu transaksi; `CLASSROOM_ENABLED = true`.
 
 ## 1. Tujuan & ruang lingkup
 
@@ -342,14 +341,20 @@ Total sekitar 3–4 minggu untuk satu pengembang.
   kumpul, percobaan, keluar aplikasi), tombol muat ulang dan ubah tugas.
 - Logika murni `parseClassOverview`, `parseAssignmentReport`, `summarizeReport`, `formatDuration` + tes.
 
-## 16. Langkah peluncuran (butuh persetujuan pemilik)
+## 16. Peluncuran (dilakukan 2026-12-02, atas persetujuan pemilik)
 
-1. Terapkan `supabase/migrations/20261201_classroom.sql` ke branch/staging Supabase, jalankan pemeriksaan
-   keamanan (advisors), coba alur guru & siswa dengan dua akun sungguhan.
-2. Terapkan migrasi yang sama ke proyek live.
-3. Ubah `CLASSROOM_ENABLED` menjadi `true` di `src/data/featureFlags.ts` (atau uji dulu di produksi dengan
-   `?fitur=kelas` pada perangkat sendiri).
-4. Uji bersama 1-2 guru sungguhan sebelum diumumkan.
+1. Branch Supabase tidak dipakai (berbayar). Sebagai gantinya migrasi + `supabase/tests/classroom_live_smoke.sql`
+   dijalankan di live dalam **satu transaksi**: bila satu pemeriksaan gagal, seluruh migrasi batal. Uji asap
+   memeriksa: anon tanpa akses, guru membuat kelas & tugas, siswa bergabung (kode salah ditolak), siswa tidak
+   membaca kunci jawaban, penilaian server (100), siswa tidak bisa menulis nilai, orang luar tidak melihat data
+   atau laporan, laporan & ringkasan guru benar, lalu pengguna uji dihapus dan tidak ada data tersisa.
+2. Diverifikasi setelahnya: 0 kelas / 0 pengguna uji tersisa; anon tanpa EXECUTE/SELECT; authenticated hanya
+   EXECUTE RPC dan SELECT (tanpa INSERT/UPDATE langsung).
+3. Advisor keamanan: tidak ada temuan anon untuk objek Kelas. Temuan yang ada untuk Kelas sesuai desain
+   (`class_join_failures` tanpa policy = tidak terbaca klien; RPC security definer untuk pengguna login
+   memeriksa `auth.uid()` sendiri).
+4. `CLASSROOM_ENABLED = true`. Untuk menyembunyikan lagi: ubah ke `false` (data server tetap).
+5. Saran berikutnya: uji bersama 1-2 guru sungguhan sebelum diumumkan luas.
 
 ## 17. Fase berikutnya (di luar MVP)
 

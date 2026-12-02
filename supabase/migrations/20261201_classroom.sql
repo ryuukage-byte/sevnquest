@@ -19,7 +19,10 @@
 -- Batas: 10 kelas aktif per guru, 60 siswa per kelas, 200 tugas per kelas, 1..50 item per tugas,
 --        10 kode salah per jam per pengguna.
 --
--- STATUS: BELUM DITERAPKAN ke proyek live. Diuji lokal dengan supabase/tests/classroom_test.sql.
+-- STATUS: DITERAPKAN 2026-12-02 ke proyek iokhdhqnpslpwsxspvaj atas persetujuan pemilik, tercatat di
+-- supabase_migrations.schema_migrations sebagai 20261202054420_classroom, dalam satu transaksi bersama
+-- supabase/tests/classroom_live_smoke.sql (uji asap lulus, data uji dibersihkan). Diuji lokal dengan
+-- supabase/tests/classroom_test.sql (npm run test:db).
 -- File ini idempoten; aman dijalankan ulang.
 -- ============================================================================
 
