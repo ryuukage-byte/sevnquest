@@ -1,25 +1,29 @@
-// Editor tugas (guru): jenis, judul, item, pengaturan, jadwal, pratinjau soal, simpan/terbitkan.
-// Layar penuh di z-[100] (dibuka dari layar Kelas z-[80]); pemilih item & konfirmasi di z-[110].
+// Editor tugas (guru): isi (kosakata / kanji-kana), judul, item, langkah kustom + saran, jadwal, pratinjau,
+// simpan/terbitkan. Layar penuh di z-[100] (dibuka dari layar Kelas z-[80]); pemilih item & konfirmasi di z-[110].
 import React, { useEffect, useMemo, useState } from 'react';
 import { Eye, Lock, PenLine, Plus, Send, Trash2, X } from 'lucide-react';
 import {
-  ASSIGNMENT_KIND_LABEL,
-  type AssignmentKind,
-  type AssignmentSettings,
   type AssignmentSummary,
   CLASSROOM_LIMITS,
-  type QuizDirection,
-  type QuizSettings,
+  type ContentType,
+  type CustomSettings,
+  type KotobaPayload,
   type ResultVisibility,
+  type StepConfig,
+  customProblem,
+  describeStep,
   draftProblem,
+  estimateMinutes,
   fromLocalInput,
-  itemFitsKind,
-  normalizeSettings,
+  itemFitsContent,
+  legacyToCustom,
+  suggestSteps,
   toLocalInput,
+  writeCharsOfWord,
 } from '../../lib/classroomCore';
 import { deleteAssignment, getAssignmentItems, saveAssignment, setAssignmentStatus } from '../../lib/classroom';
-import type { PickItem } from '../../engine/classroom/itemSource';
-import { buildQuiz, buildWritePlan } from '../../engine/classroom/quizBuilder';
+import { type PickItem, withWriteStrokes } from '../../engine/classroom/itemSource';
+import { buildCustomPlan } from '../../engine/classroom/quizBuilder';
 import { getDistractorPool } from '../../engine/classroom/pool';
 import { useBackButton } from '../../hooks/useBackButton';
 import { playSound } from '../../utils/audio';
@@ -27,20 +31,12 @@ import {
   type ConfirmState, ConfirmDialog, ErrorNote, INPUT, InfoNote, LABEL, STITCH_CARD, ScreenShell, SecondaryButton, Spinner,
 } from './ClassroomUi';
 import { ItemPicker } from './ItemPicker';
+import { StepsEditor, SuggestionCard } from './StepsEditor';
 
-const KINDS: { id: AssignmentKind; hint: string }[] = [
-  { id: 'kotoba_quiz', hint: 'Arti, bahasa Jepang, atau cara baca kata' },
-  { id: 'kanji_quiz', hint: 'Arti, bentuk, atau bacaan kanji' },
-  { id: 'kanji_write', hint: 'Tulis di layar, urutan goresan dicek otomatis' },
+const CONTENTS: { id: ContentType; label: string; hint: string }[] = [
+  { id: 'kotoba', label: 'Kosakata', hint: 'Kata dari kamus: menulis kata utuh, kuis arti / bahasa Jepang / cara baca' },
+  { id: 'kanji', label: 'Kanji & kana', hint: 'Satu huruf per item: menulis huruf, kuis arti / bentuk / bacaan' },
 ];
-
-const DIRECTIONS: { id: QuizDirection; label: string }[] = [
-  { id: 'jp_id', label: 'Jepang → arti' },
-  { id: 'id_jp', label: 'Arti → Jepang' },
-  { id: 'kanji_reading', label: 'Cara baca' },
-];
-
-const SECONDS = [0, 10, 15, 20, 30, 45, 60, 90];
 
 /** Item snapshot dari server -> bentuk PickItem untuk ditampilkan di editor. */
 function toPick(ref_id: string, payload: PickItem['payload']): PickItem {
@@ -49,6 +45,14 @@ function toPick(ref_id: string, payload: PickItem['payload']): PickItem {
   }
   return { ref_id, payload, label: payload.character, sub: payload.meaningId, level: payload.jlpt ?? '' };
 }
+
+function hasKanji(items: readonly PickItem[], content: ContentType): boolean {
+  return items.some(i => (content === 'kotoba'
+    ? writeCharsOfWord((i.payload as KotobaPayload).word).some(ch => /[\u3400-\u9fff]/.test(ch))
+    : !i.ref_id.startsWith('kana:')));
+}
+
+const sameSteps = (a: readonly StepConfig[], b: readonly StepConfig[]) => JSON.stringify(a) === JSON.stringify(b);
 
 export interface AssignmentEditorProps {
   classId: string;
@@ -64,12 +68,16 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
   const locked = Boolean(existing && (existing.submittedCount ?? 0) > 0);
   const [id, setId] = useState<string | null>(existing?.id ?? null);
   const [status, setStatus] = useState<AssignmentSummary['status']>(existing?.status ?? 'draft');
-  const [kind, setKind] = useState<AssignmentKind>(existing?.kind ?? 'kotoba_quiz');
+  const initial = existing ? legacyToCustom(existing.settings) : null;
+  const [content, setContent] = useState<ContentType>(initial?.content ?? 'kotoba');
+  const [steps, setSteps] = useState<StepConfig[]>(initial?.steps ?? []);
+  /** Guru sudah mengubah langkah sendiri: saran tidak lagi diterapkan otomatis saat item berubah. */
+  const [stepsTouched, setStepsTouched] = useState(Boolean(existing));
+  const [showResult, setShowResult] = useState<ResultVisibility>(initial?.showResultToStudent ?? 'score_and_answers');
   const [title, setTitle] = useState(existing?.title ?? '');
   const [instructions, setInstructions] = useState(existing?.instructions ?? '');
   const [items, setItems] = useState<PickItem[]>([]);
   const [itemsLoading, setItemsLoading] = useState(Boolean(existing));
-  const [settings, setSettings] = useState<AssignmentSettings>(existing?.settings ?? normalizeSettings('kotoba_quiz', { directions: ['jp_id', 'id_jp'] }));
   const [opensAt, setOpensAt] = useState(toLocalInput(existing?.opensAt));
   const [dueAt, setDueAt] = useState(toLocalInput(existing?.dueAt));
   const [maxAttempts, setMaxAttempts] = useState(existing?.maxAttempts ?? 1);
@@ -95,38 +103,39 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
     return () => { alive = false; };
   }, [existing]);
 
-  const changeKind = (k: AssignmentKind) => {
-    if (locked || k === kind) return;
-    setKind(k);
-    setItems(prev => prev.filter(i => itemFitsKind(k, i)));
-    setSettings(prev => {
-      if (k === 'kanji_write') return normalizeSettings(k, { repetitions: 1, showResultToStudent: prev.showResultToStudent });
-      const dirs = prev.kind !== 'kanji_write' ? prev.directions : ['jp_id', 'id_jp'];
-      return normalizeSettings(k, { ...(prev.kind !== 'kanji_write' ? prev : {}), directions: dirs });
-    });
-    if (!title.trim() || KINDS.some(x => title === ASSIGNMENT_KIND_LABEL[x.id])) setTitle(ASSIGNMENT_KIND_LABEL[k]);
+  const suggestion = useMemo(
+    () => suggestSteps({ content, itemCount: items.length, hasKanji: hasKanji(items, content) }),
+    [content, items],
+  );
+  // Selama guru belum menyusun langkah sendiri, langkah mengikuti saran (berubah saat item bertambah/berkurang).
+  useEffect(() => {
+    if (!stepsTouched && items.length > 0) setSteps(suggestion);
+  }, [suggestion, stepsTouched, items.length]);
+
+  const changeContent = (c: ContentType) => {
+    if (locked || c === content) return;
+    setContent(c);
+    setItems(prev => prev.filter(i => itemFitsContent(c, i)));
+    setStepsTouched(false);
   };
 
-  const quiz = settings.kind !== 'kanji_write' ? settings as QuizSettings : null;
-  const patch = (p: Partial<Record<string, unknown>>) => setSettings(prev => normalizeSettings(kind, { ...prev, ...p }));
+  const settings: CustomSettings = { kind: 'custom', content, steps, showResultToStudent: showResult };
+  const minutes = estimateMinutes(steps, items);
 
-  const toggleDir = (d: QuizDirection) => {
-    if (!quiz) return;
-    const has = quiz.directions.includes(d);
-    if (has && quiz.directions.length === 1) return; // minimal satu arah
-    patch({ directions: has ? quiz.directions.filter(x => x !== d) : [...quiz.directions, d] });
-  };
-
-  const problem = draftProblem({ title, itemCount: items.length, opensAt: fromLocalInput(opensAt), dueAt: fromLocalInput(dueAt) });
+  const problem = draftProblem({ title, itemCount: items.length, opensAt: fromLocalInput(opensAt), dueAt: fromLocalInput(dueAt) })
+    ?? (locked ? null : customProblem(settings));
 
   const save = async (publish: boolean): Promise<boolean> => {
     if (problem) { setError(problem); return false; }
     setBusy(true);
     setError(null);
     setSavedNote(null);
+    const needsStrokes = content === 'kotoba' && steps.some(st => st.type === 'write');
     const res = await saveAssignment(classId, {
-      id, kind, title, instructions, settings,
-      items: items.map(i => ({ ref_id: i.ref_id, payload: i.payload })),
+      // Tugas yang sudah dikerjakan: server hanya memakai judul/instruksi/jadwal/percobaan.
+      id, kind: locked && existing ? existing.kind : 'custom', title, instructions,
+      settings: locked && existing ? existing.settings : settings,
+      items: items.map(i => ({ ref_id: i.ref_id, payload: needsStrokes ? withWriteStrokes(i.payload) : i.payload })),
       opensAt: fromLocalInput(opensAt), dueAt: fromLocalInput(dueAt), maxAttempts,
     });
     if (!res.ok) { setBusy(false); setError(res.error); playSound('wrong', soundEnabled); return false; }
@@ -155,12 +164,12 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
     onChanged();
   };
 
-  const previewQuestions = useMemo(() => {
-    if (!preview || items.length === 0) return null;
+  const previewPlan = useMemo(() => {
+    if (!preview || items.length === 0 || steps.length === 0) return null;
     const asItems = items.map((i, position) => ({ position, ref_id: i.ref_id, payload: i.payload }));
-    if (settings.kind === 'kanji_write') return { write: buildWritePlan(1, settings, asItems).slice(0, 10) };
-    return { quiz: buildQuiz({ seed: 1, settings, items: asItems, pool: getDistractorPool() }).slice(0, 3) };
-  }, [preview, items, settings]);
+    return buildCustomPlan(1, settings, asItems, getDistractorPool());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [preview, items, steps, content]);
 
   const footer = (
     <div className="flex gap-2">
@@ -202,19 +211,19 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
           {locked && (
             <InfoNote>
               <span className="inline-flex items-center gap-1.5 font-bold text-text-primary"><Lock className="w-3.5 h-3.5" /> Sudah dikerjakan siswa.</span>{' '}
-              Jenis, item, dan pengaturan soal dikunci agar nilai tetap adil. Judul, instruksi, jadwal, dan jumlah percobaan masih bisa diubah.
+              Isi, item, dan langkah dikunci agar nilai tetap adil. Judul, instruksi, jadwal, dan jumlah percobaan masih bisa diubah.
             </InfoNote>
           )}
 
-          {/* Jenis */}
+          {/* Isi tugas */}
           <fieldset className="space-y-2" disabled={locked}>
-            <legend className={LABEL}>Jenis tugas</legend>
-            <div className="grid sm:grid-cols-3 gap-2">
-              {KINDS.map(k => (
-                <button key={k.id} type="button" onClick={() => changeKind(k.id)} aria-pressed={kind === k.id}
-                  className={`${STITCH_CARD} p-3 text-left transition-colors disabled:opacity-60 ${kind === k.id ? '!border-solid !border-gold/70 bg-surface-elevated' : ''}`}>
-                  <span className="block text-sm font-bold text-text-primary">{ASSIGNMENT_KIND_LABEL[k.id]}</span>
-                  <span className="block text-[11px] text-text-secondary leading-snug">{k.hint}</span>
+            <legend className={LABEL}>Isi tugas</legend>
+            <div className="grid sm:grid-cols-2 gap-2">
+              {CONTENTS.map(c => (
+                <button key={c.id} type="button" onClick={() => changeContent(c.id)} aria-pressed={content === c.id}
+                  className={`${STITCH_CARD} p-3 text-left transition-colors disabled:opacity-60 ${content === c.id ? '!border-solid !border-gold/70 bg-surface-elevated' : ''}`}>
+                  <span className="block text-sm font-bold text-text-primary">{c.label}</span>
+                  <span className="block text-[11px] text-text-secondary leading-snug">{c.hint}</span>
                 </button>
               ))}
             </div>
@@ -224,7 +233,7 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
           <label className="block space-y-1.5">
             <span className={LABEL}>Judul</span>
             <input value={title} onChange={e => setTitle(e.target.value.slice(0, CLASSROOM_LIMITS.maxTitleLength))}
-              placeholder="mis. Kosakata Bab 3: Makanan" className={INPUT} />
+              placeholder="mis. Menghafal 10 kotoba Bab 3" className={INPUT} />
           </label>
           <label className="block space-y-1.5">
             <span className={LABEL}>Instruksi untuk siswa (opsional)</span>
@@ -259,54 +268,33 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
             )}
           </section>
 
-          {/* Pengaturan soal */}
-          <fieldset className="space-y-3" disabled={locked}>
-            <legend className={LABEL}>Pengaturan soal</legend>
-            {quiz ? (
-              <>
-                <div className="space-y-1.5">
-                  <span className="text-xs text-text-secondary">Arah soal (diacak per soal)</span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {DIRECTIONS.map(d => (
-                      <button key={d.id} type="button" aria-pressed={quiz.directions.includes(d.id)} onClick={() => toggleDir(d.id)}
-                        className={`ui-chip px-3 py-1.5 rounded-full text-xs font-bold ${quiz.directions.includes(d.id) ? 'is-active' : ''}`}>{d.label}</button>
-                    ))}
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <label className="block space-y-1.5">
-                    <span className="text-xs text-text-secondary">Cara menjawab</span>
-                    <select value={quiz.answerMode} onChange={e => patch({ answerMode: e.target.value })} className={INPUT}>
-                      <option value="choice">Pilihan ganda</option>
-                      <option value="typed">Ketik jawaban</option>
-                    </select>
-                  </label>
-                  <label className="block space-y-1.5">
-                    <span className="text-xs text-text-secondary">Waktu per soal</span>
-                    <select value={quiz.secondsPerQuestion} onChange={e => patch({ secondsPerQuestion: Number(e.target.value) })} className={INPUT}>
-                      {SECONDS.map(s => <option key={s} value={s}>{s === 0 ? 'Tanpa batas' : `${s} detik`}</option>)}
-                    </select>
-                  </label>
-                </div>
-              </>
-            ) : (
-              <label className="block space-y-1.5">
-                <span className="text-xs text-text-secondary">Tiap karakter ditulis</span>
-                <select value={settings.kind === 'kanji_write' ? settings.repetitions : 1}
-                  onChange={e => patch({ repetitions: Number(e.target.value) })} className={INPUT}>
-                  {[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n} kali</option>)}
-                </select>
-                <span className="block text-[11px] text-text-muted">Tanpa contoh garis dan tanpa animasi goresan selama tugas.</span>
-              </label>
+          {/* Langkah */}
+          <section className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className={LABEL}>Langkah tugas ({steps.length})</span>
+              {steps.length > 0 && items.length > 0 && <span className="text-[11px] text-text-muted">±{minutes} menit</span>}
+            </div>
+            {!locked && (
+              <SuggestionCard
+                itemCount={items.length}
+                content={content}
+                suggestion={suggestion}
+                minutes={estimateMinutes(suggestion, items)}
+                applied={sameSteps(steps, suggestion)}
+                onApply={() => { setSteps(suggestion); setStepsTouched(false); }}
+              />
             )}
-            <label className="block space-y-1.5">
+            <StepsEditor content={content} steps={steps} locked={locked}
+              onChange={next => { setSteps(next); setStepsTouched(true); }} />
+            <label className="block space-y-1.5 pt-1">
               <span className="text-xs text-text-secondary">Setelah mengumpulkan, siswa melihat</span>
-              <select value={settings.showResultToStudent} onChange={e => patch({ showResultToStudent: e.target.value as ResultVisibility })} className={INPUT}>
+              <select value={showResult} disabled={locked} onChange={e => setShowResult(e.target.value as ResultVisibility)} className={INPUT}>
                 <option value="score_and_answers">Nilai + jawaban benar</option>
                 <option value="score">Nilai saja</option>
               </select>
             </label>
-          </fieldset>
+            <p className="text-[11px] text-text-muted">Nilai akhir = rata-rata langkah menulis dan kuis. Hafalan tidak dinilai.</p>
+          </section>
 
           {/* Jadwal */}
           <section className="space-y-3">
@@ -336,26 +324,38 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
           {items.length > 0 && (
             <section className="space-y-2">
               <SecondaryButton onClick={() => setPreview(p => !p)} aria-expanded={preview}>
-                <Eye className="w-3.5 h-3.5" /> {preview ? 'Sembunyikan pratinjau' : 'Pratinjau soal'}
+                <Eye className="w-3.5 h-3.5" /> {preview ? 'Sembunyikan pratinjau' : 'Pratinjau langkah'}
               </SecondaryButton>
-              {previewQuestions?.quiz?.map((q, n) => (
-                <div key={q.position} className={`${STITCH_CARD} p-3 space-y-2`}>
-                  <div className="text-[11px] text-text-secondary">Soal {n + 1} · {q.instruction}</div>
-                  <div className="text-xl font-bold text-text-primary" lang="ja">{q.prompt}</div>
-                  {q.choices ? (
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {q.choices.map(c => (
-                        <span key={c} className={`rounded-xl px-2.5 py-1.5 text-xs border ${c === q.expected ? 'border-gold/70 text-text-primary' : 'border-border-subtle text-text-secondary'}`}>{c}</span>
-                      ))}
+              {previewPlan?.map(run => (
+                <div key={run.stepIndex} className={`${STITCH_CARD} p-3 space-y-2`}>
+                  <div className="text-[11px] font-bold text-text-secondary">Langkah {run.stepIndex + 1} · {describeStep(steps[run.stepIndex])}</div>
+                  {run.type === 'study' && (
+                    <div className="text-sm text-text-primary" lang="ja">Kartu: {run.cards.slice(0, 6).map(c => toPick(c.ref_id, c.payload as PickItem['payload']).label).join(' · ')}{run.cards.length > 6 ? ' …' : ''}</div>
+                  )}
+                  {run.type === 'write' && (
+                    <div className="text-sm text-text-primary" lang="ja">
+                      Urutan menulis: {run.plan.slice(0, 12).map(w => w.character).join(' ')}{run.plan.length > 12 ? ' …' : ''}
+                      <span className="block text-[11px] text-text-muted">{run.plan.length} huruf ditulis seluruhnya</span>
                     </div>
-                  ) : <div className="text-xs text-text-secondary">Jawaban: {q.expected}</div>}
+                  )}
+                  {run.type === 'quiz' && run.questions[0] && (() => {
+                    const q = run.questions[0];
+                    return (
+                      <>
+                        <div className="text-[11px] text-text-secondary">{q.instruction}</div>
+                        <div className="text-xl font-bold text-text-primary" lang="ja">{q.prompt}</div>
+                        {q.choices ? (
+                          <div className="grid grid-cols-2 gap-1.5">
+                            {q.choices.map(c => (
+                              <span key={c} className={`rounded-xl px-2.5 py-1.5 text-xs border ${c === q.expected ? 'border-gold/70 text-text-primary' : 'border-border-subtle text-text-secondary'}`}>{c}</span>
+                            ))}
+                          </div>
+                        ) : <div className="text-xs text-text-secondary">Jawaban: {q.expected}</div>}
+                      </>
+                    );
+                  })()}
                 </div>
               ))}
-              {previewQuestions?.write && (
-                <div className={`${STITCH_CARD} p-3 text-sm text-text-primary`} lang="ja">
-                  Urutan menulis: {previewQuestions.write.map(s => s.character).join(' ')}{items.length * (settings.kind === 'kanji_write' ? settings.repetitions : 1) > 10 ? ' …' : ''}
-                </div>
-              )}
               {preview && <p className="text-[11px] text-text-muted">Urutan soal dan pilihan jawaban diacak berbeda untuk tiap siswa.</p>}
             </section>
           )}
@@ -387,7 +387,7 @@ export const AssignmentEditor: React.FC<AssignmentEditorProps> = ({ classId, cla
 
       {picker && (
         <ItemPicker
-          kind={kind}
+          content={content}
           defaultLevel={classLevel}
           selected={items}
           onChange={setItems}

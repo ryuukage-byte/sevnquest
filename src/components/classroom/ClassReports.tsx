@@ -6,6 +6,7 @@ import {
   type ClassOverview,
   FOCUS_FLAG_THRESHOLD,
   cellKey,
+  describeStep,
   expectedAnswerText,
   formatDuration,
   summarizeReport,
@@ -148,6 +149,23 @@ export function AssignmentReportScreen({
           <Stat label={`Keluar app ${FOCUS_FLAG_THRESHOLD}+ kali`} value={String(summary.focusFlagged)} />
         </div>
 
+        {report.steps.length > 0 && (
+          <section className="space-y-2">
+            <h3 className="text-[11px] font-bold uppercase tracking-wider text-text-secondary font-heading">Rata-rata per langkah</h3>
+            <ul className="space-y-1.5" data-testid="classroom-report-steps">
+              {report.steps.map(st => (
+                <li key={st.index} className={`${STITCH_CARD} px-3 py-2 flex items-center gap-3`}>
+                  <span className="text-[11px] font-black text-gold w-5 shrink-0">{st.index + 1}</span>
+                  <span className="min-w-0 flex-1 text-sm font-bold text-text-primary truncate">{describeStep(st.config)}</span>
+                  <span className={`text-sm font-mono font-bold shrink-0 ${st.average == null ? 'text-text-muted' : scoreTone(st.average)}`}>
+                    {st.config.type === 'study' ? 'tidak dinilai' : st.average == null ? '-' : Math.round(st.average)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-[11px] font-bold uppercase tracking-wider text-text-secondary font-heading">
@@ -172,7 +190,7 @@ export function AssignmentReportScreen({
                         {expectedAnswerText(kind, i.payload, kind === 'kanji_write' ? null : 'id_jp')}
                       </span>
                       <span className={`text-xs font-mono font-bold shrink-0 ${pct == null ? 'text-text-muted' : scoreTone(pct)}`}>
-                        {pct == null ? 'belum dijawab' : `${pct}% ${kind === 'kanji_write' ? 'skor' : 'benar'}`}
+                        {pct == null ? 'belum dijawab' : `${pct}% ${kind === 'kanji_write' ? 'skor' : kind === 'custom' ? 'rata-rata' : 'benar'}`}
                       </span>
                     </div>
                     {pct != null && (

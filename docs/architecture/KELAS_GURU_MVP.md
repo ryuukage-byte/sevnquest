@@ -361,3 +361,34 @@ Total sekitar 3–4 minggu untuk satu pengembang.
 Tugas lisan/rekaman, sakubun, bunpou/konjugasi, dokkai, ekspor nilai ke Excel/PDF, leaderboard kelas,
 banyak guru per kelas, pengingat tenggat lewat Kotak Pos, tugas dari deck buatan guru.
 
+
+## 18. Tugas kustom (2026-12-02)
+
+Masukan pemilik: jenis tugas tidak boleh terkunci pada tiga pilihan. Guru memilih **item** lalu menyusun
+**langkah** sendiri, dengan **saran tugas** dari aplikasi.
+
+Keputusan pemilik:
+- Menulis kosakata = menulis **seluruh kata** (kanji + okurigana), huruf demi huruf, tiap huruf dicek goresannya.
+- Ada langkah **Hafalan** opsional (kartu bolak-balik, tidak dinilai).
+- Nilai akhir = **rata-rata langkah yang dinilai** (menulis & kuis berbobot sama).
+
+Model (`supabase/migrations/20261202_classroom_custom.sql`, jenis `custom`):
+- `settings = { kind:'custom', content:'kotoba'|'kanji', steps:[...], showResultToStudent }`, 1-6 langkah,
+  minimal satu dinilai. Langkah: `study`, `write {repetitions 1..10}`, `quiz {directions, answerMode, secondsPerQuestion}`.
+- Item kosakata dengan langkah menulis membawa `payload.writeStrokes` (total goresan kata) untuk penilaian.
+- Jawaban ditandai `step`; penilaian murni `classroom_grade_custom` (cermin `gradeCustomSubmission`), kasus
+  bersama di `classroom_grading_cases.json` bagian `custom`.
+- Laporan guru menambah `steps` (rata-rata per langkah); rata-rata item menggabungkan semua langkah.
+- Jenis lama (`kotoba_quiz`, `kanji_quiz`, `kanji_write`) tetap berjalan; klien menampilkannya sebagai tugas
+  satu langkah (`legacyToCustom`) dengan seed yang sama seperti sebelumnya.
+
+Saran tugas (`suggestSteps`): Hafalan → Menulis N kali → Kuis bahasa Jepang & arti (+ Kuis cara baca untuk kosakata
+berkanji). N = sekitar 70 tulisan per tugas dibagi jumlah item, dibatasi 2..10 (10 kotoba → 7x). Langkah mengikuti
+saran sampai guru mengubahnya sendiri; tombol "Pakai saran" mengembalikannya. Perkiraan durasi ditampilkan.
+
+Siswa: runner menjalankan langkah berurutan. Menulis kata menampilkan arti + bacaan (romaji untuk kata tanpa kanji
+agar tidak menyalin) dan kotak huruf yang sudah ditulis.
+
+Uji: `npm test` (penilaian kustom, saran, rencana langkah, goresan kata), `npm run test:db` (kasus bersama, validasi,
+alur penuh + laporan per langkah, uji asap `classroom_custom_live_smoke.sql`), Playwright dengan Supabase tiruan
+(guru: 10 kotoba → saran 4 langkah, menulis 7x, simpan; siswa: hafalan → menulis いぬ/ねこ digambar → kuis = 100).

@@ -7,13 +7,15 @@ import type { SubmittedAnswer } from './classroomCore';
 export interface AttemptProgress {
   submissionId: string;
   answers: SubmittedAnswer[];
-  /** Indeks soal / langkah yang sedang dikerjakan. */
+  /** Indeks langkah tugas kustom yang sedang dikerjakan (tugas lama: selalu 0). */
+  stepIndex?: number;
+  /** Indeks soal / huruf di dalam langkah yang sedang dikerjakan. */
   index: number;
   /** Waktu soal saat ini mulai (ms epoch), untuk timer per soal yang tahan muat ulang. */
   questionStartedAt: number;
   focusLost: number;
   /** Hasil per langkah tugas menulis (sebelum digabung per item). */
-  writeSteps?: { position: number; mistakes: number; completed: boolean; ms?: number }[];
+  writeSteps?: { step?: number; position: number; mistakes: number; completed: boolean; ms?: number }[];
 }
 
 export interface OutboxEntry {

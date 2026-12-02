@@ -152,3 +152,31 @@ test('snapshot kamus cukup kecil untuk batas 2 KB server', () => {
   for (const k of Object.values(KANJI_DATABASE)) max = Math.max(max, enc.encode(JSON.stringify(kanjiSnapshot(k).payload)).length);
   assert.ok(max <= 2048, `payload terbesar ${max} byte`);
 });
+
+test('tugas kustom: rencana per langkah, menulis kata utuh, nilai klien = server', async () => {
+  const { buildCustomPlan } = await import('./quizBuilder');
+  const { normalizeCustom, gradeSubmission } = await import('../../lib/classroomCore');
+  const settings = normalizeCustom({ content: 'kotoba', steps: [{ type: 'study' }, { type: 'write', repetitions: 2 }, { type: 'quiz', directions: ['jp_id'] }] });
+  const items: AssignmentItem[] = [
+    { position: 0, ref_id: 'w1', payload: { word: '食べ物', reading: 'たべもの', meaningId: 'makanan', jlpt: 'N5', writeStrokes: 20 } as never },
+    { position: 1, ref_id: 'w2', payload: { word: '水', reading: 'みず', meaningId: 'air', jlpt: 'N5', writeStrokes: 4 } as never },
+  ];
+  const plan = buildCustomPlan(11, settings, items, pool);
+  assert.deepEqual(buildCustomPlan(11, settings, items, pool), plan, 'deterministik');
+  assert.deepEqual(plan.map(p => p.type), ['study', 'write', 'quiz']);
+  const write = plan[1];
+  assert.ok(write.type === 'write');
+  assert.equal(write.plan.length, (3 + 1) * 2, '食べ物 3 huruf + 水 1 huruf, 2x');
+  const word = write.plan.filter(s => s.position === 0);
+  assert.deepEqual(word.map(s => s.character), ['食', 'べ', '物', '食', 'べ', '物'], 'huruf berurutan, lalu diulang');
+  assert.deepEqual(word.map(s => s.charIndex), [0, 1, 2, 0, 1, 2]);
+
+  const writeAnswers = aggregateWriteResults(write.plan, write.plan.map(s => ({ position: s.position, mistakes: s.character === '食' ? 1 : 0, completed: true })))
+    .map(a => ({ ...a, step: 1 }));
+  assert.equal(writeAnswers.find(a => a.position === 0)!.mistakes, 2);
+  const quiz = plan[2];
+  assert.ok(quiz.type === 'quiz');
+  const quizAnswers = quiz.questions.map(q => ({ step: 2, position: q.position, dir: q.dir, answer: q.expected }));
+  // menulis: 食べ物 1 - 2/(20*2*2) = 0.975, 水 1 -> 0.9875 ; kuis 1 -> rata-rata 0.99375
+  assert.equal(gradeSubmission(settings, items, [...writeAnswers, ...quizAnswers]).score, 99.38);
+});

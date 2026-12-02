@@ -5,7 +5,7 @@ import {
   School, Unlock, UserMinus, UserPlus, Users,
 } from 'lucide-react';
 import {
-  ASSIGNMENT_KIND_LABEL,
+  describeAssignment,
   type AssignmentStatusForStudent,
   type AssignmentSummary,
   type ClassMember,
@@ -590,7 +590,7 @@ function AssignmentRow({ a, teacher, onClick }: { a: AssignmentSummary; teacher?
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-bold text-text-primary truncate">{a.title}</span>
         <span className="block text-[11px] text-text-secondary truncate">
-          {ASSIGNMENT_KIND_LABEL[a.kind]} · {a.itemCount} item{a.dueAt ? ` · tenggat ${formatDate(a.dueAt, true)}` : ''}
+          {describeAssignment(a.kind, a.settings)} · {a.itemCount} item{a.dueAt ? ` · tenggat ${formatDate(a.dueAt, true)}` : ''}
         </span>
       </span>
       {teacher ? (

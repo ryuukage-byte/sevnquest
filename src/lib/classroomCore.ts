@@ -10,12 +10,12 @@
 
 // ----------------------------------------------------------------------------- Tipe
 
-export type AssignmentKind = 'kotoba_quiz' | 'kanji_quiz' | 'kanji_write';
+export type AssignmentKind = 'kotoba_quiz' | 'kanji_quiz' | 'kanji_write' | 'custom';
 export type QuizDirection = 'jp_id' | 'id_jp' | 'kanji_reading';
 export type AnswerMode = 'choice' | 'typed';
 export type ResultVisibility = 'score' | 'score_and_answers';
 
-export const ASSIGNMENT_KINDS: readonly AssignmentKind[] = ['kotoba_quiz', 'kanji_quiz', 'kanji_write'];
+export const ASSIGNMENT_KINDS: readonly AssignmentKind[] = ['kotoba_quiz', 'kanji_quiz', 'kanji_write', 'custom'];
 export const QUIZ_DIRECTIONS: readonly QuizDirection[] = ['jp_id', 'id_jp', 'kanji_reading'];
 
 export interface QuizSettings {
@@ -33,7 +33,23 @@ export interface WriteSettings {
   showResultToStudent: ResultVisibility;
 }
 
-export type AssignmentSettings = QuizSettings | WriteSettings;
+/** Isi tugas kustom: kosakata (kata) atau kanji/kana (satu karakter per item). */
+export type ContentType = 'kotoba' | 'kanji';
+
+export type StudyStep = { type: 'study' };
+export type WriteStepConfig = { type: 'write'; repetitions: number };
+export type QuizStepConfig = { type: 'quiz'; directions: QuizDirection[]; answerMode: AnswerMode; secondsPerQuestion: number };
+export type StepConfig = StudyStep | WriteStepConfig | QuizStepConfig;
+
+/** Tugas kustom: satu set item + langkah yang disusun guru (cermin classroom_normalize_custom). */
+export interface CustomSettings {
+  kind: 'custom';
+  content: ContentType;
+  steps: StepConfig[];
+  showResultToStudent: ResultVisibility;
+}
+
+export type AssignmentSettings = QuizSettings | WriteSettings | CustomSettings;
 
 export interface KotobaPayload {
   word: string;
@@ -61,6 +77,8 @@ export interface AssignmentItem<P extends ItemPayload = ItemPayload> {
 }
 
 export interface QuizAnswer {
+  /** Indeks langkah (tugas kustom). */
+  step?: number;
   position: number;
   dir: QuizDirection;
   answer: string | null;
@@ -68,6 +86,7 @@ export interface QuizAnswer {
 }
 
 export interface WriteAnswer {
+  step?: number;
   position: number;
   mistakes: number;
   completed: boolean;
@@ -77,6 +96,7 @@ export interface WriteAnswer {
 export type SubmittedAnswer = QuizAnswer | WriteAnswer;
 
 export interface QuizItemResult {
+  step?: number;
   position: number;
   dir: string | null;
   answer: string | null;
@@ -84,6 +104,7 @@ export interface QuizItemResult {
 }
 
 export interface WriteItemResult {
+  step?: number;
   position: number;
   mistakes: number;
   completed: boolean;
@@ -312,6 +333,7 @@ export function gradeSubmission(
   items: readonly AssignmentItem[],
   answers: readonly SubmittedAnswer[],
 ): GradeResult {
+  if (settings.kind === 'custom') return gradeCustomSubmission(settings, items, answers);
   const ordered = items.slice().sort((a, b) => a.position - b.position);
   if (ordered.length === 0) return { score: 0, itemResults: [] };
   const byPos = dedupeAnswers(answers);
@@ -357,6 +379,7 @@ export function normalizeSettings(kind: AssignmentKind, raw: Partial<Record<stri
     const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN;
     return Number.isFinite(n) ? Math.round(n) : def;
   };
+  if (kind === 'custom') return normalizeCustom(s);
   if (kind === 'kanji_write') {
     const reps = Math.min(Math.max(toInt(s.repetitions, 1), 1), CLASSROOM_LIMITS.maxRepetitions);
     return { kind, repetitions: reps, showOutline: false, showResultToStudent: show };
@@ -627,6 +650,7 @@ export function classroomError(err: { code?: string; message?: string } | null |
 }
 
 export const ASSIGNMENT_KIND_LABEL: Record<AssignmentKind, string> = {
+  custom: 'Tugas kustom',
   kotoba_quiz: 'Hafalan kosakata',
   kanji_quiz: 'Hafalan kanji',
   kanji_write: 'Menulis kanji/kana',
@@ -846,8 +870,16 @@ export interface ReportItem {
   topWrong: { answer: string; count: number }[];
 }
 
+export interface ReportStep {
+  index: number;
+  config: StepConfig;
+  /** Rata-rata 0..100 dari pengerjaan terbaik siswa; null untuk hafalan / belum ada yang mengumpulkan. */
+  average: number | null;
+}
+
 export interface AssignmentReport {
   assignment: { id: string; title: string; kind: AssignmentKind; dueAt: string | null; status: string; maxAttempts: number };
+  steps: ReportStep[];
   students: ReportStudent[];
   items: ReportItem[];
 }
@@ -860,6 +892,10 @@ export function parseAssignmentReport(data: unknown): AssignmentReport | null {
   const kind = (ASSIGNMENT_KINDS as readonly string[]).includes(str(a.kind)) ? (a.kind as AssignmentKind) : 'kotoba_quiz';
   return {
     assignment: { id: str(a.id), title: str(a.title), kind, dueAt: strOrNull(a.due_at), status: str(a.status), maxAttempts: Math.max(1, int(a.max_attempts)) },
+    steps: rows(d.steps).map(r => {
+      const config = normalizeCustom({ steps: [r.config ?? { type: r.type }] }).steps[0];
+      return config ? { index: int(r.index), config, average: r.average == null ? null : Number(r.average) } : null;
+    }).filter((x): x is ReportStep => x !== null),
     students: rows(d.students).map(r => ({
       userId: str(r.user_id),
       displayName: str(r.display_name),
@@ -919,4 +955,189 @@ export function formatDuration(ms: number | null | undefined): string {
   const m = Math.floor(total / 60);
   const s = total % 60;
   return m > 0 ? `${m} mnt ${s} dtk` : `${s} dtk`;
+}
+
+// ----------------------------------------------------------------------------- Tugas kustom
+
+export const CUSTOM_LIMITS = { maxSteps: 6, maxWriteRepetitions: 10, writesPerAssignment: 70 } as const;
+
+export const STEP_LABEL: Record<StepConfig['type'], string> = {
+  study: 'Hafalan',
+  write: 'Menulis',
+  quiz: 'Kuis',
+};
+
+export const DIRECTION_LABEL: Record<QuizDirection, string> = {
+  jp_id: 'arti',
+  id_jp: 'bahasa Jepang',
+  kanji_reading: 'cara baca',
+};
+
+/** Cermin classroom_normalize_custom (tanpa melempar; masalah dilaporkan customProblem). */
+export function normalizeCustom(raw: Partial<Record<string, unknown>> | null | undefined): CustomSettings {
+  const s = raw ?? {};
+  const toInt = (v: unknown, def: number) => {
+    const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN;
+    return Number.isFinite(n) ? Math.round(n) : def;
+  };
+  const rawSteps = Array.isArray(s.steps) ? (s.steps as Record<string, unknown>[]) : [];
+  const steps: StepConfig[] = [];
+  for (const st of rawSteps.slice(0, CUSTOM_LIMITS.maxSteps)) {
+    if (!st || typeof st !== 'object') continue;
+    if (st.type === 'study') steps.push({ type: 'study' });
+    else if (st.type === 'write') {
+      steps.push({ type: 'write', repetitions: Math.min(Math.max(toInt(st.repetitions, 1), 1), CUSTOM_LIMITS.maxWriteRepetitions) });
+    } else if (st.type === 'quiz') {
+      const dirsIn = Array.isArray(st.directions) ? st.directions : [];
+      const dirs = QUIZ_DIRECTIONS.filter(d => dirsIn.includes(d)).sort();
+      steps.push({
+        type: 'quiz',
+        directions: dirs.length ? dirs : ['jp_id'],
+        answerMode: st.answerMode === 'typed' ? 'typed' : 'choice',
+        secondsPerQuestion: Math.min(Math.max(toInt(st.secondsPerQuestion, CLASSROOM_LIMITS.defaultSecondsPerQuestion), 0),
+                                     CLASSROOM_LIMITS.maxSecondsPerQuestion),
+      });
+    }
+  }
+  return {
+    kind: 'custom',
+    content: s.content === 'kanji' ? 'kanji' : 'kotoba',
+    steps,
+    showResultToStudent: s.showResultToStudent === 'score' ? 'score' : 'score_and_answers',
+  };
+}
+
+/** Masalah pengaturan kustom yang akan ditolak server; null bila siap. */
+export function customProblem(settings: CustomSettings): string | null {
+  if (settings.steps.length < 1 || settings.steps.length > CUSTOM_LIMITS.maxSteps) return `Tugas harus punya 1 sampai ${CUSTOM_LIMITS.maxSteps} langkah.`;
+  if (!settings.steps.some(st => st.type !== 'study')) return 'Tambahkan minimal satu langkah menulis atau kuis.';
+  return null;
+}
+
+export const isGradedStep = (st: StepConfig) => st.type !== 'study';
+
+/** Cermin classroom_grade_custom. */
+export function gradeCustomSubmission(
+  settings: CustomSettings,
+  items: readonly AssignmentItem[],
+  answers: readonly SubmittedAnswer[],
+): GradeResult {
+  const ordered = items.slice().sort((a, b) => a.position - b.position);
+  const quizKind: AssignmentKind = settings.content === 'kanji' ? 'kanji_quiz' : 'kotoba_quiz';
+  // Satu jawaban per (langkah, posisi): yang pertama dipakai.
+  const first = new Map<string, SubmittedAnswer>();
+  for (const a of answers) {
+    if (typeof a?.step !== 'number' || typeof a?.position !== 'number') continue;
+    const key = `${a.step}|${a.position}`;
+    if (!first.has(key)) first.set(key, a);
+  }
+  let total = 0;
+  let graded = 0;
+  const itemResults: ItemResult[] = [];
+  settings.steps.forEach((st, stepIndex) => {
+    if (st.type === 'study') return;
+    let sum = 0;
+    for (const item of ordered) {
+      const a = first.get(`${stepIndex}|${item.position}`);
+      if (st.type === 'write') {
+        const p = item.payload as KanjiPayload & { writeStrokes?: number };
+        const strokes = typeof p.strokeCount === 'number' ? p.strokeCount : typeof p.writeStrokes === 'number' ? p.writeStrokes : 1;
+        const w = a as WriteAnswer | undefined;
+        const mistakes = w ? roundHalfAway(Number(w.mistakes) || 0, 0) : 0;
+        const completed = Boolean(w?.completed);
+        const pts = gradeWriteItem(Math.round(strokes), st.repetitions, mistakes, completed);
+        sum += pts;
+        itemResults.push({ step: stepIndex, position: item.position, mistakes: Math.min(Math.max(mistakes, 0), 999), completed, score: roundHalfAway(pts, 3) });
+      } else {
+        const q = a as QuizAnswer | undefined;
+        const dir = q?.dir ?? null;
+        const answer = q?.answer == null ? null : String(q.answer).slice(0, CLASSROOM_LIMITS.maxAnswerLength);
+        const correct = dir !== null && st.directions.includes(dir) && gradeQuizItem(quizKind, item.payload, dir, answer);
+        if (correct) sum += 1;
+        itemResults.push({ step: stepIndex, position: item.position, dir, answer, correct });
+      }
+    }
+    graded += 1;
+    total += ordered.length ? sum / ordered.length : 0;
+  });
+  return { score: graded ? roundHalfAway((total / graded) * 100, 2) : 0, itemResults };
+}
+
+/** Tugas lama (satu jenis) sebagai tugas kustom satu langkah, untuk editor & runner. */
+export function legacyToCustom(settings: AssignmentSettings): CustomSettings {
+  if (settings.kind === 'custom') return settings;
+  if (settings.kind === 'kanji_write') {
+    return { kind: 'custom', content: 'kanji', steps: [{ type: 'write', repetitions: settings.repetitions }], showResultToStudent: settings.showResultToStudent };
+  }
+  return {
+    kind: 'custom',
+    content: settings.kind === 'kanji_quiz' ? 'kanji' : 'kotoba',
+    steps: [{ type: 'quiz', directions: settings.directions, answerMode: settings.answerMode, secondsPerQuestion: settings.secondsPerQuestion }],
+    showResultToStudent: settings.showResultToStudent,
+  };
+}
+
+/** Item cocok dengan isi tugas kustom? */
+export function itemFitsContent(content: ContentType, item: { payload: ItemPayload }): boolean {
+  const isKotoba = typeof (item.payload as KotobaPayload).word === 'string';
+  return content === 'kotoba' ? isKotoba : !isKotoba;
+}
+
+const KANA_RE = /[ぁ-ゖァ-ヺ]/;
+const KANJI_RE = /[一-鿿㐀-䶿]/;
+
+/** Huruf yang ditulis siswa untuk sebuah kata (kanji + kana; tanda baca, ー, 々 dilewati). */
+export function writeCharsOfWord(word: string): string[] {
+  return [...(word ?? '')].filter(ch => KANA_RE.test(ch) || KANJI_RE.test(ch));
+}
+
+export interface SuggestionInput {
+  content: ContentType;
+  itemCount: number;
+  /** Ada item yang mengandung kanji (kosakata) / item kanji (bukan kana). */
+  hasKanji: boolean;
+}
+
+/** Pengulangan menulis yang disarankan: sekitar 70 tulisan per tugas (10 item -> 7x), 2..10. */
+export function suggestedRepetitions(itemCount: number): number {
+  const n = Math.max(1, Math.trunc(itemCount));
+  return Math.min(CUSTOM_LIMITS.maxWriteRepetitions, Math.max(2, Math.round(CUSTOM_LIMITS.writesPerAssignment / n)));
+}
+
+/** Saran susunan langkah berdasarkan isi dan jumlah item. */
+export function suggestSteps({ content, itemCount, hasKanji }: SuggestionInput): StepConfig[] {
+  const reps = suggestedRepetitions(itemCount);
+  const steps: StepConfig[] = [{ type: 'study' }, { type: 'write', repetitions: reps }];
+  if (content === 'kotoba') {
+    steps.push({ type: 'quiz', directions: ['id_jp', 'jp_id'], answerMode: 'choice', secondsPerQuestion: 20 });
+    if (hasKanji) steps.push({ type: 'quiz', directions: ['kanji_reading'], answerMode: 'typed', secondsPerQuestion: 30 });
+  } else if (hasKanji) {
+    steps.push({ type: 'quiz', directions: ['jp_id', 'kanji_reading'], answerMode: 'choice', secondsPerQuestion: 20 });
+  }
+  return steps;
+}
+
+/** Perkiraan durasi pengerjaan (menit, dibulatkan ke atas). */
+export function estimateMinutes(steps: readonly StepConfig[], items: readonly { payload: ItemPayload }[]): number {
+  const chars = items.reduce((sum, i) => sum + ('word' in i.payload && typeof (i.payload as KotobaPayload).word === 'string'
+    ? Math.max(1, writeCharsOfWord((i.payload as KotobaPayload).word).length) : 1), 0);
+  let sec = 0;
+  for (const st of steps) {
+    if (st.type === 'study') sec += items.length * 8;
+    else if (st.type === 'write') sec += chars * st.repetitions * 7;
+    else sec += items.length * (st.secondsPerQuestion > 0 ? Math.min(st.secondsPerQuestion, 12) : 12);
+  }
+  return Math.max(1, Math.ceil(sec / 60));
+}
+
+/** Ringkasan langkah untuk daftar tugas: "Hafalan · Menulis 7x · Kuis arti". */
+export function describeStep(st: StepConfig): string {
+  if (st.type === 'study') return 'Hafalan';
+  if (st.type === 'write') return `Menulis ${st.repetitions}x`;
+  return `Kuis ${st.directions.map(d => DIRECTION_LABEL[d]).join(' & ')}`;
+}
+
+export function describeAssignment(kind: AssignmentKind, settings: AssignmentSettings): string {
+  if (settings.kind !== 'custom') return ASSIGNMENT_KIND_LABEL[kind];
+  return settings.steps.map(describeStep).join(' · ');
 }

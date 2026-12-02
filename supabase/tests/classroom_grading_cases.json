@@ -1,45 +1,647 @@
 {
   "_note": "Kasus penilaian bersama. Diuji oleh src/lib/classroomCore.test.ts (klien) dan supabase/tests/classroom_test.sql (server) agar keduanya selalu sama.",
   "quiz": [
-    { "kind": "kotoba_quiz", "payload": { "word": "食べる", "reading": "たべる", "meaningId": "makan; santap" }, "dir": "jp_id", "answer": "Makan", "expected": true },
-    { "kind": "kotoba_quiz", "payload": { "word": "食べる", "reading": "たべる", "meaningId": "makan; santap" }, "dir": "jp_id", "answer": "  SANTAP ", "expected": true },
-    { "kind": "kotoba_quiz", "payload": { "word": "食べる", "reading": "たべる", "meaningId": "makan; santap" }, "dir": "jp_id", "answer": "makan; santap", "expected": true },
-    { "kind": "kotoba_quiz", "payload": { "word": "食べる", "reading": "たべる", "meaningId": "makan; santap" }, "dir": "jp_id", "answer": "minum", "expected": false },
-    { "kind": "kotoba_quiz", "payload": { "word": "食べる", "reading": "たべる", "meaningId": "makan; santap" }, "dir": "jp_id", "answer": "", "expected": false },
-    { "kind": "kotoba_quiz", "payload": { "word": "食べる", "reading": "たべる", "meaningId": "makan; santap" }, "dir": "jp_id", "answer": null, "expected": false },
-    { "kind": "kotoba_quiz", "payload": { "word": "水", "reading": "みず", "meaningId": "air (minum)" }, "dir": "jp_id", "answer": "Air", "expected": true },
-    { "kind": "kotoba_quiz", "payload": { "word": "関係", "reading": "かんけい", "meaningId": "Hubungan / Terkait" }, "dir": "jp_id", "answer": "terkait", "expected": true },
-    { "kind": "kotoba_quiz", "payload": { "word": "毎朝", "reading": "まいあさ", "meaningId": "Setiap  pagi" }, "dir": "jp_id", "answer": "setiap pagi", "expected": true },
-    { "kind": "kotoba_quiz", "payload": { "word": "食べ物", "reading": "たべもの", "meaningId": "makanan" }, "dir": "id_jp", "answer": "タベモノ", "expected": true },
-    { "kind": "kotoba_quiz", "payload": { "word": "食べ物", "reading": "たべもの", "meaningId": "makanan" }, "dir": "id_jp", "answer": "食べ物", "expected": true },
-    { "kind": "kotoba_quiz", "payload": { "word": "食べ物", "reading": "たべもの", "meaningId": "makanan" }, "dir": "id_jp", "answer": "た べ も の", "expected": true },
-    { "kind": "kotoba_quiz", "payload": { "word": "食べ物", "reading": "たべもの", "meaningId": "makanan" }, "dir": "id_jp", "answer": "たべる", "expected": false },
-    { "kind": "kotoba_quiz", "payload": { "word": "コーヒー", "reading": "コーヒー", "meaningId": "kopi" }, "dir": "id_jp", "answer": "こーひー", "expected": true },
-    { "kind": "kotoba_quiz", "payload": { "word": "食べ物", "reading": "たべもの", "meaningId": "makanan" }, "dir": "kanji_reading", "answer": "たべもの", "expected": true },
-    { "kind": "kotoba_quiz", "payload": { "word": "食べ物", "reading": "たべもの", "meaningId": "makanan" }, "dir": "kanji_reading", "answer": "食べ物", "expected": false },
-    { "kind": "kotoba_quiz", "payload": { "word": "食べ物", "reading": "たべもの", "meaningId": "makanan" }, "dir": "ngawur", "answer": "makanan", "expected": false },
-    { "kind": "kanji_quiz", "payload": { "character": "食", "meaningId": "makan", "strokeCount": 9, "onyomi": ["ショク"], "kunyomi": ["た.べる", "く.う"] }, "dir": "kanji_reading", "answer": "しょく", "expected": true },
-    { "kind": "kanji_quiz", "payload": { "character": "食", "meaningId": "makan", "strokeCount": 9, "onyomi": ["ショク"], "kunyomi": ["た.べる", "く.う"] }, "dir": "kanji_reading", "answer": "た", "expected": true },
-    { "kind": "kanji_quiz", "payload": { "character": "食", "meaningId": "makan", "strokeCount": 9, "onyomi": ["ショク"], "kunyomi": ["た.べる", "く.う"] }, "dir": "kanji_reading", "answer": "たべる", "expected": true },
-    { "kind": "kanji_quiz", "payload": { "character": "食", "meaningId": "makan", "strokeCount": 9, "onyomi": ["ショク"], "kunyomi": ["た.べる", "く.う"] }, "dir": "kanji_reading", "answer": "くう", "expected": true },
-    { "kind": "kanji_quiz", "payload": { "character": "食", "meaningId": "makan", "strokeCount": 9, "onyomi": ["ショク"], "kunyomi": ["た.べる", "く.う"] }, "dir": "kanji_reading", "answer": "べる", "expected": false },
-    { "kind": "kanji_quiz", "payload": { "character": "関", "meaningId": "Hubungan / Terkait", "strokeCount": 14, "onyomi": ["かん"], "kunyomi": ["せき", "かか.わる"] }, "dir": "kanji_reading", "answer": "カカワル", "expected": true },
-    { "kind": "kanji_quiz", "payload": { "character": "子", "meaningId": "anak", "strokeCount": 3, "onyomi": ["シ"], "kunyomi": ["-こ"] }, "dir": "kanji_reading", "answer": "こ", "expected": true },
-    { "kind": "kanji_quiz", "payload": { "character": "食", "meaningId": "makan", "strokeCount": 9, "onyomi": ["ショク"], "kunyomi": [] }, "dir": "id_jp", "answer": " 食 ", "expected": true },
-    { "kind": "kanji_quiz", "payload": { "character": "食", "meaningId": "makan", "strokeCount": 9, "onyomi": ["ショク"], "kunyomi": [] }, "dir": "id_jp", "answer": "飲", "expected": false },
-    { "kind": "kanji_quiz", "payload": { "character": "食", "meaningId": "makan", "strokeCount": 9, "onyomi": ["ショク"], "kunyomi": [] }, "dir": "jp_id", "answer": "MAKAN", "expected": true },
-    { "kind": "kanji_quiz", "payload": { "character": "食", "meaningId": "makan", "strokeCount": 9 }, "dir": "kanji_reading", "answer": "しょく", "expected": false }
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "食べる",
+        "reading": "たべる",
+        "meaningId": "makan; santap"
+      },
+      "dir": "jp_id",
+      "answer": "Makan",
+      "expected": true
+    },
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "食べる",
+        "reading": "たべる",
+        "meaningId": "makan; santap"
+      },
+      "dir": "jp_id",
+      "answer": "  SANTAP ",
+      "expected": true
+    },
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "食べる",
+        "reading": "たべる",
+        "meaningId": "makan; santap"
+      },
+      "dir": "jp_id",
+      "answer": "makan; santap",
+      "expected": true
+    },
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "食べる",
+        "reading": "たべる",
+        "meaningId": "makan; santap"
+      },
+      "dir": "jp_id",
+      "answer": "minum",
+      "expected": false
+    },
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "食べる",
+        "reading": "たべる",
+        "meaningId": "makan; santap"
+      },
+      "dir": "jp_id",
+      "answer": "",
+      "expected": false
+    },
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "食べる",
+        "reading": "たべる",
+        "meaningId": "makan; santap"
+      },
+      "dir": "jp_id",
+      "answer": null,
+      "expected": false
+    },
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "水",
+        "reading": "みず",
+        "meaningId": "air (minum)"
+      },
+      "dir": "jp_id",
+      "answer": "Air",
+      "expected": true
+    },
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "関係",
+        "reading": "かんけい",
+        "meaningId": "Hubungan / Terkait"
+      },
+      "dir": "jp_id",
+      "answer": "terkait",
+      "expected": true
+    },
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "毎朝",
+        "reading": "まいあさ",
+        "meaningId": "Setiap  pagi"
+      },
+      "dir": "jp_id",
+      "answer": "setiap pagi",
+      "expected": true
+    },
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "食べ物",
+        "reading": "たべもの",
+        "meaningId": "makanan"
+      },
+      "dir": "id_jp",
+      "answer": "タベモノ",
+      "expected": true
+    },
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "食べ物",
+        "reading": "たべもの",
+        "meaningId": "makanan"
+      },
+      "dir": "id_jp",
+      "answer": "食べ物",
+      "expected": true
+    },
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "食べ物",
+        "reading": "たべもの",
+        "meaningId": "makanan"
+      },
+      "dir": "id_jp",
+      "answer": "た べ も の",
+      "expected": true
+    },
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "食べ物",
+        "reading": "たべもの",
+        "meaningId": "makanan"
+      },
+      "dir": "id_jp",
+      "answer": "たべる",
+      "expected": false
+    },
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "コーヒー",
+        "reading": "コーヒー",
+        "meaningId": "kopi"
+      },
+      "dir": "id_jp",
+      "answer": "こーひー",
+      "expected": true
+    },
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "食べ物",
+        "reading": "たべもの",
+        "meaningId": "makanan"
+      },
+      "dir": "kanji_reading",
+      "answer": "たべもの",
+      "expected": true
+    },
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "食べ物",
+        "reading": "たべもの",
+        "meaningId": "makanan"
+      },
+      "dir": "kanji_reading",
+      "answer": "食べ物",
+      "expected": false
+    },
+    {
+      "kind": "kotoba_quiz",
+      "payload": {
+        "word": "食べ物",
+        "reading": "たべもの",
+        "meaningId": "makanan"
+      },
+      "dir": "ngawur",
+      "answer": "makanan",
+      "expected": false
+    },
+    {
+      "kind": "kanji_quiz",
+      "payload": {
+        "character": "食",
+        "meaningId": "makan",
+        "strokeCount": 9,
+        "onyomi": [
+          "ショク"
+        ],
+        "kunyomi": [
+          "た.べる",
+          "く.う"
+        ]
+      },
+      "dir": "kanji_reading",
+      "answer": "しょく",
+      "expected": true
+    },
+    {
+      "kind": "kanji_quiz",
+      "payload": {
+        "character": "食",
+        "meaningId": "makan",
+        "strokeCount": 9,
+        "onyomi": [
+          "ショク"
+        ],
+        "kunyomi": [
+          "た.べる",
+          "く.う"
+        ]
+      },
+      "dir": "kanji_reading",
+      "answer": "た",
+      "expected": true
+    },
+    {
+      "kind": "kanji_quiz",
+      "payload": {
+        "character": "食",
+        "meaningId": "makan",
+        "strokeCount": 9,
+        "onyomi": [
+          "ショク"
+        ],
+        "kunyomi": [
+          "た.べる",
+          "く.う"
+        ]
+      },
+      "dir": "kanji_reading",
+      "answer": "たべる",
+      "expected": true
+    },
+    {
+      "kind": "kanji_quiz",
+      "payload": {
+        "character": "食",
+        "meaningId": "makan",
+        "strokeCount": 9,
+        "onyomi": [
+          "ショク"
+        ],
+        "kunyomi": [
+          "た.べる",
+          "く.う"
+        ]
+      },
+      "dir": "kanji_reading",
+      "answer": "くう",
+      "expected": true
+    },
+    {
+      "kind": "kanji_quiz",
+      "payload": {
+        "character": "食",
+        "meaningId": "makan",
+        "strokeCount": 9,
+        "onyomi": [
+          "ショク"
+        ],
+        "kunyomi": [
+          "た.べる",
+          "く.う"
+        ]
+      },
+      "dir": "kanji_reading",
+      "answer": "べる",
+      "expected": false
+    },
+    {
+      "kind": "kanji_quiz",
+      "payload": {
+        "character": "関",
+        "meaningId": "Hubungan / Terkait",
+        "strokeCount": 14,
+        "onyomi": [
+          "かん"
+        ],
+        "kunyomi": [
+          "せき",
+          "かか.わる"
+        ]
+      },
+      "dir": "kanji_reading",
+      "answer": "カカワル",
+      "expected": true
+    },
+    {
+      "kind": "kanji_quiz",
+      "payload": {
+        "character": "子",
+        "meaningId": "anak",
+        "strokeCount": 3,
+        "onyomi": [
+          "シ"
+        ],
+        "kunyomi": [
+          "-こ"
+        ]
+      },
+      "dir": "kanji_reading",
+      "answer": "こ",
+      "expected": true
+    },
+    {
+      "kind": "kanji_quiz",
+      "payload": {
+        "character": "食",
+        "meaningId": "makan",
+        "strokeCount": 9,
+        "onyomi": [
+          "ショク"
+        ],
+        "kunyomi": []
+      },
+      "dir": "id_jp",
+      "answer": " 食 ",
+      "expected": true
+    },
+    {
+      "kind": "kanji_quiz",
+      "payload": {
+        "character": "食",
+        "meaningId": "makan",
+        "strokeCount": 9,
+        "onyomi": [
+          "ショク"
+        ],
+        "kunyomi": []
+      },
+      "dir": "id_jp",
+      "answer": "飲",
+      "expected": false
+    },
+    {
+      "kind": "kanji_quiz",
+      "payload": {
+        "character": "食",
+        "meaningId": "makan",
+        "strokeCount": 9,
+        "onyomi": [
+          "ショク"
+        ],
+        "kunyomi": []
+      },
+      "dir": "jp_id",
+      "answer": "MAKAN",
+      "expected": true
+    },
+    {
+      "kind": "kanji_quiz",
+      "payload": {
+        "character": "食",
+        "meaningId": "makan",
+        "strokeCount": 9
+      },
+      "dir": "kanji_reading",
+      "answer": "しょく",
+      "expected": false
+    }
   ],
   "write": [
-    { "strokeCount": 3, "reps": 1, "mistakes": 0, "completed": true, "expected": 1 },
-    { "strokeCount": 3, "reps": 1, "mistakes": 3, "completed": true, "expected": 0.5 },
-    { "strokeCount": 4, "reps": 1, "mistakes": 2, "completed": true, "expected": 0.75 },
-    { "strokeCount": 4, "reps": 1, "mistakes": 8, "completed": true, "expected": 0 },
-    { "strokeCount": 4, "reps": 1, "mistakes": 9999, "completed": true, "expected": 0 },
-    { "strokeCount": 4, "reps": 1, "mistakes": -5, "completed": true, "expected": 1 },
-    { "strokeCount": 4, "reps": 1, "mistakes": 0, "completed": false, "expected": 0 },
-    { "strokeCount": 9, "reps": 3, "mistakes": 9, "completed": true, "expected": 0.8333333333 },
-    { "strokeCount": 0, "reps": 0, "mistakes": 1, "completed": true, "expected": 0.5 },
-    { "strokeCount": 10, "reps": 2, "mistakes": 2.5, "completed": true, "expected": 0.925 }
+    {
+      "strokeCount": 3,
+      "reps": 1,
+      "mistakes": 0,
+      "completed": true,
+      "expected": 1
+    },
+    {
+      "strokeCount": 3,
+      "reps": 1,
+      "mistakes": 3,
+      "completed": true,
+      "expected": 0.5
+    },
+    {
+      "strokeCount": 4,
+      "reps": 1,
+      "mistakes": 2,
+      "completed": true,
+      "expected": 0.75
+    },
+    {
+      "strokeCount": 4,
+      "reps": 1,
+      "mistakes": 8,
+      "completed": true,
+      "expected": 0
+    },
+    {
+      "strokeCount": 4,
+      "reps": 1,
+      "mistakes": 9999,
+      "completed": true,
+      "expected": 0
+    },
+    {
+      "strokeCount": 4,
+      "reps": 1,
+      "mistakes": -5,
+      "completed": true,
+      "expected": 1
+    },
+    {
+      "strokeCount": 4,
+      "reps": 1,
+      "mistakes": 0,
+      "completed": false,
+      "expected": 0
+    },
+    {
+      "strokeCount": 9,
+      "reps": 3,
+      "mistakes": 9,
+      "completed": true,
+      "expected": 0.8333333333
+    },
+    {
+      "strokeCount": 0,
+      "reps": 0,
+      "mistakes": 1,
+      "completed": true,
+      "expected": 0.5
+    },
+    {
+      "strokeCount": 10,
+      "reps": 2,
+      "mistakes": 2.5,
+      "completed": true,
+      "expected": 0.925
+    }
+  ],
+  "custom": [
+    {
+      "_name": "kosakata: hafalan + menulis 2x + kuis arti",
+      "settings": {
+        "content": "kotoba",
+        "steps": [
+          {
+            "type": "study"
+          },
+          {
+            "type": "write",
+            "repetitions": 2
+          },
+          {
+            "type": "quiz",
+            "directions": [
+              "jp_id"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "position": 0,
+          "payload": {
+            "word": "水",
+            "reading": "みず",
+            "meaningId": "air",
+            "writeStrokes": 4
+          }
+        },
+        {
+          "position": 1,
+          "payload": {
+            "word": "山",
+            "reading": "やま",
+            "meaningId": "gunung",
+            "writeStrokes": 3
+          }
+        }
+      ],
+      "answers": [
+        {
+          "step": 0,
+          "position": 0,
+          "completed": true
+        },
+        {
+          "step": 1,
+          "position": 0,
+          "mistakes": 4,
+          "completed": true
+        },
+        {
+          "step": 1,
+          "position": 1,
+          "mistakes": 0,
+          "completed": true
+        },
+        {
+          "step": 2,
+          "position": 0,
+          "dir": "jp_id",
+          "answer": "Air"
+        },
+        {
+          "step": 2,
+          "position": 1,
+          "dir": "jp_id",
+          "answer": "sungai"
+        },
+        {
+          "step": 2,
+          "position": 1,
+          "dir": "jp_id",
+          "answer": "gunung"
+        }
+      ],
+      "expected": 68.75
+    },
+    {
+      "_name": "kanji: dua kuis, arah di luar pengaturan langkah = salah",
+      "settings": {
+        "content": "kanji",
+        "steps": [
+          {
+            "type": "quiz",
+            "directions": [
+              "kanji_reading"
+            ],
+            "answerMode": "typed"
+          },
+          {
+            "type": "quiz",
+            "directions": [
+              "id_jp"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "position": 0,
+          "payload": {
+            "character": "食",
+            "meaningId": "makan",
+            "strokeCount": 9,
+            "onyomi": [
+              "ショク"
+            ],
+            "kunyomi": [
+              "た.べる"
+            ]
+          }
+        }
+      ],
+      "answers": [
+        {
+          "step": 0,
+          "position": 0,
+          "dir": "kanji_reading",
+          "answer": "たべる"
+        },
+        {
+          "step": 1,
+          "position": 0,
+          "dir": "jp_id",
+          "answer": "makan"
+        }
+      ],
+      "expected": 50
+    },
+    {
+      "_name": "tanpa jawaban",
+      "settings": {
+        "content": "kanji",
+        "steps": [
+          {
+            "type": "write",
+            "repetitions": 3
+          }
+        ]
+      },
+      "items": [
+        {
+          "position": 0,
+          "payload": {
+            "character": "あ",
+            "meaningId": "a",
+            "strokeCount": 3
+          }
+        }
+      ],
+      "answers": [],
+      "expected": 0
+    },
+    {
+      "_name": "kana menulis 7x, kesalahan dijumlah",
+      "settings": {
+        "content": "kanji",
+        "steps": [
+          {
+            "type": "write",
+            "repetitions": 7
+          }
+        ]
+      },
+      "items": [
+        {
+          "position": 0,
+          "payload": {
+            "character": "あ",
+            "meaningId": "a",
+            "strokeCount": 3
+          }
+        },
+        {
+          "position": 1,
+          "payload": {
+            "character": "い",
+            "meaningId": "i",
+            "strokeCount": 2
+          }
+        }
+      ],
+      "answers": [
+        {
+          "step": 0,
+          "position": 0,
+          "mistakes": 7,
+          "completed": true
+        },
+        {
+          "step": 0,
+          "position": 1,
+          "mistakes": 0,
+          "completed": false
+        }
+      ],
+      "expected": 41.67
+    }
   ]
 }

@@ -1,8 +1,9 @@
 // Sumber item untuk pembuat tugas: cari & pilih kosakata, kanji, atau kana dari kamus lokal.
 import * as wanakana from 'wanakana';
 import { KANA_STROKE_DICT } from '../../data/kanaStrokeDict';
-import type { AssignmentKind, KanjiPayload, KotobaPayload } from '../../lib/classroomCore';
-import { normKana } from '../../lib/classroomCore';
+import type { AssignmentKind, ContentType, KanjiPayload, KotobaPayload } from '../../lib/classroomCore';
+import { normKana, writeCharsOfWord } from '../../lib/classroomCore';
+import { KANJI_DATABASE } from '../../data/kanji';
 import { getDistractorPool } from './pool';
 import { type SnapshotItem, kanaSnapshot } from './snapshot';
 
@@ -24,6 +25,32 @@ export const SOURCE_LABEL: Record<ItemSourceId, string> = {
   hiragana: 'Hiragana',
   katakana: 'Katakana',
 };
+
+/** Perkiraan goresan kanji yang tidak ada di kamus lokal. */
+const UNKNOWN_KANJI_STROKES = 8;
+
+/** Jumlah goresan seluruh huruf yang ditulis untuk sebuah kata (dipakai server untuk menilai menulis kata). */
+export function wordWriteStrokes(word: string): number {
+  let total = 0;
+  for (const ch of writeCharsOfWord(word)) {
+    const kana = KANA_STROKE_DICT[ch];
+    if (kana?.strokes?.length) { total += kana.strokes.length; continue; }
+    const k = (KANJI_DATABASE as Record<string, { strokeCount?: number } | undefined>)[ch];
+    total += k?.strokeCount && k.strokeCount > 0 ? k.strokeCount : UNKNOWN_KANJI_STROKES;
+  }
+  return Math.min(300, Math.max(1, total));
+}
+
+/** Pastikan payload kosakata membawa writeStrokes (wajib bila ada langkah menulis). */
+export function withWriteStrokes<P extends KotobaPayload | KanjiPayload>(payload: P): P {
+  if (!('word' in payload) || typeof (payload as KotobaPayload).word !== 'string') return payload;
+  const p = payload as KotobaPayload & { writeStrokes?: number };
+  return (typeof p.writeStrokes === 'number' ? payload : { ...payload, writeStrokes: wordWriteStrokes(p.word) }) as P;
+}
+
+export function sourcesForContent(content: ContentType): ItemSourceId[] {
+  return content === 'kotoba' ? ['kotoba'] : ['kanji', 'hiragana', 'katakana'];
+}
 
 export function sourcesFor(kind: AssignmentKind): ItemSourceId[] {
   if (kind === 'kotoba_quiz') return ['kotoba'];

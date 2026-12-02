@@ -289,4 +289,52 @@ select t.ok(abs(public.classroom_grade_write_item((c->>'strokeCount')::int, (c->
             'kasus menulis: ' || c::text)
   from jsonb_array_elements((:'cases')::jsonb->'write') c;
 
+-- ----------------------------------------------------------------- 9. Tugas kustom (20261202_classroom_custom.sql)
+select t.ok(public.classroom_grade_custom(public.classroom_normalize_custom(c->'settings'), c->'items', c->'answers')->>'score'
+            = (c->>'expected')::numeric::text or (public.classroom_grade_custom(public.classroom_normalize_custom(c->'settings'), c->'items', c->'answers')->>'score')::numeric = (c->>'expected')::numeric,
+            'kasus kustom: ' || (c->>'_name'))
+  from jsonb_array_elements((:'cases')::jsonb->'custom') c;
+select t.ok(jsonb_array_length((:'cases')::jsonb->'custom') >= 3, 'kasus kustom terbaca');
+select t.err($$select public.classroom_normalize_custom('{"steps":[{"type":"study"}]}')$$, 'minimal satu langkah', 'hanya hafalan ditolak');
+select t.err($$select public.classroom_normalize_custom('{"steps":[]}')$$, '1 sampai 6', 'tanpa langkah ditolak');
+select t.err($$select public.classroom_normalize_custom('{"steps":[{"type":"lompat"}]}')$$, 'tidak dikenal', 'langkah asing ditolak');
+select t.ok((public.classroom_normalize_custom('{"steps":[{"type":"write","repetitions":99}]}'))->'steps'->0->>'repetitions' = '10', 'pengulangan maks 10');
+
+-- alur penuh: guru membuat tugas kustom, siswa mengerjakan, laporan per langkah
+insert into auth.users (id) values ('00000000-0000-0000-0000-0000000000d1'), ('00000000-0000-0000-0000-0000000000d2') on conflict do nothing;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000d1', false) \g /dev/null
+set role authenticated;
+select (r->>'id') as cid, (r->>'join_code') as ccode from (select public.create_class('Kustom', 'N5', 'G') r) x \gset
+select t.err($$select public.save_assignment('$$ || :'cid' || $$', null, 'custom', 'X', null, '{"content":"kotoba","steps":[{"type":"write","repetitions":7}]}',
+  '[{"ref_id":"w1","payload":{"word":"水","reading":"みず","meaningId":"air"}}]')$$, 'writeStrokes', 'kosakata + menulis butuh writeStrokes');
+select public.save_assignment(:'cid', null, 'custom', 'Menghafal 2 kotoba', null,
+  '{"content":"kotoba","steps":[{"type":"study"},{"type":"write","repetitions":2},{"type":"quiz","directions":["jp_id"],"secondsPerQuestion":15}]}',
+  '[{"ref_id":"w1","payload":{"word":"水","reading":"みず","meaningId":"air","writeStrokes":4}},
+    {"ref_id":"w2","payload":{"word":"山","reading":"やま","meaningId":"gunung","writeStrokes":3}}]') as caid \gset
+select public.set_assignment_status(:'caid', 'published');
+select t.ok((select kind from public.assignments where id = :'caid') = 'custom', 'jenis custom tersimpan');
+reset role;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000d2', false) \g /dev/null
+set role authenticated;
+select t.ok((public.join_class(:'ccode', 'Murid', null, true))->>'ok' = 'true', 'murid bergabung');
+select (public.start_attempt(:'caid'))->>'submission_id' as csub \gset
+select t.ok((select expires_at > now() + interval '2 hours' from public.submissions where id = :'csub'), 'tugas kustom: batas waktu 3 jam');
+select public.submit_attempt(:'csub',
+  '[{"step":0,"position":0,"completed":true},
+    {"step":1,"position":0,"mistakes":4,"completed":true},{"step":1,"position":1,"mistakes":0,"completed":true},
+    {"step":2,"position":0,"dir":"jp_id","answer":"Air"},{"step":2,"position":1,"dir":"jp_id","answer":"sungai"}]', 0) as cres \gset
+select t.ok((:'cres'::jsonb->>'score')::numeric = 68.75, 'nilai kustom: ' || (:'cres'::jsonb->>'score'));
+select t.ok(jsonb_array_length(:'cres'::jsonb->'item_results') = 4, 'item_results per langkah dinilai');
+reset role;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000d1', false) \g /dev/null
+set role authenticated;
+select public.teacher_assignment_report(:'caid') as crep \gset
+select t.ok(jsonb_array_length(:'crep'::jsonb->'steps') = 3, 'laporan: 3 langkah');
+select t.ok((:'crep'::jsonb->'steps'->1->>'average')::numeric = 87.5, 'laporan: rata-rata menulis 87.5');
+select t.ok((:'crep'::jsonb->'steps'->2->>'average')::numeric = 50, 'laporan: rata-rata kuis 50');
+select t.ok(:'crep'::jsonb->'steps'->0->>'average' is null, 'laporan: hafalan tidak dinilai');
+select t.ok((:'crep'::jsonb->'items'->1->>'correct_rate')::numeric = 0.5, 'laporan item: gabungan menulis (1) + kuis salah (0)');
+select t.ok(:'crep'::jsonb->'items'->1->'top_wrong'->0->>'answer' = 'sungai', 'laporan: jawaban salah kuis');
+reset role;
+
 select 'semua uji lulus' as hasil;
