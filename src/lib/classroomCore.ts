@@ -785,3 +785,138 @@ export function expectedAnswerText(kind: AssignmentKind, payload: ItemPayload, d
   if (dir === 'kanji_reading') return [...(p.onyomi ?? []), ...(p.kunyomi ?? [])].map(displayReading).join('、');
   return p.character;
 }
+
+// ----------------------------------------------------------------------------- Laporan guru
+
+export interface OverviewAssignment { id: string; title: string; kind: AssignmentKind; status: string; dueAt: string | null }
+export interface OverviewCell { attempts: number; bestScore: number | null; submitted: boolean; late: boolean }
+export interface ClassOverview {
+  members: ClassMember[];
+  assignments: OverviewAssignment[];
+  /** key `${userId}|${assignmentId}` */
+  cells: Map<string, OverviewCell>;
+}
+
+export const cellKey = (userId: string, assignmentId: string) => `${userId}|${assignmentId}`;
+
+export function parseClassOverview(data: unknown): ClassOverview {
+  const d = (data && typeof data === 'object' ? data : {}) as Row;
+  const cells = new Map<string, OverviewCell>();
+  for (const r of rows(d.cells)) {
+    if (!str(r.user_id) || !str(r.assignment_id)) continue;
+    cells.set(cellKey(str(r.user_id), str(r.assignment_id)), {
+      attempts: int(r.attempts),
+      bestScore: r.best_score == null ? null : Number(r.best_score),
+      submitted: r.submitted === true,
+      late: r.late === true,
+    });
+  }
+  return {
+    members: parseMembers(d.members),
+    assignments: rows(d.assignments).map(r => ({
+      id: str(r.id),
+      title: str(r.title),
+      kind: (ASSIGNMENT_KINDS as readonly string[]).includes(str(r.kind)) ? (r.kind as AssignmentKind) : 'kotoba_quiz',
+      status: str(r.status),
+      dueAt: strOrNull(r.due_at),
+    })).filter(a => a.id),
+    cells,
+  };
+}
+
+export interface ReportStudent {
+  userId: string;
+  displayName: string;
+  studentNo: string | null;
+  attempts: number;
+  bestScore: number | null;
+  submittedAt: string | null;
+  late: boolean;
+  totalMs: number | null;
+  focusLost: number;
+}
+
+export interface ReportItem {
+  position: number;
+  refId: string;
+  payload: ItemPayload;
+  answered: number;
+  /** 0..1, null bila belum ada yang menjawab. */
+  correctRate: number | null;
+  topWrong: { answer: string; count: number }[];
+}
+
+export interface AssignmentReport {
+  assignment: { id: string; title: string; kind: AssignmentKind; dueAt: string | null; status: string; maxAttempts: number };
+  students: ReportStudent[];
+  items: ReportItem[];
+}
+
+export function parseAssignmentReport(data: unknown): AssignmentReport | null {
+  const d = (data && typeof data === 'object' ? data : null) as Row | null;
+  if (!d) return null;
+  const a = (d.assignment && typeof d.assignment === 'object' ? d.assignment : null) as Row | null;
+  if (!a || !str(a.id)) return null;
+  const kind = (ASSIGNMENT_KINDS as readonly string[]).includes(str(a.kind)) ? (a.kind as AssignmentKind) : 'kotoba_quiz';
+  return {
+    assignment: { id: str(a.id), title: str(a.title), kind, dueAt: strOrNull(a.due_at), status: str(a.status), maxAttempts: Math.max(1, int(a.max_attempts)) },
+    students: rows(d.students).map(r => ({
+      userId: str(r.user_id),
+      displayName: str(r.display_name),
+      studentNo: strOrNull(r.student_no),
+      attempts: int(r.attempts),
+      bestScore: r.best_score == null ? null : Number(r.best_score),
+      submittedAt: strOrNull(r.submitted_at),
+      late: r.late === true,
+      totalMs: r.total_ms == null ? null : int(r.total_ms),
+      focusLost: int(r.focus_lost),
+    })).filter(s => s.userId),
+    items: rows(d.items)
+      .filter(r => r.payload && typeof r.payload === 'object')
+      .map(r => ({
+        position: int(r.position),
+        refId: str(r.ref_id),
+        payload: r.payload as ItemPayload,
+        answered: int(r.answered),
+        correctRate: r.correct_rate == null ? null : Math.max(0, Math.min(1, Number(r.correct_rate) || 0)),
+        topWrong: rows(r.top_wrong).map(w => ({ answer: str(w.answer), count: int(w.count) })).filter(w => w.answer),
+      })),
+  };
+}
+
+export interface ReportSummary {
+  submitted: number;
+  total: number;
+  average: number | null;
+  late: number;
+  /** Siswa yang keluar aplikasi >= 3 kali saat mengerjakan (perlu diperhatikan, bukan otomatis curang). */
+  focusFlagged: number;
+  /** Item dengan tingkat benar terendah (maks 5), hanya yang sudah dijawab. */
+  hardest: ReportItem[];
+}
+
+export const FOCUS_FLAG_THRESHOLD = 3;
+
+export function summarizeReport(r: AssignmentReport): ReportSummary {
+  const done = r.students.filter(s => s.bestScore != null);
+  const avg = done.length ? done.reduce((s, x) => s + (x.bestScore ?? 0), 0) / done.length : null;
+  return {
+    submitted: done.length,
+    total: r.students.length,
+    average: avg == null ? null : roundHalfAway(avg, 1),
+    late: done.filter(s => s.late).length,
+    focusFlagged: done.filter(s => s.focusLost >= FOCUS_FLAG_THRESHOLD).length,
+    hardest: r.items.filter(i => i.correctRate != null && i.answered > 0)
+      .sort((a, b) => (a.correctRate! - b.correctRate!) || (b.answered - a.answered))
+      .slice(0, 5),
+  };
+}
+
+/** "3 mnt 20 dtk" */
+export function formatDuration(ms: number | null | undefined): string {
+  if (ms == null || !Number.isFinite(ms)) return '-';
+  const total = Math.round(ms / 1000);
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return m > 0 ? `${m} mnt ${s} dtk` : `${s} dtk`;
+}

@@ -1,7 +1,7 @@
 // Layar Kelas: daftar kelas (diikuti / diajar), detail kelas untuk guru dan siswa.
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import {
-  Archive, ArchiveRestore, ChevronRight, ClipboardList, Lock, LogOut, PenLine, Plus, QrCode, RefreshCw,
+  Archive, ArchiveRestore, BarChart3, ChevronRight, ClipboardList, Lock, LogOut, PenLine, Plus, QrCode, RefreshCw,
   School, Unlock, UserMinus, UserPlus, Users,
 } from 'lucide-react';
 import {
@@ -38,6 +38,8 @@ import {
 import { CreateClassDialog, JoinClassDialog, ShareCodeDialog } from './ClassDialogs';
 
 const AssignmentRunner = lazy(() => import('./AssignmentRunner').then(m => ({ default: m.AssignmentRunner })));
+const ClassOverviewTable = lazy(() => import('./ClassReports').then(m => ({ default: m.ClassOverviewTable })));
+const AssignmentReportScreen = lazy(() => import('./ClassReports').then(m => ({ default: m.AssignmentReportScreen })));
 const AssignmentEditor = lazy(() => import('./AssignmentEditor').then(m => ({ default: m.AssignmentEditor })));
 
 type View = { type: 'list' } | { type: 'teach'; id: string } | { type: 'study'; id: string };
@@ -328,7 +330,8 @@ function TeacherClassView({
   onConfirm: (s: ConfirmState) => void;
   onChanged: () => void;
 }) {
-  const [tab, setTab] = useState<'members' | 'assignments'>('members');
+  const [tab, setTab] = useState<'members' | 'assignments' | 'overview'>('members');
+  const [reportId, setReportId] = useState<string | null>(null);
   const [members, setMembers] = useState<ClassMember[] | null>(null);
   const [assignments, setAssignments] = useState<AssignmentSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -393,8 +396,8 @@ function TeacherClassView({
       <ErrorNote message={error} />
 
       {/* Tab */}
-      <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-surface-inset border border-border-subtle" role="tablist">
-        {([['members', `Siswa (${members?.length ?? cls.memberCount})`, Users], ['assignments', 'Tugas', ClipboardList]] as const).map(([id, label, Icon]) => (
+      <div className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-surface-inset border border-border-subtle" role="tablist">
+        {([['members', `Siswa (${members?.length ?? cls.memberCount})`, Users], ['assignments', 'Tugas', ClipboardList], ['overview', 'Nilai', BarChart3]] as const).map(([id, label, Icon]) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
             className={`rounded-xl py-2 text-xs font-bold flex items-center justify-center gap-1.5 ${
               tab === id ? 'bg-surface-elevated text-text-primary shadow-xs' : 'text-text-muted'}`}>
@@ -403,7 +406,11 @@ function TeacherClassView({
         ))}
       </div>
 
-      {tab === 'members' ? (
+      {tab === 'overview' ? (
+        <Suspense fallback={<Spinner />}>
+          <ClassOverviewTable classId={cls.id} onOpenReport={id => { playSound('open_modal', soundEnabled); setReportId(id); }} />
+        </Suspense>
+      ) : tab === 'members' ? (
         members === null ? <Spinner /> : members.length === 0 ? (
           <InfoNote>Belum ada siswa. Tekan <b>Bagikan</b> lalu kirim kode atau QR ke grup kelas.</InfoNote>
         ) : (
@@ -448,12 +455,28 @@ function TeacherClassView({
               <InfoNote>Belum ada tugas. Buat kuis kosakata, kuis kanji, atau tugas menulis kanji/kana yang dinilai otomatis.</InfoNote>
             )}
             {assignments.map(a => (
-              <AssignmentRow key={a.id} a={a} teacher onClick={archived ? undefined : () => { playSound('click', soundEnabled); setEditing(a); }} />
+              <AssignmentRow key={a.id} a={a} teacher onClick={() => {
+                playSound('click', soundEnabled);
+                if (a.status === 'draft') { if (!archived) setEditing(a); } else setReportId(a.id);
+              }} />
             ))}
           </div>
         )
       )}
 
+      {reportId && (
+        <Suspense fallback={null}>
+          <AssignmentReportScreen
+            assignmentId={reportId}
+            onClose={() => setReportId(null)}
+            onEdit={archived ? undefined : () => {
+              const a = assignments?.find(x => x.id === reportId) ?? null;
+              setReportId(null);
+              if (a) setEditing(a);
+            }}
+          />
+        </Suspense>
+      )}
       {editing && (
         <Suspense fallback={null}>
           <AssignmentEditor

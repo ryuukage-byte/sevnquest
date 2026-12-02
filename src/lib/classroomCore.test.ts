@@ -284,3 +284,36 @@ test('parse pengerjaan & hasil, error jaringan, hadiah, jawaban benar', async ()
   assert.equal(m.expectedAnswerText('kotoba_quiz', { word: '水', reading: 'みず', meaningId: 'air' }, 'id_jp'), '水 (みず)');
   assert.equal(m.expectedAnswerText('kanji_quiz', { character: '食', meaningId: 'makan', strokeCount: 9, onyomi: ['ショク'], kunyomi: ['た.べる'] }, 'kanji_reading'), 'ショク、たべる');
 });
+
+test('laporan guru: parse ringkasan kelas & laporan tugas, rangkuman', async () => {
+  const m = await import('./classroomCore');
+  const ov = m.parseClassOverview({
+    members: [{ user_id: 'u1', display_name: 'Andi', student_no: '01', joined_at: 'x' }],
+    assignments: [{ id: 'a1', title: 'T', kind: 'kanji_write', status: 'published', due_at: null }],
+    cells: [{ user_id: 'u1', assignment_id: 'a1', attempts: 2, best_score: '87.5', submitted: true, late: false }, { user_id: 'x' }],
+  });
+  assert.equal(ov.cells.size, 1);
+  assert.equal(ov.cells.get(m.cellKey('u1', 'a1'))!.bestScore, 87.5);
+  assert.equal(ov.assignments[0].kind, 'kanji_write');
+
+  const rep = m.parseAssignmentReport({
+    assignment: { id: 'a1', title: 'Kosakata', kind: 'kotoba_quiz', status: 'published', max_attempts: 1 },
+    students: [
+      { user_id: 'u1', display_name: 'Andi', best_score: 100, late: false, total_ms: 65000, focus_lost: 0, attempts: 1 },
+      { user_id: 'u2', display_name: 'Budi', best_score: 50, late: true, total_ms: 30000, focus_lost: 4, attempts: 1 },
+      { user_id: 'u3', display_name: 'Citra', best_score: null, attempts: 0 },
+    ],
+    items: [
+      { position: 0, ref_id: 'w1', payload: { word: '水', reading: 'みず', meaningId: 'air' }, answered: 2, correct_rate: 1, top_wrong: [] },
+      { position: 1, ref_id: 'w2', payload: { word: '山', reading: 'やま', meaningId: 'gunung' }, answered: 2, correct_rate: 0.5, top_wrong: [{ answer: 'sungai', count: 1 }] },
+      { position: 2, ref_id: 'w3', payload: { word: '川', reading: 'かわ', meaningId: 'sungai' }, answered: 0, correct_rate: null, top_wrong: [] },
+    ],
+  })!;
+  const sum = m.summarizeReport(rep);
+  assert.deepEqual([sum.submitted, sum.total, sum.average, sum.late, sum.focusFlagged], [2, 3, 75, 1, 1]);
+  assert.deepEqual(sum.hardest.map(i => i.position), [1, 0]);
+  assert.equal(rep.items[1].topWrong[0].answer, 'sungai');
+  assert.equal(m.parseAssignmentReport({ assignment: null }), null);
+  assert.equal(m.formatDuration(65000), '1 mnt 5 dtk');
+  assert.equal(m.formatDuration(null), '-');
+});

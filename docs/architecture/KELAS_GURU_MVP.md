@@ -1,10 +1,8 @@
 # Rancangan Teknis — Ruang Kelas (Mode Guru) MVP
 
-Status: tahap 1 (database) selesai di `supabase/migrations/20261201_classroom.sql`, diuji lokal dengan
-`npm run test:db`. **Belum diterapkan ke proyek live.** Tahap 2 (logika klien) tahap 3 (kelas &
-gabung), tahap 4 (pembuat tugas), dan tahap 5 (pengerjaan siswa) selesai, di balik saklar `CLASSROOM_ENABLED` (mati).
-Tahap 6 (dasbor/laporan guru) belum dikerjakan.
-Tanggal: 2026-12-01.
+Status: **MVP selesai (tahap 1-6)** di balik saklar `CLASSROOM_ENABLED = false`. Migrasi
+`supabase/migrations/20261201_classroom.sql` **belum diterapkan** ke proyek live; lihat bagian 16 untuk langkah
+peluncuran.
 
 ## 1. Tujuan & ruang lingkup
 
@@ -332,4 +330,29 @@ Total sekitar 3–4 minggu untuk satu pengembang.
 - Diuji di build produksi dengan Supabase tiruan yang menilai memakai `gradeSubmission` asli: pilihan ganda +
   lanjut setelah muat ulang (66,67), ketik romaji ("shoku" → しょく, 100), menulis dengan goresan digambar
   sungguhan (く benar 0 salah, い dilewati → 50), offline → antrean → terkirim saat dibuka lagi.
+
+## 15. Status tahap 6
+
+- Tab **Nilai** di kelas guru (`ClassOverviewTable`): tabel siswa × tugas berisi nilai terbaik (warna per rentang),
+  tanda terlambat, belum dikumpulkan / belum dimulai, dan baris rata-rata. Kolom siswa menempel; tabel digeser di
+  dalam kotaknya sendiri, halaman tidak ikut bergeser.
+- **Laporan tugas** (`AssignmentReportScreen`, z-[100]), dibuka dari judul tugas di tabel atau dari daftar tugas
+  (tugas draf langsung membuka editor): ringkasan (mengumpulkan, rata-rata, terlambat, keluar aplikasi 3+ kali),
+  item paling sering salah + jawaban salah terbanyak (atau semua item), daftar siswa (nilai, durasi, waktu
+  kumpul, percobaan, keluar aplikasi), tombol muat ulang dan ubah tugas.
+- Logika murni `parseClassOverview`, `parseAssignmentReport`, `summarizeReport`, `formatDuration` + tes.
+
+## 16. Langkah peluncuran (butuh persetujuan pemilik)
+
+1. Terapkan `supabase/migrations/20261201_classroom.sql` ke branch/staging Supabase, jalankan pemeriksaan
+   keamanan (advisors), coba alur guru & siswa dengan dua akun sungguhan.
+2. Terapkan migrasi yang sama ke proyek live.
+3. Ubah `CLASSROOM_ENABLED` menjadi `true` di `src/data/featureFlags.ts` (atau uji dulu di produksi dengan
+   `?fitur=kelas` pada perangkat sendiri).
+4. Uji bersama 1-2 guru sungguhan sebelum diumumkan.
+
+## 17. Fase berikutnya (di luar MVP)
+
+Tugas lisan/rekaman, sakubun, bunpou/konjugasi, dokkai, ekspor nilai ke Excel/PDF, leaderboard kelas,
+banyak guru per kelas, pengingat tenggat lewat Kotak Pos, tugas dari deck buatan guru.
 

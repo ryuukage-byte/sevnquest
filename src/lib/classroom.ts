@@ -16,6 +16,10 @@ import {
   type SubmittedAnswer,
   isNetworkErrorMessage,
   parseStartedAttempt,
+  type AssignmentReport,
+  type ClassOverview,
+  parseAssignmentReport,
+  parseClassOverview,
   parseSubmitResult,
   type ClassMember,
   type JoinError,
@@ -331,6 +335,19 @@ export async function flushOutbox(): Promise<FlushedSubmission[]> {
 
 export function pendingOutboxCount(): number {
   return loadOutbox().length;
+}
+
+// --------------------------- Laporan (guru) ---------------------------
+
+export function teacherClassOverview(classId: string): Promise<ClassroomResult<ClassOverview>> {
+  return rpc('teacher_class_overview', { p_class: classId }, parseClassOverview);
+}
+
+export async function teacherAssignmentReport(assignmentId: string): Promise<ClassroomResult<AssignmentReport>> {
+  const res = await rpc('teacher_assignment_report', { p_assignment: assignmentId }, parseAssignmentReport);
+  if (!res.ok) return res;
+  if (!res.data) return { ok: false, error: 'Data laporan tidak valid.' };
+  return { ok: true, data: res.data };
 }
 
 export type { OutboxEntry, SubmittedAnswer };
