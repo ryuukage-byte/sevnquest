@@ -11,6 +11,12 @@ import {
   type AssignmentSettings,
   type AssignmentSummary,
   type ItemPayload,
+  type StartedAttempt,
+  type SubmitResult,
+  type SubmittedAnswer,
+  isNetworkErrorMessage,
+  parseStartedAttempt,
+  parseSubmitResult,
   type ClassMember,
   type JoinError,
   type MyClasses,
@@ -23,6 +29,7 @@ import {
   totalPending,
 } from './classroomCore';
 import { isClassroomEnabled } from './classroomLaunch';
+import { type OutboxEntry, clearProgress, enqueueOutbox, loadOutbox, removeFromOutbox } from './classroomAttemptStore';
 
 export type ClassroomResult<T = void> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -267,3 +274,63 @@ export async function getAssignmentItems(assignmentId: string): Promise<Classroo
   }
 }
 
+
+// --------------------------- Pengerjaan (siswa) ---------------------------
+
+export async function startAttempt(assignmentId: string): Promise<ClassroomResult<StartedAttempt>> {
+  const res = await rpc('start_attempt', { p_assignment: assignmentId }, parseStartedAttempt);
+  if (!res.ok) return res;
+  if (!res.data) return { ok: false, error: 'Data tugas tidak valid.' };
+  return { ok: true, data: res.data };
+}
+
+export type SubmitOutcome =
+  | { ok: true; data: SubmitResult }
+  | { ok: false; error: string; queued: boolean };
+
+/**
+ * Kumpulkan jawaban. Bila gagal karena jaringan, jawaban disimpan di antrean perangkat (queued = true)
+ * dan dikirim ulang oleh flushOutbox. Server idempoten, jadi kirim ulang aman.
+ */
+export async function submitAttempt(entry: OutboxEntry): Promise<SubmitOutcome> {
+  const res = await rpc('submit_attempt', {
+    p_submission: entry.submissionId,
+    p_answers: entry.answers,
+    p_focus_lost: entry.focusLost,
+  }, parseSubmitResult);
+  if (res.ok && res.data) {
+    removeFromOutbox(entry.submissionId);
+    clearProgress(entry.submissionId);
+    requestClassroomRefresh();
+    return { ok: true, data: res.data };
+  }
+  const error = res.ok ? 'Hasil tidak valid dari server.' : res.error;
+  if (isNetworkErrorMessage(error)) {
+    enqueueOutbox(entry);
+    return { ok: false, error, queued: true };
+  }
+  return { ok: false, error, queued: false };
+}
+
+export interface FlushedSubmission {
+  entry: OutboxEntry;
+  result: SubmitResult;
+}
+
+/** Kirim ulang semua jawaban yang tertunda. Entri yang ditolak server (bukan jaringan) dibuang. */
+export async function flushOutbox(): Promise<FlushedSubmission[]> {
+  const done: FlushedSubmission[] = [];
+  for (const entry of loadOutbox()) {
+    const out = await submitAttempt(entry);
+    if (out.ok) done.push({ entry, result: out.data });
+    else if (!out.queued) removeFromOutbox(entry.submissionId);
+    else break; // masih offline
+  }
+  return done;
+}
+
+export function pendingOutboxCount(): number {
+  return loadOutbox().length;
+}
+
+export type { OutboxEntry, SubmittedAnswer };

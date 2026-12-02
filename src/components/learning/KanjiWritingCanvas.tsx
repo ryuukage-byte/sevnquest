@@ -44,7 +44,7 @@ const HANDAKUTEN_KANA_SET = new Set([
  * is localized within the maru target zone (approx (875, 750) in 1024x1024 HanziWriter coords)
  * and allows smooth, frustration-free writing of the maru ring.
  */
-function attachMaruHandler(writerInstance: any, char: string) {
+export function attachMaruHandler(writerInstance: any, char: string) {
   if (!writerInstance) return;
   if (!HANDAKUTEN_KANA_SET.has(char)) return;
 

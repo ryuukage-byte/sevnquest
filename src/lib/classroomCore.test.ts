@@ -258,3 +258,29 @@ test('datetime-local <-> ISO, kecocokan item, validasi draf', async () => {
   assert.match(draftProblem({ title: 'T', itemCount: 3, opensAt: '2026-12-05T00:00:00Z', dueAt: '2026-12-04T00:00:00Z' })!, /Tenggat/);
   assert.equal(draftProblem({ title: 'T', itemCount: 3, opensAt: null, dueAt: '2999-01-01T00:00:00Z' }), null);
 });
+
+test('parse pengerjaan & hasil, error jaringan, hadiah, jawaban benar', async () => {
+  const m = await import('./classroomCore');
+  const started = m.parseStartedAttempt({
+    submission_id: 's1', attempt_no: 1, seed: 123, started_at: 'a', expires_at: 'b',
+    assignment: { id: 'a1', kind: 'kotoba_quiz', title: 'T', settings: { directions: ['jp_id'], secondsPerQuestion: 10 } },
+    items: [{ position: 0, ref_id: 'w1', payload: { word: '水', reading: 'みず', meaningId: 'air' } }, { position: 1 }],
+  })!;
+  assert.equal(started.seed, 123);
+  assert.equal(started.items.length, 1);
+  assert.equal((started.assignment.settings as QuizSettings).secondsPerQuestion, 10);
+  assert.equal(m.parseStartedAttempt({ submission_id: 's', assignment: { kind: 'aneh' } }), null);
+
+  const r = m.parseSubmitResult({ submission_id: 's1', score: '66.67', late: true, first_completion: true, item_results: null, correct_answers: null })!;
+  assert.equal(r.score, 66.67);
+  assert.equal(r.itemResults, null);
+  assert.ok(r.firstCompletion && r.late);
+
+  assert.ok(m.isNetworkErrorMessage('Tidak dapat terhubung ke server. Periksa koneksi lalu coba lagi.'));
+  assert.ok(!m.isNetworkErrorMessage('Waktu pengerjaan sudah habis.'));
+  assert.deepEqual(m.classroomRewardInputs(20, 66.67), { totalQuestions: 20, correctCount: 13 });
+  assert.deepEqual(m.classroomRewardInputs(0, 100), { totalQuestions: 1, correctCount: 1 });
+
+  assert.equal(m.expectedAnswerText('kotoba_quiz', { word: '水', reading: 'みず', meaningId: 'air' }, 'id_jp'), '水 (みず)');
+  assert.equal(m.expectedAnswerText('kanji_quiz', { character: '食', meaningId: 'makan', strokeCount: 9, onyomi: ['ショク'], kunyomi: ['た.べる'] }, 'kanji_reading'), 'ショク、たべる');
+});

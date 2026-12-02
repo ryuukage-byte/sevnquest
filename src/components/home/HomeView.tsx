@@ -20,6 +20,7 @@ import { SupportCard } from './SupportCard';
 import { CommunityCard } from './CommunityCard';
 import { ClassroomCard } from '../classroom/ClassroomCard';
 import { isClassroomEnabled } from '../../lib/classroomLaunch';
+import type { RewardHandler } from '../../engine/reward/types';
 
 export interface HomeViewProps {
   stats: PlayerStats;
@@ -28,6 +29,7 @@ export interface HomeViewProps {
   onStartRecall?: () => void;
   onOpenTower?: () => void;
   onOpenAuth?: () => void;
+  onRewardPlayer?: RewardHandler;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({
@@ -37,6 +39,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onStartRecall,
   onOpenTower,
   onOpenAuth,
+  onRewardPlayer,
 }) => {
   const { effectiveTierIndex } = getEffectiveTier(stats);
   const displayTierIndex = Math.min(RPG_TIERS.length - 1, Math.max(0, effectiveTierIndex ?? stats.tierIndex ?? 0));
@@ -355,7 +358,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 5. KELAS (bila aktif) + KOTAK POS + DONASI + KOMUNITAS: ubin kecil */}
       <div data-tour="castle-tiles" className={`grid ${classroomEnabled ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'} gap-2.5 sm:gap-3 md:gap-4`}>
         {classroomEnabled && (
-          <ClassroomCard playerName={stats.playerName || ''} soundEnabled={stats.soundEnabled} onOpenAuth={onOpenAuth} />
+          <ClassroomCard playerName={stats.playerName || ''} soundEnabled={stats.soundEnabled} onOpenAuth={onOpenAuth} onRewardPlayer={onRewardPlayer} />
         )}
         <MailboxCard playerName={stats.playerName || ''} soundEnabled={stats.soundEnabled} onOpenAuth={onOpenAuth} />
         <SupportCard soundEnabled={stats.soundEnabled} />

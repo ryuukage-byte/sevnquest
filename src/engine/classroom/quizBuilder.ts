@@ -192,6 +192,8 @@ export interface WriteStep {
   refId: string;
   character: string;
   strokeCount: number;
+  /** Arti & bacaan untuk soal (karakternya sendiri tidak ditampilkan). */
+  payload: KanjiPayload;
   /** Pengulangan ke- (1..repetitions). */
   rep: number;
 }
@@ -206,7 +208,7 @@ export function buildWritePlan(seed: number, settings: WriteSettings, items: rea
   for (const item of order) {
     const p = item.payload as KanjiPayload;
     for (let rep = 1; rep <= settings.repetitions; rep++) {
-      steps.push({ position: item.position, refId: item.ref_id, character: p.character, strokeCount: p.strokeCount, rep });
+      steps.push({ position: item.position, refId: item.ref_id, character: p.character, strokeCount: p.strokeCount, payload: p, rep });
     }
   }
   return steps;

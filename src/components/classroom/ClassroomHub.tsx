@@ -1,5 +1,5 @@
 // Layar Kelas: daftar kelas (diikuti / diajar), detail kelas untuk guru dan siswa.
-import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import {
   Archive, ArchiveRestore, ChevronRight, ClipboardList, Lock, LogOut, PenLine, Plus, QrCode, RefreshCw,
   School, Unlock, UserMinus, UserPlus, Users,
@@ -12,11 +12,14 @@ import {
   type MyClasses,
   type StudyingClass,
   type TeachingClass,
+  canStartAttempt,
+  classroomRewardInputs,
   formatJoinCode,
   studentAssignmentStatus,
 } from '../../lib/classroomCore';
 import {
   archiveClass,
+  flushOutbox,
   leaveClass,
   listClassAssignments,
   listMembers,
@@ -26,12 +29,15 @@ import {
   setJoinOpen,
 } from '../../lib/classroom';
 import { useBackButton } from '../../hooks/useBackButton';
+import type { RewardHandler } from '../../engine/reward/types';
+import { calculateQuizReward } from '../../utils/rewards';
 import { playSound } from '../../utils/audio';
 import {
   type ConfirmState, ConfirmDialog, ErrorNote, InfoNote, STITCH_CARD, ScreenShell, SecondaryButton, Spinner, formatDate,
 } from './ClassroomUi';
 import { CreateClassDialog, JoinClassDialog, ShareCodeDialog } from './ClassDialogs';
 
+const AssignmentRunner = lazy(() => import('./AssignmentRunner').then(m => ({ default: m.AssignmentRunner })));
 const AssignmentEditor = lazy(() => import('./AssignmentEditor').then(m => ({ default: m.AssignmentEditor })));
 
 type View = { type: 'list' } | { type: 'teach'; id: string } | { type: 'study'; id: string };
@@ -45,10 +51,11 @@ export interface ClassroomHubProps {
   playerName: string;
   soundEnabled?: boolean;
   initialJoinCode?: string | null;
+  onReward?: RewardHandler;
   onClose: () => void;
 }
 
-export const ClassroomHub: React.FC<ClassroomHubProps> = ({ playerName, soundEnabled, initialJoinCode, onClose }) => {
+export const ClassroomHub: React.FC<ClassroomHubProps> = ({ playerName, soundEnabled, initialJoinCode, onReward, onClose }) => {
   const [classes, setClasses] = useState<MyClasses | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [view, setView] = useState<View>({ type: 'list' });
@@ -63,6 +70,28 @@ export const ClassroomHub: React.FC<ClassroomHubProps> = ({ playerName, soundEna
   }, []);
 
   useEffect(() => { void reload(); }, [reload]);
+
+  // Kirim ulang jawaban yang tertunda (offline) saat layar Kelas dibuka / koneksi kembali.
+  const onRewardRef = useRef(onReward);
+  onRewardRef.current = onReward;
+  useEffect(() => {
+    const flush = async () => {
+      const done = await flushOutbox();
+      if (done.length === 0) return;
+      for (const { entry, result } of done) {
+        const award = onRewardRef.current;
+        if (!result.firstCompletion || !award) continue;
+        const { totalQuestions, correctCount } = classroomRewardInputs(entry.itemCount, result.score);
+        const r = calculateQuizReward({ level: entry.level ?? 'N5', totalQuestions, correctCount });
+        award(r.totalExpGained, r.goldGained, { source: 'classroom_assignment', ref: entry.assignmentId, eventKey: entry.submissionId, note: entry.title });
+      }
+      setNotice(`${done.length} jawaban yang tertunda berhasil dikirim.`);
+      void reload();
+    };
+    void flush();
+    window.addEventListener('online', flush);
+    return () => window.removeEventListener('online', flush);
+  }, [reload]);
 
   useBackButton(true, () => { onClose(); }, 'classroom_hub');
   useBackButton(view.type !== 'list', () => { setView({ type: 'list' }); }, 'classroom_detail');
@@ -111,6 +140,8 @@ export const ClassroomHub: React.FC<ClassroomHubProps> = ({ playerName, soundEna
       <StudentClassView
         cls={studying}
         notice={notice}
+        soundEnabled={soundEnabled}
+        onReward={onReward}
         onLeave={() => setDialog({
           type: 'confirm',
           state: {
@@ -470,18 +501,19 @@ const STATUS_LABEL: Record<AssignmentStatusForStudent, string> = {
   exhausted: 'Kesempatan habis',
 };
 
-function StudentClassView({ cls, notice, onLeave }: { cls: StudyingClass; notice: string | null; onLeave: () => void }) {
+function StudentClassView({ cls, notice, soundEnabled, onReward, onLeave }: {
+  cls: StudyingClass; notice: string | null; soundEnabled?: boolean; onReward?: RewardHandler; onLeave: () => void;
+}) {
   const [assignments, setAssignments] = useState<AssignmentSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [running, setRunning] = useState<AssignmentSummary | null>(null);
 
-  useEffect(() => {
-    let alive = true;
-    void listClassAssignments(cls.id).then(res => {
-      if (!alive) return;
-      if (res.ok) setAssignments(res.data); else setError(res.error);
-    });
-    return () => { alive = false; };
+  const load = useCallback(async () => {
+    const res = await listClassAssignments(cls.id);
+    if (res.ok) setAssignments(res.data); else setError(res.error);
   }, [cls.id]);
+
+  useEffect(() => { void load(); }, [load]);
 
   return (
     <div className="space-y-4">
@@ -492,8 +524,29 @@ function StudentClassView({ cls, notice, onLeave }: { cls: StudyingClass; notice
         <h3 className="text-[11px] font-bold uppercase tracking-wider text-text-secondary font-heading">Tugas</h3>
         {assignments === null && !error ? <Spinner /> : assignments && assignments.length === 0 ? (
           <InfoNote>Belum ada tugas dari guru.</InfoNote>
-        ) : assignments?.map(a => <AssignmentRow key={a.id} a={a} />)}
+        ) : assignments?.map(a => {
+          const startable = canStartAttempt({
+            status: a.status, opens_at: a.opensAt, due_at: a.dueAt, max_attempts: a.maxAttempts,
+            attempts_used: a.attemptsUsed ?? 0, submitted: Boolean(a.submitted), in_progress_id: a.inProgressId ?? null,
+          });
+          return (
+            <AssignmentRow key={a.id} a={a}
+              onClick={startable ? () => { playSound('open_modal', soundEnabled); setRunning(a); } : undefined} />
+          );
+        })}
       </section>
+      {running && (
+        <Suspense fallback={null}>
+          <AssignmentRunner
+            summary={running}
+            classLevel={cls.level}
+            soundEnabled={soundEnabled}
+            onReward={onReward}
+            onClose={() => setRunning(null)}
+            onFinished={() => void load()}
+          />
+        </Suspense>
+      )}
       <div className="pt-2 border-t border-dashed border-thread">
         <SecondaryButton className="w-full py-2.5" onClick={onLeave}><LogOut className="w-4 h-4" /> Keluar dari kelas</SecondaryButton>
       </div>

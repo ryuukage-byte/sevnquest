@@ -688,3 +688,100 @@ export function draftProblem(d: DraftCheck): string | null {
   }
   return null;
 }
+
+// ----------------------------------------------------------------------------- Pengerjaan (siswa)
+
+export interface StartedAttempt {
+  submissionId: string;
+  attemptNo: number;
+  seed: number;
+  startedAt: string;
+  expiresAt: string;
+  assignment: {
+    id: string;
+    kind: AssignmentKind;
+    title: string;
+    instructions: string | null;
+    settings: AssignmentSettings;
+    dueAt: string | null;
+  };
+  items: AssignmentItem[];
+}
+
+export function parseStartedAttempt(data: unknown): StartedAttempt | null {
+  const d = (data && typeof data === 'object' ? data : null) as Row | null;
+  if (!d || !str(d.submission_id)) return null;
+  const a = (d.assignment && typeof d.assignment === 'object' ? d.assignment : {}) as Row;
+  const kind = (ASSIGNMENT_KINDS as readonly string[]).includes(str(a.kind)) ? (a.kind as AssignmentKind) : null;
+  if (!kind) return null;
+  const items = rows(d.items)
+    .filter(r => typeof r.ref_id === 'string' && r.payload && typeof r.payload === 'object')
+    .map(r => ({ position: Math.trunc(Number(r.position) || 0), ref_id: r.ref_id as string, payload: r.payload as ItemPayload }));
+  return {
+    submissionId: str(d.submission_id),
+    attemptNo: Math.max(1, int(d.attempt_no)),
+    seed: Math.trunc(Number(d.seed) || 0),
+    startedAt: str(d.started_at),
+    expiresAt: str(d.expires_at),
+    assignment: {
+      id: str(a.id),
+      kind,
+      title: str(a.title),
+      instructions: strOrNull(a.instructions),
+      settings: normalizeSettings(kind, (a.settings && typeof a.settings === 'object' ? a.settings : {}) as Record<string, unknown>),
+      dueAt: strOrNull(a.due_at),
+    },
+    items,
+  };
+}
+
+export interface SubmitResult {
+  submissionId: string;
+  score: number;
+  late: boolean;
+  firstCompletion: boolean;
+  /** null bila guru memilih "nilai saja". */
+  itemResults: ItemResult[] | null;
+  correctAnswers: AssignmentItem[] | null;
+}
+
+export function parseSubmitResult(data: unknown): SubmitResult | null {
+  const d = (data && typeof data === 'object' ? data : null) as Row | null;
+  if (!d || !str(d.submission_id)) return null;
+  return {
+    submissionId: str(d.submission_id),
+    score: Math.max(0, Math.min(100, Number(d.score) || 0)),
+    late: d.late === true,
+    firstCompletion: d.first_completion === true,
+    itemResults: Array.isArray(d.item_results) ? (rows(d.item_results) as unknown as ItemResult[]) : null,
+    correctAnswers: Array.isArray(d.correct_answers)
+      ? rows(d.correct_answers).map(r => ({ position: Math.trunc(Number(r.position) || 0), ref_id: '', payload: r.payload as ItemPayload }))
+      : null,
+  };
+}
+
+/** Gagal karena jaringan (boleh diantre & dikirim ulang), bukan karena ditolak server. */
+export function isNetworkErrorMessage(msg: string | null | undefined): boolean {
+  return /Tidak dapat terhubung|Failed to fetch|NetworkError|timeout|aborted|Load failed/i.test(msg ?? '');
+}
+
+/** EXP & gold untuk tugas kelas: rumus kuis yang sama dengan modul lain, berdasarkan nilai. */
+export function classroomRewardInputs(itemCount: number, score: number): { totalQuestions: number; correctCount: number } {
+  const n = Math.max(1, Math.trunc(itemCount));
+  return { totalQuestions: n, correctCount: Math.max(0, Math.min(n, Math.round((score / 100) * n))) };
+}
+
+/** Teks jawaban benar untuk layar hasil. */
+export function expectedAnswerText(kind: AssignmentKind, payload: ItemPayload, dir: string | null): string {
+  if ('word' in payload && typeof (payload as KotobaPayload).word === 'string') {
+    const p = payload as KotobaPayload;
+    if (dir === 'jp_id') return p.meaningId;
+    if (dir === 'kanji_reading') return p.reading;
+    return p.word === p.reading ? p.word : `${p.word} (${p.reading})`;
+  }
+  const p = payload as KanjiPayload;
+  if (kind === 'kanji_write') return `${p.character} · ${p.meaningId}`;
+  if (dir === 'jp_id') return p.meaningId;
+  if (dir === 'kanji_reading') return [...(p.onyomi ?? []), ...(p.kunyomi ?? [])].map(displayReading).join('、');
+  return p.character;
+}

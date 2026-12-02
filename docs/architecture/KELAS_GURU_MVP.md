@@ -2,7 +2,8 @@
 
 Status: tahap 1 (database) selesai di `supabase/migrations/20261201_classroom.sql`, diuji lokal dengan
 `npm run test:db`. **Belum diterapkan ke proyek live.** Tahap 2 (logika klien) tahap 3 (kelas &
-gabung), dan tahap 4 (pembuat tugas) selesai, di balik saklar `CLASSROOM_ENABLED` (mati). Tahap 5 dan seterusnya belum dikerjakan.
+gabung), tahap 4 (pembuat tugas), dan tahap 5 (pengerjaan siswa) selesai, di balik saklar `CLASSROOM_ENABLED` (mati).
+Tahap 6 (dasbor/laporan guru) belum dikerjakan.
 Tanggal: 2026-12-01.
 
 ## 1. Tujuan & ruang lingkup
@@ -310,4 +311,25 @@ Total sekitar 3–4 minggu untuk satu pengembang.
   `ItemPicker` (z-[110]): tab sumber, chip level, pencarian, centang, "pilih semua yang tampil", batas 50.
 - Diuji di build produksi dengan Supabase tiruan: kuis kosakata 50 item terbit, tugas menulis 5 kana
   tersimpan dengan jumlah goresan benar dan dimuat ulang dari server, layar landscape pendek.
+
+## 14. Status tahap 5
+
+- `AssignmentRunner` (z-[100]): intro (jumlah soal, waktu, tenggat, kesempatan, peringatan) → kuis atau menulis →
+  kumpulkan → hasil (nilai, terlambat, hadiah, rincian per item bila guru mengizinkan).
+  - Kuis: satu soal per layar, tanpa kembali ke soal sebelumnya; timer per soal (habis = salah); pilihan ganda
+    atau ketik. Ketik untuk arah Jepang memakai konversi romaji → kana saat mengetik (`wanakana.toKana` IMEMode).
+  - Menulis: `ExamWritingPad` (HanziWriter mode kuis, tanpa contoh garis/animasi/petunjuk); soal berupa arti +
+    bacaan, bukan hurufnya; "Ulangi" tidak menghapus kesalahan; "Lewati" = nilai 0.
+  - Progres disimpan di perangkat tiap jawaban (`src/lib/classroomAttemptStore.ts`) dan dilanjutkan dengan seed
+    yang sama; timer per soal tahan muat ulang.
+  - `focus_lost` dari `visibilitychange` selama mengerjakan.
+  - Gagal kirim karena jaringan → antrean perangkat; dikirim ulang saat layar Kelas dibuka / event `online`.
+- Hadiah: sumber baru `classroom_assignment` (policy `lifetime`, limit 1, ref = id tugas), dibayar hanya untuk
+  pengerjaan pertama yang dikumpulkan (`first_completion` dari server), rumus `calculateQuizReward` berdasarkan
+  nilai. Diteruskan dari `MainContent` (`handleRewardPlayer`) → `HomeView` → `ClassroomCard` → layar Kelas.
+- Keputusan tier (bagian 9.2) terpenuhi: runner hanya memakai snapshot item dari server, tidak membuka modal
+  materi, sehingga gerbang tier tidak terlibat.
+- Diuji di build produksi dengan Supabase tiruan yang menilai memakai `gradeSubmission` asli: pilihan ganda +
+  lanjut setelah muat ulang (66,67), ketik romaji ("shoku" → しょく, 100), menulis dengan goresan digambar
+  sungguhan (く benar 0 salah, い dilewati → 50), offline → antrean → terkirim saat dibuka lagi.
 

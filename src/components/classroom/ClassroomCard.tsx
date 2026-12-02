@@ -4,6 +4,7 @@ import { useClassroomStatus } from '../../lib/classroom';
 import { clearPendingJoinCode, peekPendingJoinCode } from '../../lib/classroomLaunch';
 import { playSound } from '../../utils/audio';
 import { CASTLE_TILE, CASTLE_TILE_LABEL } from '../home/castleTile';
+import type { RewardHandler } from '../../engine/reward/types';
 
 const ClassroomHub = lazy(() => import('./ClassroomHub').then(m => ({ default: m.ClassroomHub })));
 
@@ -11,10 +12,11 @@ interface ClassroomCardProps {
   playerName: string;
   soundEnabled?: boolean;
   onOpenAuth?: () => void;
+  onRewardPlayer?: RewardHandler;
 }
 
 /** Ubin "Kelas" di Castle. Lencana = jumlah tugas yang belum dikerjakan. */
-export const ClassroomCard: React.FC<ClassroomCardProps> = ({ playerName, soundEnabled, onOpenAuth }) => {
+export const ClassroomCard: React.FC<ClassroomCardProps> = ({ playerName, soundEnabled, onOpenAuth, onRewardPlayer }) => {
   const status = useClassroomStatus();
   const [open, setOpen] = useState(false);
   const [joinCode, setJoinCode] = useState<string | null>(null);
@@ -76,6 +78,7 @@ export const ClassroomCard: React.FC<ClassroomCardProps> = ({ playerName, soundE
             playerName={playerName}
             soundEnabled={soundEnabled}
             initialJoinCode={joinCode}
+            onReward={onRewardPlayer}
             onClose={() => { setOpen(false); setJoinCode(null); }}
           />
         </Suspense>

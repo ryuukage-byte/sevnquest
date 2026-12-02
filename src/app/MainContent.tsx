@@ -97,6 +97,7 @@ export function MainContent(props: MainContentProps) {
                     onStartRecall={() => setIsRecallActive(true)}
                     onOpenTower={handleOpenTower}
                     onOpenAuth={() => setIsAuthModalOpen(true)}
+                    onRewardPlayer={handleRewardPlayer}
                   />
                   </ModuleBoundary>
                 )}
