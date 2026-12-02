@@ -12,6 +12,10 @@
 -- Jawaban: [{step, position, ...field jawaban kuis/menulis}].
 --
 -- Rancangan: docs/architecture/KELAS_GURU_MVP.md bagian 18. Idempoten.
+--
+-- STATUS: DITERAPKAN 2026-12-02 ke proyek iokhdhqnpslpwsxspvaj atas persetujuan pemilik, tercatat sebagai
+-- 20261202071509_classroom_custom, dalam satu transaksi bersama supabase/tests/classroom_custom_live_smoke.sql
+-- (uji asap lulus, data uji dibersihkan).
 -- ============================================================================
 
 alter table public.assignments drop constraint if exists assignments_kind_check;

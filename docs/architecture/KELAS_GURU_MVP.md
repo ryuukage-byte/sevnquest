@@ -392,3 +392,8 @@ agar tidak menyalin) dan kotak huruf yang sudah ditulis.
 Uji: `npm test` (penilaian kustom, saran, rencana langkah, goresan kata), `npm run test:db` (kasus bersama, validasi,
 alur penuh + laporan per langkah, uji asap `classroom_custom_live_smoke.sql`), Playwright dengan Supabase tiruan
 (guru: 10 kotoba → saran 4 langkah, menulis 7x, simpan; siswa: hafalan → menulis いぬ/ねこ digambar → kuis = 100).
+
+Peluncuran: migrasi `20261202_classroom_custom.sql` diterapkan ke live 2026-12-02 (`20261202071509_classroom_custom`)
+bersama `classroom_custom_live_smoke.sql` dalam satu transaksi (lulus; data uji bersih). Diverifikasi: constraint jenis
+menerima `custom`, anon tanpa EXECUTE `save_assignment`, fungsi penilai internal tidak bisa dipanggil klien.
+
