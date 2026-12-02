@@ -4,16 +4,23 @@ import { AlertTriangle, BarChart3, Clock, EyeOff, PenLine, RefreshCw } from 'luc
 import {
   type AssignmentReport,
   type ClassOverview,
+  ACTIVITY_LABEL,
   FOCUS_FLAG_THRESHOLD,
+  activityTarget,
   cellKey,
+  describeActivity,
+  formatGrade,
+  parseGradeInput,
+  progressFor,
+  summarizeChecklistReport,
   describeStep,
   expectedAnswerText,
   formatDuration,
   summarizeReport,
 } from '../../lib/classroomCore';
-import { teacherAssignmentReport, teacherClassOverview } from '../../lib/classroom';
+import { setStudentGrade, teacherAssignmentReport, teacherClassOverview } from '../../lib/classroom';
 import { useBackButton } from '../../hooks/useBackButton';
-import { ErrorNote, InfoNote, STITCH_CARD, ScreenShell, SecondaryButton, Spinner, formatDate } from './ClassroomUi';
+import { ErrorNote, INPUT, InfoNote, STITCH_CARD, ScreenShell, SecondaryButton, Spinner, formatDate } from './ClassroomUi';
 
 function scoreTone(score: number): string {
   if (score >= 80) return 'text-emerald-400';
@@ -45,7 +52,7 @@ export function ClassOverviewTable({ classId, onOpenReport }: { classId: string;
   if (data.assignments.length === 0) return <InfoNote>Belum ada tugas yang diterbitkan.</InfoNote>;
 
   const avgFor = (aid: string) => {
-    const scores = data.members.map(m => data.cells.get(cellKey(m.userId, aid))?.bestScore).filter((x): x is number => x != null);
+    const scores = data.members.map(m => { const c = data.cells.get(cellKey(m.userId, aid)); return c?.grade ?? c?.bestScore; }).filter((x): x is number => x != null);
     return scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
   };
 
@@ -75,11 +82,14 @@ export function ClassOverviewTable({ classId, onOpenReport }: { classId: string;
                   const c = data.cells.get(cellKey(m.userId, a.id));
                   return (
                     <td key={a.id} className="px-2 py-1.5 text-center border-t border-dashed border-thread font-mono">
-                      {c?.bestScore != null ? (
+                      {c?.grade != null ? (
+                        <span className={`font-bold underline decoration-dotted ${scoreTone(c.grade)}`} title="Nilai dari guru">{formatGrade(c.grade)}</span>
+                      ) : c?.bestScore != null ? (
                         <span className={`font-bold ${scoreTone(c.bestScore)}`} title={c.late ? 'Terlambat' : undefined}>
                           {Math.round(c.bestScore)}{c.late ? '*' : ''}
                         </span>
-                      ) : c ? <span className="text-text-muted" title="Sedang dikerjakan / belum dikumpulkan">…</span>
+                      ) : c?.submitted ? <span className="text-emerald-500 font-bold" title="Checklist selesai, belum dinilai">OK</span>
+                      : c ? <span className="text-text-muted" title="Sedang dikerjakan / belum dikumpulkan">…</span>
                         : <span className="text-text-muted">-</span>}
                     </td>
                   );
@@ -96,7 +106,7 @@ export function ClassOverviewTable({ classId, onOpenReport }: { classId: string;
           </tbody>
         </table>
       </div>
-      <p className="text-[11px] text-text-muted">* terlambat · … belum dikumpulkan · - belum dimulai</p>
+      <p className="text-[11px] text-text-muted">Angka bergaris titik = nilai dari guru · OK = checklist selesai, belum dinilai · * terlambat · … belum selesai · - belum dimulai</p>
     </div>
   );
 }
@@ -137,6 +147,12 @@ export function AssignmentReportScreen({
     );
   } else if (!report || !summary) {
     body = <Spinner />;
+  } else if (report.assignment.settings.kind === 'checklist') {
+    body = (
+      <ChecklistReportBody report={report} onGraded={(userId, grade, comment) => setReport(r => r && ({
+        ...r, students: r.students.map(s => (s.userId === userId ? { ...s, grade, gradeComment: comment } : s)),
+      }))} />
+    );
   } else {
     const kind = report.assignment.kind;
     const items = showAllItems ? report.items : summary.hardest;
@@ -280,3 +296,124 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
+
+// --------------------------------------------------------------------------- Laporan tugas checklist
+
+function ChecklistReportBody({ report, onGraded }: { report: AssignmentReport; onGraded: (userId: string, grade: number | null, comment: string | null) => void }) {
+  const summary = useMemo(() => summarizeChecklistReport(report), [report]);
+  const [openId, setOpenId] = useState<string | null>(null);
+  if (!summary || report.assignment.settings.kind !== 'checklist') return null;
+  const activities = report.assignment.settings.activities;
+  const students = report.students.slice().sort((a, b) =>
+    (a.studentNo ?? '￿').localeCompare(b.studentNo ?? '￿', 'id', { numeric: true }) || a.displayName.localeCompare(b.displayName, 'id'));
+
+  return (
+    <div className="space-y-5">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" data-testid="classroom-report-summary">
+        <Stat label="Checklist selesai" value={`${summary.done}/${summary.total}`} />
+        <Stat label="Sudah dinilai" value={`${summary.graded}/${summary.total}`} />
+        <Stat label="Rata-rata nilai" value={summary.gradeAverage == null ? '-' : String(summary.gradeAverage)} />
+        <Stat label="Rata-rata kuis" value={summary.quizAverage == null ? '-' : String(summary.quizAverage)} />
+      </div>
+
+      <section className="space-y-2">
+        <h3 className="text-[11px] font-bold uppercase tracking-wider text-text-secondary font-heading">Aktivitas</h3>
+        <ul className="space-y-1.5" data-testid="classroom-report-activities">
+          {summary.perActivity.map(p => (
+            <li key={p.index} className={`${STITCH_CARD} px-3 py-2 flex items-center gap-3`}>
+              <span className="min-w-0 flex-1 text-sm font-bold text-text-primary truncate">{describeActivity(p.activity)}</span>
+              <span className="text-xs font-mono text-text-secondary shrink-0">{p.reached}/{summary.total} siswa</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="space-y-2">
+        <h3 className="text-[11px] font-bold uppercase tracking-wider text-text-secondary font-heading">Siswa · ketuk untuk memberi nilai</h3>
+        <ul className="space-y-1.5" data-testid="classroom-report-students">
+          {students.map(s => (
+            <li key={s.userId} className={`${STITCH_CARD} px-3 py-2.5 space-y-2`}>
+              <button type="button" className="w-full flex items-center gap-3 text-left" aria-expanded={openId === s.userId}
+                onClick={() => setOpenId(openId === s.userId ? null : s.userId)}>
+                <span className="w-8 text-center font-mono text-xs text-text-secondary shrink-0">{s.studentNo ?? '-'}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-bold text-text-primary truncate">{s.displayName}</span>
+                  <span className="flex flex-wrap gap-1 mt-1">
+                    {activities.map((a, i) => {
+                      const pr = progressFor(s.progress, i);
+                      const target = activityTarget(a);
+                      const reached = pr.count >= target;
+                      const extra = a.type === 'quiz' && pr.bestScore != null ? ` · ${Math.round(pr.bestScore)}`
+                        : (a.type === 'kanji_speed' || a.type === 'kotoba_guess') && pr.bestScore != null ? ` · ${Math.round(pr.bestScore)}` : '';
+                      return (
+                        <span key={i} title={describeActivity(a)}
+                          className={`text-[10px] px-1.5 py-0.5 rounded-md border font-bold ${reached ? 'border-emerald-500/50 text-emerald-500' : pr.count > 0 ? 'border-gold/50 text-gold' : 'border-border-subtle text-text-muted'}`}>
+                          {ACTIVITY_LABEL[a.type]} {Math.min(pr.count, target)}/{target}{extra}
+                        </span>
+                      );
+                    })}
+                  </span>
+                </span>
+                {s.done && <span className="rpg-badge-reward shrink-0">Selesai</span>}
+                <span className={`text-lg font-black font-mono shrink-0 w-12 text-right ${s.grade == null ? 'text-text-muted' : scoreTone(s.grade)}`}>
+                  {s.grade == null ? '-' : formatGrade(s.grade)}
+                </span>
+              </button>
+              {s.gradeComment && openId !== s.userId && <p className="text-[11px] text-text-secondary pl-11 whitespace-pre-line">{s.gradeComment}</p>}
+              {openId === s.userId && (
+                <GradeForm assignmentId={report.assignment.id} student={s}
+                  onSaved={(g, c) => { onGraded(s.userId, g, c); setOpenId(null); }} />
+              )}
+            </li>
+          ))}
+        </ul>
+        <p className="text-[11px] text-text-muted">
+          Angka di tiap aktivitas: sesi selesai / target. Kuis menampilkan nilai otomatis; arcade menampilkan skor terbaik.
+          Nilai akhir (0–100) dan catatanmu terlihat oleh siswa.
+        </p>
+      </section>
+    </div>
+  );
+}
+
+function GradeForm({ assignmentId, student, onSaved }: {
+  assignmentId: string;
+  student: AssignmentReport['students'][number];
+  onSaved: (grade: number | null, comment: string | null) => void;
+}) {
+  const [grade, setGrade] = useState(student.grade == null ? '' : String(student.grade));
+  const [comment, setComment] = useState(student.gradeComment ?? '');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const parsed = parseGradeInput(grade);
+
+  const save = async () => {
+    if (parsed === 'invalid') { setError('Nilai harus 0 sampai 100.'); return; }
+    setBusy(true);
+    setError(null);
+    const res = await setStudentGrade(assignmentId, student.userId, parsed, comment);
+    setBusy(false);
+    if (!res.ok) { setError(res.error); return; }
+    onSaved(parsed, comment.trim() || null);
+  };
+
+  return (
+    <div className="pl-11 space-y-2" data-testid="classroom-grade-form">
+      <div className="flex items-center gap-2">
+        <label className="text-xs text-text-secondary shrink-0" htmlFor={`grade-${student.userId}`}>Nilai</label>
+        <input id={`grade-${student.userId}`} inputMode="decimal" value={grade} onChange={e => setGrade(e.target.value)}
+          placeholder="0–100" className={`${INPUT} !w-24 !py-1.5 font-mono`} aria-invalid={parsed === 'invalid'} />
+        <span className="text-[11px] text-text-muted">kosongkan untuk menghapus nilai</span>
+      </div>
+      <textarea value={comment} onChange={e => setComment(e.target.value.slice(0, 500))} rows={2}
+        placeholder="Catatan untuk siswa (opsional)" aria-label="Catatan untuk siswa" className={`${INPUT} resize-y`} />
+      <ErrorNote message={error} />
+      <div className="flex justify-end">
+        <button type="button" onClick={() => void save()} disabled={busy || parsed === 'invalid'}
+          className="btn-physical-primary rounded-xl px-4 py-2 text-xs font-bold disabled:opacity-50">
+          {busy ? 'Menyimpan…' : 'Simpan nilai'}
+        </button>
+      </div>
+    </div>
+  );
+}

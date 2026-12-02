@@ -48,7 +48,7 @@ function Header({ title, subtitle, icon: Icon, onClose, onBack, titleId }: Heade
 }
 
 /** Layar penuh di HP, jendela besar di desktop. Isi digulir di dalam panel. */
-export function ScreenShell(props: HeaderProps & { children: React.ReactNode; footer?: React.ReactNode; z?: 'z-[80]' | 'z-[100]' }) {
+export function ScreenShell(props: HeaderProps & { children: React.ReactNode; footer?: React.ReactNode; z?: 'z-[80]' | 'z-[90]' | 'z-[100]' }) {
   const { children, footer, onClose, titleId, z = 'z-[80]' } = props;
   return (
     <ViewportPortal>

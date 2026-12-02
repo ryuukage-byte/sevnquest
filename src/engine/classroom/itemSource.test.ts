@@ -48,3 +48,12 @@ test('goresan kata untuk menulis kosakata', async () => {
   assert.equal(withWriteStrokes(k), k, 'kanji tidak diubah');
   assert.deepEqual(sourcesForContent('kanji'), ['kanji', 'hiragana', 'katakana']);
 });
+
+test('pencarian item memakai mesin pencarian universal & picksFromIds', async () => {
+  const { listItems: list, picksFromIds } = await import('./itemSource');
+  const r = list({ source: 'kotoba', query: 'makan' });
+  assert.ok(r.items.length > 0);
+  assert.ok(r.items.slice(0, 10).some(i => 'word' in i.payload && i.payload.word === '食べる'), 'makan -> 食べる di urutan atas');
+  const ids = r.items.slice(0, 3).map(i => i.ref_id);
+  assert.deepEqual(picksFromIds('kotoba', [...ids, 'tidak-ada', ids[0]]).map(i => i.ref_id), ids);
+});

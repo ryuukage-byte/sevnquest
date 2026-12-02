@@ -37,6 +37,10 @@ interface KanjiSpeedRushModalProps {
   playerLevel?: number;
   playerTierIndex?: number;
   onRewardPlayer?: RewardHandler;
+  /** Dibuka dari tugas kelas: langsung pakai Buku Saku ini sebagai sumber. */
+  initialDeckId?: string;
+  /** Dipanggil sekali tiap ronde selesai (skor = jumlah kanji yang ditulis). */
+  onRunFinished?: (result: { score: number }) => void;
   onCompleteStudyItem?: (
     moduleId: 'bunpou' | 'kotoba' | 'kanji' | 'dokkai' | 'choukai' | 'boss' | 'questions' | 'tryOuts',
     expGained: number,
@@ -76,6 +80,8 @@ export const KanjiSpeedRushModal: React.FC<KanjiSpeedRushModalProps> = ({
   playerLevel = 1,
   playerTierIndex = 0,
   onRewardPlayer,
+  initialDeckId,
+  onRunFinished,
   onCompleteStudyItem,
 }) => {
   const [sourceType, setSourceType] = useState<ArcadeSourceType>('LEVEL');
@@ -159,13 +165,26 @@ export const KanjiSpeedRushModal: React.FC<KanjiSpeedRushModalProps> = ({
   // Reset state whenever modal is opened
   useEffect(() => {
     if (isOpen) {
+      if (initialDeckId) {
+        setSourceType('USER_DECK');
+        setSelectedDeckId(initialDeckId);
+      }
       setGameState('ready');
       setTimeLeft(60);
       setClearedList([]);
       setCurrentIndex(0);
       setIsCanvasLoading(true);
     }
-  }, [isOpen]);
+  }, [isOpen, initialDeckId]);
+
+  // Laporkan ronde selesai (sekali per ronde) ke pemanggil, mis. checklist tugas kelas.
+  const onRunFinishedRef = useRef(onRunFinished);
+  onRunFinishedRef.current = onRunFinished;
+  const clearedCountRef = useRef(0);
+  clearedCountRef.current = clearedList.length;
+  useEffect(() => {
+    if (gameState === 'finished') onRunFinishedRef.current?.({ score: clearedCountRef.current });
+  }, [gameState]);
 
   const handleClose = useCallback(() => {
     playSound('click', soundEnabled);

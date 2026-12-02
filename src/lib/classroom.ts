@@ -378,3 +378,22 @@ export async function getStudentAssignmentItems(assignmentId: string): Promise<C
     };
   });
 }
+
+// --------------------------- Tugas checklist ---------------------------
+
+export interface ReportedActivity { counted: boolean; count: number }
+
+/** Catat satu sesi aktivitas checklist (flashcard/menulis/arcade) yang diselesaikan siswa. */
+export async function reportActivity(assignmentId: string, activity: number, score?: number | null): Promise<ClassroomResult<ReportedActivity>> {
+  const res = await rpc('report_activity', { p_assignment: assignmentId, p_activity: activity, p_score: score ?? null }, data => {
+    const d = (data ?? {}) as Record<string, unknown>;
+    return { counted: d.counted !== false, count: Math.trunc(Number(d.count) || 0) };
+  });
+  if (res.ok) requestClassroomRefresh();
+  return res;
+}
+
+/** Guru memberi nilai akhir (0–100, boleh kosong) + catatan untuk satu siswa. */
+export function setStudentGrade(assignmentId: string, userId: string, grade: number | null, comment: string): Promise<ClassroomResult> {
+  return rpc('set_student_grade', { p_assignment: assignmentId, p_user: userId, p_grade: grade, p_comment: comment.trim() || null }, () => undefined);
+}

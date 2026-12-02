@@ -1,5 +1,5 @@
 import type { RewardHandler, RewardMeta } from '../../engine/reward/types';
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -43,6 +43,10 @@ interface KotobaGuessModalProps {
   playerLevel?: number;
   playerTierIndex?: number;
   onRewardPlayer?: RewardHandler;
+  /** Dibuka dari tugas kelas: langsung pakai Buku Saku ini sebagai sumber. */
+  initialDeckId?: string;
+  /** Dipanggil sekali tiap ronde selesai (skor = jumlah jawaban benar). */
+  onRunFinished?: (result: { score: number }) => void;
   onCompleteStudyItem?: (
     moduleId: 'bunpou' | 'kotoba' | 'kanji' | 'dokkai' | 'choukai' | 'boss' | 'questions' | 'tryOuts',
     expGained: number,
@@ -85,6 +89,8 @@ export const KotobaGuessModal: React.FC<KotobaGuessModalProps> = ({
   playerLevel = 1,
   playerTierIndex = 0,
   onRewardPlayer,
+  initialDeckId,
+  onRunFinished,
   onCompleteStudyItem,
 }) => {
   const [sourceType, setSourceType] = useState<ArcadeSourceType>('LEVEL');
@@ -196,6 +202,10 @@ export const KotobaGuessModal: React.FC<KotobaGuessModalProps> = ({
   // Reset state whenever modal is opened
   useEffect(() => {
     if (isOpen) {
+      if (initialDeckId) {
+        setSourceType('USER_DECK');
+        setSelectedDeckId(initialDeckId);
+      }
       setGameState('ready');
       setTimeLeft(45);
       setScore(0);
@@ -208,7 +218,16 @@ export const KotobaGuessModal: React.FC<KotobaGuessModalProps> = ({
       setIsAnswerRevealed(false);
       setScoreFeedback(null);
     }
-  }, [isOpen]);
+  }, [isOpen, initialDeckId]);
+
+  // Laporkan ronde selesai (sekali per ronde) ke pemanggil, mis. checklist tugas kelas.
+  const onRunFinishedRef = useRef(onRunFinished);
+  onRunFinishedRef.current = onRunFinished;
+  const correctCountRef = useRef(0);
+  correctCountRef.current = correctCount;
+  useEffect(() => {
+    if (gameState === 'finished') onRunFinishedRef.current?.({ score: correctCountRef.current });
+  }, [gameState]);
 
   const handleClose = useCallback(() => {
     playSound('click', soundEnabled);

@@ -1,4 +1,4 @@
-// Pemilih item tugas: cari & centang kosakata / kanji / kana dari kamus lokal.
+// Pemilih item tugas: cari & centang kosakata / kanji / kana dari kamus lokal (pencarian universal SevnQuest).
 // Dibuka dari editor tugas (z-[100]) sehingga berada di z-[110].
 import React, { useMemo, useState } from 'react';
 import { Check, ListChecks, Search } from 'lucide-react';
@@ -28,7 +28,8 @@ export function ItemPicker({
   const [query, setQuery] = useState('');
 
   const { items, total } = useMemo(
-    () => listItems({ source, level: levels.length ? level : null, query, limit: SHOW_LIMIT }),
+    // Saat mencari: semua level, memakai mesin pencarian yang sama dengan pencarian global.
+    () => listItems({ source, level: levels.length && !query.trim() ? level : null, query, limit: SHOW_LIMIT }),
     [source, level, query, levels.length],
   );
   const selectedIds = useMemo(() => new Set(selected.map(s => s.ref_id)), [selected]);
@@ -65,7 +66,7 @@ export function ItemPicker({
         </div>
       )}
 
-      {levels.length > 0 && (
+      {levels.length > 0 && !query.trim() && (
         <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Level">
           {levels.map(l => (
             <button key={l} type="button" role="radio" aria-checked={level === l} onClick={() => setLevel(l)}
@@ -100,7 +101,8 @@ export function ItemPicker({
                   {on && <Check className="w-3.5 h-3.5" />}
                 </span>
                 <span className="text-lg font-bold text-text-primary min-w-[2.5rem] shrink-0" lang="ja">{item.label}</span>
-                <span className="text-[11px] text-text-secondary truncate min-w-0">{item.sub}</span>
+                <span className="text-[11px] text-text-secondary truncate min-w-0 flex-1">{item.sub}</span>
+                {query.trim() && item.level && <span className="ui-chip text-[10px] px-1.5 py-0.5 shrink-0">{item.level}</span>}
               </button>
             </li>
           );
