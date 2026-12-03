@@ -7,7 +7,9 @@ import { BUNPOU_DATABASE } from '../../data/bunpou';
 import { KANJI_QUESTION_BANK, BUNPOU_QUESTION_BANK } from '../../data/questionBank';
 import {
   BASIC_DRILL_SUBCATEGORIES,
+  answerRuby,
   getQuestionLibrary,
+  hidesPromptFurigana,
   markedWordInPrompt,
   refineSubCategory,
   type UnifiedQuestionItem,
@@ -184,6 +186,46 @@ test('★: urutan dibaca dari pembahasan dan harus sepakat dengan kunci', () => 
   // Data yang bertentangan (urutan ≠ posisi ★) tidak ditampilkan.
   const broken: UnifiedQuestionItem = { ...q, explanation: 'Urutan yang benar: が(1) による(2) 見すぎ(3) 目の疲れ(4).' };
   assert.equal(buildStar(broken), undefined);
+});
+
+// ---------------------------------------------------------------------------
+// Soal tebak-kanji: yang ditanya digaris bawahi, kalimat tanpa furigana, kunci berfurigana
+// ---------------------------------------------------------------------------
+
+const rubyOf = (id: string) => answerRuby(byId(id))?.map(p => (p.reading ? `${p.text}[${p.reading}]` : p.text)).join('');
+
+test('soal 読み: kata yang ditanya ditemukan walau kalimat memuat kanji lain, kalimat tanpa furigana', () => {
+  const q = byId('to_n2_001_mg_n2_001_q4'); // 今ごろになって焦ってもしかたない。 → あせっても
+  assert.equal(q.subCategory, 'kanji_reading');
+  assert.equal(q.targetWord, '焦っても');
+  assert.equal(hidesPromptFurigana(q), true);
+  assert.equal(rubyOf(q.id), '焦[あせ]っても', 'kunci tampil sebagai kanji + furigana');
+  const ins = buildQuestionInsight(q, SRC, POOL)!;
+  assert.equal(ins.target, '焦っても');
+  assert.ok(ins.answer.summary[0].includes('焦っても'), 'ringkasan menyebut kanjinya, bukan hanya kana');
+});
+
+test('soal 表記 yang diberi perintah "読み方": dikenali dari pilihannya yang berkanji', () => {
+  const q = byId('to_n2_001_mg_n2_001_q8'); // この計画はじゅんちょうに進んでいる。 → 順調
+  assert.equal(q.subCategory, 'kanji_writing');
+  assert.equal(q.targetWord, 'じゅんちょう');
+  assert.equal(hidesPromptFurigana(q), true);
+  assert.equal(rubyOf(q.id), '順[じゅん]調[ちょう]');
+  assert.equal(rubyOf('to_n2_001_mg_n2_001_q9'), '積[つ]もった');
+});
+
+test('aturan furigana soal tebak-kanji: pilihan bacaan selalu kana, target selalu ada di kalimat', () => {
+  // Paket tryout; soal Bank Kanji (kq_) berlabel "baca" juga untuk bentuk isian, itu urusan klasifikasi bank.
+  const lib = POOL.filter(q => q.subCategory === 'kanji_reading' && q.id.startsWith('to_'));
+  assert.ok(lib.length > 200);
+  for (const q of lib) {
+    const kanjiOptions = q.options.filter(o => /[一-龯]/.test(o)).length;
+    assert.ok(kanjiOptions * 2 <= q.options.length, `${q.id}: soal bacaan tidak boleh berpilihan kanji`);
+    if (q.targetWord) assert.ok(q.prompt.replace(/@@/g, '').includes(q.targetWord), `${q.id}: ${q.targetWord} ada di kalimat`);
+  }
+  const withTarget = lib.filter(q => q.targetWord).length;
+  assert.ok(withTarget / lib.length > 0.95, `target terdeteksi pada ${withTarget}/${lib.length} soal bacaan`);
+  assert.equal(hidesPromptFurigana(POOL.find(q => q.subCategory === 'grammar_form')!), false, 'soal lain tetap berfurigana');
 });
 
 // ---------------------------------------------------------------------------

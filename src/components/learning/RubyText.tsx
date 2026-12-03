@@ -1,6 +1,10 @@
 import React, { useMemo } from 'react';
 import { getFuriganaSegments, isKanji } from '../../utils/furiganaUtils';
 
+/** Gaya furigana (<rt>) bersama, agar ruby yang disusun manual tampil sama dengan RubyText. */
+export const RUBY_RT_CLASS =
+  'text-[0.62em] font-semibold leading-none select-none text-[#3f3a32] dark:text-[#f0be52] font-jp tracking-tight';
+
 export interface RubyTextProps {
   japanese?: string;
   text?: string;
@@ -65,7 +69,7 @@ export const RubyText: React.FC<RubyTextProps> = ({
       return parts.map((part, i) => (
         <React.Fragment key={i}>
           {i > 0 && (
-            <span className="text-amber-800 dark:text-amber-300 font-bold underline decoration-amber-600/80 dark:decoration-amber-300/80 decoration-[2.5px] underline-offset-[5px] bg-amber-500/15 dark:bg-amber-400/15 px-1.5 py-0.5 rounded-lg shadow-sm inline-block mx-0.5 border border-border-subtle">
+            <span className="font-bold text-text-primary underline decoration-gold decoration-[3px] underline-offset-[6px]">
               {targetWord}
             </span>
           )}
@@ -105,7 +109,7 @@ export const RubyText: React.FC<RubyTextProps> = ({
             <ruby key={index} className="ruby-word">
               {renderSegmentText(segment.text)}
               <rp>(</rp>
-              <rt className="text-[0.62em] font-semibold leading-none select-none text-[#3f3a32] dark:text-[#f0be52] font-jp tracking-tight">
+              <rt className={RUBY_RT_CLASS}>
                 {segment.ruby}
               </rt>
               <rp>)</rp>

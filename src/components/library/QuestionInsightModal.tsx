@@ -24,7 +24,7 @@ import type { UserDeck } from '../../types/rpg';
 import { KOTOBA_DATABASE } from '../../data/kotoba';
 import { KANJI_DATABASE } from '../../data/kanji';
 import { BUNPOU_DATABASE } from '../../data/bunpou';
-import { getQuestionLibrary, type UnifiedQuestionItem } from '../../data/questionLibrary';
+import { getQuestionLibrary, hidesPromptFurigana, type UnifiedQuestionItem } from '../../data/questionLibrary';
 import { useAccess } from '../../state/entitlement';
 import {
   QUESTION_STEP_TITLE,
@@ -41,6 +41,7 @@ import { lazyWithRetry as lazy } from '../../utils/lazyWithRetry';
 import { recordKanjiWriting } from '../../utils/kanjiWritingRecord';
 import { RubyText } from '../learning/RubyText';
 import { KanjiDetailModal } from './KanjiDetailModal';
+import { AnswerRuby } from './AnswerRuby';
 
 const KotobaInsightModal = lazy(() => import('./KotobaInsightModal').then(m => ({ default: m.KotobaInsightModal })));
 const BunpouDetailModal = lazy(() => import('./BunpouDetailModal').then(m => ({ default: m.BunpouDetailModal })));
@@ -603,7 +604,7 @@ const TaskStep: React.FC<{ insight: QuestionInsight }> = ({ insight }) => {
       <div className="p-3.5 rounded-2xl bg-surface-inset border border-border-subtle space-y-2">
         <SectionTitle>Soal</SectionTitle>
         <div className="text-sm sm:text-base font-jp text-text-primary leading-relaxed">
-          <RubyText text={clean(q.prompt)} ruby={q.ruby} targetWord={q.targetWord} />
+          <RubyText text={clean(q.prompt)} ruby={q.ruby} targetWord={q.targetWord} showFurigana={!hidesPromptFurigana(q)} />
         </div>
       </div>
 
@@ -880,10 +881,13 @@ const KanjiCard: React.FC<{ insight: QuestionInsight; onOpenKanji: (c: string) =
   );
 };
 
-const OptionCard: React.FC<{ o: OptionInsight; picked: boolean; delay: number } & StepHandlers> = ({ o, picked, delay, onOpenWord, onOpenPattern, onOpenKanji }) => {
+const OptionCard: React.FC<{ o: OptionInsight; question: UnifiedQuestionItem; picked: boolean; delay: number } & StepHandlers> = ({ o, question, picked, delay, onOpenWord, onOpenPattern, onOpenKanji }) => {
   const reduce = useReducedMotion();
   const tone = o.isCorrect ? 'border-state-success/60 bg-state-success/10' : picked ? 'border-state-danger/50 bg-state-danger/5' : 'border-border-subtle bg-surface-inset';
-  const textNode = o.diff ? (
+  // Jawaban benar tampil dengan kanji + furigana (kecuali soal 用法 yang menandai kata di dalam kalimat).
+  const textNode = o.isCorrect && !o.highlight ? (
+    <AnswerRuby question={question} />
+  ) : o.diff ? (
     <span className="font-jp" lang="ja">
       {o.diff.map((d, i) => (
         <span key={i} className={d.same ? '' : 'text-state-danger underline decoration-2 underline-offset-4'}>
@@ -1055,7 +1059,7 @@ const OptionsStep: React.FC<{ insight: QuestionInsight; userAnswer?: number } & 
       )}
       <div className="space-y-2">
         {ordered.map((o, i) => (
-          <OptionCard key={o.index} o={o} picked={userAnswer === o.index} delay={0.1 + i * 0.12} {...handlers} />
+          <OptionCard key={o.index} o={o} question={insight.question} picked={userAnswer === o.index} delay={0.1 + i * 0.12} {...handlers} />
         ))}
       </div>
     </div>
@@ -1079,7 +1083,7 @@ const AnswerStep: React.FC<{ insight: QuestionInsight } & StepHandlers> = ({ ins
       >
         <p className="text-[11px] font-bold uppercase tracking-wider text-text-muted">Kunci jawaban · nomor {q.correctIndex + 1}</p>
         <p className="text-2xl font-jp font-black text-text-primary" lang="ja">
-          {a.text}
+          <AnswerRuby question={q} />
         </p>
       </motion.div>
 
@@ -1264,7 +1268,7 @@ const SimilarStep: React.FC<{
           </div>
           {q.instruction && <p className="text-[11.5px] text-text-muted font-jp">{q.instruction}</p>}
           <div className="text-sm sm:text-base font-jp text-text-primary leading-relaxed">
-            <RubyText text={clean(q.prompt)} ruby={q.ruby} targetWord={q.targetWord} />
+            <RubyText text={clean(q.prompt)} ruby={q.ruby} targetWord={q.targetWord} showFurigana={!hidesPromptFurigana(q)} />
           </div>
           <div className="grid gap-2">
             {q.options.map((opt, i) => {
