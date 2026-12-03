@@ -26,6 +26,7 @@ import {
   type ClassMember,
   type JoinError,
   type MyClasses,
+  PREMIUM_REQUIRED_MESSAGE,
   classroomError,
   joinErrorMessage,
   normalizeJoinCode,
@@ -88,6 +89,8 @@ async function fetchStatus(): Promise<ClassroomStatus> {
   if (!enabled) return { ...INITIAL, loaded: true };
   if (!(await signedIn())) return { ...INITIAL, enabled, loaded: true };
   const res = await rpc('list_my_classes', undefined, parseMyClasses);
+  // Akun belum Premium: jangan tampilkan daftar/lencana lama.
+  if (!res.ok && res.error === PREMIUM_REQUIRED_MESSAGE) return { ...INITIAL, enabled, loaded: true, signedIn: true, error: res.error };
   if (!res.ok) return { ...snapshot, enabled, loaded: true, signedIn: true, error: res.error };
   return { enabled, loaded: true, signedIn: true, classes: res.data, pending: totalPending(res.data), error: null };
 }

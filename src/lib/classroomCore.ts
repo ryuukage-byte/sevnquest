@@ -666,6 +666,13 @@ export function totalPending(classes: MyClasses): number {
 }
 
 /** Pesan error RPC kelas yang ramah. */
+export const PREMIUM_REQUIRED_MESSAGE = 'Ruang Kelas khusus akun Premium (akses Full).';
+
+/** Server menolak karena akun belum Premium (lihat 20261205_classroom_premium.sql). */
+export function isPremiumRequired(err: { message?: string } | null | undefined): boolean {
+  return /premium_required/i.test(err?.message || '');
+}
+
 export function classroomError(err: { code?: string; message?: string } | null | undefined): string {
   if (!err) return 'Terjadi kesalahan.';
   const msg = err.message || '';
@@ -676,6 +683,7 @@ export function classroomError(err: { code?: string; message?: string } | null |
     return 'Fitur Kelas belum aktif di server.';
   }
   if (err.code === 'P0001' || err.code === 'P0002' || err.code === '22023') return msg || 'Permintaan ditolak.';
+  if (isPremiumRequired(err)) return PREMIUM_REQUIRED_MESSAGE;
   if (/Harus login/i.test(msg)) return 'Masuk ke akun dulu untuk memakai fitur Kelas.';
   if (err.code === '42501' || /row-level security|permission denied/i.test(msg)) return msg && !/permission denied|row-level/i.test(msg) ? msg : 'Akses ditolak.';
   if (/Failed to fetch|NetworkError|timeout|aborted/i.test(msg)) return 'Tidak dapat terhubung ke server. Periksa koneksi lalu coba lagi.';
