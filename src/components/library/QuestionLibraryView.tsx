@@ -19,6 +19,7 @@ import {
   BASIC_DRILL_SUBCATEGORIES,
   SUBCATEGORY_CONFIG,
   getQuestionLibrary,
+  hidesPromptFurigana,
   type JlptSection,
   type QuestionSubCategory,
   type UnifiedQuestionItem,
@@ -27,6 +28,7 @@ import { hasQuestionInsight } from '../../engine/questionInsight/kind';
 import type { UserDeck } from '../../types/rpg';
 import { playSound, speakJapanese } from '../../utils/audio';
 import { RubyText } from '../learning/RubyText';
+import { AnswerKeyText } from './AnswerRuby';
 import { calculateQuizReward } from '../../utils/rewards';
 import { smartSample } from '../../utils/smartRandomizer';
 
@@ -573,7 +575,7 @@ export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({
                     </div>
 
                     <div className="text-xs sm:text-sm font-jp text-text-primary font-medium">
-                      <RubyText text={q.prompt} ruby={q.ruby} targetWord={q.targetWord} />
+                      <RubyText text={q.prompt} ruby={q.ruby} targetWord={q.targetWord} showFurigana={!hidesPromptFurigana(q)} />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-jp pt-1">
@@ -593,7 +595,7 @@ export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({
                             <span className="w-5 h-5 rounded bg-surface-inset border border-border-subtle flex items-center justify-center font-mono text-[10px]">
                               {oIdx + 1}
                             </span>
-                            <span>{stripMarks(opt)}</span>
+                            <span>{isRightAnswer ? <AnswerKeyText question={q} /> : stripMarks(opt)}</span>
                           </div>
                         );
                       })}
@@ -715,7 +717,7 @@ export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({
 
             {/* Prompt */}
             <div className="text-base sm:text-lg font-medium text-text-primary font-jp leading-relaxed py-2">
-              <RubyText text={currentQ.prompt} ruby={currentQ.ruby} targetWord={currentQ.targetWord} />
+              <RubyText text={currentQ.prompt} ruby={currentQ.ruby} targetWord={currentQ.targetWord} showFurigana={!hidesPromptFurigana(currentQ)} />
             </div>
 
             {/* 4 Options Grid */}
@@ -766,7 +768,7 @@ export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({
                   <div className="flex items-center gap-2 font-bold font-mono">
                     <Check className="w-4 h-4 text-emerald-400" />
                     <span className="text-text-primary">
-                      Jawaban Benar: Pilihan ({currentQ.correctIndex + 1}) — {currentQ.options[currentQ.correctIndex]}
+                      Jawaban Benar: Pilihan ({currentQ.correctIndex + 1}) — <AnswerKeyText question={currentQ} />
                     </span>
                   </div>
                   <span className={`text-xs font-mono font-bold ${isCorrectCurrent ? 'text-emerald-400' : 'text-rose-400'}`}>
@@ -1154,7 +1156,7 @@ export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({
 
                     {/* Prompt Text */}
                     <div className="text-sm sm:text-base font-medium text-text-primary font-jp leading-relaxed">
-                      <RubyText text={q.prompt} ruby={q.ruby} targetWord={q.targetWord} />
+                      <RubyText text={q.prompt} ruby={q.ruby} targetWord={q.targetWord} showFurigana={!hidesPromptFurigana(q)} />
                     </div>
 
                     {/* Multiple Choice Options Grid */}
@@ -1224,8 +1226,10 @@ export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({
                       {isRevealed && (
                         <div className="p-3.5 rounded-xl bg-surface-inset border border-border-subtle text-xs text-text-secondary space-y-1.5 animate-fade-in">
                           <div className="flex items-center gap-2 text-text-primary font-bold">
-                            <Check className="w-4 h-4 text-emerald-400" />
-                            Kunci Jawaban Benar: Opsi ({q.correctIndex + 1}) — {q.options[q.correctIndex]}
+                            <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                            <span className="min-w-0 leading-relaxed">
+                              Kunci Jawaban Benar: Opsi ({q.correctIndex + 1}) — <AnswerKeyText question={q} />
+                            </span>
                           </div>
                           <p className="leading-relaxed whitespace-pre-line text-text-secondary">
                             {q.explanation || 'Perhatikan konteks kalimat dan makna tata bahasa.'}
