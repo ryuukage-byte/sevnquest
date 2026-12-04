@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   aggregate, buildDictIndex, buildPackBook, classifyQuestion, examLabel, extractFromExam,
-  matchReadingTarget, matchSurface, usageWord, type DictEntry, type Exam,
+  matchReadingTarget, matchSurface, usageWord, chanceLabel, adminNoteFor, type DictEntry, type Exam,
 } from './packBuilder';
 
 const DICT: DictEntry[] = [
@@ -103,14 +103,26 @@ test('aggregate + buildPackBook: urut frekuensi, bab per jumlah ujian, tebakan t
       { minExams: 1, maxExams: 1, titleId: 'Pernah Muncul', titleJp: '既出', description: '' },
     ],
   });
-  assert.deepEqual(book.sources, ['n3_2024_12', 'n3_2025_07']);
+  assert.equal('sources' in book, false, 'isi pack tidak menyimpan daftar ujian sumber');
+  assert.doesNotMatch(JSON.stringify(book), /ujian JLPT resmi|Des 2024|Jul 2025|n3_20/, 'sumber ujian tidak tampil ke pengguna');
   assert.equal(book.chapters[0].titleId, 'Sering');
   assert.deepEqual(book.chapters[0].items.map(i => i.id).sort(), ['k_hade', 'k_sakan']);
   const all = book.chapters.flatMap(c => c.items.map(i => i.id));
   assert.ok(!all.includes('k_kigyou'), 'kata ber-lowConfidence tidak masuk tanpa includeLowConfidence');
   assert.equal(new Set(all).size, all.length, 'satu kata hanya di satu bab');
-  assert.match(book.chapters[0].items[0].notes ?? '', /^Muncul di 2 ujian \(Des 2024, Jul 2025\)/);
+  assert.equal(book.chapters[0].items[0].notes, 'Peluang muncul: tinggi');
+  assert.match(book.description, /kemungkinan besar muncul di JLPT N3/);
   assert.ok(book.chapters.every(c => c.items.every(i => i.category === 'kotoba')));
+});
+
+test('chanceLabel dan adminNoteFor', () => {
+  assert.equal(chanceLabel(5), 'sangat tinggi');
+  assert.equal(chanceLabel(2), 'tinggi');
+  assert.equal(chanceLabel(1), 'sedang');
+  assert.equal(
+    adminNoteFor({ id: 'x', exams: ['n3_2024_12', 'n3_2025_07'], target: 1, answer: 0, distractor: 2, lowConfidence: false }),
+    'Muncul di 2 ujian (Des 2024, Jul 2025) · kata soal 1×, pengecoh 2×',
+  );
 });
 
 test('examLabel', () => {

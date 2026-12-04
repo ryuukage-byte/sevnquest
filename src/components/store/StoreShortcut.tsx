@@ -30,7 +30,7 @@ export const StoreShortcut: React.FC<Props> = ({ onOpen, soundEnabled = true, va
         <BadgeCheck className="w-5 h-5 text-gold" />
         <div className="text-center">
           <div className="text-xs font-bold text-text-primary font-heading">Ijin Kompe</div>
-          <div className="text-[10px] text-text-muted">{balance > 0 ? `Saldo ${balance} pass` : 'Pack flashcard dari ujian resmi'}</div>
+          <div className="text-[10px] text-text-muted">{balance > 0 ? `Saldo ${balance} pass` : 'Pack kosakata prediksi JLPT'}</div>
         </div>
       </button>
     );
@@ -49,7 +49,7 @@ export const StoreShortcut: React.FC<Props> = ({ onOpen, soundEnabled = true, va
       </span>
       <span className="relative z-[2] flex-1 min-w-0">
         <span className="block text-sm font-bold text-text-primary font-heading group-hover:text-gold transition-colors">Ijin Kompe</span>
-        <span className="block text-[11px] text-text-secondary truncate">Kilat N3 · N2 · N1, kosakata dari ujian JLPT resmi</span>
+        <span className="block text-[11px] text-text-secondary truncate">Kilat N3 · N2 · N1, kosakata yang kemungkinan besar muncul di JLPT</span>
       </span>
       {balance > 0 && (
         <span className="relative z-[2] rpg-badge-reward inline-flex items-center gap-1 shrink-0">

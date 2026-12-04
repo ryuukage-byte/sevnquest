@@ -13,7 +13,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  aggregate, buildDictIndex, buildPackBook, examLabel, extractFromExam, noteFor,
+  adminNoteFor, aggregate, buildDictIndex, buildPackBook, examLabel, extractFromExam,
   type DictEntry, type Exam, type Hit, type Miss,
 } from './packBuilder';
 
@@ -112,11 +112,15 @@ lines.push(`- Sebaran level kamus: ${Object.entries(levelMix).sort().map(([k, v]
 lines.push(`- Kandidat tidak cocok ke kamus: ${misses.length} (${Object.entries(byKind).map(([k, v]) => `${k} ${v}`).join(', ')})`);
 lines.push(`- Kata soal 言い換え tebakan (tidak masuk pack kecuali --include-low): ${low.length}`);
 lines.push('', '## 30 kata teratas', '');
-for (const s of book.chapters[0]?.items.slice(0, 30) ?? []) lines.push(`- ${word(s.id)}: ${s.notes}`);
+const statById = new Map(stats.map(s => [s.id, s]));
+for (const s of book.chapters[0]?.items.slice(0, 30) ?? []) {
+  const st = statById.get(s.id);
+  lines.push(`- ${word(s.id)}: ${st ? adminNoteFor(st) : s.notes}`);
+}
 lines.push('', '## Tidak cocok ke kamus (tinjau manual)', '');
 for (const m of misses) lines.push(`- ${m.examId} ${m.questionId} [${m.kind}/${m.role}] ${m.surface}`);
 lines.push('', '## Tebakan kata soal 言い換え (tinjau manual)', '');
-for (const s of low) lines.push(`- ${word(s.id)}: ${noteFor(s)}`);
+for (const s of low) lines.push(`- ${word(s.id)}: ${adminNoteFor(s)}`);
 writeFileSync(join(outDir, 'report.md'), lines.join('\n') + '\n');
 
 console.log(`${book.title}: ${itemCount} kata dari ${examIds.length} ujian, ${misses.length} tidak cocok, ${low.length} tebakan.`);

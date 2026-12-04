@@ -9,7 +9,7 @@ import {
 import type { OfficialBook } from '../../types/books';
 import type { StoreState } from '../../state/store';
 import {
-  examSourceLabel, passShortfall, unlockBlock, type PassState, type StorePack,
+  passShortfall, unlockBlock, type PassState, type StorePack,
 } from '../../lib/storeCore';
 import { resolveDeckItem } from '../../utils/decks';
 import { playSound } from '../../utils/audio';
@@ -68,7 +68,7 @@ const PassHeader: React.FC<{
             <span>Ijin Kompe</span>
           </h1>
           <p className="text-xs sm:text-sm text-text-secondary">
-            Flashcard yang disusun dari soal ujian JLPT resmi. Pack yang sudah dibuka menjadi milikmu selamanya.
+            Flashcard kosakata yang kemungkinan besar muncul di JLPT, disusun dari analisis pola dan frekuensi kosakata ujian. Pack yang sudah dibuka menjadi milikmu selamanya.
           </p>
         </div>
         <div className="shrink-0 flex flex-col items-start sm:items-end gap-2">
@@ -134,7 +134,6 @@ const PackCard: React.FC<{ pack: StorePack; pass: PassState; onOpen: () => void 
         <p className="text-xs text-text-secondary line-clamp-2">{pack.description}</p>
         <div className="flex flex-wrap gap-1.5 text-[10px] font-mono text-text-muted">
           <span className="ui-chip">{pack.itemCount} kata</span>
-          {pack.sources.length > 0 && <span className="ui-chip">{pack.sources.length} ujian resmi</span>}
           {pack.status === 'draft' && <span className="ui-chip text-rose-400">Draft (admin)</span>}
           {pack.status === 'retired' && <span className="ui-chip">Tidak dijual lagi</span>}
         </div>
@@ -207,14 +206,6 @@ const PackDetail: React.FC<{
             </div>
           )}
 
-          {pack.sources.length > 0 && (
-            <div className="space-y-1.5">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-text-muted">Sumber: ujian JLPT resmi</div>
-              <div className="flex flex-wrap gap-1.5">
-                {pack.sources.map(s => <span key={s} className="ui-chip text-[10px] font-mono">{examSourceLabel(s)}</span>)}
-              </div>
-            </div>
-          )}
 
           <div className="flex flex-col sm:flex-row gap-2 pt-1">
             {pack.owned ? (
