@@ -1,5 +1,5 @@
 /**
- * Toko Pack & Pack Pass: tipe dan parser respons RPC (murni, tanpa I/O).
+ * Ijin Kompe (toko pack) & Pack Pass: tipe dan parser respons RPC (murni, tanpa I/O).
  * RPC ada di supabase/migrations/20261127_store_packs.sql; spesifikasi di docs/prd/PRD_TOKO_PACK.md.
  */
 import type { OfficialBook, OfficialChapter } from '../types/books';
@@ -238,7 +238,7 @@ export function examSourceLabel(examId: string): string {
   return `${m[2] === '07' ? 'Jul' : m[2] === '12' ? 'Des' : m[2]} ${m[1]}`;
 }
 
-/** Pesan Indonesia untuk kode error RPC Toko. */
+/** Pesan Indonesia untuk kode error RPC Ijin Kompe. */
 export function storeErrorMessage(err: unknown): string {
   const msg = err && typeof err === 'object' && 'message' in err ? String((err as { message: unknown }).message) : String(err ?? '');
   if (/already_owned/.test(msg)) return 'Pack ini sudah kamu miliki.';
@@ -250,6 +250,6 @@ export function storeErrorMessage(err: unknown): string {
   if (/invalid_amount/.test(msg)) return 'Jumlah pass tidak valid.';
   if (/too_many_pending/.test(msg)) return 'Masih ada 3 pesanan belum dibayar. Bayar atau batalkan salah satunya dulu.';
   if (/not_authenticated|JWT/.test(msg)) return 'Sesi login habis. Silakan masuk lagi.';
-  if (/Failed to fetch|NetworkError|network/i.test(msg)) return 'Toko butuh koneksi internet. Pack yang sudah kamu miliki tetap bisa dilatih.';
+  if (/Failed to fetch|NetworkError|network/i.test(msg)) return 'Ijin Kompe butuh koneksi internet. Pack yang sudah kamu miliki tetap bisa dilatih.';
   return 'Terjadi kesalahan. Coba lagi sebentar lagi.';
 }

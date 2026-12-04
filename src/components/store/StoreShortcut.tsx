@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRight, Store, Ticket } from 'lucide-react';
+import { BadgeCheck, ChevronRight, Ticket } from 'lucide-react';
 import { useAccess } from '../../state/entitlement';
 import { playSound } from '../../utils/audio';
 
@@ -11,8 +11,8 @@ interface Props {
 }
 
 /**
- * Pintasan ke Toko Pack (Buku Saku → tab Toko). Hanya tampil bila monetisasi tampil (saklar publik atau admin),
- * sama dengan tab Toko itu sendiri. Lencana menampilkan saldo pass bila tidak nol.
+ * Pintasan ke Ijin Kompe (Buku Saku → tab Ijin Kompe). Hanya tampil bila monetisasi tampil (saklar publik atau admin),
+ * sama dengan tab Ijin Kompe itu sendiri. Lencana menampilkan saldo pass bila tidak nol.
  */
 export const StoreShortcut: React.FC<Props> = ({ onOpen, soundEnabled = true, variant = 'banner' }) => {
   const { monetizationVisible, entitlement } = useAccess();
@@ -27,9 +27,9 @@ export const StoreShortcut: React.FC<Props> = ({ onOpen, soundEnabled = true, va
         onClick={open}
         className="flex-1 py-3 px-4 rounded-xl bg-surface-inset hover:bg-surface-elevated border border-border-subtle hover:border-border-primary flex flex-col items-center justify-center gap-2 transition-all shadow-sm"
       >
-        <Store className="w-5 h-5 text-gold" />
+        <BadgeCheck className="w-5 h-5 text-gold" />
         <div className="text-center">
-          <div className="text-xs font-bold text-text-primary font-heading">Toko Pack</div>
+          <div className="text-xs font-bold text-text-primary font-heading">Ijin Kompe</div>
           <div className="text-[10px] text-text-muted">{balance > 0 ? `Saldo ${balance} pass` : 'Pack flashcard dari ujian resmi'}</div>
         </div>
       </button>
@@ -45,10 +45,10 @@ export const StoreShortcut: React.FC<Props> = ({ onOpen, soundEnabled = true, va
     >
       <div className="skeuo-grain" />
       <span className="relative z-[2] p-2 rounded-xl bg-surface-inset/50 text-gold border border-border-subtle shrink-0">
-        <Store className="w-4 h-4 md:w-5 md:h-5" />
+        <BadgeCheck className="w-4 h-4 md:w-5 md:h-5" />
       </span>
       <span className="relative z-[2] flex-1 min-w-0">
-        <span className="block text-sm font-bold text-text-primary font-heading group-hover:text-gold transition-colors">Toko Pack</span>
+        <span className="block text-sm font-bold text-text-primary font-heading group-hover:text-gold transition-colors">Ijin Kompe</span>
         <span className="block text-[11px] text-text-secondary truncate">Kilat N3 · N2 · N1, kosakata dari ujian JLPT resmi</span>
       </span>
       {balance > 0 && (

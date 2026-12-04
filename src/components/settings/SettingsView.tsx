@@ -25,7 +25,7 @@ interface SettingsViewProps {
   lastSyncedAt?: string | null;
   onUpdateName?: (newName: string) => void;
   onReplayTutorial?: () => void;
-  /** Buka Buku Saku → tab Toko. */
+  /** Buka Buku Saku → tab Ijin Kompe. */
   onOpenStore?: () => void;
 }
 

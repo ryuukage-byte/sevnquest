@@ -605,7 +605,7 @@ export const UpgradeModal: React.FC<Props> = ({ request, userId, entitlement, so
                           <Ticket className="w-4 h-4 text-gold" /> Tambah Pack Pass
                         </h3>
                         <p className="text-[11px] text-text-secondary">
-                          {formatIdr(cfg.passPriceIdr)} per pass. Dipakai di Toko (Buku Saku) untuk membuka pack. Tidak pernah hangus.
+                          {formatIdr(cfg.passPriceIdr)} per pass. Dipakai di Ijin Kompe (Buku Saku) untuk membuka pack. Tidak pernah hangus.
                         </p>
                       </div>
                       <span className="rpg-badge-reward shrink-0">Saldo {entitlement.passBalance}</span>
@@ -918,7 +918,7 @@ export const OrderView: React.FC<{
             {order.as_gift
               ? `Pembayaran terverifikasi pada ${formatDate(order.verified_at)}. Berikan key di bawah kepada penerima hadiah.`
               : order.tier_code === 'pass'
-                ? `Pembayaran terverifikasi pada ${formatDate(order.verified_at)}. Pass sudah masuk ke saldo Toko-mu.`
+                ? `Pembayaran terverifikasi pada ${formatDate(order.verified_at)}. Pass sudah masuk ke saldo Ijin Kompe-mu.`
                 : `Donasi sudah diverifikasi pada ${formatDate(order.verified_at)} dan tercatat di akunmu. Terima kasih sudah mendukung SevnQuest!`}
           </p>
           <OrderKey orderId={order.id} />

@@ -12,7 +12,7 @@ import {
   Bookmark,
   Layers,
   X,
-  Store as StoreIcon,
+  BadgeCheck,
   Zap,
 } from 'lucide-react';
 import { UserDeck, DeckItemCategory, DeckType, DeckItemRef } from '../../types/rpg';
@@ -157,7 +157,7 @@ export const BukuSakuView: React.FC<BukuSakuViewProps> = ({
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isAiCustomizerOpen, setIsAiCustomizerOpen] = useState(false);
   const { guardFeature, monetizationVisible, entitlement, openUpgrade } = useAccess();
-  // Toko hanya tampil bila monetisasi tampil (saklar publik atau admin). Data diambil saat tab Toko dibuka.
+  // Ijin Kompe (Toko Pack) hanya tampil bila monetisasi tampil (saklar publik atau admin). Data diambil saat tab ini dibuka.
   const storeVisible = monetizationVisible;
   const store = useStore(storeVisible && activeSubTab === 'store');
   const switchSubTab = (tab: BukuSakuSubTab) => {
@@ -414,13 +414,13 @@ export const BukuSakuView: React.FC<BukuSakuViewProps> = ({
             {([
               { id: 'my_pocket', label: `Buku Saku Saya (${decks.length})`, short: 'Saku', Icon: Bookmark },
               { id: 'official_books', label: `Buku Kurikulum Resmi (${OFFICIAL_BOOKS.length})`, short: 'Kurikulum', Icon: BookOpen },
-              ...(storeVisible ? [{ id: 'store' as const, label: 'Toko Pack', short: 'Toko', Icon: StoreIcon }] : []),
+              ...(storeVisible ? [{ id: 'store' as const, label: 'Ijin Kompe', short: 'Ijin Kompe', Icon: BadgeCheck }] : []),
             ] as const).map(({ id, label, short, Icon }) => (
               <button
                 key={id}
                 type="button"
                 onClick={() => switchSubTab(id)}
-                className={`flex-1 min-w-0 flex items-center justify-center gap-2 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold font-sans transition-all ${
+                className={`flex-1 min-w-0 flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-1.5 sm:px-4 rounded-xl text-xs sm:text-sm font-bold font-sans transition-all ${
                   activeSubTab === id
                     ? 'bg-surface-card text-text-primary shadow-sm border border-border-subtle'
                     : 'text-text-muted hover:text-text-primary'
@@ -428,7 +428,7 @@ export const BukuSakuView: React.FC<BukuSakuViewProps> = ({
               >
                 <Icon className={`w-4 h-4 shrink-0 ${activeSubTab === id ? (id === 'my_pocket' ? 'text-gold fill-gold' : 'text-gold') : ''}`} />
                 <span className={storeVisible ? 'hidden sm:inline truncate' : 'truncate'}>{label}</span>
-                {storeVisible && <span className="sm:hidden truncate">{short}</span>}
+                {storeVisible && <span className="sm:hidden leading-tight text-left">{short}</span>}
               </button>
             ))}
           </div>
@@ -459,7 +459,7 @@ export const BukuSakuView: React.FC<BukuSakuViewProps> = ({
             ) : selectedOfficialBook ? (
               <BookDetailView
                 book={selectedOfficialBook}
-                backLabel={activeSubTab === 'store' ? 'Kembali ke Toko' : undefined}
+                backLabel={activeSubTab === 'store' ? 'Kembali ke Ijin Kompe' : undefined}
                 onBack={() => {
                   setSelectedOfficialBook(null);
                   playSound('click', soundEnabled);

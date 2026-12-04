@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import {
   Gift, Check, Crown, Mail, Send, FileText, ListOrdered, CalendarDays, Infinity as InfinityIcon, Trophy, KeyRound, Copy,
-  Lightbulb, PenLine, Award, Ticket, Store,
+  Lightbulb, PenLine, Award, Ticket, BadgeCheck,
 } from 'lucide-react';
 import type { LetterGift } from '../../lib/mailCore';
 import { BADGES, FULL_FEATURES, formatIdr, monthTierFeatures } from '../../utils/access';
@@ -139,7 +139,7 @@ export const GiftContents: React.FC<{ gift: LetterGift; onRequestFeature: () => 
             <ul className="grid gap-1.5">
               <Perk Icon={Ticket} label="Pass masuk" value={`${gift.passes} pass`} />
               <Perk Icon={Ticket} label="Saldo pass" value={`${gift.passBalance} pass`} />
-              <Perk Icon={Store} label="Dipakai di" value="Buku Saku, tab Toko" />
+              <Perk Icon={BadgeCheck} label="Dipakai di" value="Buku Saku, tab Ijin Kompe" />
             </ul>
           )}
 

@@ -1,5 +1,5 @@
 /**
- * Toko Pack (Buku Saku → tab Toko). Spesifikasi: docs/prd/PRD_TOKO_PACK.md bagian 4.
+ * Ijin Kompe, toko pack (Buku Saku → tab Ijin Kompe). Spesifikasi: docs/prd/PRD_TOKO_PACK.md bagian 4.
  * Gaya Washi & Sashiko: permukaan polos token, serat washi + jahitan, tanpa gradient dan tanpa ikon sparkle.
  */
 import React, { useMemo, useState } from 'react';
@@ -62,10 +62,10 @@ const PassHeader: React.FC<{
     <Washi tone="gold">
       <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1 min-w-0">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-text-muted">Toko Pack</span>
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-text-muted">Pack kurasi JLPT</span>
           <h1 className="text-xl sm:text-2xl font-bold text-text-primary font-heading tracking-wide flex items-center gap-2.5">
-            <span className="text-gold font-jp">店</span>
-            <span>Pack Kurasi</span>
+            <span className="text-gold font-jp">免</span>
+            <span>Ijin Kompe</span>
           </h1>
           <p className="text-xs sm:text-sm text-text-secondary">
             Flashcard yang disusun dari soal ujian JLPT resmi. Pack yang sudah dibuka menjadi milikmu selamanya.
@@ -172,7 +172,7 @@ const PackDetail: React.FC<{
         onClick={click(onBack)}
         className="flex items-center gap-2 text-xs sm:text-sm font-heading font-bold text-text-muted hover:text-text-primary transition-colors p-2 rounded-xl hover:bg-surface-inset"
       >
-        <ArrowLeft className="w-4 h-4" /> Kembali ke Toko
+        <ArrowLeft className="w-4 h-4" /> Kembali ke Ijin Kompe
       </button>
 
       <Washi tone="gold">

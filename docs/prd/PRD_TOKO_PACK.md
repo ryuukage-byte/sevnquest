@@ -21,6 +21,7 @@ Terkait: `docs/prd/PRD_MONETISASI.md` (model donasi, QRIS, entitlement)
 | 8 | (v0.2) Setoran Lifetime Rp 25.000 memberi 3 pass; status Lifetime memberi 3 pass per 30 hari selamanya. |
 | 9 | (v0.2) Harga: Kilat N3 **2 pass**, Kilat N2 **2 pass**, Kilat N1 **3 pass**. Belum ada bundel diskon di v1. |
 | 10 | (v0.2) Backfill: pembeli tahunan lama langsung mendapat tahap drip yang sudah lewat. |
+| 11 | (v0.4) Nama yang tampil ke pengguna: **Ijin Kompe** (bukan "Toko Pack"). Letaknya tab ketiga Buku Saku, di samping Buku Kurikulum Resmi, ditambah pintasan di Castle dan Menu. |
 
 ---
 

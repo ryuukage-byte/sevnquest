@@ -34,7 +34,7 @@ export interface HomeViewProps {
   onRewardPlayer?: RewardHandler;
   onUpdateDecks?: (decks: UserDeck[]) => void;
   onCompleteStudyItem?: StudyCompleteHandler;
-  /** Buka Buku Saku → tab Toko. */
+  /** Buka Buku Saku → tab Ijin Kompe. */
   onOpenStore?: () => void;
 }
 

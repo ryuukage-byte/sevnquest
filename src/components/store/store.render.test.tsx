@@ -37,6 +37,8 @@ test('StoreView: saldo, jatah berikutnya, kartu pack, dan kekurangan pass', () =
     <StoreView store={store()} canBuyPasses onOpenOwned={noop} onPreview={noop} onBuyPasses={noop} onUpgrade={noop} />
   );
   assert.match(html, /Saldo pass/);
+  assert.match(html, /Ijin Kompe/);
+  assert.doesNotMatch(html, /Toko/);
   assert.match(html, />2</);
   assert.match(html, /3 pass berikutnya/);
   assert.match(html, /Kilat N3/);
@@ -59,7 +61,7 @@ test('StoreView: offline menampilkan pesan dan pack milik tetap terlihat', () =>
     <StoreView
       store={store({
         catalog: null,
-        error: 'Toko butuh koneksi internet. Pack yang sudah kamu miliki tetap bisa dilatih.',
+        error: 'Ijin Kompe butuh koneksi internet. Pack yang sudah kamu miliki tetap bisa dilatih.',
         ownedBooks: [{
           id: 'kilat-n3', title: 'Kilat N3', japaneseTitle: '', subtitle: '', description: '', level: 'N3', coverIcon: '速',
           colorTheme: { accentColor: '', badgeBg: '', borderAccent: '', cardBg: '' },

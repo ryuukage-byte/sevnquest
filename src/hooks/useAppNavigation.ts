@@ -131,7 +131,7 @@ export function useAppNavigation() {
     handleTabChange('deck');
   }, [handleTabChange]);
 
-  /** Pintasan Toko Pack (Castle, Menu): Buku Saku → tab Toko. */
+  /** Pintasan Ijin Kompe (Castle, Menu): Buku Saku → tab Ijin Kompe. */
   const handleNavigateToStore = useCallback(() => {
     setDeckInitialSubTab('store');
     handleTabChange('deck');
