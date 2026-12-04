@@ -14,6 +14,7 @@ import { KANJI_DATABASE } from './kanji';
 import { BUNPOU_DATABASE } from './bunpou';
 import furiganaDictRaw from './furiganaDictionary.json';
 import { isKanji } from '../utils/furiganaUtils';
+import { splitWordReading, toHiragana, type KanjiReadingSource } from '../engine/kotobaInsight/readingSplit';
 
 export type JlptSection = 'all' | 'mojiGoi' | 'bunpou' | 'dokkai' | 'choukai' | 'tryout';
 
@@ -127,6 +128,7 @@ export function detectQuestionSubCategory(
 }
 
 const PROMPT_BLANK_RE = /[（(][\s　]*[)）]|_{3,}|＿{2,}/;
+const optionHasKanji = (s: string) => Array.from(s).some(c => isKanji(c));
 const avgLength = (xs: string[]) => (xs.length ? xs.reduce((n, x) => n + x.length, 0) / xs.length : 0);
 
 /**
@@ -138,6 +140,9 @@ const avgLength = (xs: string[]) => (xs.length ? xs.reduce((n, x) => n + x.lengt
 export function refineSubCategory(subCat: QuestionSubCategory, prompt: string, options: string[]): QuestionSubCategory {
   const hasBlank = PROMPT_BLANK_RE.test(prompt);
   const sentenceOptions = avgLength(options) >= 12 || options.some(o => /[。]$/.test(o.trim()));
+  // Pilihan bacaan selalu kana. Bila mayoritas pilihan berkanji, soalnya 表記 (pilih penulisan kanji),
+  // walau perintah di paketnya salah memakai "読み方".
+  if (subCat === 'kanji_reading' && options.length > 0 && options.filter(optionHasKanji).length * 2 > options.length) return 'kanji_writing';
   if (subCat === 'kanji_writing' && hasBlank) return 'vocab_context';
   if (subCat === 'vocab_usage' && !sentenceOptions) return hasBlank || prompt.length > 20 ? 'grammar_form' : 'vocab_context';
   if (subCat === 'vocab_context' && !hasBlank && sentenceOptions) return 'synonym';
@@ -151,6 +156,113 @@ function kanjiDictWords(): string[] {
     kanjiDictWordsCache = Object.keys(furiganaDictRaw.words as Record<string, string>).filter(w => Array.from(w).some(c => isKanji(c)));
   }
   return kanjiDictWordsCache;
+}
+
+let kanjiReadingMap: Map<string, KanjiReadingSource> | null = null;
+/** Bacaan on/kun per karakter dari database kanji (dibangun sekali). */
+function kanjiReadingLookup(char: string): KanjiReadingSource | undefined {
+  if (!kanjiReadingMap) {
+    kanjiReadingMap = new Map();
+    for (const kj of Object.values(KANJI_DATABASE)) {
+      if (kj?.character && !kanjiReadingMap.has(kj.character)) kanjiReadingMap.set(kj.character, kj);
+    }
+  }
+  return kanjiReadingMap.get(char);
+}
+
+const isKanaChar = (c: string) => /[ぁ-ゖァ-ヺー]/.test(c);
+/**
+ * Pilihan jawaban murni Jepang: tanpa penanda @@, romaji dalam kurung, spasi, dan sampah hasil OCR paket
+ * (「高価 Tôi Yêu …」 → 高価). Hanya deretan kanji/kana di awal pilihan yang diambil.
+ */
+const cleanAnswerOption = (opt: string) =>
+  opt
+    .replace(/@@/g, '')
+    .replace(/\s*[(（][^)）]*[)）]/g, '')
+    .replace(/[\s　]+/g, '')
+    .match(/^[ぁ-ゖァ-ヺー一-龯々〆㐀-䶿]+/)?.[0] ?? '';
+
+/**
+ * Soal 読み (pilihan berupa bacaan kana): cari bagian kalimat — kanji beserta okurigana-nya — yang
+ * bacaannya persis sama dengan jawaban benar. Diverifikasi dengan bacaan kanji di database, jadi
+ * 「焦っても」 ↔ あせっても ketemu walau kalimatnya memuat kanji lain (今).
+ */
+export function inferReadingTarget(prompt: string, reading: string): string | undefined {
+  const chars = Array.from(prompt.replace(/@@/g, ''));
+  const want = toHiragana(reading);
+  let best: string | undefined;
+  for (let i = 0; i < chars.length; i++) {
+    if (!isKanji(chars[i])) continue;
+    // Kata boleh campur kanji dan kana (火よう日, 焦っても); berhenti di tanda baca / spasi / huruf lain.
+    for (let e = i + 1; e <= Math.min(chars.length, i + 12); e++) {
+      const last = chars[e - 1];
+      if (!isKanji(last) && !isKanaChar(last)) break;
+      const surface = chars.slice(i, e).join('');
+      if (!splitWordReading(surface, want, kanjiReadingLookup).aligned) continue;
+      if (!best || surface.length > best.length) best = surface;
+    }
+  }
+  return best;
+}
+
+/**
+ * Soal 表記 (pilihan berupa kanji): kata kana di kalimat yang menjadi bacaan jawaban benar
+ * (じゅんちょう ← 順調). Dipakai untuk menggarisbawahi yang ditanya.
+ */
+export function inferWritingTarget(prompt: string, answer: string): string | undefined {
+  if (!optionHasKanji(answer)) return undefined;
+  const chars = Array.from(prompt.replace(/@@/g, ''));
+  let best: string | undefined;
+  let bestCount = 0;
+  for (let i = 0; i < chars.length; i++) {
+    if (!isKanaChar(chars[i])) continue;
+    for (let e = i + 1; e <= Math.min(chars.length, i + 10) && isKanaChar(chars[e - 1]); e++) {
+      const surface = chars.slice(i, e).join('');
+      if (!splitWordReading(answer, toHiragana(surface), kanjiReadingLookup).aligned) continue;
+      if (!best || surface.length > best.length) {
+        best = surface;
+        bestCount = 1;
+      } else if (surface === best) bestCount++;
+    }
+  }
+  // Satu huruf kana (胃 → い) yang muncul berkali-kali tidak bisa dipastikan mana yang ditanya.
+  return best && best.length === 1 && bestCount > 1 ? undefined : best;
+}
+
+/**
+ * Soal yang menebak kanji (cara baca / penulisan): kalimatnya tidak boleh memberi furigana sebagai petunjuk.
+ * Soal Bank Kanji yang bentuknya tidak jelas (kata yang ditanya tak terdeteksi) dibiarkan apa adanya.
+ */
+export const hidesPromptFurigana = (q: Pick<UnifiedQuestionItem, 'id' | 'subCategory' | 'targetWord'>): boolean =>
+  (q.subCategory === 'kanji_reading' || q.subCategory === 'kanji_writing') && (Boolean(q.targetWord) || !q.id.startsWith('kq_'));
+
+export interface AnswerRubyPart {
+  text: string;
+  /** Bacaan di atas potongan ini; kosong untuk kana. */
+  reading?: string;
+}
+
+/**
+ * Jawaban benar soal tebak-kanji dalam bentuk kanji + furigana, supaya terlihat kanji mana dibaca apa:
+ * 読み 「焦っても」 → 焦[あせ] + っても; 表記 「じゅんちょう」 → 順[じゅん] 調[ちょう].
+ * undefined bila kata yang ditanya belum diketahui atau tidak cocok dengan kunci.
+ */
+export function answerRuby(q: Pick<UnifiedQuestionItem, 'subCategory' | 'targetWord' | 'options' | 'correctIndex'>): AnswerRubyPart[] | undefined {
+  if (!q.targetWord) return undefined;
+  const answer = cleanAnswerOption(q.options[q.correctIndex] ?? '');
+  let word: string;
+  let reading: string;
+  if (q.subCategory === 'kanji_reading') {
+    word = q.targetWord;
+    reading = toHiragana(answer);
+  } else if (q.subCategory === 'kanji_writing') {
+    word = answer;
+    reading = toHiragana(q.targetWord);
+  } else return undefined;
+  if (!reading || !optionHasKanji(word)) return undefined;
+  const split = splitWordReading(word, reading, kanjiReadingLookup);
+  if (split.parts.map(p => p.reading).join('') !== reading || split.parts.map(p => p.text).join('') !== word) return undefined;
+  return split.parts.map(p => (p.isKanji ? { text: p.text, reading: p.reading } : { text: p.text }));
 }
 
 /**
@@ -178,8 +290,15 @@ export function getQuestionTargetWord(q: {
     }
   }
 
+  // 1b. Soal 表記 (pilihan berkanji): yang ditanya adalah kata kana di kalimat. Paket tryout kadang salah
+  // memberi perintah "読み方", jadi ditentukan dari bentuk pilihannya, bukan dari perintah.
+  const answerText = q.options ? cleanAnswerOption(q.options[q.correctIndex ?? 0] ?? '') : '';
+  if (answerText && optionHasKanji(answerText) && (q.subCategory === 'kanji_writing' || q.subCategory === 'kanji_reading')) {
+    return inferWritingTarget(q.prompt, answerText);
+  }
+
   // 2. Only proceed if it is a kanji reading question or asks for yomikata/hiragana
-  const isReadingQuestion = 
+  const isReadingQuestion =
     q.subCategory === 'kanji_reading' ||
     (q.instruction && (
       q.instruction.includes('読み方') || 
@@ -213,6 +332,12 @@ export function getQuestionTargetWord(q: {
     .sort((a, b) => b.length - a.length);
 
   const correctOpt = cleanOptions[q.correctIndex ?? 0];
+
+  // Priority 0: bagian kalimat yang bacaannya persis jawaban benar (diverifikasi dengan bacaan kanji)
+  if (correctOpt) {
+    const exact = inferReadingTarget(q.prompt, correctOpt);
+    if (exact) return exact;
+  }
 
   // Priority 1: Dictionary compound whose reading exactly matches correct option
   if (correctOpt) {
@@ -353,6 +478,15 @@ export function markedWordInPrompt(prompt: string): string | undefined {
   // 「kalimat」の「kata」… → kata yang ditanya ada di kutipan terakhir yang pendek.
   const short = quoted.filter(x => x.length <= 8);
   return short.length ? short[short.length - 1] : undefined;
+}
+
+/** Kata yang ditanya pada soal Bank Kanji: yang ditandai di prompt, atau (soal bacaan) yang bacaannya cocok dengan kunci. */
+function bankTargetWord(shape: KanjiBankShape, prompt: string, correct: string | undefined): string | undefined {
+  if (shape !== 'word_reading' && shape !== 'word_meaning') return undefined;
+  const marked = markedWordInPrompt(prompt);
+  if (marked || shape !== 'word_reading' || !correct) return marked;
+  const answer = cleanAnswerOption(correct);
+  return answer && !optionHasKanji(answer) ? inferReadingTarget(prompt, answer) : undefined;
 }
 
 interface RawKanjiQuestion {
@@ -528,7 +662,7 @@ export function buildQuestionLibrary(): UnifiedQuestionItem[] {
         instruction: KANJI_BANK_INSTRUCTION[shape],
         prompt: kq.prompt,
         ruby: kq.ruby,
-        targetWord: shape === 'word_reading' || shape === 'word_meaning' ? markedWordInPrompt(kq.prompt) : undefined,
+        targetWord: bankTargetWord(shape, kq.prompt, kq.options?.[kq.correct_index ?? 0]),
         options: kq.options || [],
         correctIndex: kq.correct_index !== undefined ? kq.correct_index : 0,
         explanation: kq.explanation || 'Perhatikan bentuk kanji dan kaidah pembacaan onyomi/kunyomi.',

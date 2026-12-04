@@ -18,6 +18,7 @@ import { BUNPOU_DATABASE } from '../data/bunpou';
 import { KOTOBA_DATABASE } from '../data/kotoba';
 import { KANJI_DATABASE } from '../data/kanji';
 import { DOKKAI_DATABASE } from '../data/dokkai';
+import { resolveDokkai } from '../engine/dokkaiStudy/resolve';
 import { CHOUKAI_DATABASE } from '../data/choukai';
 import { PlayerStats } from '../types/rpg';
 import { fisherYatesShuffle } from './smartRandomizer';
@@ -720,8 +721,8 @@ function calculateItemTrueMastery(
     title = `${KOTOBA_DATABASE[record.itemId].word} (${KOTOBA_DATABASE[record.itemId].reading})`;
   } else if (record.category === 'kanji' && KANJI_DATABASE[record.itemId]) {
     title = `${KANJI_DATABASE[record.itemId].character}`;
-  } else if (record.category === 'dokkai' && DOKKAI_DATABASE[record.itemId]) {
-    title = DOKKAI_DATABASE[record.itemId].title;
+  } else if (record.category === 'dokkai' && resolveDokkai(record.itemId)) {
+    title = resolveDokkai(record.itemId)!.title;
   } else if (record.category === 'choukai' && record.itemId.startsWith('cs:')) {
     title = 'Kalimat Choukai';
   }
@@ -1050,7 +1051,7 @@ function generateAdaptiveQuestion(
 
   // 4. Dokkai (bacaan): satu soal kurasi dari wacana; wacana ditampilkan UI, soal bergilir tiap giliran.
   if (item.category === 'dokkai') {
-    const dk = DOKKAI_DATABASE[itemId];
+    const dk = resolveDokkai(itemId);
     if (dk && dk.questions?.length) {
       const q = dk.questions[(item.masteryRecord?.attemptsCount || 0) % dk.questions.length];
       return { ...q, prompt: `【Dokkai: ${dk.title}】\n${q.prompt}`, difficultyLevel: mcqLevel };
@@ -1147,7 +1148,7 @@ function resolveRecallLabels(r: ItemMasteryRecord, tm?: number): { title: string
     const kj = KANJI_DATABASE[r.itemId];
     if (kj) { title = `${kj.character} 【${kj.onyomi.join(', ')}】`; subtitle = kj.meaningId; }
   } else if (r.category === 'dokkai') {
-    const dk = DOKKAI_DATABASE[r.itemId];
+    const dk = resolveDokkai(r.itemId);
     if (dk) { title = dk.title; subtitle = dk.category; }
   } else if (r.category === 'choukai' && r.itemId.startsWith('cs:')) {
     title = 'Kalimat Choukai';
@@ -1301,7 +1302,7 @@ export function buildSmartRecallQueue(
       if (!item.sampleQuestion) item.sampleQuestion = generateAdaptiveQuestion(item, item.difficultyLevel, engine === 'listening' ? 'listening' : null);
       if (engine === 'listening' && !item.sampleQuestion.id.startsWith('rc_ls_')) engine = null;
       const sid = item.sampleQuestion.id;
-      const readingEngine = item.category === 'dokkai' && DOKKAI_DATABASE[item.itemId] && item.sampleQuestion.prompt.startsWith('【Dokkai')
+      const readingEngine = item.category === 'dokkai' && resolveDokkai(item.itemId) && item.sampleQuestion.prompt.startsWith('【Dokkai')
         ? 'dokkai'
         : item.category === 'choukai' && CHOUKAI_DATABASE[item.itemId] && item.sampleQuestion.prompt.startsWith('【Choukai')
           ? 'choukai' : null;

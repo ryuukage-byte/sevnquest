@@ -27,6 +27,7 @@ export type RewardSource =
   | 'writing_practice'
   | 'recall_extra'
   | 'recall_session'
+  | 'classroom_assignment'
   | 'study_unclassified'
   | 'legacy_unclassified';
 

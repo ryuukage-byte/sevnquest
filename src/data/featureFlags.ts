@@ -11,3 +11,9 @@ export const CHOUKAI_ENABLED = false;
 
 /** Naga Pemandu (maskot + pemandu fitur, lokal tanpa AI). */
 export const DRAGON_ENABLED = true;
+
+/**
+ * Ruang Kelas (Mode Guru). Migrasi supabase/migrations/20261201_classroom.sql sudah diterapkan ke live
+ * (2026-12-02). Ubah ke false untuk menyembunyikan pintu masuknya lagi (data di server tetap utuh).
+ */
+export const CLASSROOM_ENABLED = true;

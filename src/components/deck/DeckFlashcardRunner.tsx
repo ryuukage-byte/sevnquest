@@ -28,6 +28,8 @@ interface DeckFlashcardRunnerProps {
     rewardMeta?: RewardMeta
   ) => StudyCompleteResult;
   soundEnabled?: boolean;
+  /** Dipanggil sekali tiap putaran kartu selesai sampai habis (mis. checklist tugas kelas). */
+  onRoundComplete?: (result: { cards: number }) => void;
 }
 
 export const DeckFlashcardRunner: React.FC<DeckFlashcardRunnerProps> = ({
@@ -36,6 +38,7 @@ export const DeckFlashcardRunner: React.FC<DeckFlashcardRunnerProps> = ({
   onReward,
   onCompleteStudyItem,
   soundEnabled = true,
+  onRoundComplete,
 }) => {
   // Resolve items
   const resolvedItems = useMemo(() => {
@@ -169,6 +172,7 @@ export const DeckFlashcardRunner: React.FC<DeckFlashcardRunnerProps> = ({
     if (currentIndex + 1 >= queue.length) {
       // Completed drill!
       setIsCompleted(true);
+      onRoundComplete?.({ cards: queue.length });
       playSound('victory', soundEnabled);
       try {
         confetti({

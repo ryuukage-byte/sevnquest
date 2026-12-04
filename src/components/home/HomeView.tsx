@@ -5,7 +5,7 @@ import { motion } from 'motion/react';
 import { Play, Flame, ChevronRight, Compass, HelpCircle, Castle } from 'lucide-react';
 import { TOWER_ENABLED } from '../../data/featureFlags';
 import { ScrollIcon } from '../ui/EngravingIcons';
-import { PlayerStats } from '../../types/rpg';
+import { PlayerStats, UserDeck } from '../../types/rpg';
 import { dayProgress } from '../../engine/curriculum/curriculum';
 import { getEffectiveTier } from '../../utils/ascension';
 import { TierAvatar } from '../avatar/TierAvatar';
@@ -18,6 +18,10 @@ import { AnnouncementBanners } from '../announcements/AnnouncementBanners';
 import { MailboxCard } from '../mailbox/MailboxCard';
 import { SupportCard } from './SupportCard';
 import { CommunityCard } from './CommunityCard';
+import { ClassroomCard } from '../classroom/ClassroomCard';
+import { isClassroomEnabled } from '../../lib/classroomLaunch';
+import type { RewardHandler } from '../../engine/reward/types';
+import type { StudyCompleteHandler } from '../classroom/ShelfContext';
 import { StoreShortcut } from '../store/StoreShortcut';
 
 export interface HomeViewProps {
@@ -27,6 +31,9 @@ export interface HomeViewProps {
   onStartRecall?: () => void;
   onOpenTower?: () => void;
   onOpenAuth?: () => void;
+  onRewardPlayer?: RewardHandler;
+  onUpdateDecks?: (decks: UserDeck[]) => void;
+  onCompleteStudyItem?: StudyCompleteHandler;
   /** Buka Buku Saku → tab Toko. */
   onOpenStore?: () => void;
 }
@@ -38,6 +45,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onStartRecall,
   onOpenTower,
   onOpenAuth,
+  onRewardPlayer,
+  onUpdateDecks,
+  onCompleteStudyItem,
   onOpenStore,
 }) => {
   const { effectiveTierIndex } = getEffectiveTier(stats);
@@ -50,6 +60,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
     : 100;
 
   const isNewcomer = stats.totalExp === 0;
+  const [classroomEnabled] = useState(isClassroomEnabled);
 
   // "Due" = jatah Recall hari ini (dibatasi kuota sesi/harian/materi baru), bukan seluruh antrean.
   const recallPlan = planRecallSession(stats.recallQueue || [], stats.recallDaily, getTodayLocalDate());
@@ -353,8 +364,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <FeatureSearch onSelect={handleFeatureSelect} />
       </div>
 
-      {/* 5. KOTAK POS + DONASI + KOMUNITAS: tiga ubin kecil sebaris */}
-      <div data-tour="castle-tiles" className="grid grid-cols-3 gap-2.5 sm:gap-3 md:gap-4">
+      {/* 5. KELAS (bila aktif) + KOTAK POS + DONASI + KOMUNITAS: ubin kecil */}
+      <div data-tour="castle-tiles" className={`grid ${classroomEnabled ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'} gap-2.5 sm:gap-3 md:gap-4`}>
+        {classroomEnabled && (
+          <ClassroomCard playerName={stats.playerName || ''} soundEnabled={stats.soundEnabled} onOpenAuth={onOpenAuth} onRewardPlayer={onRewardPlayer}
+            userDecks={stats.userDecks} onUpdateDecks={onUpdateDecks} onCompleteStudyItem={onCompleteStudyItem}
+            playerLevel={stats.level} playerTierIndex={stats.tierIndex} />
+        )}
         <MailboxCard playerName={stats.playerName || ''} soundEnabled={stats.soundEnabled} onOpenAuth={onOpenAuth} />
         <SupportCard soundEnabled={stats.soundEnabled} />
         <CommunityCard soundEnabled={stats.soundEnabled} />

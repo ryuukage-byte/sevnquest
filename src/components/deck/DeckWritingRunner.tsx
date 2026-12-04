@@ -23,6 +23,8 @@ interface DeckWritingRunnerProps {
     interactionType?: 'writing' | 'flashcard' | 'quiz'
   ) => void;
   soundEnabled?: boolean;
+  /** Dipanggil saat sesi berakhir: jumlah item yang benar-benar ditulis dari total (mis. checklist tugas kelas). */
+  onSessionComplete?: (result: { written: number; total: number }) => void;
 }
 
 export const DeckWritingRunner: React.FC<DeckWritingRunnerProps> = ({
@@ -31,6 +33,7 @@ export const DeckWritingRunner: React.FC<DeckWritingRunnerProps> = ({
   onReward,
   onCompleteStudyItem,
   soundEnabled = true,
+  onSessionComplete,
 }) => {
   // Resolve writable items by capability trait (ECS System model)
   const writableItems = useMemo(() => {
@@ -75,6 +78,10 @@ export const DeckWritingRunner: React.FC<DeckWritingRunnerProps> = ({
 
     if (currentIndex + 1 >= writableItems.length) {
       setIsFinishedAll(true);
+      onSessionComplete?.({
+        written: completedItems.length + (isFirstCompletion ? 1 : 0),
+        total: writableItems.length,
+      });
       playSound('victory', soundEnabled);
       try {
         confetti({

@@ -1,6 +1,6 @@
 // Aturan akses (docs/prd/PRD_MONETISASI.md bagian 4). Murni, tanpa React/Supabase, supaya bisa diuji.
 //   Basic (gratis): kana dan N5
-//   Full          : semua materi lain (N4-N1, Kaigo, SSW, campuran), Deck AI, Imersi.
+//   Full          : semua materi lain (N4-N1, Kaigo, SSW, campuran), Deck AI, Imersi, Ruang Kelas.
 //                   Dibuka lewat donasi: total bulanan >= Rp 17.000, tiap setoran lifetime, atau lifetime penuh.
 // 'medium' hanya tersisa sebagai nilai lama; tidak dijual lagi.
 
@@ -53,6 +53,8 @@ export function requiredTierForTowerFloor(floor: number): AccessTier {
 export const FEATURE_TIER = {
   deckAi: 'full',
   immersion: 'full',
+  /** Ruang Kelas (guru dan siswa). Server ikut menolak lewat classroom_require_uid(). */
+  classroom: 'full',
 } as const satisfies Record<string, AccessTier>;
 
 export type GatedFeature = keyof typeof FEATURE_TIER;
@@ -317,6 +319,7 @@ export const FULL_FEATURES = [
   'Bedah Soal tanpa batas (gratis 3 soal per hari)',
   'Seluruh Bank Soal dan semua tryout, Tower lantai 61–100, semua mode Dungeon',
   'Deck AI dan Imersi YouTube',
+  'Ruang Kelas: buat kelas & tugas untuk siswa, atau gabung kelas guru',
   'Latihan Ekstra Recall tanpa batas',
 ] as const;
 

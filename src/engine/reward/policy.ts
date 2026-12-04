@@ -78,6 +78,8 @@ export const REWARD_POLICY: Readonly<Record<RewardSource, RewardPolicy>> = {
   // Latihan Ekstra Recall (di luar jatah harian 40 jawaban): dibatasi total harian.
   recall_extra: { scope: 'none', family: 'recall_extra' },
   recall_session: { scope: 'none' },
+  // Tugas Ruang Kelas: dibayar sekali per tugas (ref = id tugas), percobaan ulang tidak dibayar lagi.
+  classroom_assignment: { scope: 'lifetime', limit: 1 },
   study_unclassified: { scope: 'none' },
   legacy_unclassified: { scope: 'none' },
 };

@@ -3,6 +3,10 @@ import { createRoot } from 'react-dom/client';
 import './index.css';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import { BootSplash } from './components/common/BootSplash.tsx';
+import { captureClassroomUrlParams } from './lib/classroomLaunch.ts';
+
+// Tangkap ?kelas=KODE / ?fitur=kelas sebelum apa pun mengubah URL.
+captureClassroomUrlParams();
 
 const root = createRoot(document.getElementById('root')!);
 
