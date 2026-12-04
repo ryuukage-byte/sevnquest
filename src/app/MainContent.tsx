@@ -244,6 +244,11 @@ export function MainContent(props: MainContentProps) {
                     onStartRemediationRecall={handleStartRemediationRecall}
                     itemMastery={stats.itemMastery || {}}
                     furiganaEnabled={stats.furiganaEnabled ?? true}
+                    playerLevel={stats.level}
+                    playerTierIndex={stats.tierIndex}
+                    onRewardPlayerFull={handleRewardPlayer}
+                    onRecordInteraction={handleRecordItemInteraction}
+                    onRecordStudy={(cat, id, count) => setStats(prev => recordStudyActivity(prev, cat, id, count))}
                   />
                   </ModuleBoundary>
                 )}

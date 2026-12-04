@@ -39,6 +39,8 @@ interface KanjiSpeedRushModalProps {
   onRewardPlayer?: RewardHandler;
   /** Dibuka dari tugas kelas: langsung pakai Buku Saku ini sebagai sumber. */
   initialDeckId?: string;
+  /** Ruang fokus Ijin Kompe: sumber dikunci ke initialDeckId. */
+  lockSource?: boolean;
   /** Dipanggil sekali tiap ronde selesai (skor = jumlah kanji yang ditulis). */
   onRunFinished?: (result: { score: number }) => void;
   onCompleteStudyItem?: (
@@ -81,6 +83,7 @@ export const KanjiSpeedRushModal: React.FC<KanjiSpeedRushModalProps> = ({
   playerTierIndex = 0,
   onRewardPlayer,
   initialDeckId,
+  lockSource = false,
   onRunFinished,
   onCompleteStudyItem,
 }) => {
@@ -384,6 +387,7 @@ export const KanjiSpeedRushModal: React.FC<KanjiSpeedRushModalProps> = ({
                 onSelectDeckId={setSelectedDeckId}
                 levelOptions={LEVEL_OPTIONS}
                 mode="kanji"
+                locked={lockSource && Boolean(initialDeckId)}
                 challengeDurationText="60.0s Bersih"
                 soundEnabled={soundEnabled}
               />

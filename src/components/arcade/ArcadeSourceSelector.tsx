@@ -32,6 +32,8 @@ interface ArcadeSourceSelectorProps<T extends string = string> {
   mode: 'kanji' | 'kotoba' | 'conjugation';
   challengeDurationText: string;
   soundEnabled?: boolean;
+  /** Ruang fokus (Ijin Kompe): sumber dikunci ke deck terpilih, pilihan sumber lain disembunyikan. */
+  locked?: boolean;
 }
 
 export const ArcadeSourceSelector = <T extends string>({
@@ -48,6 +50,7 @@ export const ArcadeSourceSelector = <T extends string>({
   mode,
   challengeDurationText,
   soundEnabled = true,
+  locked = false,
 }: ArcadeSourceSelectorProps<T>) => {
   const { guardLevel, canAccessLevel } = useAccess();
   const [bookCategoryFilter, setBookCategoryFilter] = useState<'ALL' | 'CURRICULUM' | 'THEMATIC'>('ALL');
@@ -90,6 +93,22 @@ export const ArcadeSourceSelector = <T extends string>({
     if (mode === 'conjugation') return stats.verbCount || stats.kotobaCount;
     return stats.kotobaCount;
   }, [activeBook, statsMap, mode]);
+
+  if (locked && activeDeckRow) {
+    return (
+      <div className="flex items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-surface-inset px-4 py-3">
+        <div className="min-w-0">
+          <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted">Materi ruang fokus</div>
+          <div className="font-heading font-bold text-text-primary truncate">{activeDeckRow.deck.title}</div>
+          <div className="text-[11px] font-mono text-text-muted">{activeDeckRow.count} {unitLabel} siap dilatih</div>
+        </div>
+        <div className="text-right shrink-0">
+          <div className="text-[10px] text-text-muted">Format Mode</div>
+          <div className="text-xs font-mono font-bold text-text-primary">{challengeDurationText}</div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-3.5">

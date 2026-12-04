@@ -366,7 +366,20 @@ export function examLabel(examId: string): string {
   return `${month} ${m[1]}`;
 }
 
+/** Label peluang muncul dari jumlah ujian (tidak menyebut sumber/ujian ke pengguna). */
+export function chanceLabel(examCount: number): string {
+  if (examCount >= 3) return 'sangat tinggi';
+  if (examCount === 2) return 'tinggi';
+  return 'sedang';
+}
+
+/** Catatan kartu yang tampil ke pengguna. Sumber ujian sengaja tidak disebut (ada di report.md untuk admin). */
 export function noteFor(s: WordStat): string {
+  return `Peluang muncul: ${chanceLabel(s.exams.length)}`;
+}
+
+/** Catatan lengkap untuk laporan admin (report.md): ujian sumber dan peran kata. */
+export function adminNoteFor(s: WordStat): string {
   const parts = [`Muncul di ${s.exams.length} ujian (${s.exams.map(examLabel).join(', ')})`];
   const roles: string[] = [];
   if (s.target) roles.push(`kata soal ${s.target}×`);
@@ -389,10 +402,16 @@ export interface PackChapterSpec {
 }
 
 export const DEFAULT_CHAPTERS: PackChapterSpec[] = [
-  { minExams: 3, titleId: 'Wajib', titleJp: '必修', description: 'Muncul di 3 ujian atau lebih.' },
-  { minExams: 2, maxExams: 2, titleId: 'Sering', titleJp: '頻出', description: 'Muncul di 2 ujian.' },
-  { minExams: 1, maxExams: 1, titleId: 'Pernah Muncul', titleJp: '既出', description: 'Muncul di 1 ujian.' },
+  { minExams: 3, titleId: 'Wajib', titleJp: '必修', description: 'Peluang muncul sangat tinggi.' },
+  { minExams: 2, maxExams: 2, titleId: 'Penting', titleJp: '重要', description: 'Peluang muncul tinggi.' },
+  { minExams: 1, maxExams: 1, titleId: 'Pelengkap', titleJp: '補充', description: 'Peluang muncul sedang.' },
 ];
+
+/** Deskripsi pack untuk pengguna: tidak menyebut ujian sumber. */
+export function packDescription(level: string): string {
+  return `Kosakata yang kemungkinan besar muncul di JLPT ${level}, disusun dari analisis pola dan frekuensi kosakata ujian. ` +
+    'Diurutkan dari peluang muncul tertinggi.';
+}
 
 export interface PackBookInput {
   packId: string;
@@ -434,10 +453,8 @@ export function buildPackBook(input: PackBookInput) {
     id: input.packId,
     title: `Kilat ${input.level}`,
     japaneseTitle: `${input.level} 速習 語彙`,
-    subtitle: `Kotoba dari ${input.examIds.length} ujian JLPT resmi`,
-    description:
-      `Kosakata yang benar-benar keluar di ${input.examIds.length} ujian JLPT ${input.level} ` +
-      `(${input.examIds.map(examLabel).join(', ')}), diurutkan dari yang paling sering muncul.`,
+    subtitle: `Kosakata prediksi JLPT ${input.level}`,
+    description: packDescription(input.level),
     level: input.level,
     category: 'thematic' as const,
     coverIcon: '速',
@@ -447,7 +464,6 @@ export function buildPackBook(input: PackBookInput) {
       borderAccent: 'border-gold/40 hover:border-gold',
       cardBg: 'bg-surface-card',
     },
-    sources: [...input.examIds].sort(),
     chapters,
   };
 }

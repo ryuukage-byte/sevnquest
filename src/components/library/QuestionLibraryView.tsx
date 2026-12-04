@@ -86,8 +86,18 @@ const LEVEL_COLORS: Record<string, { bg: string; text: string; border: string }>
   JFT: { bg: 'bg-surface-inset', text: 'text-red-700 dark:text-amber-400', border: 'border-border-subtle' },
 };
 
+/** Ruang fokus (Ijin Kompe): bank soal hanya berisi soal yang cocok, tanpa tab Simulasi Ujian dan tanpa gembok level. */
+export interface QuestionFocus {
+  /** Nama materi fokus, mis. "Kilat N3". */
+  title: string;
+  match: (q: UnifiedQuestionItem) => boolean;
+  /** Dipanggil saat satu sesi latihan (10 soal) selesai. */
+  onDrillFinished?: (correct: number, total: number) => void;
+}
+
 interface QuestionLibraryViewProps {
   soundEnabled?: boolean;
+  focus?: QuestionFocus;
   userDecks?: UserDeck[];
   onUpdateDecks?: (decks: UserDeck[]) => void;
   onRecordInteraction?: (
@@ -112,6 +122,7 @@ interface QuestionLibraryViewProps {
 
 export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({ 
   soundEnabled = true,
+  focus,
   userDecks,
   onUpdateDecks,
   onRecordInteraction,
@@ -146,11 +157,18 @@ export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({
   const allQuestionsRaw: UnifiedQuestionItem[] = useMemo(() => getQuestionLibrary(), []);
 
   // Gating lunak (PRD 6.4): soal di atas paket pengguna tidak ikut daftar/drill.
-  const { canAccessLevel, guardLevel, openUpgrade, canAccessTier } = useAccess();
+  // Ruang fokus: soal pack milik pemain, tidak digerbang per level (sama seperti deck Buku Saku sendiri).
+  const access = useAccess();
+  const { openUpgrade } = access;
+  const canAccessLevel = focus ? () => true : access.canAccessLevel;
+  const guardLevel = focus ? () => true : access.guardLevel;
+  const canAccessTier = focus ? () => true : access.canAccessTier;
+  const focusMatch = focus?.match;
   const allQuestions = useMemo(
-    () => allQuestionsRaw.filter(q => canAccessLevel(q.level)),
-    [allQuestionsRaw, canAccessLevel]
+    () => (focusMatch ? allQuestionsRaw.filter(focusMatch) : allQuestionsRaw.filter(q => access.canAccessLevel(q.level))),
+    [allQuestionsRaw, focusMatch, access.canAccessLevel]
   );
+  const sectionTabs = focus ? SECTION_TABS.filter(t => t.value !== 'tryout' && (t.value === 'all' || allQuestions.some(q => q.section === t.value))) : SECTION_TABS;
 
   // Section & Level Filter Counts
   const countsBySection = useMemo(() => {
@@ -330,6 +348,8 @@ export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({
           correctScore++;
         }
       });
+
+      focus?.onDrillFinished?.(correctScore, drillQuestions.length);
 
       const levelSample = levelFilter === 'all' ? (drillQuestions[0]?.level || 'N3') : levelFilter;
       const quizReward = calculateQuizReward(levelSample, correctScore, drillQuestions.length);
@@ -807,13 +827,69 @@ export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({
     );
   }
 
+  // --- RUANG FOKUS: cukup pilih tipe soal lalu mulai (tanpa explorer Library) ---
+  if (focus) {
+    const focusTypes = availableSubCategories.filter(t => t === 'all' || (countsBySubCategory[t] || 0) > 0);
+    const chosenCount = selectedSubCategory === 'all' ? allQuestions.length : countsBySubCategory[selectedSubCategory] || 0;
+    return (
+      <div className="relative rounded-3xl border border-border-subtle bg-surface-card overflow-hidden">
+        <div className="skeuo-grain" />
+        <span aria-hidden className="pointer-events-none absolute inset-1.5 rounded-[20px] border border-dashed border-[color:var(--thread)]" />
+        <div className="relative z-[2] p-5 sm:p-6 space-y-5">
+          <div className="space-y-1">
+            <h3 className="text-base sm:text-lg font-bold text-text-primary font-heading flex items-center gap-2">
+              <Compass className="w-4 h-4 text-gold" /> Pilih tipe soal
+            </h3>
+            <p className="text-xs text-text-secondary">
+              Semua soal memakai kata dari {focus.title}. Satu sesi berisi 10 soal acak, lengkap dengan pembahasan.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {focusTypes.map(t => {
+              const meta = SUBCATEGORY_CONFIG[t];
+              const active = selectedSubCategory === t;
+              const count = t === 'all' ? allQuestions.length : countsBySubCategory[t] || 0;
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => { setSelectedSubCategory(t); playSound('click', soundEnabled); }}
+                  className={`flex items-center justify-between gap-2 px-3.5 py-3 rounded-2xl border text-left transition-all ${
+                    active ? 'border-gold bg-gold/10' : 'border-border-subtle bg-surface-inset hover:border-border-primary'
+                  }`}
+                >
+                  <span className="min-w-0">
+                    <span className="block text-sm font-bold text-text-primary">{t === 'all' ? 'Campuran' : meta.label}</span>
+                    <span className="block text-[11px] text-text-muted font-jp">{t === 'all' ? 'Semua tipe soal' : meta.jp}</span>
+                  </span>
+                  <span className="ui-chip text-[10px] font-mono shrink-0">{count}</span>
+                </button>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            disabled={chosenCount === 0}
+            onClick={() => handleStartDrill('all', 'all', selectedSubCategory)}
+            className="btn-skeuo-gold w-full py-3.5 px-4 text-xs sm:text-sm transition-all cursor-pointer disabled:opacity-50"
+          >
+            <Play className="w-4 h-4 fill-current shrink-0" />
+            <span className="whitespace-nowrap">Mulai {Math.min(10, chosenCount)} soal</span>
+          </button>
+        </div>
+        {insightModal}
+      </div>
+    );
+  }
+
   // --- STANDARD BANK SOAL & EXPLORER VIEW ---
   return (
     <div className="space-y-6">
       {/* Top JLPT Section Navigation Tabs (Now including Simulasi Ujian beside Choukai) */}
       <div className="panel panel-stitched p-3 sm:p-4 rounded-3xl border border-border-subtle shadow-sm space-y-3">
         <div className="flex flex-wrap items-center gap-2 pb-1">
-          {SECTION_TABS.map((tab) => {
+          {sectionTabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeSection === tab.value;
             const count = countsBySection[tab.value] || 0;
@@ -883,7 +959,7 @@ export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({
               <Compass className="w-3.5 h-3.5 text-gold" />
               Tipe Soal:
             </span>
-            {availableSubCategories.map((subCat) => {
+            {availableSubCategories.filter(subCat => !focus || subCat === 'all' || (countsBySubCategory[subCat] || 0) > 0).map((subCat) => {
               const meta = SUBCATEGORY_CONFIG[subCat];
               const isSubActive = selectedSubCategory === subCat;
               const count = countsBySubCategory[subCat] || 0;
@@ -911,7 +987,7 @@ export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({
       </div>
 
       {/* Hero Action Modes Grid (Latihan Harian 10 Soal + Simulasi Ujian Nyata) */}
-      <div data-tour="soal-modes" className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div data-tour="soal-modes" className={`grid grid-cols-1 ${focus ? '' : 'md:grid-cols-2'} gap-4`}>
         {/* Mode 1: Latihan Harian (10 Soal) */}
         <div className="panel panel-stitched p-5 sm:p-6 rounded-3xl border border-border-subtle shadow-sm flex flex-col justify-between space-y-4 hover:border-border-primary transition-colors">
           <div className="space-y-2">
@@ -943,6 +1019,7 @@ export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({
         </div>
 
         {/* Mode 2: Paket Simulasi Ujian Nyata (Dungeon Battle) */}
+        {!focus && (
         <div className="panel panel-stitched p-5 sm:p-6 rounded-3xl border border-border-subtle shadow-sm flex flex-col justify-between space-y-4 hover:border-border-primary transition-colors">
           <div className="space-y-2">
             <div className="flex items-center justify-between">
@@ -980,6 +1057,7 @@ export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({
             </span>
           </button>
         </div>
+        )}
       </div>
 
       {/* VIEW A: IF IN TRYOUT TAB -> Display Paket Ujian Grid */}
