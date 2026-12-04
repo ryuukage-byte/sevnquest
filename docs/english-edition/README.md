@@ -18,7 +18,8 @@ Folder ini ditulis supaya bisa **disalin utuh ke repo baru** (`docs/` repo Engli
 | 5 | [ECONOMY.md](./ECONOMY.md) | Level, tier ↔ CEFR, rumus base EXP versi Inggris, batas harian | Developer, pemilik produk |
 | 6 | [PORTING_GUIDE.md](./PORTING_GUIDE.md) | Langkah teknis menyalin repo: apa yang dihapus, diganti nama, dibuat ulang (Supabase, storage key, PWA, tes) | Developer |
 | 7 | [ROADMAP.md](./ROADMAP.md) | Fase 0–5 dengan kriteria selesai yang bisa diuji | Semua |
-| 8 | [templates/CLAUDE.template.md](./templates/CLAUDE.template.md) | Aturan proyek untuk repo baru (untuk AI coding agent & kontributor) | Developer, AI agent |
+| 8 | [SUPPORT_SYSTEMS.md](./SUPPORT_SYSTEMS.md) | Panduan sistem donasi QRIS, key akses & hadiah, Kotak Pos, pengumuman, Ruang Kelas, komunitas | Pemilik produk, developer |
+| 9 | [templates/CLAUDE.template.md](./templates/CLAUDE.template.md) | Aturan proyek untuk repo baru (untuk AI coding agent & kontributor) | Developer, AI agent |
 
 ## Prinsip yang dipegang semua dokumen
 
