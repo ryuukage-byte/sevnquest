@@ -449,3 +449,17 @@ mode tersebut dengan deck tugas terpasang.
   Saran aktivitas: Flashcard 1x, Menulis round(70/n) kali (2–10), Tebak Kotoba (≥4 kata), Kanji Speed Rush (bila ada kanji).
 - Tugas kustom/lama tetap bisa dibuka dan diubah seperti sebelumnya.
 - Uji: `classroom_checklist_smoke.sql` (ikut `npm run test:db`), `src/lib/classroomChecklist.test.ts`.
+
+## 21. Khusus Premium (akses Full)
+
+Ruang Kelas hanya untuk akun Premium (akses Full), **guru dan siswa**.
+
+- Server (`20261205_classroom_premium.sql`): gerbang di `classroom_require_uid()`, yang dipanggil semua RPC kelas.
+  Saat saklar `monetization_public` menyala, akun tanpa akses Full ditolak dengan pesan `premium_required`.
+  Saat saklar mati, semua akun login lolos (sama seperti Deck AI/Imersi).
+- Pengecualian: `leave_class` tetap bisa dipakai tanpa Premium agar siswa bisa keluar kelas.
+  Data kelas tidak dihapus saat akses habis; semuanya terbuka lagi begitu Premium aktif.
+- Klien: `FEATURE_TIER.classroom = 'full'`. Ubin Kelas menampilkan gembok dan membuka modal Upgrade.
+  Link undangan `?kelas=KODE` tetap tersimpan sampai akses terbuka. Pesan server dipetakan ke
+  `PREMIUM_REQUIRED_MESSAGE`.
+- Uji: `supabase/tests/classroom_premium_smoke.sql` (lokal memakai `monetization_stub.sql`).

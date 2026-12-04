@@ -5,6 +5,9 @@ import { readFileSync } from 'node:fs';
 import {
   type AssignmentReport,
   type ChecklistSettings,
+  PREMIUM_REQUIRED_MESSAGE,
+  classroomError,
+  isPremiumRequired,
   activityAvailable,
   checklistDone,
   checklistProblem,
@@ -20,6 +23,7 @@ import {
   suggestActivities,
   summarizeChecklistReport,
 } from './classroomCore';
+import { FEATURE_TIER } from '../utils/access';
 
 test('normalizeChecklist membatasi target & mengisi bawaan kuis', () => {
   const s = normalizeChecklist({
@@ -133,4 +137,11 @@ test('format nilai guru', async () => {
   const { formatGrade } = await import('./classroomCore');
   assert.equal(formatGrade(88.5), '88,5');
   assert.equal(formatGrade(90), '90');
+});
+
+test('premium: pesan server premium_required jadi pesan ramah', () => {
+  assert.equal(isPremiumRequired({ message: 'premium_required' }), true);
+  assert.equal(classroomError({ code: '42501', message: 'premium_required' }), PREMIUM_REQUIRED_MESSAGE);
+  assert.equal(isPremiumRequired({ message: 'Akses ditolak' }), false);
+  assert.equal(FEATURE_TIER.classroom, 'full');
 });
