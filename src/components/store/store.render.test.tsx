@@ -124,3 +124,23 @@ test('StoreShortcut tersembunyi selama monetisasi belum tampil (di luar provider
   assert.equal(renderToStaticMarkup(<StoreShortcut onOpen={noop} />), '');
   assert.equal(renderToStaticMarkup(<StoreShortcut onOpen={noop} variant="tile" />), '');
 });
+
+test('PackRoomView: empat mode latihan dengan materi pack saja', async () => {
+  const { PackRoomView, packQuestionFilter } = await import('./PackRoomView');
+  const items = ['kotoba_1771', 'kotoba_2734', 'kotoba_n2_0342', 'kotoba_n2_1455'].map(id => ({ id, category: 'kotoba' as const, addedAt: 'x' }));
+  const book = {
+    id: 'kilat-test', title: 'Kilat Tes', japaneseTitle: '', subtitle: '', description: '', level: 'N3' as const, coverIcon: '速',
+    colorTheme: { accentColor: '', badgeBg: '', borderAccent: '', cardBg: '' },
+    chapters: [{ id: 'c1', bookId: 'kilat-test', chapterNumber: 1, titleJp: '必修', titleId: 'Wajib', items }],
+  };
+  const html = renderToStaticMarkup(<PackRoomView book={book} onBack={noop} onOpenChapters={noop} soundEnabled={false} />);
+  for (const label of ['Kartu &amp; Menulis', 'Tebak Kotoba', 'Kanji Rush', 'Latihan Soal']) assert.match(html, new RegExp(label));
+  assert.match(html, /1 bab · 4 kata/);
+  assert.match(html, /hanya memakai materi Kilat Tes/);
+  assert.doesNotMatch(html, /Toko|ujian resmi/);
+
+  const { getQuestionLibrary } = await import('../../data/questionLibrary');
+  const matched = getQuestionLibrary().filter(packQuestionFilter(book));
+  assert.ok(matched.length > 0, 'ada soal Bank Soal yang memakai kata pack');
+  assert.ok(matched.length < 200, 'soal disaring ke kata pack, bukan seluruh bank soal');
+});

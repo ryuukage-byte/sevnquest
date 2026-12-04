@@ -210,7 +210,7 @@ const PackDetail: React.FC<{
           <div className="flex flex-col sm:flex-row gap-2 pt-1">
             {pack.owned ? (
               <button type="button" onClick={click(onOpenOwned)} className="btn-cta px-5 py-3 text-sm font-heading font-black flex items-center justify-center gap-2">
-                <BookOpen className="w-4 h-4" /> Buka di Buku Saku
+                <BookOpen className="w-4 h-4" /> Masuk ruang fokus
               </button>
             ) : block === null ? (
               <button type="button" onClick={click(onUnlock)} className="btn-cta px-5 py-3 text-sm font-heading font-black flex items-center justify-center gap-2">

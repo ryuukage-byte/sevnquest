@@ -45,6 +45,8 @@ interface KotobaGuessModalProps {
   onRewardPlayer?: RewardHandler;
   /** Dibuka dari tugas kelas: langsung pakai Buku Saku ini sebagai sumber. */
   initialDeckId?: string;
+  /** Ruang fokus Ijin Kompe: sumber dikunci ke initialDeckId. */
+  lockSource?: boolean;
   /** Dipanggil sekali tiap ronde selesai (skor = jumlah jawaban benar). */
   onRunFinished?: (result: { score: number }) => void;
   onCompleteStudyItem?: (
@@ -90,6 +92,7 @@ export const KotobaGuessModal: React.FC<KotobaGuessModalProps> = ({
   playerTierIndex = 0,
   onRewardPlayer,
   initialDeckId,
+  lockSource = false,
   onRunFinished,
   onCompleteStudyItem,
 }) => {
@@ -488,6 +491,7 @@ export const KotobaGuessModal: React.FC<KotobaGuessModalProps> = ({
                 onSelectDeckId={setSelectedDeckId}
                 levelOptions={LEVEL_OPTIONS}
                 mode="kotoba"
+                locked={lockSource && Boolean(initialDeckId)}
                 challengeDurationText="45s Sprint"
                 soundEnabled={soundEnabled}
               />

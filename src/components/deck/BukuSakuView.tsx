@@ -58,6 +58,12 @@ import { BunpouDetailModal } from '../library/BunpouDetailModal';
 import type { DeckAiRequest } from '../../engine/deck/deckPrefill';
 import { ViewportPortal } from '../ui/ViewportPortal';
 import { StoreView } from '../store/StoreView';
+import type { RewardHandler } from '../../engine/reward/types';
+import type { PackRoomViewProps } from '../store/PackRoomView';
+import { lazyWithRetry } from '../../utils/lazyWithRetry';
+
+// Ruang fokus pack memuat Bank Soal (besar): dimuat saat dibuka saja.
+const PackRoomView = lazyWithRetry(() => import('../store/PackRoomView').then(m => ({ default: m.PackRoomView })));
 import { useStore } from '../../state/store';
 import { canBuyPasses } from '../../utils/access';
 
@@ -95,6 +101,12 @@ interface BukuSakuViewProps {
   onSubTabChange?: (tab: BukuSakuSubTab) => void;
   /** Permintaan membuka Penyusun Deck dengan isian awal (mis. dari Naga Pemandu). */
   aiRequest?: DeckAiRequest;
+  /** Ruang fokus Ijin Kompe: data pemain untuk Arcade dan pencatatan Latihan Soal. */
+  playerLevel?: number;
+  playerTierIndex?: number;
+  onRewardPlayerFull?: RewardHandler;
+  onRecordInteraction?: PackRoomViewProps['onRecordInteraction'];
+  onRecordStudy?: PackRoomViewProps['onRecordStudy'];
 }
 
 export const BukuSakuView: React.FC<BukuSakuViewProps> = ({
@@ -119,6 +131,11 @@ export const BukuSakuView: React.FC<BukuSakuViewProps> = ({
   initialSubTab,
   onSubTabChange,
   aiRequest,
+  playerLevel,
+  playerTierIndex,
+  onRewardPlayerFull,
+  onRecordInteraction,
+  onRecordStudy,
 }) => {
   const decks = useMemo(() => ensureUserDecks(userDecks), [userDecks]);
 
@@ -126,6 +143,8 @@ export const BukuSakuView: React.FC<BukuSakuViewProps> = ({
 
   const [activeSubTab, setActiveSubTab] = useState<BukuSakuSubTab>(initialSubTab || 'my_pocket');
   const [selectedOfficialBook, setSelectedOfficialBook] = useState<OfficialBook | null>(null);
+  /** Pack Ijin Kompe yang sedang dibuka sebagai ruang fokus. */
+  const [roomBook, setRoomBook] = useState<OfficialBook | null>(null);
   const [activeOfficialDeck, setActiveOfficialDeck] = useState<UserDeck | null>(null);
   const [clonedSuccessChapterId, setClonedSuccessChapterId] = useState<string | null>(null);
   const [virtualRunnerDeck, setVirtualRunnerDeck] = useState<UserDeck | null>(null);
@@ -141,6 +160,7 @@ export const BukuSakuView: React.FC<BukuSakuViewProps> = ({
     if (resetSignal !== undefined && resetSignal > 0) {
       setSelectedDeckId(null);
       setSelectedOfficialBook(null);
+      setRoomBook(null);
       setActiveOfficialDeck(null);
       setVirtualRunnerDeck(null);
       setActiveRunner(null);
@@ -164,6 +184,7 @@ export const BukuSakuView: React.FC<BukuSakuViewProps> = ({
     setActiveSubTab(tab);
     onSubTabChange?.(tab);
     setSelectedOfficialBook(null);
+    setRoomBook(null);
     setActiveOfficialDeck(null);
     playSound('click', soundEnabled);
   };
@@ -171,7 +192,8 @@ export const BukuSakuView: React.FC<BukuSakuViewProps> = ({
     setActiveSubTab('store');
     onSubTabChange?.('store');
     setActiveOfficialDeck(null);
-    setSelectedOfficialBook(book);
+    setSelectedOfficialBook(null);
+    setRoomBook(book);
   };
   // Dideklarasikan sesudah efek reset di atas: navigasi ke tab ini menaikkan resetSignal (menutup modal),
   // lalu efek ini membukanya lagi dengan isian awal.
@@ -459,7 +481,7 @@ export const BukuSakuView: React.FC<BukuSakuViewProps> = ({
             ) : selectedOfficialBook ? (
               <BookDetailView
                 book={selectedOfficialBook}
-                backLabel={activeSubTab === 'store' ? 'Kembali ke Ijin Kompe' : undefined}
+                backLabel={activeSubTab === 'store' && roomBook ? `Kembali ke ruang ${roomBook.title}` : undefined}
                 onBack={() => {
                   setSelectedOfficialBook(null);
                   playSound('click', soundEnabled);
@@ -474,6 +496,23 @@ export const BukuSakuView: React.FC<BukuSakuViewProps> = ({
                 soundEnabled={soundEnabled}
                 itemMastery={itemMastery}
               />
+            ) : activeSubTab === 'store' && roomBook ? (
+              <React.Suspense fallback={<div className="h-48 rounded-3xl border border-border-subtle bg-surface-inset animate-pulse" />}>
+                <PackRoomView
+                  book={roomBook}
+                  onBack={() => setRoomBook(null)}
+                  onOpenChapters={() => setSelectedOfficialBook(roomBook)}
+                  soundEnabled={soundEnabled}
+                  playerLevel={playerLevel}
+                  playerTierIndex={playerTierIndex}
+                  onRewardPlayer={onRewardPlayerFull ?? onRewardPlayer}
+                  onCompleteStudyItem={onCompleteStudyItem}
+                  userDecks={decks}
+                  onUpdateDecks={onUpdateDecks}
+                  onRecordInteraction={onRecordInteraction}
+                  onRecordStudy={onRecordStudy}
+                />
+              </React.Suspense>
             ) : activeSubTab === 'store' ? (
               <StoreView
                 store={store}
