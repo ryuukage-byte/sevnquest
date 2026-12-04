@@ -22,6 +22,7 @@ import { ClassroomCard } from '../classroom/ClassroomCard';
 import { isClassroomEnabled } from '../../lib/classroomLaunch';
 import type { RewardHandler } from '../../engine/reward/types';
 import type { StudyCompleteHandler } from '../classroom/ShelfContext';
+import { StoreShortcut } from '../store/StoreShortcut';
 
 export interface HomeViewProps {
   stats: PlayerStats;
@@ -33,6 +34,8 @@ export interface HomeViewProps {
   onRewardPlayer?: RewardHandler;
   onUpdateDecks?: (decks: UserDeck[]) => void;
   onCompleteStudyItem?: StudyCompleteHandler;
+  /** Buka Buku Saku → tab Ijin Kompe. */
+  onOpenStore?: () => void;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({
@@ -45,6 +48,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onRewardPlayer,
   onUpdateDecks,
   onCompleteStudyItem,
+  onOpenStore,
 }) => {
   const { effectiveTierIndex } = getEffectiveTier(stats);
   const displayTierIndex = Math.min(RPG_TIERS.length - 1, Math.max(0, effectiveTierIndex ?? stats.tierIndex ?? 0));
@@ -371,6 +375,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <SupportCard soundEnabled={stats.soundEnabled} />
         <CommunityCard soundEnabled={stats.soundEnabled} />
       </div>
+
+      {/* 6. TOKO PACK (hanya bila monetisasi tampil) */}
+      {onOpenStore && <StoreShortcut onOpen={onOpenStore} soundEnabled={stats.soundEnabled} />}
 
       <StartGuideModal
         isOpen={isGuideOpen}
