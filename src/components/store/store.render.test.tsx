@@ -145,12 +145,18 @@ test('PackRoomView: empat mode latihan dengan materi pack saja', async () => {
   };
   const html = renderToStaticMarkup(<PackRoomView book={book} onBack={noop} onOpenChapters={noop} soundEnabled={false} />);
   for (const label of ['Kartu &amp; Menulis', 'Tebak Kotoba', 'Kanji Rush', 'Latihan Soal']) assert.match(html, new RegExp(label));
-  assert.match(html, /1 bab · 4 kata/);
+  assert.match(html, /4 kata · \d+ kanji/);
   assert.match(html, /Statistik Kilat Tes/);
   assert.match(html, /Kata dikuasai/);
   assert.match(html, /belum main/);
   assert.match(html, /hanya memakai materi Kilat Tes/);
   assert.doesNotMatch(html, /Toko|ujian resmi/);
+
+  const setup = renderToStaticMarkup(
+    <PackRoomView book={book} onBack={noop} onOpenChapters={noop} soundEnabled={false} initialView="kartu" itemMastery={{ kotoba_1771: { flashcardCount: 2 } as never }} />,
+  );
+  for (const label of ['Kotoba', 'Kanji', 'Flashcard', 'Menulis', 'Acak', 'Belum pernah dicoba', '3 item tersisa', 'Mulai 4 kartu']) assert.match(setup, new RegExp(label));
+  assert.doesNotMatch(setup, /Kata dikuasai/, 'bukan halaman ruang / library');
 
   const { getQuestionLibrary } = await import('../../data/questionLibrary');
   const matched = getQuestionLibrary().filter(packQuestionFilter(book));

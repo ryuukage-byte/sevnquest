@@ -59,3 +59,34 @@ export function packKanjiCount(words: Iterable<string>): number {
   for (const w of words) for (const ch of w) if (/[一-龯々]/.test(ch) && ch !== '々') set.add(ch);
   return set.size;
 }
+
+/** Pilihan sesi Kartu & Menulis di ruang fokus. */
+export type CardMaterial = 'kotoba' | 'kanji';
+export type CardMode = 'flashcard' | 'writing';
+export type CardOrder = 'random' | 'untried';
+
+export interface MasteryCounts {
+  flashcardCount?: number;
+  writingCount?: number;
+}
+
+export const CARD_SESSION_SIZE: Record<CardMode, number> = { flashcard: 20, writing: 10 };
+
+/** Sudah pernah dicoba di mode ini? (flashcard: pernah dibalik; menulis: pernah ditulis). */
+export function triedIn(mode: CardMode, rec: MasteryCounts | undefined): boolean {
+  return ((mode === 'writing' ? rec?.writingCount : rec?.flashcardCount) ?? 0) > 0;
+}
+
+/**
+ * Ambil item untuk satu sesi: acak dari semua, atau hanya yang belum pernah dicoba di mode itu.
+ * `shuffle` disuntik agar bisa diuji.
+ */
+export function pickCardSession<T extends { id: string }>(
+  pool: readonly T[],
+  opts: { mode: CardMode; order: CardOrder; mastery?: Record<string, MasteryCounts | undefined>; size?: number },
+  shuffle: (xs: readonly T[]) => T[],
+): T[] {
+  const { mode, order, mastery = {}, size = CARD_SESSION_SIZE[mode] } = opts;
+  const base = order === 'untried' ? pool.filter(x => !triedIn(mode, mastery[x.id])) : pool;
+  return shuffle(base).slice(0, Math.max(0, size));
+}

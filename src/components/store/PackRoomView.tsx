@@ -1,9 +1,9 @@
 /**
  * Ruang fokus Ijin Kompe: satu pack milik pemain dengan semua mode latihan yang sudah ada, dibatasi ke materi pack:
- * kartu & menulis (bab Buku Saku), Tebak Kotoba, Kanji Speed Rush, dan Latihan Soal (Bank Soal).
+ * kartu & menulis (pilih materi, cara, urutan), Tebak Kotoba, Kanji Speed Rush, dan Latihan Soal (Bank Soal).
  */
 import React, { Suspense, lazy, useMemo, useState } from 'react';
-import { ArrowLeft, BarChart3, ChevronRight, Gamepad2, Layers, ListChecks, Timer, Zap } from 'lucide-react';
+import { ArrowLeft, BarChart3, BookOpen, ChevronRight, Gamepad2, Layers, ListChecks, PenTool, Play, Shuffle, Timer, Zap } from 'lucide-react';
 import type { OfficialBook } from '../../types/books';
 import type { UserDeck } from '../../types/rpg';
 import type { RewardHandler } from '../../engine/reward/types';
@@ -12,7 +12,9 @@ import { bookToFullUserDeck } from '../../data/officialBooks';
 import { KOTOBA_DATABASE } from '../../data/kotoba';
 import { getQuestionLibrary, getQuestionTargetWord, type UnifiedQuestionItem } from '../../data/questionLibrary';
 import { getKanjiPoolForDeck, getKotobaPoolForDeck } from '../../utils/arcadeSourceUtils';
-import { packWordSet, questionMatchesWords } from '../../lib/packRoom';
+import { CARD_SESSION_SIZE, packWordSet, pickCardSession, questionMatchesWords, triedIn, type CardMaterial, type CardMode, type CardOrder } from '../../lib/packRoom';
+import type { DeckItemRef } from '../../types/rpg';
+import { fisherYatesShuffle } from '../../utils/smartRandomizer';
 import { packProgress, soalAccuracy } from '../../lib/packStats';
 import { usePackPractice } from '../../state/packPractice';
 import type { ItemMasteryRecord } from '../../types/content';
@@ -20,6 +22,8 @@ import { playSound } from '../../utils/audio';
 
 const KotobaGuessModal = lazy(() => import('../arcade/KotobaGuessModal').then(m => ({ default: m.KotobaGuessModal })));
 const KanjiSpeedRushModal = lazy(() => import('../arcade/KanjiSpeedRushModal').then(m => ({ default: m.KanjiSpeedRushModal })));
+const DeckFlashcardRunner = lazy(() => import('../deck/DeckFlashcardRunner').then(m => ({ default: m.DeckFlashcardRunner })));
+const DeckWritingRunner = lazy(() => import('../deck/DeckWritingRunner').then(m => ({ default: m.DeckWritingRunner })));
 const QuestionLibraryView = lazy(() => import('../library/QuestionLibraryView').then(m => ({ default: m.QuestionLibraryView })));
 
 type QuestionLibraryProps = React.ComponentProps<typeof import('../library/QuestionLibraryView').QuestionLibraryView>;
@@ -27,7 +31,7 @@ type QuestionLibraryProps = React.ComponentProps<typeof import('../library/Quest
 export interface PackRoomViewProps {
   book: OfficialBook;
   onBack: () => void;
-  /** Buka daftar bab pack (flashcard & menulis per bab, salin ke deck). */
+  /** Buka daftar kata per bab (lihat kata, salin bab ke deck). */
   onOpenChapters: () => void;
   soundEnabled?: boolean;
   playerLevel?: number;
@@ -40,6 +44,8 @@ export interface PackRoomViewProps {
   onRecordStudy?: QuestionLibraryProps['onRecordStudy'];
   /** Penguasaan materi pemain, untuk statistik pack. */
   itemMastery?: Record<string, ItemMasteryRecord>;
+  /** Halaman awal (untuk uji/tautan langsung). */
+  initialView?: 'room' | 'soal' | 'kartu';
 }
 
 /** Wadah washi berjahit. */
@@ -51,6 +57,23 @@ const Washi: React.FC<{ children: React.ReactNode; tone?: 'gold' | 'plain'; clas
   </div>
 );
 
+/** Satu pilihan pada pengaturan sesi Kartu & Menulis. */
+const Choice: React.FC<{ active: boolean; onPick: () => void; sound: boolean; disabled?: boolean; Icon: React.ComponentType<{ className?: string }>; title: string; sub: string }> = ({ active, onPick, sound, disabled, Icon, title, sub }) => (
+  <button
+    type="button"
+    disabled={disabled}
+    aria-pressed={active}
+    onClick={() => { playSound('click', sound); onPick(); }}
+    className={`text-left rounded-2xl border px-3 py-3 flex items-center gap-3 min-w-0 transition-colors disabled:opacity-45 disabled:cursor-not-allowed ${active ? 'border-gold bg-surface-elevated' : 'border-dashed border-[color:var(--thread)] bg-surface-inset hover:border-gold/60'}`}
+  >
+    <Icon className={`w-5 h-5 shrink-0 ${active ? 'text-gold' : 'text-text-muted'}`} />
+    <span className="min-w-0">
+      <span className={`block text-sm font-heading font-black leading-tight ${active ? 'text-text-primary' : 'text-text-secondary'}`}>{title}</span>
+      <span className="block text-[10px] text-text-muted truncate">{sub}</span>
+    </span>
+  </button>
+);
+
 export function packQuestionFilter(book: OfficialBook): (q: UnifiedQuestionItem) => boolean {
   const words = packWordSet(book, id => KOTOBA_DATABASE[id]);
   return q => questionMatchesWords(q, words, x => getQuestionTargetWord(x as UnifiedQuestionItem));
@@ -58,15 +81,31 @@ export function packQuestionFilter(book: OfficialBook): (q: UnifiedQuestionItem)
 
 export const PackRoomView: React.FC<PackRoomViewProps> = ({
   book, onBack, onOpenChapters, soundEnabled = true, playerLevel, playerTierIndex, onRewardPlayer, onCompleteStudyItem,
-  userDecks, onUpdateDecks, onRecordInteraction, onRecordStudy, itemMastery,
+  userDecks, onUpdateDecks, onRecordInteraction, onRecordStudy, itemMastery, initialView = 'room',
 }) => {
   const [practice, recordPractice] = usePackPractice(book.id);
   const progress = useMemo(() => packProgress(book, itemMastery), [book, itemMastery]);
-  const [view, setView] = useState<'room' | 'soal'>('room');
+  const [view, setView] = useState<'room' | 'soal' | 'kartu'>(initialView);
+  const [material, setMaterial] = useState<CardMaterial>('kotoba');
+  const [cardMode, setCardMode] = useState<CardMode>('flashcard');
+  const [order, setOrder] = useState<CardOrder>('random');
+  const [runner, setRunner] = useState<{ mode: CardMode; deck: UserDeck } | null>(null);
   const [arcade, setArcade] = useState<'kotoba' | 'kanji' | null>(null);
 
   const deck = useMemo(() => bookToFullUserDeck(book), [book]);
   const match = useMemo(() => packQuestionFilter(book), [book]);
+  const pools = useMemo<Record<CardMaterial, DeckItemRef[]>>(() => {
+    const addedAt = deck.createdAt;
+    const seen = new Set<string>();
+    const kotoba = deck.items.filter(it => it.category === 'kotoba' && KOTOBA_DATABASE[it.id] && !seen.has(it.id) && seen.add(it.id));
+    const kanji = getKanjiPoolForDeck(deck).map(k => ({ id: k.id, category: 'kanji' as const, addedAt }));
+    return { kotoba, kanji };
+  }, [deck]);
+  const untried = useMemo(() => {
+    const m = itemMastery ?? {};
+    const count = (mat: CardMaterial, mode: CardMode) => pools[mat].filter(x => !triedIn(mode, m[x.id])).length;
+    return { kotoba: { flashcard: count('kotoba', 'flashcard'), writing: count('kotoba', 'writing') }, kanji: { flashcard: count('kanji', 'flashcard'), writing: count('kanji', 'writing') } };
+  }, [pools, itemMastery]);
   const counts = useMemo(() => ({
     words: deck.items.length,
     kotoba: getKotobaPoolForDeck(deck).length,
@@ -75,6 +114,91 @@ export const PackRoomView: React.FC<PackRoomViewProps> = ({
   }), [deck, match, view]);
 
   const click = (fn: () => void) => () => { playSound('click', soundEnabled); fn(); };
+
+  if (view === 'kartu') {
+    const pool = pools[material];
+    const available = order === 'untried' ? untried[material][cardMode] : pool.length;
+    const sessionSize = Math.min(CARD_SESSION_SIZE[cardMode], available);
+    const start = () => {
+      const items = pickCardSession(pool, { mode: cardMode, order, mastery: itemMastery }, fisherYatesShuffle);
+      if (items.length === 0) return;
+      setRunner({ mode: cardMode, deck: { ...deck, id: `${deck.id}_${material}_${cardMode}`, title: `${book.title} · ${material === 'kanji' ? 'Kanji' : 'Kotoba'}`, items } });
+    };
+    const untriedLabel = cardMode === 'writing' ? 'Belum pernah ditulis' : 'Belum pernah dicoba';
+    return (
+      <div className="space-y-4 pb-16">
+        <div className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={click(() => setView('room'))}
+            className="flex items-center gap-2 text-xs sm:text-sm font-heading font-bold text-text-muted hover:text-text-primary transition-colors p-2 rounded-xl hover:bg-surface-inset"
+          >
+            <ArrowLeft className="w-4 h-4" /> Kembali ke ruang {book.title}
+          </button>
+          <span className="rpg-badge hidden sm:inline-flex">Kartu & Menulis · {book.title}</span>
+        </div>
+        <Washi>
+          <div className="p-4 sm:p-5 space-y-5">
+            <h2 className="text-sm font-bold text-text-primary font-heading flex items-center gap-2">
+              <Layers className="w-4 h-4 text-gold" /> Kartu & Menulis
+            </h2>
+            <section className="space-y-2">
+              <h3 className="text-[11px] font-bold uppercase tracking-wider text-text-muted">Materi</h3>
+              <div className="grid grid-cols-2 gap-2">
+                <Choice sound={soundEnabled} active={material === 'kotoba'} onPick={() => setMaterial('kotoba')} disabled={pools.kotoba.length === 0} Icon={BookOpen} title="Kotoba" sub={`${pools.kotoba.length} kata`} />
+                <Choice sound={soundEnabled} active={material === 'kanji'} onPick={() => setMaterial('kanji')} disabled={pools.kanji.length === 0} Icon={Zap} title="Kanji" sub={`${pools.kanji.length} kanji`} />
+              </div>
+            </section>
+            <section className="space-y-2">
+              <h3 className="text-[11px] font-bold uppercase tracking-wider text-text-muted">Cara latihan</h3>
+              <div className="grid grid-cols-2 gap-2">
+                <Choice sound={soundEnabled} active={cardMode === 'flashcard'} onPick={() => setCardMode('flashcard')} Icon={Layers} title="Flashcard" sub="Balik kartu, hafalkan arti" />
+                <Choice sound={soundEnabled} active={cardMode === 'writing'} onPick={() => setCardMode('writing')} Icon={PenTool} title="Menulis" sub="Tulis di kanvas" />
+              </div>
+            </section>
+            <section className="space-y-2">
+              <h3 className="text-[11px] font-bold uppercase tracking-wider text-text-muted">Urutan</h3>
+              <div className="grid grid-cols-2 gap-2">
+                <Choice sound={soundEnabled} active={order === 'random'} onPick={() => setOrder('random')} Icon={Shuffle} title="Acak" sub={`dari ${pool.length} item`} />
+                <Choice
+                  sound={soundEnabled}
+                  active={order === 'untried'}
+                  onPick={() => setOrder('untried')}
+                  Icon={ListChecks}
+                  title={untriedLabel}
+                  sub={untried[material][cardMode] ? `${untried[material][cardMode]} item tersisa` : 'semua sudah dicoba'}
+                />
+              </div>
+            </section>
+            <button
+              type="button"
+              disabled={sessionSize === 0}
+              onClick={click(start)}
+              className="btn-cta w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-heading font-black disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <Play className="w-4 h-4" />
+              {sessionSize === 0 ? 'Semua sudah dicoba' : `Mulai ${sessionSize} ${cardMode === 'writing' ? 'tulisan' : 'kartu'}`}
+            </button>
+          </div>
+        </Washi>
+        <button
+          type="button"
+          onClick={click(onOpenChapters)}
+          className="w-full text-center text-[11px] font-bold text-text-muted hover:text-text-primary underline decoration-dashed underline-offset-4"
+        >
+          Lihat daftar kata per bab
+        </button>
+        <Suspense fallback={null}>
+          {runner?.mode === 'flashcard' && (
+            <DeckFlashcardRunner deck={runner.deck} onClose={() => setRunner(null)} onReward={onRewardPlayer} onCompleteStudyItem={onCompleteStudyItem} soundEnabled={soundEnabled} />
+          )}
+          {runner?.mode === 'writing' && (
+            <DeckWritingRunner deck={runner.deck} onClose={() => setRunner(null)} onReward={onRewardPlayer} onCompleteStudyItem={onCompleteStudyItem} soundEnabled={soundEnabled} />
+          )}
+        </Suspense>
+      </div>
+    );
+  }
 
   if (view === 'soal') {
     return (
@@ -106,7 +230,7 @@ export const PackRoomView: React.FC<PackRoomViewProps> = ({
   }
 
   const modes: { id: string; title: string; hint: string; count: string; Icon: React.ComponentType<{ className?: string }>; run: () => void; disabled?: boolean }[] = [
-    { id: 'kartu', title: 'Kartu & Menulis', hint: 'Flashcard dan latihan menulis per bab', count: `${book.chapters.length} bab · ${counts.words} kata`, Icon: Layers, run: onOpenChapters },
+    { id: 'kartu', title: 'Kartu & Menulis', hint: 'Flashcard atau menulis, kotoba atau kanji', count: `${pools.kotoba.length} kata · ${pools.kanji.length} kanji`, Icon: Layers, run: () => setView('kartu') },
     { id: 'kotoba', title: 'Tebak Kotoba', hint: 'Tebak arti secepatnya, 45 detik', count: `${counts.kotoba} kata`, Icon: Gamepad2, run: () => setArcade('kotoba'), disabled: counts.kotoba < 4 },
     { id: 'kanji', title: 'Kanji Rush', hint: 'Tulis kanji dari kata-kata pack', count: `${counts.kanji} kanji`, Icon: Timer, run: () => setArcade('kanji'), disabled: counts.kanji === 0 },
     { id: 'soal', title: 'Latihan Soal', hint: 'Soal format JLPT yang memakai kata pack', count: `${counts.soal} soal`, Icon: ListChecks, run: () => setView('soal'), disabled: counts.soal === 0 },

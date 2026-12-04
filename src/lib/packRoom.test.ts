@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanWord, packKanjiCount, packWordSet, questionMatchesWords } from './packRoom';
+import { cleanWord, packKanjiCount, packWordSet, pickCardSession, questionMatchesWords, triedIn } from './packRoom';
 
 const DICT: Record<string, { word: string; reading?: string }> = {
   k1: { word: '配る', reading: 'くばる' },
@@ -41,4 +41,14 @@ test('questionMatchesWords: lewat kata yang diuji atau jawaban benar', () => {
 
 test('packKanjiCount menghitung kanji unik', () => {
   assert.equal(packKanjiCount(['配る', '川', '河', 'ばらばら', '配達']), 4);
+});
+
+test('pickCardSession: acak dibatasi ukuran sesi, "belum dicoba" per mode', () => {
+  const pool = ['a', 'b', 'c', 'd'].map(id => ({ id }));
+  const same = (xs: readonly { id: string }[]) => [...xs];
+  const mastery = { a: { writingCount: 2 }, b: { flashcardCount: 1 }, c: {} };
+  assert.deepEqual(pickCardSession(pool, { mode: 'flashcard', order: 'random', size: 3 }, same).map(x => x.id), ['a', 'b', 'c']);
+  assert.deepEqual(pickCardSession(pool, { mode: 'writing', order: 'untried', mastery }, same).map(x => x.id), ['b', 'c', 'd']);
+  assert.deepEqual(pickCardSession(pool, { mode: 'flashcard', order: 'untried', mastery }, same).map(x => x.id), ['a', 'c', 'd']);
+  assert.equal(triedIn('writing', undefined), false);
 });
