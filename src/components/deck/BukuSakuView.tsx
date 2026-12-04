@@ -66,6 +66,7 @@ import { lazyWithRetry } from '../../utils/lazyWithRetry';
 const PackRoomView = lazyWithRetry(() => import('../store/PackRoomView').then(m => ({ default: m.PackRoomView })));
 import { useStore } from '../../state/store';
 import { canBuyPasses } from '../../utils/access';
+import { packProgress } from '../../lib/packStats';
 
 export type BukuSakuSubTab = 'my_pocket' | 'official_books' | 'store';
 
@@ -511,6 +512,7 @@ export const BukuSakuView: React.FC<BukuSakuViewProps> = ({
                   onUpdateDecks={onUpdateDecks}
                   onRecordInteraction={onRecordInteraction}
                   onRecordStudy={onRecordStudy}
+                  itemMastery={itemMastery}
                 />
               </React.Suspense>
             ) : activeSubTab === 'store' ? (
@@ -518,6 +520,7 @@ export const BukuSakuView: React.FC<BukuSakuViewProps> = ({
                 store={store}
                 canBuyPasses={canBuyPasses(entitlement)}
                 onOpenOwned={openOwnedPack}
+                progressOf={(book) => packProgress(book, itemMastery).pct}
                 onPreview={(pack) => {
                   const nowIso = new Date().toISOString();
                   setVirtualRunnerDeck({

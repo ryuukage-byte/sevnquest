@@ -4,7 +4,7 @@
  */
 import React, { useMemo, useState } from 'react';
 import {
-  ArrowLeft, BookOpen, CalendarClock, Check, Lock, Package, Play, Plus, RefreshCw, Ticket, WifiOff, Zap,
+  ArrowLeft, BookOpen, CalendarClock, Check, ChevronRight, Lock, Package, Play, Plus, RefreshCw, Store, Ticket, WifiOff, Zap,
 } from 'lucide-react';
 import type { OfficialBook } from '../../types/books';
 import type { StoreState } from '../../state/store';
@@ -24,6 +24,10 @@ interface StoreViewProps {
   onBuyPasses: () => void;
   onUpgrade: () => void;
   soundEnabled?: boolean;
+  /** Persen kata pack yang sudah dikuasai (untuk kartu Pack Saya). */
+  progressOf?: (book: OfficialBook) => number;
+  /** Halaman awal: Pack Saya (bawaan) atau Toko. */
+  initialPage?: 'mine' | 'shop';
 }
 
 function fmtDate(iso: string | null): string | null {
@@ -263,13 +267,14 @@ const PackDetail: React.FC<{
 };
 
 export const StoreView: React.FC<StoreViewProps> = ({
-  store, canBuyPasses, onOpenOwned, onPreview, onBuyPasses, onUpgrade, soundEnabled = true,
+  store, canBuyPasses, onOpenOwned, onPreview, onBuyPasses, onUpgrade, soundEnabled = true, progressOf, initialPage = 'mine',
 }) => {
   const { catalog, loading, error, ownedBooks, refresh, unlock } = store;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [confirming, setConfirming] = useState<StorePack | null>(null);
   const [unlocking, setUnlocking] = useState(false);
   const [unlockError, setUnlockError] = useState<string | null>(null);
+  const [page, setPage] = useState<'mine' | 'shop'>(initialPage);
 
   const pass = catalog?.pass ?? null;
   const packs = catalog?.packs ?? [];
@@ -332,80 +337,143 @@ export const StoreView: React.FC<StoreViewProps> = ({
     );
   }
 
-  return (
-    <div className="space-y-6 pb-16">
-      <PassHeader pass={pass} canBuy={canBuyPasses} onBuy={onBuyPasses} onUpgrade={onUpgrade} soundEnabled={soundEnabled} />
+  const errorNote = error && (
+    <div className="flex items-start gap-2.5 p-3.5 rounded-2xl border border-border-subtle bg-surface-inset text-xs text-text-secondary">
+      <WifiOff className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+      <p className="flex-1">{error}</p>
+      <button type="button" onClick={() => void refresh()} className="btn btn-pill text-[11px] gap-1 shrink-0">
+        <RefreshCw className="w-3.5 h-3.5" /> Coba lagi
+      </button>
+    </div>
+  );
 
-      {error && (
-        <div className="flex items-start gap-2.5 p-3.5 rounded-2xl border border-border-subtle bg-surface-inset text-xs text-text-secondary">
-          <WifiOff className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
-          <p className="flex-1">{error}</p>
-          <button type="button" onClick={() => void refresh()} className="btn btn-pill text-[11px] gap-1 shrink-0">
-            <RefreshCw className="w-3.5 h-3.5" /> Coba lagi
+  // Halaman Toko: saldo pass, katalog pack yang belum dimiliki, cara mendapat pass.
+  if (page === 'shop') {
+    return (
+      <div className="space-y-6 pb-16">
+        <button
+          type="button"
+          onClick={() => { playSound('click', soundEnabled); setPage('mine'); }}
+          className="flex items-center gap-2 text-xs sm:text-sm font-heading font-bold text-text-muted hover:text-text-primary transition-colors p-2 rounded-xl hover:bg-surface-inset"
+        >
+          <ArrowLeft className="w-4 h-4" /> Kembali ke Pack Saya
+        </button>
+        <PassHeader pass={pass} canBuy={canBuyPasses} onBuy={onBuyPasses} onUpgrade={onUpgrade} soundEnabled={soundEnabled} />
+        {errorNote}
+        <section className="space-y-3">
+          <h2 className="text-base font-bold text-text-primary font-heading flex items-center gap-2 px-1">
+            <Package className="w-4 h-4 text-gold" /> Katalog
+          </h2>
+          {loading && !catalog ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3" aria-busy="true">
+              {[0, 1, 2].map(i => <div key={i} className="h-28 rounded-3xl border border-border-subtle bg-surface-inset animate-pulse" />)}
+            </div>
+          ) : forSale.length === 0 && catalog ? (
+            <p className="text-xs text-text-muted px-1">
+              {packs.length > 0 ? 'Semua pack sudah kamu miliki. Pack baru akan muncul di sini.' : 'Belum ada pack yang dijual. Nantikan pack pertama.'}
+            </p>
+          ) : (
+            pass && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {forSale.map(p => (
+                  <PackCard key={p.id} pack={p} pass={pass} onOpen={() => { playSound('click', soundEnabled); setSelectedId(p.id); }} />
+                ))}
+              </div>
+            )
+          )}
+        </section>
+        <Washi>
+          <div className="p-4 text-[11px] text-text-secondary space-y-1">
+            <p className="font-bold text-text-primary text-xs">Cara mendapat pass</p>
+            <p>Donasi bulanan (Tingkat 1): 3 pass setiap bulan. Paket Tahunan: 3 pass setiap 30 hari, total 36. Setoran Lifetime: 3 pass per setoran.</p>
+            <p>Pengguna Full bisa menambah pass satuan. Pass tidak pernah hangus.</p>
+          </div>
+        </Washi>
+        {dialog}
+      </div>
+    );
+  }
+
+  // Halaman utama Ijin Kompe: hanya pack milik pemain.
+  const openShop = () => { playSound('click', soundEnabled); setPage('shop'); };
+  const waiting = ownedBooks.length === 0 && loading && !catalog;
+  return (
+    <div className="space-y-5 pb-16">
+      <Washi tone="gold">
+        <div className="p-4 sm:p-5 flex items-center gap-3">
+          <span className="text-gold font-jp text-2xl leading-none shrink-0">免</span>
+          <div className="flex-1 min-w-0">
+            <h1 className="text-lg sm:text-xl font-bold text-text-primary font-heading leading-tight">Ijin Kompe</h1>
+            <p className="text-[11px] sm:text-xs text-text-secondary">Ruang fokus untuk pack kosakata yang sudah kamu buka.</p>
+          </div>
+          <button type="button" onClick={openShop} className="btn btn-pill text-xs gap-1.5 shrink-0">
+            <Store className="w-3.5 h-3.5 text-gold" /> Toko
+            {pass && <span className="ml-0.5 inline-flex items-center gap-0.5 text-gold"><Ticket className="w-3 h-3" />{pass.balance}</span>}
           </button>
         </div>
-      )}
+      </Washi>
 
-      {ownedBooks.length > 0 && (
+      {errorNote}
+
+      {waiting ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3" aria-busy="true">
+          {[0, 1].map(i => <div key={i} className="h-24 rounded-3xl border border-border-subtle bg-surface-inset animate-pulse" />)}
+        </div>
+      ) : ownedBooks.length > 0 ? (
         <section className="space-y-3">
           <h2 className="text-base font-bold text-text-primary font-heading flex items-center gap-2 px-1">
             <BookOpen className="w-4 h-4 text-gold" /> Pack Saya ({ownedBooks.length})
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {ownedBooks.map(book => (
-              <button
-                key={book.id}
-                type="button"
-                onClick={() => { playSound('click', soundEnabled); onOpenOwned(book); }}
-                className="skeuo-card text-left w-full rounded-3xl p-4 relative overflow-hidden flex items-center gap-3"
-              >
-                <div className="skeuo-grain" />
-                <div className="relative z-[2] w-11 h-12 rounded-xl bg-surface-inset border border-border-subtle flex items-center justify-center shrink-0">
-                  <Zap className="w-4 h-4 text-gold" />
-                </div>
-                <div className="relative z-[2] flex-1 min-w-0">
-                  <div className="font-heading font-black text-text-primary truncate">{book.title}</div>
-                  <div className="text-[11px] text-text-muted">
-                    {book.chapters.length} bab · {book.chapters.reduce((n, c) => n + c.items.length, 0)} kata
+            {ownedBooks.map(book => {
+              const total = book.chapters.reduce((n, c) => n + c.items.length, 0);
+              const pct = progressOf ? progressOf(book) : null;
+              return (
+                <button
+                  key={book.id}
+                  type="button"
+                  onClick={() => { playSound('click', soundEnabled); onOpenOwned(book); }}
+                  className="skeuo-card text-left w-full rounded-3xl p-4 relative overflow-hidden flex items-center gap-3"
+                >
+                  <div className="skeuo-grain" />
+                  <div className="relative z-[2] w-11 h-12 rounded-xl bg-surface-inset border border-border-subtle flex flex-col items-center justify-center shrink-0">
+                    <Zap className="w-4 h-4 text-gold" />
+                    <span className="text-[8px] font-mono text-text-muted mt-0.5 uppercase">{book.level}</span>
                   </div>
-                </div>
-                <span className="relative z-[2] rpg-badge-status inline-flex items-center gap-1 shrink-0"><Check className="w-3 h-3" /> Milikmu</span>
-              </button>
-            ))}
+                  <div className="relative z-[2] flex-1 min-w-0 space-y-1">
+                    <div className="font-heading font-black text-text-primary truncate">{book.title}</div>
+                    <div className="text-[11px] text-text-muted">{book.chapters.length} bab · {total} kata</div>
+                    {pct !== null && (
+                      <div className="flex items-center gap-2">
+                        <div className="flex-1 h-1.5 rounded-full bg-surface-inset border border-border-subtle overflow-hidden">
+                          <div className="h-full bg-gold rounded-full" style={{ width: `${pct}%` }} />
+                        </div>
+                        <span className="text-[10px] font-mono text-text-secondary shrink-0">{pct}% dikuasai</span>
+                      </div>
+                    )}
+                  </div>
+                  <ChevronRight className="relative z-[2] w-4 h-4 text-gold-soft shrink-0" />
+                </button>
+              );
+            })}
           </div>
         </section>
-      )}
-
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-text-primary font-heading flex items-center gap-2 px-1">
-          <Package className="w-4 h-4 text-gold" /> Katalog
-        </h2>
-        {loading && !catalog ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3" aria-busy="true">
-            {[0, 1, 2].map(i => <div key={i} className="h-28 rounded-3xl border border-border-subtle bg-surface-inset animate-pulse" />)}
-          </div>
-        ) : forSale.length === 0 && catalog ? (
-          <p className="text-xs text-text-muted px-1">
-            {packs.length > 0 ? 'Semua pack sudah kamu miliki. Pack baru akan muncul di sini.' : 'Belum ada pack yang dijual. Nantikan pack pertama.'}
-          </p>
-        ) : (
-          pass && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {forSale.map(p => (
-                <PackCard key={p.id} pack={p} pass={pass} onOpen={() => { playSound('click', soundEnabled); setSelectedId(p.id); }} />
-              ))}
+      ) : (
+        <Washi>
+          <div className="p-6 text-center space-y-3">
+            <div className="mx-auto w-12 h-12 rounded-2xl bg-surface-inset border border-border-subtle flex items-center justify-center text-gold">
+              <Package className="w-5 h-5" />
             </div>
-          )
-        )}
-      </section>
-
-      <Washi>
-        <div className="p-4 text-[11px] text-text-secondary space-y-1">
-          <p className="font-bold text-text-primary text-xs">Cara mendapat pass</p>
-          <p>Donasi bulanan (Tingkat 1): 3 pass setiap bulan. Paket Tahunan: 3 pass setiap 30 hari, total 36. Setoran Lifetime: 3 pass per setoran.</p>
-          <p>Pengguna Full bisa menambah pass satuan. Pass tidak pernah hangus.</p>
-        </div>
-      </Washi>
+            <div className="space-y-1">
+              <h2 className="font-heading font-black text-text-primary">Belum ada pack</h2>
+              <p className="text-xs text-text-secondary">Coba cek Toko untuk membuka pack kosakata pertamamu.</p>
+            </div>
+            <button type="button" onClick={openShop} className="btn-cta px-5 py-2.5 text-xs font-heading font-black inline-flex items-center gap-2">
+              <Store className="w-4 h-4" /> Cek Toko
+            </button>
+          </div>
+        </Washi>
+      )}
       {dialog}
     </div>
   );

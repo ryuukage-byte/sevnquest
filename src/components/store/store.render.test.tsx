@@ -32,9 +32,9 @@ const store = (over: Partial<StoreState> = {}): StoreState => ({
   catalog, loading: false, error: null, ownedBooks: [], refresh: async () => {}, unlock: async () => { throw new Error('x'); }, ...over,
 });
 
-test('StoreView: saldo, jatah berikutnya, kartu pack, dan kekurangan pass', () => {
+test('StoreView halaman Toko: saldo, jatah berikutnya, kartu pack, dan kekurangan pass', () => {
   const html = renderToStaticMarkup(
-    <StoreView store={store()} canBuyPasses onOpenOwned={noop} onPreview={noop} onBuyPasses={noop} onUpgrade={noop} />
+    <StoreView store={store()} initialPage="shop" canBuyPasses onOpenOwned={noop} onPreview={noop} onBuyPasses={noop} onUpgrade={noop} />
   );
   assert.match(html, /Saldo pass/);
   assert.match(html, /Ijin Kompe/);
@@ -48,9 +48,18 @@ test('StoreView: saldo, jatah berikutnya, kartu pack, dan kekurangan pass', () =
   assert.doesNotMatch(html, /gradient/);
 });
 
+test('StoreView halaman utama tanpa pack: hanya ajakan cek Toko, katalog tidak tampil', () => {
+  const html = renderToStaticMarkup(
+    <StoreView store={store()} canBuyPasses onOpenOwned={noop} onPreview={noop} onBuyPasses={noop} onUpgrade={noop} />
+  );
+  assert.match(html, /Belum ada pack/);
+  assert.match(html, /Cek Toko/);
+  assert.doesNotMatch(html, /Kilat N3|Katalog/);
+});
+
 test('StoreView: pengguna bukan Full tidak melihat tombol beli pass', () => {
   const html = renderToStaticMarkup(
-    <StoreView store={store()} canBuyPasses={false} onOpenOwned={noop} onPreview={noop} onBuyPasses={noop} onUpgrade={noop} />
+    <StoreView store={store()} initialPage="shop" canBuyPasses={false} onOpenOwned={noop} onPreview={noop} onBuyPasses={noop} onUpgrade={noop} />
   );
   assert.doesNotMatch(html, /Tambah pass/);
   assert.match(html, /Pass didapat dari donasi/);
@@ -68,12 +77,13 @@ test('StoreView: offline menampilkan pesan dan pack milik tetap terlihat', () =>
           chapters: [{ id: 'c1', bookId: 'kilat-n3', chapterNumber: 1, titleJp: '', titleId: 'Wajib', items: [{ id: 'k1', category: 'kotoba', addedAt: 'x' }] }],
         }],
       })}
-      canBuyPasses onOpenOwned={noop} onPreview={noop} onBuyPasses={noop} onUpgrade={noop}
+      canBuyPasses onOpenOwned={noop} onPreview={noop} onBuyPasses={noop} onUpgrade={noop} progressOf={() => 40}
     />
   );
   assert.match(html, /butuh koneksi/);
   assert.match(html, /Pack Saya \(1\)/);
-  assert.match(html, /Milikmu/);
+  assert.match(html, /40% dikuasai/);
+  assert.doesNotMatch(html, /Belum ada pack/);
 });
 
 test('UnlockPackDialog: harga dan saldo setelah dibuka, dirender sebagai overlay layar penuh', () => {
@@ -136,6 +146,9 @@ test('PackRoomView: empat mode latihan dengan materi pack saja', async () => {
   const html = renderToStaticMarkup(<PackRoomView book={book} onBack={noop} onOpenChapters={noop} soundEnabled={false} />);
   for (const label of ['Kartu &amp; Menulis', 'Tebak Kotoba', 'Kanji Rush', 'Latihan Soal']) assert.match(html, new RegExp(label));
   assert.match(html, /1 bab · 4 kata/);
+  assert.match(html, /Statistik Kilat Tes/);
+  assert.match(html, /Kata dikuasai/);
+  assert.match(html, /belum main/);
   assert.match(html, /hanya memakai materi Kilat Tes/);
   assert.doesNotMatch(html, /Toko|ujian resmi/);
 

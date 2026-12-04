@@ -3,7 +3,7 @@
  * kartu & menulis (bab Buku Saku), Tebak Kotoba, Kanji Speed Rush, dan Latihan Soal (Bank Soal).
  */
 import React, { Suspense, lazy, useMemo, useState } from 'react';
-import { ArrowLeft, ChevronRight, Gamepad2, Layers, ListChecks, Timer, Zap } from 'lucide-react';
+import { ArrowLeft, BarChart3, ChevronRight, Gamepad2, Layers, ListChecks, Timer, Zap } from 'lucide-react';
 import type { OfficialBook } from '../../types/books';
 import type { UserDeck } from '../../types/rpg';
 import type { RewardHandler } from '../../engine/reward/types';
@@ -13,6 +13,9 @@ import { KOTOBA_DATABASE } from '../../data/kotoba';
 import { getQuestionLibrary, getQuestionTargetWord, type UnifiedQuestionItem } from '../../data/questionLibrary';
 import { getKanjiPoolForDeck, getKotobaPoolForDeck } from '../../utils/arcadeSourceUtils';
 import { packWordSet, questionMatchesWords } from '../../lib/packRoom';
+import { packProgress, soalAccuracy } from '../../lib/packStats';
+import { usePackPractice } from '../../state/packPractice';
+import type { ItemMasteryRecord } from '../../types/content';
 import { playSound } from '../../utils/audio';
 
 const KotobaGuessModal = lazy(() => import('../arcade/KotobaGuessModal').then(m => ({ default: m.KotobaGuessModal })));
@@ -35,6 +38,8 @@ export interface PackRoomViewProps {
   onUpdateDecks?: (decks: UserDeck[]) => void;
   onRecordInteraction?: QuestionLibraryProps['onRecordInteraction'];
   onRecordStudy?: QuestionLibraryProps['onRecordStudy'];
+  /** Penguasaan materi pemain, untuk statistik pack. */
+  itemMastery?: Record<string, ItemMasteryRecord>;
 }
 
 /** Wadah washi berjahit. */
@@ -53,8 +58,10 @@ export function packQuestionFilter(book: OfficialBook): (q: UnifiedQuestionItem)
 
 export const PackRoomView: React.FC<PackRoomViewProps> = ({
   book, onBack, onOpenChapters, soundEnabled = true, playerLevel, playerTierIndex, onRewardPlayer, onCompleteStudyItem,
-  userDecks, onUpdateDecks, onRecordInteraction, onRecordStudy,
+  userDecks, onUpdateDecks, onRecordInteraction, onRecordStudy, itemMastery,
 }) => {
+  const [practice, recordPractice] = usePackPractice(book.id);
+  const progress = useMemo(() => packProgress(book, itemMastery), [book, itemMastery]);
   const [view, setView] = useState<'room' | 'soal'>('room');
   const [arcade, setArcade] = useState<'kotoba' | 'kanji' | null>(null);
 
@@ -84,7 +91,7 @@ export const PackRoomView: React.FC<PackRoomViewProps> = ({
         </div>
         <Suspense fallback={<div className="h-40 rounded-3xl border border-border-subtle bg-surface-inset animate-pulse" />}>
           <QuestionLibraryView
-            focus={{ title: book.title, match }}
+            focus={{ title: book.title, match, onDrillFinished: (correct, total) => recordPractice({ type: 'soal', correct, total }) }}
             soundEnabled={soundEnabled}
             userDecks={userDecks}
             onUpdateDecks={onUpdateDecks}
@@ -131,6 +138,53 @@ export const PackRoomView: React.FC<PackRoomViewProps> = ({
         </div>
       </Washi>
 
+      <Washi>
+        <div className="p-4 sm:p-5 space-y-4">
+          <h2 className="text-sm font-bold text-text-primary font-heading flex items-center gap-2">
+            <BarChart3 className="w-4 h-4 text-gold" /> Statistik {book.title}
+          </h2>
+          <div className="space-y-1.5">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="text-xs text-text-secondary">Kata dikuasai</span>
+              <span className="text-sm font-heading font-black text-text-primary">{progress.mastered}<span className="text-text-muted font-normal">/{progress.total}</span> <span className="text-gold">{progress.pct}%</span></span>
+            </div>
+            <div className="h-2.5 rounded-full bg-surface-inset border border-border-subtle overflow-hidden flex">
+              <div className="h-full bg-gold" style={{ width: `${progress.total ? (progress.mastered / progress.total) * 100 : 0}%` }} />
+              <div className="h-full bg-gold/35" style={{ width: `${progress.total ? (progress.learning / progress.total) * 100 : 0}%` }} />
+            </div>
+            <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-text-muted">
+              <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-gold" /> Dikuasai {progress.mastered}</span>
+              <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-gold/35" /> Sedang dipelajari {progress.learning}</span>
+              <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-surface-inset border border-border-subtle" /> Belum {progress.fresh}</span>
+            </div>
+          </div>
+          <div className="space-y-2">
+            {progress.chapters.map(ch => (
+              <div key={ch.id} className="flex items-center gap-2 text-[11px]">
+                <span className="w-20 shrink-0 text-text-secondary truncate">{ch.title}</span>
+                <div className="flex-1 h-1.5 rounded-full bg-surface-inset border border-border-subtle overflow-hidden">
+                  <div className="h-full bg-gold rounded-full" style={{ width: `${ch.pct}%` }} />
+                </div>
+                <span className="w-16 shrink-0 text-right font-mono text-text-muted">{ch.mastered}/{ch.total}</span>
+              </div>
+            ))}
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { label: 'Tebak Kotoba', value: practice.kotobaRuns ? `${practice.kotobaBest}` : '-', sub: practice.kotobaRuns ? `rekor · ${practice.kotobaRuns}x main` : 'belum main' },
+              { label: 'Kanji Rush', value: practice.kanjiRuns ? `${practice.kanjiBest}` : '-', sub: practice.kanjiRuns ? `rekor kanji · ${practice.kanjiRuns}x` : 'belum main' },
+              { label: 'Latihan Soal', value: soalAccuracy(practice) === null ? '-' : `${soalAccuracy(practice)}%`, sub: practice.soalSessions ? `akurasi · ${practice.soalSessions} sesi` : 'belum latihan' },
+            ].map(x => (
+              <div key={x.label} className="rounded-2xl border border-dashed border-[color:var(--thread)] bg-surface-inset px-2.5 py-2 min-w-0">
+                <div className="text-[9px] font-bold uppercase tracking-wider text-text-muted truncate">{x.label}</div>
+                <div className="font-heading font-black text-text-primary text-lg leading-tight">{x.value}</div>
+                <div className="text-[9px] text-text-muted truncate">{x.sub}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Washi>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {modes.map(m => (
           <button
@@ -167,6 +221,7 @@ export const PackRoomView: React.FC<PackRoomViewProps> = ({
             playerTierIndex={playerTierIndex}
             onRewardPlayer={onRewardPlayer}
             onCompleteStudyItem={onCompleteStudyItem}
+            onRunFinished={({ score }) => recordPractice({ type: 'kotoba', score })}
           />
         )}
         {arcade === 'kanji' && (
@@ -181,6 +236,7 @@ export const PackRoomView: React.FC<PackRoomViewProps> = ({
             playerTierIndex={playerTierIndex}
             onRewardPlayer={onRewardPlayer}
             onCompleteStudyItem={onCompleteStudyItem}
+            onRunFinished={({ score }) => recordPractice({ type: 'kanji', score })}
           />
         )}
       </Suspense>

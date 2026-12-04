@@ -91,6 +91,8 @@ export interface QuestionFocus {
   /** Nama materi fokus, mis. "Kilat N3". */
   title: string;
   match: (q: UnifiedQuestionItem) => boolean;
+  /** Dipanggil saat satu sesi latihan (10 soal) selesai. */
+  onDrillFinished?: (correct: number, total: number) => void;
 }
 
 interface QuestionLibraryViewProps {
@@ -346,6 +348,8 @@ export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({
           correctScore++;
         }
       });
+
+      focus?.onDrillFinished?.(correctScore, drillQuestions.length);
 
       const levelSample = levelFilter === 'all' ? (drillQuestions[0]?.level || 'N3') : levelFilter;
       const quizReward = calculateQuizReward(levelSample, correctScore, drillQuestions.length);
@@ -818,6 +822,62 @@ export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({
             </div>
           </div>
         )}
+        {insightModal}
+      </div>
+    );
+  }
+
+  // --- RUANG FOKUS: cukup pilih tipe soal lalu mulai (tanpa explorer Library) ---
+  if (focus) {
+    const focusTypes = availableSubCategories.filter(t => t === 'all' || (countsBySubCategory[t] || 0) > 0);
+    const chosenCount = selectedSubCategory === 'all' ? allQuestions.length : countsBySubCategory[selectedSubCategory] || 0;
+    return (
+      <div className="relative rounded-3xl border border-border-subtle bg-surface-card overflow-hidden">
+        <div className="skeuo-grain" />
+        <span aria-hidden className="pointer-events-none absolute inset-1.5 rounded-[20px] border border-dashed border-[color:var(--thread)]" />
+        <div className="relative z-[2] p-5 sm:p-6 space-y-5">
+          <div className="space-y-1">
+            <h3 className="text-base sm:text-lg font-bold text-text-primary font-heading flex items-center gap-2">
+              <Compass className="w-4 h-4 text-gold" /> Pilih tipe soal
+            </h3>
+            <p className="text-xs text-text-secondary">
+              Semua soal memakai kata dari {focus.title}. Satu sesi berisi 10 soal acak, lengkap dengan pembahasan.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {focusTypes.map(t => {
+              const meta = SUBCATEGORY_CONFIG[t];
+              const active = selectedSubCategory === t;
+              const count = t === 'all' ? allQuestions.length : countsBySubCategory[t] || 0;
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => { setSelectedSubCategory(t); playSound('click', soundEnabled); }}
+                  className={`flex items-center justify-between gap-2 px-3.5 py-3 rounded-2xl border text-left transition-all ${
+                    active ? 'border-gold bg-gold/10' : 'border-border-subtle bg-surface-inset hover:border-border-primary'
+                  }`}
+                >
+                  <span className="min-w-0">
+                    <span className="block text-sm font-bold text-text-primary">{t === 'all' ? 'Campuran' : meta.label}</span>
+                    <span className="block text-[11px] text-text-muted font-jp">{t === 'all' ? 'Semua tipe soal' : meta.jp}</span>
+                  </span>
+                  <span className="ui-chip text-[10px] font-mono shrink-0">{count}</span>
+                </button>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            disabled={chosenCount === 0}
+            onClick={() => handleStartDrill('all', 'all', selectedSubCategory)}
+            className="btn-skeuo-gold w-full py-3.5 px-4 text-xs sm:text-sm transition-all cursor-pointer disabled:opacity-50"
+          >
+            <Play className="w-4 h-4 fill-current shrink-0" />
+            <span className="whitespace-nowrap">Mulai {Math.min(10, chosenCount)} soal</span>
+          </button>
+        </div>
         {insightModal}
       </div>
     );
