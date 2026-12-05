@@ -20,7 +20,8 @@
             "くしゃみ"
           ],
           "correctIndex": 0,
-          "instruction": "問題1 ＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 ＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「涙」(air mata) dibaca「なみだ」. あせ = 汗 (keringat), せき = 咳 (batuk), くしゃみ = bersin.\nArti kalimat: Tiba-tiba air mata saya keluar."
         },
         {
           "id": "n3_2025_07_mg_soal-2",
@@ -32,7 +33,8 @@
             "けんたん"
           ],
           "correctIndex": 0,
-          "instruction": "問題1 ＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 ＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「完全」(sepenuhnya) dibaca「かんぜん」. かんたん = 簡単 (mudah), けんぜん = 健全 (sehat).\nArti kalimat: Lukanya sudah sembuh sepenuhnya."
         },
         {
           "id": "n3_2025_07_mg_soal-3",
@@ -44,7 +46,8 @@
             "じめん"
           ],
           "correctIndex": 3,
-          "instruction": "問題1 ＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 ＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「地面」(permukaan tanah) dibaca「じめん」. 地 dibaca じ di kata ini. ちめい = 地名 (nama tempat).\nArti kalimat: Tanah basah karena hujan."
         },
         {
           "id": "n3_2025_07_mg_soal-4",
@@ -56,7 +59,8 @@
             "うつした"
           ],
           "correctIndex": 3,
-          "instruction": "問題1 ＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 ＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「移した」(memindahkan) dibaca「うつした」. もどした = 戻した (mengembalikan), かくした = 隠した (menyembunyikan), のこした = 残した (menyisakan).\nArti kalimat: Apakah uangnya sebaiknya dipindahkan ke kotak itu?"
         },
         {
           "id": "n3_2025_07_mg_soal-5",
@@ -68,7 +72,8 @@
             "こうきょう"
           ],
           "correctIndex": 1,
-          "instruction": "問題1 ＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 ＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「呼吸」(napas) dibaca「こきゅう」. こきょう = 故郷 (kampung halaman).\nArti kalimat: Silakan bernapas pelan-pelan."
         },
         {
           "id": "n3_2025_07_mg_soal-6",
@@ -80,7 +85,8 @@
             "ぜんちょう"
           ],
           "correctIndex": 1,
-          "instruction": "問題1 ＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 ＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「身長」(tinggi badan) dibaca「しんちょう」. 身 = しん, 長 = ちょう. せんちょう = 船長 (kapten kapal).\nArti kalimat: Tolong tulis tinggi badan Anda di sini."
         },
         {
           "id": "n3_2025_07_mg_soal-7",
@@ -92,7 +98,8 @@
             "だまって"
           ],
           "correctIndex": 2,
-          "instruction": "問題1 ＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 ＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「困って」(kesulitan) dibaca「こまって」. まよって = 迷って (bingung), おこって = 怒って (marah), だまって = 黙って (diam).\nArti kalimat: Maeda-san sepertinya sedang kesulitan."
         },
         {
           "id": "n3_2025_07_mg_soal-8",
@@ -104,7 +111,8 @@
             "やきょ"
           ],
           "correctIndex": 2,
-          "instruction": "問題1 ＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 ＿＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「薬局」(apotek) dibaca「やっきょく」. 薬 (やく) + 局 (きょく) → やっきょく dengan bunyi ganda っ.\nArti kalimat: Apakah ada apotek di dekat sini?"
         },
         {
           "id": "n3_2025_07_mg_soal-9",
@@ -116,7 +124,8 @@
             "幸てたい"
           ],
           "correctIndex": 1,
-          "instruction": "問題2 ＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題2 ＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「そだてたい」ditulis「育てたい」(ingin membesarkan). 産む = melahirkan.\nArti kalimat: Saya ingin membesarkan anak di kota ini."
         },
         {
           "id": "n3_2025_07_mg_soal-10",
@@ -128,7 +137,8 @@
             "爆"
           ],
           "correctIndex": 0,
-          "instruction": "問題2 ＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題2 ＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「けむり」ditulis「煙」(asap). 焼 = membakar (やく), 爆 = meledak.\nArti kalimat: Saat benda terbakar, keluar asap."
         },
         {
           "id": "n3_2025_07_mg_soal-11",
@@ -140,7 +150,8 @@
             "山村"
           ],
           "correctIndex": 1,
-          "instruction": "問題2 ＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題2 ＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「しんりん」ditulis「森林」(hutan). 山林 = さんりん, 山村 = さんそん (desa pegunungan).\nArti kalimat: Dari sini hutan bisa terlihat."
         },
         {
           "id": "n3_2025_07_mg_soal-12",
@@ -152,7 +163,8 @@
             "浴びました"
           ],
           "correctIndex": 3,
-          "instruction": "問題2 ＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題2 ＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「あびました」ditulis「浴びました」(mandi pancuran, dari 浴びる).\nArti kalimat: Pagi tadi saya mandi pakai shower."
         },
         {
           "id": "n3_2025_07_mg_soal-13",
@@ -164,7 +176,8 @@
             "化態"
           ],
           "correctIndex": 0,
-          "instruction": "問題2 ＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題2 ＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「かのう」ditulis「可能」(mungkin, bisa). 可 = boleh, 能 = mampu.\nArti kalimat: Apakah warna huruf bisa diganti?"
         },
         {
           "id": "n3_2025_07_mg_soal-14",
@@ -176,7 +189,8 @@
             "返真"
           ],
           "correctIndex": 2,
-          "instruction": "問題2 ＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題2 ＿＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「そうしん」ditulis「送信」(mengirim pesan/data). 返信 = へんしん (membalas).\nArti kalimat: Saya akan mengirim email sekarang."
         },
         {
           "id": "n3_2025_07_mg_soal-15",
@@ -188,7 +202,8 @@
             "感動"
           ],
           "correctIndex": 3,
-          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「感動する」= terharu, terkesan. 拝見 = melihat (sopan), 歓迎 = menyambut, 応答 = menjawab.\nArti kalimat: Pemandangan dari atas gunung sangat indah sampai saya terharu."
         },
         {
           "id": "n3_2025_07_mg_soal-16",
@@ -200,7 +215,8 @@
             "後期"
           ],
           "correctIndex": 2,
-          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「中古」= barang bekas. 後半 = paruh akhir, 中年 = paruh baya, 後期 = periode akhir.\nArti kalimat: Toko ini menjual mobil bekas yang dulu dipakai orang lain."
         },
         {
           "id": "n3_2025_07_mg_soal-17",
@@ -212,7 +228,8 @@
             "プログラム"
           ],
           "correctIndex": 1,
-          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「リスト」= daftar. スケジュール = jadwal, カタログ = katalog, プログラム = acara/program.\nArti kalimat: Saya membuat daftar barang yang akan dibawa untuk perjalanan minggu depan."
         },
         {
           "id": "n3_2025_07_mg_soal-18",
@@ -224,7 +241,8 @@
             "ずるかった"
           ],
           "correctIndex": 0,
-          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「くやしい」= kesal karena kalah/gagal. まずしい = miskin, ゆるい = longgar, ずるい = curang.\nArti kalimat: Kemarin kalah dalam pertandingan dan rasanya kesal, tetapi kali ini menang jadi saya senang sekali."
         },
         {
           "id": "n3_2025_07_mg_soal-19",
@@ -236,7 +254,8 @@
             "距離"
           ],
           "correctIndex": 3,
-          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「距離」= jarak. 途中 = di tengah jalan, 徒歩 = jalan kaki, 方向 = arah.\nArti kalimat: Berapa jarak dari sini ke kantor balai kota?"
         },
         {
           "id": "n3_2025_07_mg_soal-20",
@@ -248,7 +267,8 @@
             "直して"
           ],
           "correctIndex": 1,
-          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「ふく」(拭く) = menyeka, mengeringkan dengan kain. ほす = menjemur, 張る = merentangkan, 直す = memperbaiki.\nArti kalimat: Setelah mandi, tolong keringkan badan dengan handuk ini."
         },
         {
           "id": "n3_2025_07_mg_soal-21",
@@ -260,7 +280,8 @@
             "文句"
           ],
           "correctIndex": 3,
-          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「文句を言われる」= dikomplain. 失礼 = tidak sopan, 命令 = perintah, 否定 = penyangkalan.\nArti kalimat: Karena pengirimannya terlambat, saya dikomplain oleh pelanggan."
         },
         {
           "id": "n3_2025_07_mg_soal-22",
@@ -272,7 +293,8 @@
             "取り替えた"
           ],
           "correctIndex": 0,
-          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「思いつく」= terpikir (ide). 引き受ける = menerima tugas, 知り合う = berkenalan, 取り替える = menukar.\nArti kalimat: Adakah yang terpikir cara bagus untuk menyelesaikan masalah ini?"
         },
         {
           "id": "n3_2025_07_mg_soal-23",
@@ -284,7 +306,8 @@
             "近道"
           ],
           "correctIndex": 0,
-          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「坂道」= jalan menanjak. 通り道 = jalan yang dilewati, 片道 = sekali jalan, 近道 = jalan pintas.\nArti kalimat: Dari rumah saya ke stasiun jalannya menanjak, jadi capek kalau berjalan ke stasiun."
         },
         {
           "id": "n3_2025_07_mg_soal-24",
@@ -296,7 +319,8 @@
             "壁"
           ],
           "correctIndex": 2,
-          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「列ができる」= terbentuk antrean.\nArti kalimat: Toko ini sangat populer; di depannya selalu ada antrean panjang orang yang menunggu toko buka."
         },
         {
           "id": "n3_2025_07_mg_soal-25",
@@ -308,7 +332,8 @@
             "通知"
           ],
           "correctIndex": 1,
-          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「記録する」= mencatat. 申請 = mengajukan permohonan, 予報 = prakiraan, 通知 = pemberitahuan.\nArti kalimat: Untuk menulis laporan nanti, saya mencatat hasil eksperimen di buku catatan."
         },
         {
           "id": "n3_2025_07_mg_soal-26",
@@ -320,7 +345,8 @@
             "やりたくなかった"
           ],
           "correctIndex": 1,
-          "instruction": "問題4 ＿＿＿に意味が最も近いものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題4 ＿＿＿に意味が最も近いものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「苦労する」= bersusah payah, sama dengan「大変だった」.\nArti kalimat: Pekerjaan itu benar-benar berat."
         },
         {
           "id": "n3_2025_07_mg_soal-27",
@@ -332,7 +358,8 @@
             "二人で"
           ],
           "correctIndex": 0,
-          "instruction": "問題4 ＿＿＿に意味が最も近いものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題4 ＿＿＿に意味が最も近いものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「そっと」= diam-diam, pelan tanpa suara, sama dengan「静かに」.\nArti kalimat: Honda-san dan Sato-san keluar dari ruangan dengan pelan."
         },
         {
           "id": "n3_2025_07_mg_soal-28",
@@ -344,7 +371,8 @@
             "早く帰った"
           ],
           "correctIndex": 3,
-          "instruction": "問題4 ＿＿＿に意味が最も近いものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題4 ＿＿＿に意味が最も近いものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「早退する」= pulang lebih awal (dari kantor/sekolah), sama dengan「早く帰った」.\nArti kalimat: Katanya kemarin Tanaka-san pulang lebih awal."
         },
         {
           "id": "n3_2025_07_mg_soal-29",
@@ -356,7 +384,8 @@
             "過ぎました"
           ],
           "correctIndex": 3,
-          "instruction": "問題4 ＿＿＿に意味が最も近いものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題4 ＿＿＿に意味が最も近いものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「(時間が)たつ」= (waktu) berlalu, sama dengan「過ぎる」.\nArti kalimat: Sudah sekitar satu minggu berlalu sejak saya datang ke sini."
         },
         {
           "id": "n3_2025_07_mg_soal-30",
@@ -368,7 +397,8 @@
             "特別な"
           ],
           "correctIndex": 2,
-          "instruction": "問題4 ＿＿＿に意味が最も近いものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題4 ＿＿＿に意味が最も近いものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「さまざまな」= bermacam-macam, sama dengan「いろいろな」.\nArti kalimat: Di toko ini bisa makan bermacam-macam masakan."
         },
         {
           "id": "n3_2025_07_mg_soal-31",
@@ -380,7 +410,8 @@
             "今年はりんごの値段が去年より減少したらしい。"
           ],
           "correctIndex": 2,
-          "instruction": "問題5 つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題5 つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Jawaban: 3.「減少する」= berkurang (jumlah, angka). Pilihan 1 seharusnya 元気がない, pilihan 2 seharusnya 下がっている, pilihan 4 seharusnya 下がった / 安くなった.\nArti kalimat: Menurut survei, penduduk negara ini akan berkurang ke depannya."
         },
         {
           "id": "n3_2025_07_mg_soal-32",
@@ -392,7 +423,8 @@
             "明日、社長から重大な発表があるそうだ。"
           ],
           "correctIndex": 3,
-          "instruction": "問題5 つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題5 つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Jawaban: 4.「重大な発表」= pengumuman penting/serius. Pilihan 1 seharusnya 真剣な顔, pilihan 2 seharusnya 大切な指輪, pilihan 3 seharusnya 貴重な経験.\nArti kalimat: Katanya besok ada pengumuman penting dari direktur."
         },
         {
           "id": "n3_2025_07_mg_soal-33",
@@ -404,7 +436,8 @@
             "コップが倒れて、中のジュースがばらばらになってしまった。"
           ],
           "correctIndex": 1,
-          "instruction": "問題5 つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題5 つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Jawaban: 2.「ばらばら」= tercerai-berai, berserakan. Pilihan 1 seharusnya 溶けて, pilihan 3 seharusnya 逃げて, pilihan 4 seharusnya こぼれて.\nArti kalimat: Saya menjatuhkan dokumen ke lantai sehingga berserakan."
         },
         {
           "id": "n3_2025_07_mg_soal-34",
@@ -416,7 +449,8 @@
             "テキストの皮に名前が書いてあるので、誰の物か分かります。"
           ],
           "correctIndex": 0,
-          "instruction": "問題5 つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題5 つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Jawaban: 1.「皮」= kulit (buah, sayur, hewan). Pilihan 2 seharusnya 表面, pilihan 3 seharusnya 殻 (cangkang), pilihan 4 seharusnya 表紙 (sampul).\nArti kalimat: Kentang direbus apa adanya tanpa dikupas kulitnya."
         },
         {
           "id": "n3_2025_07_mg_soal-35",
@@ -428,7 +462,8 @@
             "次の大会で必ず優勝してほしいと選手たちにオーダーした。"
           ],
           "correctIndex": 2,
-          "instruction": "問題5 つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題5 つぎのことばの使い方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Jawaban: 3.「オーダーする」= memesan (makanan, barang). Pilihan 1 seharusnya 言われた / 指示された, pilihan 2 seharusnya 頼んだ, pilihan 4 seharusnya お願いした.\nArti kalimat: Di restoran, setelah makan saya memesan hidangan penutup."
         }
       ]
     },
@@ -446,7 +481,8 @@
             "まで"
           ],
           "correctIndex": 2,
-          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜から」= dari (asal tempat). 世界中から集まった = berkumpul dari seluruh dunia.\nArti kalimat: Di turnamen sepak bola internasional di Tokyo bulan lalu, banyak penggemar sepak bola berkumpul dari seluruh dunia."
         },
         {
           "id": "n3_2025_07_bd_soal-2",
@@ -458,7 +494,8 @@
             "において"
           ],
           "correctIndex": 0,
-          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜によって違う」= berbeda-beda tergantung ~.\nArti kalimat: Tata krama makan berbeda tergantung negaranya, jadi sebelum bepergian saya selalu mencari tahu hal yang perlu diperhatikan."
         },
         {
           "id": "n3_2025_07_bd_soal-3",
@@ -470,7 +507,8 @@
             "引っ越すのを"
           ],
           "correctIndex": 2,
-          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜って」= bentuk lisan dari「〜と」untuk mengutip ucapan. 引っ越すってこの前言ってた = kemarin kamu bilang akan pindah.\nArti kalimat: A: \"Kemarin kamu bilang sebentar lagi pindahan, persiapannya lancar?\""
         },
         {
           "id": "n3_2025_07_bd_soal-4",
@@ -482,7 +520,8 @@
             "どちらかというと"
           ],
           "correctIndex": 3,
-          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「どちらかというと」= kalau harus memilih, lebih cenderung ~.\nArti kalimat: Yamashita: \"Saya juga ke bioskop, tetapi kalau harus memilih, saya lebih sering menonton DVD di rumah.\""
         },
         {
           "id": "n3_2025_07_bd_soal-5",
@@ -494,7 +533,8 @@
             "とすると"
           ],
           "correctIndex": 1,
-          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜うちに」= selagi masih ~ (sebelum keadaannya berubah). 熱いうちに = selagi masih panas.\nArti kalimat: Setelah direbus, kupaslah kulitnya selagi masih panas."
         },
         {
           "id": "n3_2025_07_bd_soal-6",
@@ -506,7 +546,8 @@
             "ばかり"
           ],
           "correctIndex": 3,
-          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜たばかり」= baru saja ~.\nArti kalimat: Padahal baru saja makan beberapa saat lalu, perut sudah mulai lapar."
         },
         {
           "id": "n3_2025_07_bd_soal-7",
@@ -518,7 +559,8 @@
             "するためでも"
           ],
           "correctIndex": 0,
-          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜たくて」= karena ingin ~ (alasan perasaan).\nArti kalimat: Waktu SD saya suka sekali game. Karena ingin cepat main game di rumah, setiap hari saya berlari pulang dari sekolah."
         },
         {
           "id": "n3_2025_07_bd_soal-8",
@@ -530,7 +572,8 @@
             "あげるから"
           ],
           "correctIndex": 1,
-          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「あげたら」= kalau saya memberi (kepada adik). Pemberi adalah pembicara, jadi pakai あげる, bukan くれる. 〜たら menyatakan pengandaian.\nArti kalimat: Kalau saya kasih apa, ya, dia akan senang?"
         },
         {
           "id": "n3_2025_07_bd_soal-9",
@@ -542,7 +585,8 @@
             "持っちゃう"
           ],
           "correctIndex": 2,
-          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「持ってく」= bentuk lisan「持っていく」(membawa ke sana). 持っとく = 持っておく, 持っちゃう = 持ってしまう.\nArti kalimat: B: \"Iya, boleh. Besok saya bawa ke sekolah ya.\""
         },
         {
           "id": "n3_2025_07_bd_soal-10",
@@ -554,7 +598,8 @@
             "晴れてよかった"
           ],
           "correctIndex": 1,
-          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜といいね」= semoga ~ (harapan untuk hal yang belum terjadi).\nArti kalimat: B: \"Iya, semoga cerah ya.\""
         },
         {
           "id": "n3_2025_07_bd_soal-11",
@@ -566,7 +611,8 @@
             "参加できております"
           ],
           "correctIndex": 0,
-          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「ご参加になれます」= dapat ikut serta (sonkeigo お/ご〜になる + bentuk potensial). Subjeknya warga, jadi pakai bentuk hormat, bukan いたします (merendah).\nArti kalimat: Warga kota siapa pun dapat ikut secara gratis."
         },
         {
           "id": "n3_2025_07_bd_soal-12",
@@ -578,7 +624,8 @@
             "見られるようにならない"
           ],
           "correctIndex": 2,
-          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜なくなってしまった」= jadi tidak bisa lagi (dengan nada menyesal).\nArti kalimat: Dulu dari jendela kantor laut bisa terlihat, tetapi setelah di sebelah dibangun gedung tinggi, laut jadi tidak terlihat lagi."
         },
         {
           "id": "n3_2025_07_bd_soal-13",
@@ -590,7 +637,8 @@
             "飲んだほうがいいでしょうか"
           ],
           "correctIndex": 3,
-          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 つぎの文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜たほうがいいでしょうか」= apakah sebaiknya ~? Dokter menjawab \"はい\", jadi pertanyaannya meminta konfirmasi untuk terus minum.\nArti kalimat: Pasien: \"Baik. Walaupun demamnya sudah turun, sebaiknya tetap diminum?\""
         },
         {
           "id": "n3_2025_07_bd_soal-14",
@@ -602,7 +650,8 @@
             "去年の夏に"
           ],
           "correctIndex": 1,
-          "instruction": "問題2 つぎの文の　★　に入る最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題2 つぎの文の　★　に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Urutan yang benar: 異常な(1) 暑さだった(3) 去年の夏に(4) 比べると(2). Posisi ★ ada di urutan ke-4, yaitu「比べると」.\nArti kalimat: Musim panas tahun ini juga panas, tetapi dibandingkan musim panas tahun lalu yang panasnya tidak normal, terasa jauh lebih sejuk."
         },
         {
           "id": "n3_2025_07_bd_soal-15",
@@ -614,7 +663,8 @@
             "どれだけ"
           ],
           "correctIndex": 2,
-          "instruction": "問題2 つぎの文の　★　に入る最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題2 つぎの文の　★　に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Urutan yang benar: ことが(3) どれだけ(4) 大変な(2) ことか(1). Posisi ★ ada di urutan ke-1, yaitu「ことが」.\nArti kalimat: Setelah pertama kali kerja paruh waktu, saya jadi tahu betapa beratnya mencari uang."
         },
         {
           "id": "n3_2025_07_bd_soal-16",
@@ -626,7 +676,8 @@
             "いつのまにか"
           ],
           "correctIndex": 1,
-          "instruction": "問題2 つぎの文の　★　に入る最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題2 つぎの文の　★　に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Urutan yang benar: いつのまにか(4) 外が暗くなっていた(2) ので(1) 驚いた(3). Posisi ★ ada di urutan ke-2, yaitu「外が暗くなっていた」.\nArti kalimat: Hari ini setelah makan siang saya membaca buku di perpustakaan, dan saya kaget karena tahu-tahu di luar sudah gelap."
         },
         {
           "id": "n3_2025_07_bd_soal-17",
@@ -638,7 +689,8 @@
             "材料を混ぜて冷やす"
           ],
           "correctIndex": 2,
-          "instruction": "問題2 つぎの文の　★　に入る最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題2 つぎの文の　★　に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Urutan yang benar: 作り方は(2) 材料を混ぜて冷やす(4) だけ(3) だから(1). Posisi ★ ada di urutan ke-3, yaitu「だけ」.\nArti kalimat: Cara membuat cheesecake ini hanya mencampur bahan lalu mendinginkannya, jadi saya rasa siapa pun bisa membuatnya dengan mudah."
         },
         {
           "id": "n3_2025_07_bd_soal-18",
@@ -650,7 +702,8 @@
             "中止にならないんだけど"
           ],
           "correctIndex": 3,
-          "instruction": "問題2 つぎの文の　★　に入る最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題2 つぎの文の　★　に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Urutan yang benar: 雨が降ったとしても(3) 試合は(2) 中止にならないんだけど(4) 雨が降ったら(1). Posisi ★ ada di urutan ke-3, yaitu「中止にならないんだけど」.\nArti kalimat: B: \"Terima kasih. Kalaupun hujan, pertandingannya tidak dibatalkan, tetapi kalau hujan, tidak usah memaksakan diri datang untuk mendukung.\""
         },
         {
           "id": "n3_2025_07_bd_soal-19",
@@ -662,7 +715,8 @@
             "また"
           ],
           "correctIndex": 1,
-          "instruction": "問題3 つぎの文章を読んで、文章全体の内容を考えて、19 から 22 の中に入る最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 つぎの文章を読んで、文章全体の内容を考えて、19 から 22 の中に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「それでも」= meskipun begitu; dipakai saat hasil/tindakan berikutnya berlawanan dengan dugaan dari kalimat sebelumnya. 例えば = misalnya, 実は = sebenarnya, また = selain itu.\nCatatan: teks bacaan 問題3 belum dimuat di paket ini, jadi pembahasan fokus pada fungsi pilihan."
         },
         {
           "id": "n3_2025_07_bd_soal-20",
@@ -674,7 +728,8 @@
             "滑ってもらえました"
           ],
           "correctIndex": 0,
-          "instruction": "問題3 つぎの文章を読んで、文章全体の内容を考えて、19 から 22 の中に入る最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 つぎの文章を読んで、文章全体の内容を考えて、19 から 22 の中に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「滑れるようになりました」= jadi bisa meluncur (perubahan kemampuan diri sendiri). Pilihan lain menyatakan memberi atau menerima tindakan dari orang lain.\nCatatan: teks bacaan 問題3 belum dimuat di paket ini, jadi pembahasan fokus pada fungsi pilihan."
         },
         {
           "id": "n3_2025_07_bd_soal-21",
@@ -686,7 +741,8 @@
             "あの"
           ],
           "correctIndex": 3,
-          "instruction": "問題3 つぎの文章を読んで、文章全体の内容を考えて、19 から 22 の中に入る最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 つぎの文章を読んで、文章全体の内容を考えて、19 から 22 の中に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「あの」= itu (hal yang sama-sama diketahui penulis dan pembaca/lawan bicara, atau yang dikenang dari masa lalu). ああいう = yang seperti itu, ある = suatu.\nCatatan: teks bacaan 問題3 belum dimuat di paket ini, jadi pembahasan fokus pada fungsi pilihan."
         },
         {
           "id": "n3_2025_07_bd_soal-22",
@@ -698,7 +754,8 @@
             "わかったそうです"
           ],
           "correctIndex": 2,
-          "instruction": "問題3 つぎの文章を読んで、文章全体の内容を考えて、19 から 22 の中に入る最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 つぎの文章を読んで、文章全体の内容を考えて、19 から 22 の中に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「わかりました」= (saya) jadi mengerti; menyatakan kesadaran penulis sendiri di masa lalu. わかったそうです = katanya orang lain mengerti, わかるのでしょう = dugaan.\nCatatan: teks bacaan 問題3 belum dimuat di paket ini, jadi pembahasan fokus pada fungsi pilihan."
         },
         {
           "id": "n3_2025_07_bd_soal-23",
@@ -711,7 +768,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題4 つぎの(1)から(4)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
-          "passage": "これは、同じ会社の木村さんからジョンさんに届いたメールである。\n\nジョンさん\n\n先週は、製品発表会の英語資料のチェックをしてくれて、ありがとうございました。チェックしてもらったあと、少し文章を書き加えました。それから、直したほうがいいとアドバイスをもらったグラフも作り直しました。直した資料をこのメールと一緒に送りますので、もう一度見てもらえませんか。新しく書き加えた部分は、赤い字になっています。すみませんが、今週中にご返信をお願いいたします。\n\n木村"
+          "passage": "これは、同じ会社の木村さんからジョンさんに届いたメールである。\n\nジョンさん\n\n先週は、製品発表会の英語資料のチェックをしてくれて、ありがとうございました。チェックしてもらったあと、少し文章を書き加えました。それから、直したほうがいいとアドバイスをもらったグラフも作り直しました。直した資料をこのメールと一緒に送りますので、もう一度見てもらえませんか。新しく書き加えた部分は、赤い字になっています。すみませんが、今週中にご返信をお願いいたします。\n\n木村",
+          "explanation": "Teks:「直した資料をこのメールと一緒に送りますので、もう一度見てもらえませんか」dan「今週中にご返信をお願いいたします」.\nArti jawaban: Mengecek dokumen sekali lagi dalam minggu ini."
         },
         {
           "id": "n3_2025_07_bd_soal-24",
@@ -724,7 +782,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題4 つぎの(1)から(4)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
-          "passage": "これは、ある図書館のホームページに載っているお知らせである。\n\n緑図書館\n\n1月25日　図書館の休館と特別窓口のお知らせ\n\n緑図書館は、4月1日から9月30日まで、工事のため休館することになりました。この期間は、水森駅の駅ビル「グラン」3階に特別窓口を開きます。特別窓口では、予約した本を借りることと本を返すことができます。本や新聞を読む場所はありません。なお、本の予約は、インターネットでの予約が便利ですが、特別窓口でも可能です。ご利用可能時間は、決まりましたら、ホームページでお知らせします。ご不便をおかけしますが、よろしくお願いいたします。"
+          "passage": "これは、ある図書館のホームページに載っているお知らせである。\n\n緑図書館\n\n1月25日　図書館の休館と特別窓口のお知らせ\n\n緑図書館は、4月1日から9月30日まで、工事のため休館することになりました。この期間は、水森駅の駅ビル「グラン」3階に特別窓口を開きます。特別窓口では、予約した本を借りることと本を返すことができます。本や新聞を読む場所はありません。なお、本の予約は、インターネットでの予約が便利ですが、特別窓口でも可能です。ご利用可能時間は、決まりましたら、ホームページでお知らせします。ご不便をおかけしますが、よろしくお願いいたします。",
+          "explanation": "Teks:「特別窓口では、予約した本を借りることと本を返すことができます。本や新聞を読む場所はありません」dan「本の予約は…特別窓口でも可能です」.\nArti jawaban: Meminjam buku yang sudah dipesan, mengembalikan buku, dan memesan buku."
         },
         {
           "id": "n3_2025_07_bd_soal-25",
@@ -737,7 +796,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題4 つぎの(1)から(4)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
-          "passage": "昨日、雑誌で「紙から作られた靴下」という記事を読んだ。そのタイトルを見たとき、私は、紙コップのように、一度使ったら捨ててしまう物なのだろうと思った。しかし、記事によると、その靴下は、特別な紙で作った丈夫な糸でできているそうだ。紙なのに水に強く、洗濯をして何度も使えると書かれていた。予想と違っていて、意外だった。よく汗を吸ってすぐ乾くので、長い時間靴をはく人にいいそうだ。今度、買ってみようと思う。"
+          "passage": "昨日、雑誌で「紙から作られた靴下」という記事を読んだ。そのタイトルを見たとき、私は、紙コップのように、一度使ったら捨ててしまう物なのだろうと思った。しかし、記事によると、その靴下は、特別な紙で作った丈夫な糸でできているそうだ。紙なのに水に強く、洗濯をして何度も使えると書かれていた。予想と違っていて、意外だった。よく汗を吸ってすぐ乾くので、長い時間靴をはく人にいいそうだ。今度、買ってみようと思う。",
+          "explanation": "Penulis mengira kaus kaki kertas sekali pakai, tetapi teks berkata「紙なのに水に強く、洗濯をして何度も使えると書かれていた。予想と違っていて、意外だった」.\nArti jawaban: Kaus kaki dalam artikel bisa dicuci dan dipakai berulang kali."
         },
         {
           "id": "n3_2025_07_bd_soal-26",
@@ -750,7 +810,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題4 つぎの(1)から(4)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
-          "passage": "体が痛くて病院に通っている患者が、悪いところが治ってきたときに、「別のところが痛くなってきた。今度はそっちが悪いみたいだ。」と言うことがある。このような場合、実は、その人には最初から悪いところがいくつかあった可能性がある。人の体は、同じときに一つの痛みしか感じない。そのときにいちばん強い痛みだけを感じるのである。この患者は、最も悪かったところが治ってきたので、次の痛みを感じるようになってきたと考えられる。"
+          "passage": "体が痛くて病院に通っている患者が、悪いところが治ってきたときに、「別のところが痛くなってきた。今度はそっちが悪いみたいだ。」と言うことがある。このような場合、実は、その人には最初から悪いところがいくつかあった可能性がある。人の体は、同じときに一つの痛みしか感じない。そのときにいちばん強い痛みだけを感じるのである。この患者は、最も悪かったところが治ってきたので、次の痛みを感じるようになってきたと考えられる。",
+          "explanation": "Teks:「人の体は、同じときに一つの痛みしか感じない」dan「最も悪かったところが治ってきたので、次の痛みを感じるようになってきた」.\nArti jawaban: Saat bagian yang sakit membaik, rasa sakit di bagian lain jadi terasa."
         },
         {
           "id": "n3_2025_07_bd_soal-27",
@@ -763,7 +824,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題5 つぎの(1)と(2)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
-          "passage": "私と妹は、顔はとても似ていると言われますが、嫌いな物や嫌なことに対する姿勢は逆です。例えば、食事で苦手な物があったとき、私は最後に食べますが、妹は最初に食べてしまいます。\n\nもう一つ例①があります。私たちが通っていた小学校では、毎年夏休みに宿題がたくさん出ました。妹はいつもすぐに終わらせましたが、私は夏休みが終わる数日前になって慌ててやり始めました。それで、毎年、私だけ両親にしかられました。\n\nしかし、ある年、妹もしかられたこと②がありました。その年も、妹は夏休みが始まってすぐに、すべての宿題をやってしまいました。そのときは、両親は妹を褒めていました。でも、両親は、その中に「今年の夏休みの思い出」という作文の宿題があったことに、気がついていなかったのです。夏休みの最後の日、母は作文の内容がうそであることに気づいて、書き直させました。\n\nその日は、私も妹も、しかられながら机に向かいました。"
+          "passage": "私と妹は、顔はとても似ていると言われますが、嫌いな物や嫌なことに対する姿勢は逆です。例えば、食事で苦手な物があったとき、私は最後に食べますが、妹は最初に食べてしまいます。\n\nもう一つ例①があります。私たちが通っていた小学校では、毎年夏休みに宿題がたくさん出ました。妹はいつもすぐに終わらせましたが、私は夏休みが終わる数日前になって慌ててやり始めました。それで、毎年、私だけ両親にしかられました。\n\nしかし、ある年、妹もしかられたこと②がありました。その年も、妹は夏休みが始まってすぐに、すべての宿題をやってしまいました。そのときは、両親は妹を褒めていました。でも、両親は、その中に「今年の夏休みの思い出」という作文の宿題があったことに、気がついていなかったのです。夏休みの最後の日、母は作文の内容がうそであることに気づいて、書き直させました。\n\nその日は、私も妹も、しかられながら机に向かいました。",
+          "explanation": "Paragraf pertama menyebut「嫌いな物や嫌なことに対する姿勢は逆です」dan memberi contoh makanan; cerita PR liburan adalah satu contoh lagi untuk hal yang sama.\nArti jawaban: Sikap \"saya\" dan adik terhadap hal yang tidak disukai saling berlawanan."
         },
         {
           "id": "n3_2025_07_bd_soal-28",
@@ -776,7 +838,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題5 つぎの(1)と(2)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
-          "passage": "私と妹は、顔はとても似ていると言われますが、嫌いな物や嫌なことに対する姿勢は逆です。例えば、食事で苦手な物があったとき、私は最後に食べますが、妹は最初に食べてしまいます。\n\nもう一つ例①があります。私たちが通っていた小学校では、毎年夏休みに宿題がたくさん出ました。妹はいつもすぐに終わらせましたが、私は夏休みが終わる数日前になって慌ててやり始めました。それで、毎年、私だけ両親にしかられました。\n\nしかし、ある年、妹もしかられたこと②がありました。その年も、妹は夏休みが始まってすぐに、すべての宿題をやってしまいました。そのときは、両親は妹を褒めていました。でも、両親は、その中に「今年の夏休みの思い出」という作文の宿題があったことに、気がついていなかったのです。夏休みの最後の日、母は作文の内容がうそであることに気づいて、書き直させました。\n\nその日は、私も妹も、しかられながら机に向かいました。"
+          "passage": "私と妹は、顔はとても似ていると言われますが、嫌いな物や嫌なことに対する姿勢は逆です。例えば、食事で苦手な物があったとき、私は最後に食べますが、妹は最初に食べてしまいます。\n\nもう一つ例①があります。私たちが通っていた小学校では、毎年夏休みに宿題がたくさん出ました。妹はいつもすぐに終わらせましたが、私は夏休みが終わる数日前になって慌ててやり始めました。それで、毎年、私だけ両親にしかられました。\n\nしかし、ある年、妹もしかられたこと②がありました。その年も、妹は夏休みが始まってすぐに、すべての宿題をやってしまいました。そのときは、両親は妹を褒めていました。でも、両親は、その中に「今年の夏休みの思い出」という作文の宿題があったことに、気がついていなかったのです。夏休みの最後の日、母は作文の内容がうそであることに気づいて、書き直させました。\n\nその日は、私も妹も、しかられながら机に向かいました。",
+          "explanation": "PR liburan dipakai sebagai contoh「嫌なこと」. Adik mengerjakan hal yang tidak disukai lebih dulu (seperti makan makanan yang tidak disukai), \"saya\" menundanya sampai akhir. Jadi keduanya sama-sama tidak suka.\nArti jawaban: \"Saya\" dan adik sama-sama tidak suka."
         },
         {
           "id": "n3_2025_07_bd_soal-29",
@@ -789,7 +852,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題5 つぎの(1)と(2)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
-          "passage": "私と妹は、顔はとても似ていると言われますが、嫌いな物や嫌なことに対する姿勢は逆です。例えば、食事で苦手な物があったとき、私は最後に食べますが、妹は最初に食べてしまいます。\n\nもう一つ例①があります。私たちが通っていた小学校では、毎年夏休みに宿題がたくさん出ました。妹はいつもすぐに終わらせましたが、私は夏休みが終わる数日前になって慌ててやり始めました。それで、毎年、私だけ両親にしかられました。\n\nしかし、ある年、妹もしかられたこと②がありました。その年も、妹は夏休みが始まってすぐに、すべての宿題をやってしまいました。そのときは、両親は妹を褒めていました。でも、両親は、その中に「今年の夏休みの思い出」という作文の宿題があったことに、気がついていなかったのです。夏休みの最後の日、母は作文の内容がうそであることに気づいて、書き直させました。\n\nその日は、私も妹も、しかられながら机に向かいました。"
+          "passage": "私と妹は、顔はとても似ていると言われますが、嫌いな物や嫌なことに対する姿勢は逆です。例えば、食事で苦手な物があったとき、私は最後に食べますが、妹は最初に食べてしまいます。\n\nもう一つ例①があります。私たちが通っていた小学校では、毎年夏休みに宿題がたくさん出ました。妹はいつもすぐに終わらせましたが、私は夏休みが終わる数日前になって慌ててやり始めました。それで、毎年、私だけ両親にしかられました。\n\nしかし、ある年、妹もしかられたこと②がありました。その年も、妹は夏休みが始まってすぐに、すべての宿題をやってしまいました。そのときは、両親は妹を褒めていました。でも、両親は、その中に「今年の夏休みの思い出」という作文の宿題があったことに、気がついていなかったのです。夏休みの最後の日、母は作文の内容がうそであることに気づいて、書き直させました。\n\nその日は、私も妹も、しかられながら机に向かいました。",
+          "explanation": "Teks: adik menyelesaikan karangan \"kenangan liburan musim panas tahun ini\" di awal liburan, dan「母は作文の内容がうそであることに気づいて、書き直させました」.\nArti jawaban: Karena menulis hal yang tidak benar-benar dilakukan."
         },
         {
           "id": "n3_2025_07_bd_soal-30",
@@ -802,7 +866,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題5 つぎの(1)と(2)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
-          "passage": "カラスは、人間の食べ物を奪ったりするので、嫌われることが多い鳥だ。そのカラスについて、ある問題を解決した人のニュースを見た。\n\nある大学の研究所の建物に、倉庫として使っている場所がある。そこに、カラスが入ってきて物を壊したり汚したりするので、研究所の人は困っていた。それで、カラスの研究者に相談したら、「カラス侵入禁止」と書いた紙をはったらどうかと言われた。最初は冗談だと思った①が、実際にやってみると、本当に来なくなった②そうだ。\n\nカラスに文字が読めるはずがないのに、なぜこの紙に効果があったのだろうか。この研究者によると、まず、そこを通って紙を見た人が不思議に思って、近くにいるカラスをよく見る。すると、カラスは危険を感じて来なくなる。カラスは人間に見られるのを嫌うのだそうだ。\n\nニュースを見て私は、この研究者がカラスの行動だけでなく、人間の行動についても、しっかり予想できていた③のだろうと感心した。\n\n（注）侵入禁止：立ち入り禁止"
+          "passage": "カラスは、人間の食べ物を奪ったりするので、嫌われることが多い鳥だ。そのカラスについて、ある問題を解決した人のニュースを見た。\n\nある大学の研究所の建物に、倉庫として使っている場所がある。そこに、カラスが入ってきて物を壊したり汚したりするので、研究所の人は困っていた。それで、カラスの研究者に相談したら、「カラス侵入禁止」と書いた紙をはったらどうかと言われた。最初は冗談だと思った①が、実際にやってみると、本当に来なくなった②そうだ。\n\nカラスに文字が読めるはずがないのに、なぜこの紙に効果があったのだろうか。この研究者によると、まず、そこを通って紙を見た人が不思議に思って、近くにいるカラスをよく見る。すると、カラスは危険を感じて来なくなる。カラスは人間に見られるのを嫌うのだそうだ。\n\nニュースを見て私は、この研究者がカラスの行動だけでなく、人間の行動についても、しっかり予想できていた③のだろうと感心した。\n\n（注）侵入禁止：立ち入り禁止",
+          "explanation": "Penulis menjelaskan:「カラスに文字が読めるはずがないのに、なぜこの紙に効果があったのだろうか」. Kertas tulisan hanya berguna kalau gagak bisa membaca.\nArti jawaban: Karena cara itu tidak ada artinya kalau gagak tidak bisa membaca."
         },
         {
           "id": "n3_2025_07_bd_soal-31",
@@ -815,7 +880,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題5 つぎの(1)と(2)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
-          "passage": "カラスは、人間の食べ物を奪ったりするので、嫌われることが多い鳥だ。そのカラスについて、ある問題を解決した人のニュースを見た。\n\nある大学の研究所の建物に、倉庫として使っている場所がある。そこに、カラスが入ってきて物を壊したり汚したりするので、研究所の人は困っていた。それで、カラスの研究者に相談したら、「カラス侵入禁止」と書いた紙をはったらどうかと言われた。最初は冗談だと思った①が、実際にやってみると、本当に来なくなった②そうだ。\n\nカラスに文字が読めるはずがないのに、なぜこの紙に効果があったのだろうか。この研究者によると、まず、そこを通って紙を見た人が不思議に思って、近くにいるカラスをよく見る。すると、カラスは危険を感じて来なくなる。カラスは人間に見られるのを嫌うのだそうだ。\n\nニュースを見て私は、この研究者がカラスの行動だけでなく、人間の行動についても、しっかり予想できていた③のだろうと感心した。\n\n（注）侵入禁止：立ち入り禁止"
+          "passage": "カラスは、人間の食べ物を奪ったりするので、嫌われることが多い鳥だ。そのカラスについて、ある問題を解決した人のニュースを見た。\n\nある大学の研究所の建物に、倉庫として使っている場所がある。そこに、カラスが入ってきて物を壊したり汚したりするので、研究所の人は困っていた。それで、カラスの研究者に相談したら、「カラス侵入禁止」と書いた紙をはったらどうかと言われた。最初は冗談だと思った①が、実際にやってみると、本当に来なくなった②そうだ。\n\nカラスに文字が読めるはずがないのに、なぜこの紙に効果があったのだろうか。この研究者によると、まず、そこを通って紙を見た人が不思議に思って、近くにいるカラスをよく見る。すると、カラスは危険を感じて来なくなる。カラスは人間に見られるのを嫌うのだそうだ。\n\nニュースを見て私は、この研究者がカラスの行動だけでなく、人間の行動についても、しっかり予想できていた③のだろうと感心した。\n\n（注）侵入禁止：立ち入り禁止",
+          "explanation": "Teks:「紙を見た人が不思議に思って、近くにいるカラスをよく見る。すると、カラスは危険を感じて来なくなる」.\nArti jawaban: Karena makin banyak orang yang memperhatikan gagak, dan gagak merasa terancam."
         },
         {
           "id": "n3_2025_07_bd_soal-32",
@@ -828,7 +894,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題5 つぎの(1)と(2)の文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
-          "passage": "カラスは、人間の食べ物を奪ったりするので、嫌われることが多い鳥だ。そのカラスについて、ある問題を解決した人のニュースを見た。\n\nある大学の研究所の建物に、倉庫として使っている場所がある。そこに、カラスが入ってきて物を壊したり汚したりするので、研究所の人は困っていた。それで、カラスの研究者に相談したら、「カラス侵入禁止」と書いた紙をはったらどうかと言われた。最初は冗談だと思った①が、実際にやってみると、本当に来なくなった②そうだ。\n\nカラスに文字が読めるはずがないのに、なぜこの紙に効果があったのだろうか。この研究者によると、まず、そこを通って紙を見た人が不思議に思って、近くにいるカラスをよく見る。すると、カラスは危険を感じて来なくなる。カラスは人間に見られるのを嫌うのだそうだ。\n\nニュースを見て私は、この研究者がカラスの行動だけでなく、人間の行動についても、しっかり予想できていた③のだろうと感心した。\n\n（注）侵入禁止：立ち入り禁止"
+          "passage": "カラスは、人間の食べ物を奪ったりするので、嫌われることが多い鳥だ。そのカラスについて、ある問題を解決した人のニュースを見た。\n\nある大学の研究所の建物に、倉庫として使っている場所がある。そこに、カラスが入ってきて物を壊したり汚したりするので、研究所の人は困っていた。それで、カラスの研究者に相談したら、「カラス侵入禁止」と書いた紙をはったらどうかと言われた。最初は冗談だと思った①が、実際にやってみると、本当に来なくなった②そうだ。\n\nカラスに文字が読めるはずがないのに、なぜこの紙に効果があったのだろうか。この研究者によると、まず、そこを通って紙を見た人が不思議に思って、近くにいるカラスをよく見る。すると、カラスは危険を感じて来なくなる。カラスは人間に見られるのを嫌うのだそうだ。\n\nニュースを見て私は、この研究者がカラスの行動だけでなく、人間の行動についても、しっかり予想できていた③のだろうと感心した。\n\n（注）侵入禁止：立ち入り禁止",
+          "explanation": "Peneliti sudah menduga bahwa orang yang melihat kertas itu akan heran lalu「近くにいるカラスをよく見る」.\nArti jawaban: Kalau melihat kertas bertuliskan \"Gagak dilarang masuk\", orang akan ingin mengamati gagak di dekatnya."
         },
         {
           "id": "n3_2025_07_bd_soal-33",
@@ -840,7 +907,8 @@
             "珍しい魚を使った料理しかない。"
           ],
           "correctIndex": 3,
-          "instruction": "問題6 つぎの文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。"
+          "instruction": "問題6 つぎの文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+          "explanation": "Restoran yang dikunjungi minggu lalu menyajikan hidangan dari ikan yang jarang dimanfaatkan (未利用魚) saja.\nArti jawaban: Hanya ada masakan dari ikan langka.\nCatatan: teks bacaan soal ini belum dimuat di paket ini, jadi pembahasan disusun dari pertanyaan dan pilihan. Kunci mengikuti data sumber."
         },
         {
           "id": "n3_2025_07_bd_soal-34",
@@ -852,7 +920,8 @@
             "今までと同じ種類の魚を食べ続けることが、魚をとる仕事を応援することになる。"
           ],
           "correctIndex": 0,
-          "instruction": "問題6 つぎの文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。"
+          "instruction": "問題6 つぎの文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+          "explanation": "Penjelasan (dari pemilik restoran) menghubungkan berkurangnya tangkapan ikan di Jepang dengan gerakan menambah orang yang mau makan ikan yang belum dimanfaatkan.\nArti jawaban: Karena tangkapan ikan di Jepang berkurang, gerakan untuk menambah orang yang makan ikan yang belum dimanfaatkan pun makin maju.\nCatatan: teks bacaan soal ini belum dimuat di paket ini, jadi pembahasan disusun dari pertanyaan dan pilihan. Kunci mengikuti data sumber."
         },
         {
           "id": "n3_2025_07_bd_soal-35",
@@ -864,7 +933,8 @@
             "「私」が未利用魚に関心を持っていることを知っていたから"
           ],
           "correctIndex": 0,
-          "instruction": "問題6 つぎの文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。"
+          "instruction": "問題6 つぎの文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+          "explanation": "Orang tua mengajak \"saya\" agar ia juga tahu enaknya ikan yang belum dimanfaatkan dan makna memakannya.\nArti jawaban: Karena ingin \"saya\" juga tahu rasa enak ikan itu dan arti memakannya.\nCatatan: teks bacaan soal ini belum dimuat di paket ini, jadi pembahasan disusun dari pertanyaan dan pilihan. Kunci mengikuti data sumber."
         },
         {
           "id": "n3_2025_07_bd_soal-36",
@@ -876,7 +946,8 @@
             "インターネットで買える未利用魚にどういうものがあるのか、店長に聞いてみよう。"
           ],
           "correctIndex": 2,
-          "instruction": "問題6 つぎの文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。"
+          "instruction": "問題6 つぎの文章を読んで、質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+          "explanation": "Di akhir cerita \"saya\" berniat mencari sendiri ikan yang belum dimanfaatkan yang bisa dibeli lewat internet.\nArti jawaban: Mencari di internet ikan yang belum dimanfaatkan yang bisa ia beli sendiri.\nCatatan: teks bacaan soal ini belum dimuat di paket ini, jadi pembahasan disusun dari pertanyaan dan pilihan. Kunci mengikuti data sumber."
         },
         {
           "id": "n3_2025_07_bd_soal-37",
@@ -888,7 +959,8 @@
             "石田さんは190円、妹は130円"
           ],
           "correctIndex": 1,
-          "instruction": "問題7 右のページは、ある市のスポーツセンターのホームページに載っている利用案内である。これを読んで、下の質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。"
+          "instruction": "問題7 右のページは、ある市のスポーツセンターのホームページに載っている利用案内である。これを読んで、下の質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+          "explanation": "Menurut panduan, siswa SMA membayar 150 yen dan anak SD gratis untuk ruang tenis meja pada hari itu.\nArti jawaban: Ishida 150 yen, adiknya gratis.\nCatatan: tabel panduan pusat olahraga belum dimuat di paket ini. Kunci mengikuti data sumber."
         },
         {
           "id": "n3_2025_07_bd_soal-38",
@@ -900,7 +972,8 @@
             "木曜日"
           ],
           "correctIndex": 3,
-          "instruction": "問題7 右のページは、ある市のスポーツセンターのホームページに載っている利用案内である。これを読んで、下の質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。"
+          "instruction": "問題7 右のページは、ある市のスポーツセンターのホームページに載っている利用案内である。これを読んで、下の質問に答えなさい。答えは、1・2・3・4から最もよいものを一つえらびなさい。",
+          "explanation": "Menurut jadwal gedung olahraga bulan September, jam 16.00–20.00 untuk basket satu jam hanya tersedia hari Kamis.\nArti jawaban: Hari Kamis.\nCatatan: tabel panduan pusat olahraga belum dimuat di paket ini. Kunci mengikuti data sumber."
         }
       ]
     },
