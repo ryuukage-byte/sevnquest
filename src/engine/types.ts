@@ -107,6 +107,8 @@ export interface SentenceTile {
   reading?: string;
   role: 'subject' | 'object' | 'location' | 'target' | 'predicate' | 'particle' | 'grammar_suffix' | 'distractor';
   isDistractor?: boolean;
+  /** Penjelasan khusus bila balok pengecoh ini dipilih. */
+  hint?: string;
 }
 
 export interface SentencePracticeExercise {
@@ -121,6 +123,8 @@ export interface SentencePracticeExercise {
   validSequences: string[][]; // Array of acceptable token IDs or texts in correct order (allowing flexible Japanese SOV/OSV orders)
   hint: string;
   grammarExplanation: string;
+  /** Nomor bab Minna no Nihongo bila soal berasal dari bank kalimat bab. */
+  bab?: number;
 }
 
 export interface ValidationFeedback {

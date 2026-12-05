@@ -163,6 +163,17 @@ export function validateSentenceSubmission(
   // Check 1: Did the user include any distractor tiles?
   const distractorUsed = submittedTiles.find(t => t.isDistractor);
   if (distractorUsed) {
+    if (distractorUsed.hint) {
+      return {
+        isCorrect: false,
+        score: 40,
+        submittedSentence,
+        targetSentence: exercise.targetSentenceJp,
+        errorType: distractorUsed.id.endsWith('_dp') ? 'wrong_particle' : 'used_distractor',
+        detailedFeedback: `Balok 「${distractorUsed.text}」 tidak termasuk kalimat ini.`,
+        pedagogicalAdvice: distractorUsed.hint,
+      };
+    }
     if (distractorUsed.text === 'に') {
       return {
         isCorrect: false,
@@ -187,9 +198,10 @@ export function validateSentenceSubmission(
   }
 
   // Check 2: Match against valid sequence permutations
+  // Dibandingkan per teks juga, agar dua balok bertulisan sama (mis. dua 「は」) boleh tertukar.
   const isSequenceValid = exercise.validSequences.some(seq => {
     if (seq.length !== submittedTileIds.length) return false;
-    return seq.every((id, idx) => id === submittedTileIds[idx]);
+    return seq.every((id, idx) => id === submittedTileIds[idx] || tileMap.get(id)?.text === submittedTiles[idx]?.text);
   });
 
   if (isSequenceValid) {
