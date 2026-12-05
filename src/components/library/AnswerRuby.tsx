@@ -5,7 +5,7 @@ import React from 'react';
 import { answerRuby, type UnifiedQuestionItem } from '../../data/questionLibrary';
 import { RubyText, RUBY_RT_CLASS } from '../learning/RubyText';
 
-type AnswerRubyQuestion = Pick<UnifiedQuestionItem, 'subCategory' | 'targetWord' | 'options' | 'correctIndex'>;
+type AnswerRubyQuestion = Pick<UnifiedQuestionItem, 'subCategory' | 'targetWord' | 'options' | 'correctIndex'> & { prompt?: string };
 
 const stripMarks = (s: string) => s.replace(/@@/g, '');
 
@@ -40,7 +40,7 @@ export const AnswerRuby: React.FC<AnswerRubyProps> = ({ question, className = ''
  * (あせっても → 焦っても); jawaban lain langsung tampil dengan furigana.
  */
 export const AnswerKeyText: React.FC<AnswerRubyProps> = ({ question, className = 'text-sm' }) => {
-  const showsKanjiForm = question.subCategory === 'kanji_reading' && answerRuby(question) !== undefined;
+  const showsKanjiForm = question.subCategory === 'kanji_reading' && Boolean(question.targetWord) && answerRuby(question) !== undefined;
   if (!showsKanjiForm) return <AnswerRuby question={question} className={className} />;
   return (
     <span>
