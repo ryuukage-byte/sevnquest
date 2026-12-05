@@ -163,3 +163,23 @@ test('PackRoomView: empat mode latihan dengan materi pack saja', async () => {
   assert.ok(matched.length > 0, 'ada soal Bank Soal yang memakai kata pack');
   assert.ok(matched.length < 200, 'soal disaring ke kata pack, bukan seluruh bank soal');
 });
+
+test('PackRoomView: pack berisi bunpou dan item kustom menampilkan materi Bunpou di Kartu', async () => {
+  const { PackRoomView } = await import('./PackRoomView');
+  const items = [
+    { id: 'kotoba_1771', category: 'kotoba' as const, addedAt: 'x' },
+    { id: 'pack_test_kustom', category: 'kotoba' as const, addedAt: 'x', customData: { word: '近代化', reading: 'きんだいか', meaning: 'modernisasi' } },
+    { id: 'bp_n2_036', category: 'bunpou' as const, addedAt: 'x' },
+    { id: 'pack_test_pola', category: 'bunpou' as const, addedAt: 'x', customData: { word: 'につれて', meaning: 'seiring dengan' } },
+  ];
+  const book = {
+    id: 'pack-test', title: 'Pack Tes', japaneseTitle: '', subtitle: '', description: '', level: 'N2' as const, coverIcon: '速',
+    colorTheme: { accentColor: '', badgeBg: '', borderAccent: '', cardBg: '' },
+    chapters: [{ id: 'c1', bookId: 'pack-test', chapterNumber: 1, titleJp: '', titleId: 'Campur', items }],
+  };
+  const room = renderToStaticMarkup(<PackRoomView book={book} onBack={noop} onOpenChapters={noop} soundEnabled={false} />);
+  assert.match(room, /2 kata · \d+ kanji · 2 pola/);
+  const setup = renderToStaticMarkup(<PackRoomView book={book} onBack={noop} onOpenChapters={noop} soundEnabled={false} initialView="kartu" />);
+  assert.match(setup, /Bunpou/);
+  assert.match(setup, /2 pola/);
+});

@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { OfficialBook } from '../types/books';
 import { fetchMyOwnedPacks, fetchPackContents, fetchStoreCatalog, unlockPack as unlockPackRpc } from '../lib/store';
-import { packsNeedingSync, parsePackBook, storeErrorMessage, type StoreCatalog } from '../lib/storeCore';
+import { markAdminAccess, packsNeedingSync, packsToSync, parsePackBook, storeErrorMessage, type StoreCatalog } from '../lib/storeCore';
 import { safeGetItem, safeSetItem } from '../utils/storage';
 import { useAccess } from './entitlement';
 
@@ -52,7 +52,8 @@ export interface StoreState {
 
 /** Hanya aktif bila `enabled` (Toko tampil): tanpa itu tidak ada panggilan ke server. */
 export function useStore(enabled: boolean): StoreState {
-  const { userId, refresh: refreshEntitlement } = useAccess();
+  const { userId, entitlement, refresh: refreshEntitlement } = useAccess();
+  const isAdmin = entitlement.isAdmin;
   const [cache, setCache] = useState<PackCache>(() => readCache(userId));
   const [catalog, setCatalog] = useState<StoreCatalog | null>(null);
   const [loading, setLoading] = useState(false);
@@ -80,20 +81,24 @@ export function useStore(enabled: boolean): StoreState {
     try {
       const [cat, owned] = await Promise.all([fetchStoreCatalog(), fetchMyOwnedPacks()]);
       setCatalog(cat);
-      for (const packId of packsNeedingSync(owned, cacheRef.current)) {
+      const synced = new Set(Object.keys(cacheRef.current));
+      for (const packId of packsNeedingSync(packsToSync(owned, cat, isAdmin), cacheRef.current)) {
         try {
           const c = await fetchPackContents(packId);
           saveToCache(packId, { contentVersion: c.contentVersion, book: c.book });
+          synced.add(packId);
         } catch (err) {
           console.warn('[store] gagal mengunduh isi pack', packId, err);
         }
       }
+      // Admin memakai isi penuh semua pack (draft juga) tanpa pass: tampil sebagai dimiliki, bukan pratinjau.
+      setCatalog(markAdminAccess(cat, id => synced.has(id), isAdmin));
     } catch (err) {
       setError(storeErrorMessage(err));
     } finally {
       setLoading(false);
     }
-  }, [enabled, userId, saveToCache]);
+  }, [enabled, userId, isAdmin, saveToCache]);
 
   useEffect(() => { void refresh(); }, [refresh]);
 
@@ -116,8 +121,10 @@ export function useStore(enabled: boolean): StoreState {
 
   const ownedBooks = useMemo(() => {
     const order = new Map((catalog?.packs ?? []).map((p, i) => [p.id, i]));
+    // Setelah katalog dimuat, hanya pack yang memang dimiliki (mis. cache admin lama tidak bocor ke akun biasa).
+    const allowed = catalog ? new Set(catalog.packs.filter(p => p.owned).map(p => p.id)) : null;
     return Object.entries(cache)
-      .filter((e): e is [string, CachedPack] => !!e[1])
+      .filter((e): e is [string, CachedPack] => !!e[1] && (!allowed || allowed.has(e[0])))
       .sort(([a], [b]) => (order.get(a) ?? 99) - (order.get(b) ?? 99) || a.localeCompare(b))
       .map(([, v]) => v.book);
   }, [cache, catalog]);

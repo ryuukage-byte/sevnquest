@@ -10,6 +10,7 @@ import type { RewardHandler } from '../../engine/reward/types';
 import type { StudyCompleteHandler } from '../classroom/ShelfContext';
 import { bookToFullUserDeck } from '../../data/officialBooks';
 import { KOTOBA_DATABASE } from '../../data/kotoba';
+import { BUNPOU_DATABASE } from '../../data/bunpou';
 import { getQuestionLibrary, getQuestionTargetWord, type UnifiedQuestionItem } from '../../data/questionLibrary';
 import { getKanjiPoolForDeck, getKotobaPoolForDeck } from '../../utils/arcadeSourceUtils';
 import { CARD_SESSION_SIZE, packWordSet, pickCardSession, questionMatchesWords, triedIn, type CardMaterial, type CardMode, type CardOrder } from '../../lib/packRoom';
@@ -74,6 +75,8 @@ const Choice: React.FC<{ active: boolean; onPick: () => void; sound: boolean; di
   </button>
 );
 
+const MATERIAL_LABEL: Record<CardMaterial, string> = { kotoba: 'Kotoba', kanji: 'Kanji', bunpou: 'Bunpou' };
+
 export function packQuestionFilter(book: OfficialBook): (q: UnifiedQuestionItem) => boolean {
   const words = packWordSet(book, id => KOTOBA_DATABASE[id]);
   return q => questionMatchesWords(q, words, x => getQuestionTargetWord(x as UnifiedQuestionItem));
@@ -97,14 +100,18 @@ export const PackRoomView: React.FC<PackRoomViewProps> = ({
   const pools = useMemo<Record<CardMaterial, DeckItemRef[]>>(() => {
     const addedAt = deck.createdAt;
     const seen = new Set<string>();
-    const kotoba = deck.items.filter(it => it.category === 'kotoba' && KOTOBA_DATABASE[it.id] && !seen.has(it.id) && seen.add(it.id));
+    // Item kustom (customData) ikut: pack bisa memuat kata/pola yang belum ada di kamus app.
+    const kotoba = deck.items.filter(it => it.category === 'kotoba' && (KOTOBA_DATABASE[it.id] || it.customData) && !seen.has(it.id) && seen.add(it.id));
     const kanji = getKanjiPoolForDeck(deck).map(k => ({ id: k.id, category: 'kanji' as const, addedAt }));
-    return { kotoba, kanji };
+    const bunpou = deck.items.filter(it => it.category === 'bunpou' && (BUNPOU_DATABASE[it.id] || it.customData) && !seen.has(`b:${it.id}`) && seen.add(`b:${it.id}`));
+    return { kotoba, kanji, bunpou };
   }, [deck]);
+  const hasBunpou = pools.bunpou.length > 0;
   const untried = useMemo(() => {
     const m = itemMastery ?? {};
     const count = (mat: CardMaterial, mode: CardMode) => pools[mat].filter(x => !triedIn(mode, m[x.id])).length;
-    return { kotoba: { flashcard: count('kotoba', 'flashcard'), writing: count('kotoba', 'writing') }, kanji: { flashcard: count('kanji', 'flashcard'), writing: count('kanji', 'writing') } };
+    const both = (mat: CardMaterial) => ({ flashcard: count(mat, 'flashcard'), writing: count(mat, 'writing') });
+    return { kotoba: both('kotoba'), kanji: both('kanji'), bunpou: both('bunpou') };
   }, [pools, itemMastery]);
   const counts = useMemo(() => ({
     words: deck.items.length,
@@ -122,7 +129,7 @@ export const PackRoomView: React.FC<PackRoomViewProps> = ({
     const start = () => {
       const items = pickCardSession(pool, { mode: cardMode, order, mastery: itemMastery }, fisherYatesShuffle);
       if (items.length === 0) return;
-      setRunner({ mode: cardMode, deck: { ...deck, id: `${deck.id}_${material}_${cardMode}`, title: `${book.title} · ${material === 'kanji' ? 'Kanji' : 'Kotoba'}`, items } });
+      setRunner({ mode: cardMode, deck: { ...deck, id: `${deck.id}_${material}_${cardMode}`, title: `${book.title} · ${MATERIAL_LABEL[material]}`, items } });
     };
     const untriedLabel = cardMode === 'writing' ? 'Belum pernah ditulis' : 'Belum pernah dicoba';
     return (
@@ -144,16 +151,19 @@ export const PackRoomView: React.FC<PackRoomViewProps> = ({
             </h2>
             <section className="space-y-2">
               <h3 className="text-[11px] font-bold uppercase tracking-wider text-text-muted">Materi</h3>
-              <div className="grid grid-cols-2 gap-2">
+              <div className={`grid gap-2 ${hasBunpou ? 'grid-cols-3' : 'grid-cols-2'}`}>
                 <Choice sound={soundEnabled} active={material === 'kotoba'} onPick={() => setMaterial('kotoba')} disabled={pools.kotoba.length === 0} Icon={BookOpen} title="Kotoba" sub={`${pools.kotoba.length} kata`} />
                 <Choice sound={soundEnabled} active={material === 'kanji'} onPick={() => setMaterial('kanji')} disabled={pools.kanji.length === 0} Icon={Zap} title="Kanji" sub={`${pools.kanji.length} kanji`} />
+                {hasBunpou && (
+                  <Choice sound={soundEnabled} active={material === 'bunpou'} onPick={() => { setMaterial('bunpou'); setCardMode('flashcard'); }} Icon={ListChecks} title="Bunpou" sub={`${pools.bunpou.length} pola`} />
+                )}
               </div>
             </section>
             <section className="space-y-2">
               <h3 className="text-[11px] font-bold uppercase tracking-wider text-text-muted">Cara latihan</h3>
               <div className="grid grid-cols-2 gap-2">
                 <Choice sound={soundEnabled} active={cardMode === 'flashcard'} onPick={() => setCardMode('flashcard')} Icon={Layers} title="Flashcard" sub="Balik kartu, hafalkan arti" />
-                <Choice sound={soundEnabled} active={cardMode === 'writing'} onPick={() => setCardMode('writing')} Icon={PenTool} title="Menulis" sub="Tulis di kanvas" />
+                <Choice sound={soundEnabled} active={cardMode === 'writing'} onPick={() => setCardMode('writing')} disabled={material === 'bunpou'} Icon={PenTool} title="Menulis" sub={material === 'bunpou' ? 'Khusus kotoba & kanji' : 'Tulis di kanvas'} />
               </div>
             </section>
             <section className="space-y-2">
@@ -230,7 +240,7 @@ export const PackRoomView: React.FC<PackRoomViewProps> = ({
   }
 
   const modes: { id: string; title: string; hint: string; count: string; Icon: React.ComponentType<{ className?: string }>; run: () => void; disabled?: boolean }[] = [
-    { id: 'kartu', title: 'Kartu & Menulis', hint: 'Flashcard atau menulis, kotoba atau kanji', count: `${pools.kotoba.length} kata · ${pools.kanji.length} kanji`, Icon: Layers, run: () => setView('kartu') },
+    { id: 'kartu', title: 'Kartu & Menulis', hint: hasBunpou ? 'Flashcard atau menulis, kotoba, kanji, atau bunpou' : 'Flashcard atau menulis, kotoba atau kanji', count: `${pools.kotoba.length} kata · ${pools.kanji.length} kanji${hasBunpou ? ` · ${pools.bunpou.length} pola` : ''}`, Icon: Layers, run: () => setView('kartu') },
     { id: 'kotoba', title: 'Tebak Kotoba', hint: 'Tebak arti secepatnya, 45 detik', count: `${counts.kotoba} kata`, Icon: Gamepad2, run: () => setArcade('kotoba'), disabled: counts.kotoba < 4 },
     { id: 'kanji', title: 'Kanji Rush', hint: 'Tulis kanji dari kata-kata pack', count: `${counts.kanji} kanji`, Icon: Timer, run: () => setArcade('kanji'), disabled: counts.kanji === 0 },
     { id: 'soal', title: 'Latihan Soal', hint: 'Soal format JLPT yang memakai kata pack', count: `${counts.soal} soal`, Icon: ListChecks, run: () => setView('soal'), disabled: counts.soal === 0 },

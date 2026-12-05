@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  markAdminAccess, packsToSync, parseItemRef,
   DEFAULT_PASS_STATE, examSourceLabel, packsNeedingSync, parseOwnedPacks, parsePackContents, parsePassState,
   parseStoreCatalog, passOrderAmount, passShortfall, storeErrorMessage, unlockBlock,
 } from './storeCore';
@@ -109,4 +110,27 @@ test('examSourceLabel dan storeErrorMessage', () => {
   assert.match(storeErrorMessage(new Error('already_owned')), /sudah kamu miliki/);
   assert.match(storeErrorMessage({ message: 'not_full' }), /Full/);
   assert.match(storeErrorMessage('weird'), /Coba lagi/);
+});
+
+test('parseItemRef: customData teks ikut terbawa (untuk kata/pola di luar kamus), yang tidak valid dibuang', () => {
+  const ok = parseItemRef({ id: 'p1', category: 'bunpou', addedAt: 'x', customData: { word: 'につれて', meaning: 'seiring dengan', level: 'N2', extra: 1 } });
+  assert.deepEqual(ok?.customData, { word: 'につれて', meaning: 'seiring dengan', level: 'N2' });
+  assert.equal(parseItemRef({ id: 'p2', category: 'kotoba', addedAt: 'x', customData: { word: 'x' } })?.customData, undefined);
+  assert.equal(parseItemRef({ id: 'p3', category: 'kotoba', addedAt: 'x', customData: 'teks' })?.customData, undefined);
+});
+
+test('packsToSync / markAdminAccess: admin memakai isi penuh semua pack (draft juga), pemain hanya yang dibuka', () => {
+  const pack = (id: string, status: 'draft' | 'published' | 'retired', owned = false) => ({
+    id, title: id, level: 'N2', description: '', coverIcon: 'zap', pricePasses: 2, itemCount: 1, chapters: [], sources: [],
+    preview: [], status, contentVersion: 3, owned, unlockedAt: null,
+  });
+  const catalog = { packs: [pack('a', 'published', true), pack('b', 'draft'), pack('c', 'published'), pack('d', 'retired')], pass: DEFAULT_PASS_STATE };
+  const owned = [{ packId: 'a', unlockedAt: null, contentVersion: 3 }];
+  assert.deepEqual(packsToSync(owned, catalog, false), owned);
+  assert.deepEqual(packsToSync(owned, catalog, true).map(p => [p.packId, p.contentVersion]), [['a', 3], ['b', 3], ['c', 3]]);
+  assert.deepEqual(packsToSync(owned, null, true), owned);
+
+  const marked = markAdminAccess(catalog, id => id !== 'c', true);
+  assert.deepEqual(marked.packs.map(p => p.owned), [true, true, false, true]);
+  assert.equal(markAdminAccess(catalog, () => true, false), catalog);
 });
