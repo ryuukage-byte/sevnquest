@@ -20,7 +20,8 @@
             "かんぼ"
           ],
           "correctIndex": 1,
-          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「干渉」(campur tangan) dibaca「かんしょう」, diawali か tanpa tenten. 干 = かん, 渉 = しょう.\nArti kalimat: Soal masa depan saya, saya tidak ingin dicampuri orang lain."
         },
         {
           "id": "n1_2020_12_mg_soal-2",
@@ -32,7 +33,8 @@
             "ふんばって"
           ],
           "correctIndex": 0,
-          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「粘って」dari 粘る (bertahan gigih) dibaca「ねばって」. あらそう = 争う (bersaing), きそう = 競う (berlomba), ふんばる = 踏ん張る (bertahan sekuat tenaga).\nArti kalimat: Atlet Tanaka bertahan gigih sampai akhir dan akhirnya meraih kemenangan."
         },
         {
           "id": "n1_2020_12_mg_soal-3",
@@ -44,7 +46,8 @@
             "こみょう"
           ],
           "correctIndex": 2,
-          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「巧妙」(cerdik, lihai) dibaca「こうみょう」. 巧 = こう, 妙 = みょう.\nArti kalimat: Teknik pesulap yang lihai itu membuat penonton bertepuk tangan."
         },
         {
           "id": "n1_2020_12_mg_soal-4",
@@ -56,7 +59,8 @@
             "うながした"
           ],
           "correctIndex": 3,
-          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「促した」dari 促す (mendesak, mendorong) dibaca「うながした」. すます = 済ます (menyelesaikan), ほどこす = 施す (memberikan), せかす = 急かす (menyuruh buru-buru).\nArti kalimat: Karena ada kesalahan di dokumen, saya segera meminta agar diperbaiki."
         },
         {
           "id": "n1_2020_12_mg_soal-5",
@@ -68,7 +72,8 @@
             "しょうち"
           ],
           "correctIndex": 0,
-          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「措置」(tindakan penanganan) dibaca「そち」. 措 = そ, 置 = ち. しょち = 処置 (perawatan/penanganan).\nArti kalimat: Berkat tindakan yang tepat, masalah dapat dicegah agar tidak meluas."
         },
         {
           "id": "n1_2020_12_mg_soal-6",
@@ -80,7 +85,8 @@
             "しんこう"
           ],
           "correctIndex": 3,
-          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「振興」(pengembangan, promosi) dibaca「しんこう」. 振 = しん, 興 = こう.\nArti kalimat: Saya ingin mengembangkan daerah melalui olahraga."
         },
         {
           "id": "n1_2020_12_mg_soal-7",
@@ -92,7 +98,8 @@
             "クレーム"
           ],
           "correctIndex": 3,
-          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「クレーム」= keluhan dari pelanggan. エラー = kesalahan (sistem), ノルマ = target kerja, ダメージ = kerusakan/pukulan.\nArti kalimat: Karena harga barang salah dicantumkan, datang keluhan dari pelanggan."
         },
         {
           "id": "n1_2020_12_mg_soal-8",
@@ -104,7 +111,8 @@
             "軌跡"
           ],
           "correctIndex": 1,
-          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「経緯」(いきさつ, latar belakang/jalan cerita sampai terjadi sesuatu). 軌道 = orbit/jalur, 経路 = rute, 軌跡 = jejak lintasan.\nArti kalimat: Tolong ceritakan latar belakang perusahaan Anda sampai memutuskan memakai teknologi baru."
         },
         {
           "id": "n1_2020_12_mg_soal-9",
@@ -116,7 +124,8 @@
             "甚大な"
           ],
           "correctIndex": 1,
-          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「壮大な」= megah, berskala besar (cerita, pemandangan). 絶大な = sangat besar (pengaruh/kepercayaan), 盛大な = meriah (pesta), 甚大な = sangat besar (kerugian).\nArti kalimat: Cerita film ini adalah kisah megah yang menggambarkan sejarah bumi."
         },
         {
           "id": "n1_2020_12_mg_soal-10",
@@ -128,7 +137,8 @@
             "めっきり"
           ],
           "correctIndex": 0,
-          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「みっちり」= dengan tekun dan padat. ぐっすり = (tidur) nyenyak, べったり = menempel erat, めっきり = (berubah) drastis.\nArti kalimat: Seminggu sebelum ujian, saya belajar dengan tekun dari pagi sampai malam."
         },
         {
           "id": "n1_2020_12_mg_soal-11",
@@ -140,7 +150,8 @@
             "撤去"
           ],
           "correctIndex": 3,
-          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「撤去」= menyingkirkan/membongkar benda yang ada di suatu tempat. 消去 = menghapus (data), 駆除 = membasmi (hama), 削除 = menghapus (tulisan).\nArti kalimat: Atas permintaan warga, sampah yang dibiarkan di lahan kosong itu disingkirkan."
         },
         {
           "id": "n1_2020_12_mg_soal-12",
@@ -152,7 +163,8 @@
             "しぶられて"
           ],
           "correctIndex": 1,
-          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「危ぶまれる」= dikhawatirkan (tidak terlaksana). おそれる = takut, にらむ = melotot/mencurigai, しぶる = enggan.\nArti kalimat: Maraton tahun ini sudah dikhawatirkan batal sejak beberapa hari sebelumnya karena cuaca buruk, tetapi pada hari H berjalan lancar."
         },
         {
           "id": "n1_2020_12_mg_soal-13",
@@ -164,7 +176,8 @@
             "はらはら"
           ],
           "correctIndex": 2,
-          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「うずうず」= tidak sabar ingin segera melakukan sesuatu. びくびく = gemetar ketakutan, おどおど = gugup/takut-takut, はらはら = cemas deg-degan.\nArti kalimat: Game yang saya pesan tiba besok, jadi saya sudah tidak sabar ingin segera memainkannya."
         },
         {
           "id": "n1_2020_12_mg_soal-14",
@@ -176,7 +189,8 @@
             "専門家"
           ],
           "correctIndex": 3,
-          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「エキスパート」= ahli, sama dengan「専門家」. 発明家 = penemu, 協力者 = rekan/penolong, 責任者 = penanggung jawab.\nArti kalimat: Soal itu, mari kita tanyakan juga pendapat ahli."
         },
         {
           "id": "n1_2020_12_mg_soal-15",
@@ -188,7 +202,8 @@
             "ぼうっと見た"
           ],
           "correctIndex": 1,
-          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「凝視する」= menatap lekat-lekat, sama dengan「じっと見る」. ざっと = sekilas, ちらっと = melirik, ぼうっと = melamun.\nArti kalimat: Kakak menatap lekat-lekat artikel koran yang dipegangnya."
         },
         {
           "id": "n1_2020_12_mg_soal-16",
@@ -200,7 +215,8 @@
             "変な"
           ],
           "correctIndex": 2,
-          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「架空の」= khayalan/rekaan, sama dengan「想像の」. 素敵な = indah, 思い出の = kenangan, 変な = aneh.\nArti kalimat: Saya membuat cerita dengan tokoh rekaan sebagai tokoh utamanya."
         },
         {
           "id": "n1_2020_12_mg_soal-17",
@@ -212,7 +228,8 @@
             "早いうちに"
           ],
           "correctIndex": 1,
-          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「かねがね」= sudah lama, sejak dulu, sama dengan「以前から」.\nArti kalimat: Sudah sejak lama saya ingin bertemu dengan Suzuki-san."
         },
         {
           "id": "n1_2020_12_mg_soal-18",
@@ -224,7 +241,8 @@
             "大して"
           ],
           "correctIndex": 0,
-          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「当面」= untuk sementara waktu, sama dengan「しばらくは」. 直接は = secara langsung, まさか = mana mungkin, 大して = tidak begitu.\nArti kalimat: Harga pokok barang naik, tetapi untuk sementara tidak akan berpengaruh pada harga jual."
         },
         {
           "id": "n1_2020_12_mg_soal-19",
@@ -236,11 +254,12 @@
             "独り言を言っている"
           ],
           "correctIndex": 2,
-          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「ぼやく」= menggerutu, mengeluh, sama dengan「愚痴を言う」.\nArti kalimat: Dia selalu menggerutu."
         },
         {
           "id": "n1_2020_12_mg_soal-20",
-          "prompt": "もはや\n1. 現代の広告業界において、これまでの手法はもはや通用しないだろう。\n2. 多くの研究者がこの仮説を証明するため、もはや検証を続けている。\n3. 鈴木氏はもはや高校教師だったが、現在は作家として活躍している。\n4. 生産体制が改善されれば、商品の不足状態はもはや解消される見込みだ。",
+          "prompt": "もはや",
           "options": [
             "現代の広告業界において、これまでの手法はもはや通用しないだろう。",
             "多くの研究者がこの仮説を証明するため、もはや検証を続けている。",
@@ -248,11 +267,12 @@
             "生産体制が改善されれば、商品の不足状態はもはや解消される見込みだ。"
           ],
           "correctIndex": 0,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Jawaban: 1.「もはや」= sudah (tidak lagi), biasanya diikuti bentuk negatif atau perubahan keadaan:「もはや通用しない」. Pilihan 2 seharusnya 今も/依然として, pilihan 3 seharusnya かつて/もともと, pilihan 4 seharusnya いずれ/まもなく."
         },
         {
           "id": "n1_2020_12_mg_soal-21",
-          "prompt": "円滑\n1. 藤田さんはいくつもの外国語を円滑に話すそうだ。\n2. 会を円滑に運営するためには、会員の協力が不可欠だ。\n3. あの子はまだ４歳なのに、複雑な漢字を本など見ないで円滑に書く。\n4. 車はカーブの多い坂道を円滑に登って行った。",
+          "prompt": "円滑",
           "options": [
             "藤田さんはいくつもの外国語を円滑に話すそうだ。",
             "会を円滑に運営するためには、会員の協力が不可欠だ。",
@@ -260,11 +280,12 @@
             "車はカーブの多い坂道を円滑に登って行った。"
           ],
           "correctIndex": 1,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Jawaban: 2.「円滑に運営する」= menjalankan dengan lancar tanpa hambatan (urusan/organisasi). Pilihan 1 seharusnya 流暢に, pilihan 3 seharusnya すらすら(と), pilihan 4 seharusnya スムーズに/すいすい."
         },
         {
           "id": "n1_2020_12_mg_soal-22",
-          "prompt": "怠る\n1. ここでは、携帯電話の使用を怠ってください。\n2. 今日は時間がないので、料理を怠って外食にした。\n3. 夫は仕事ばかりして、趣味のサーフィンを怠っている。\n4. この薬品を扱うときは、常に注意を怠ってはいけない。",
+          "prompt": "怠る",
           "options": [
             "ここでは、携帯電話の使用を怠ってください。",
             "今日は時間がないので、料理を怠って外食にした。",
@@ -272,11 +293,12 @@
             "この薬品を扱うときは、常に注意を怠ってはいけない。"
           ],
           "correctIndex": 3,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Jawaban: 4.「怠る」= melalaikan kewajiban:「注意を怠ってはいけない」. Pilihan 1 seharusnya 控えて, pilihan 2 seharusnya 省いて/やめて, pilihan 3 seharusnya 休んでいる/やめている."
         },
         {
           "id": "n1_2020_12_mg_soal-23",
-          "prompt": "失脚\n1. 大臣が汚職事件で失脚すると、国民の政治に対する不信感がますます高まった。\n2. 審査員の一言で完全に自信が失脚し、その後も気力を取り戻せなかった。\n3. 不祥事が明るみに出ると、一流企業の社会的信用が一瞬のうちに失脚した。\n4. その陸上選手は、合図より早くスタートラインを越えたため失脚してしまった。",
+          "prompt": "失脚",
           "options": [
             "大臣が汚職事件で失脚すると、国民の政治に対する不信感がますます高まった。",
             "審査員の一言で完全に自信が失脚し、その後も気力を取り戻せなかった。",
@@ -284,11 +306,12 @@
             "その陸上選手は、合図より早くスタートラインを越えたため失脚してしまった。"
           ],
           "correctIndex": 0,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Jawaban: 1.「失脚」= kehilangan jabatan/kedudukan:「大臣が汚職事件で失脚する」. Pilihan 2 seharusnya 自信を失う, pilihan 3 seharusnya 信用が失墜した, pilihan 4 seharusnya 失格になった."
         },
         {
           "id": "n1_2020_12_mg_soal-24",
-          "prompt": "収容\n1. ホテルの部屋には貴重品を収容するための金庫が置いてある。\n2. この辞書にはわかりやすい例文がたくさん収容されています。\n3. この劇場は２千人の観客を収容することができます。\n4. 必要なデータはすべてこのパソコンに収容されています。",
+          "prompt": "収容",
           "options": [
             "ホテルの部屋には貴重品を収容するための金庫が置いてある。",
             "この辞書にはわかりやすい例文がたくさん収容されています。",
@@ -296,11 +319,12 @@
             "必要なデータはすべてこのパソコンに収容されています。"
           ],
           "correctIndex": 2,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Jawaban: 3.「収容」= menampung orang dalam jumlah banyak:「２千人の観客を収容する」. Pilihan 1 seharusnya 保管/収納, pilihan 2 seharusnya 収録/掲載, pilihan 4 seharusnya 保存."
         },
         {
           "id": "n1_2020_12_mg_soal-25",
-          "prompt": "実に\n1. 病気が実に治るまで、運動はしないでください。\n2. うそをつかず、実に話してください。\n3. このレポートは実によく書けている。\n4. 話を聞くだけでなく、実に見てみると、よくわかる。",
+          "prompt": "実に",
           "options": [
             "病気が実に治るまで、運動はしないでください。",
             "うそをつかず、実に話してください。",
@@ -308,7 +332,8 @@
             "話を聞くだけでなく、実に見てみると、よくわかる。"
           ],
           "correctIndex": 2,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Jawaban: 3.「実に」= sungguh, benar-benar:「実によく書けている」. Pilihan 1 seharusnya 完全に, pilihan 2 seharusnya 正直に, pilihan 4 seharusnya 実際に."
         }
       ]
     },
@@ -326,7 +351,8 @@
             "ならではの"
           ],
           "correctIndex": 3,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「〜ならではの」= khas ~, hanya ada pada ~. Pelayanan teliti seperti itu memang khas penginapan tradisional yang sudah lama berdiri.\nArti kalimat: Dalam pelayanan penginapan yang membanggakan tradisi 100 tahun ini, terasa perhatian teliti yang khas penginapan lama."
         },
         {
           "id": "n1_2020_12_bd_soal-27",
@@ -338,7 +364,8 @@
             "かと思うと"
           ],
           "correctIndex": 2,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「〜たばかりに」= hanya karena ~ (berakibat buruk). Salah menyebut nama berakibat tidak mendapat kontrak.\nArti kalimat: Waktu masih karyawan baru, pernah hanya gara-gara salah menyebut nama penanggung jawab klien, saya tidak mendapat kontrak."
         },
         {
           "id": "n1_2020_12_bd_soal-28",
@@ -350,7 +377,8 @@
             "それが"
           ],
           "correctIndex": 3,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「それが」di awal kalimat = tetapi ternyata (menunjukkan perubahan yang tak terduga dari keadaan sebelumnya).\nArti kalimat: Selama ini saya tidak pernah memikirkan Mori-san. Tapi entah kenapa akhir-akhir ini tiba-tiba saya mulai melihatnya sebagai lawan jenis."
         },
         {
           "id": "n1_2020_12_bd_soal-29",
@@ -362,7 +390,8 @@
             "をもってすれば"
           ],
           "correctIndex": 3,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「〜をもってすれば」= dengan (kemampuan/sarana) ~, pasti bisa. Dipakai untuk menunjukkan keyakinan atas kekuatan sesuatu.\nArti kalimat: Yamashita, yang baru menjabat presiden direktur X Motor, berkata dalam konferensi pers, \"Saya yakin dengan keahlian yang saya miliki, perusahaan bisa segera kembali untung.\""
         },
         {
           "id": "n1_2020_12_bd_soal-30",
@@ -374,7 +403,8 @@
             "やってしまってからでないと"
           ],
           "correctIndex": 0,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「〜てもいないうちから」= belum juga ~, sudah (menyerah). Mencari alasan tidak bisa lalu menyerah sebelum mencoba.\nArti kalimat: Orang yang hanya mencari alasan tidak bisa lalu menyerah padahal belum mencoba, tidak akan berkembang."
         },
         {
           "id": "n1_2020_12_bd_soal-31",
@@ -386,7 +416,8 @@
             "なくたって"
           ],
           "correctIndex": 2,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「〜くせに」= padahal ~ (nada mencela). A menyindir B: bilang tidak tertarik, padahal sebenarnya sangat ingin membaca.\nArti kalimat: Ah, kamu bilang begitu. Padahal sebenarnya kamu ingin sekali membacanya, kan."
         },
         {
           "id": "n1_2020_12_bd_soal-32",
@@ -398,7 +429,8 @@
             "対戦していく"
           ],
           "correctIndex": 0,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「〜ている」di sini menyatakan pengalaman/catatan di masa lalu: sudah pernah bertanding sekali di turnamen sebelumnya.\nArti kalimat: Lawan pertandingan berikutnya pernah kami hadapi sekali di turnamen sebelumnya. Waktu itu kami kalah, tapi kali ini kami pasti ingin menang."
         },
         {
           "id": "n1_2020_12_bd_soal-33",
@@ -410,7 +442,8 @@
             "さしあげます"
           ],
           "correctIndex": 1,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「お迎えにあがる」adalah bentuk merendah (kenjougo) dari 行く/来る: staf penginapan yang datang menjemput tamu. みえる dan くださる adalah sonkeigo untuk tindakan tamu, さしあげる berarti memberi.\nArti kalimat: Bagi tamu yang datang naik kereta, staf kami akan menjemput ke stasiun terdekat, Stasiun Morikawa. Mohon beri tahu perkiraan jam kedatangan paling lambat sehari sebelumnya."
         },
         {
           "id": "n1_2020_12_bd_soal-34",
@@ -422,7 +455,8 @@
             "楽しむつもりはなかった"
           ],
           "correctIndex": 2,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「〜どころではない」= jauh dari bisa ~ (karena keadaan tidak memungkinkan). Angin dan dingin terlalu parah sehingga tidak bisa menikmati pemandangan.\nArti kalimat: Tadi malam saya sudah jauh-jauh ke Kitayama untuk melihat pemandangan malam, tapi angin sangat kencang dan dingin sehingga sama sekali tidak bisa menikmatinya."
         },
         {
           "id": "n1_2020_12_bd_soal-35",
@@ -434,11 +468,12 @@
             "無理なもんか"
           ],
           "correctIndex": 2,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「〜ってもんだ」(= 〜というものだ) = itu namanya ~ (penilaian umum yang tegas). 「無理ってもんだ」= itu jelas mustahil. 無理なもんか berarti \"mana mungkin mustahil\", artinya terbalik.\nArti kalimat: Lima kali lipat? Tidak mungkin. Dipikir bagaimanapun, itu memang mustahil."
         },
         {
           "id": "n1_2020_12_bd_soal-36",
-          "prompt": "この花火大会は、日本の夏を語る＿＿＿＿ ★ ＿＿＿有名だ。",
+          "prompt": "この花火大会は、日本の夏を語る＿＿＿＿ ＿＿＿＿ ＿＿★＿＿ ＿＿＿＿有名だ。",
           "options": [
             "うえで",
             "として",
@@ -446,11 +481,12 @@
             "イベント"
           ],
           "correctIndex": 3,
-          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Urutan yang benar: うえで(1) 欠かせない(3) イベント(4) として(2). Posisi ★ ada di urutan ke-3, yaitu「イベント」.\nArti kalimat: Festival kembang api ini terkenal sebagai acara yang tidak bisa dilewatkan ketika membicarakan musim panas Jepang."
         },
         {
           "id": "n1_2020_12_bd_soal-37",
-          "prompt": "子供にいろいろなことを習わせたいという親の気持ちはよくわかるが、子供の遊ぶ時間を奪って＿＿＿＿ ★ ＿＿＿ないと思う。",
+          "prompt": "子供にいろいろなことを習わせたいという親の気持ちはよくわかるが、子供の遊ぶ時間を奪って＿＿＿＿ ＿＿＿＿ ＿＿★＿＿ ＿＿＿＿ないと思う。",
           "options": [
             "必要は",
             "やらせる",
@@ -458,11 +494,12 @@
             "無理に"
           ],
           "correctIndex": 1,
-          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Urutan yang benar: まで(3) 無理に(4) やらせる(2) 必要は(1). Posisi ★ ada di urutan ke-3, yaitu「やらせる」.\nArti kalimat: Saya paham perasaan orang tua yang ingin anaknya belajar berbagai hal, tetapi menurut saya tidak perlu sampai merampas waktu bermain anak untuk memaksanya."
         },
         {
           "id": "n1_2020_12_bd_soal-38",
-          "prompt": "A「おとといは大雨、昨日は車のパンク。旅行に来てからトラブル続きで嫌になるよね。」\nB「本当だよ。最終日の＿＿＿＿ ★ ＿＿＿。」",
+          "prompt": "A「おとといは大雨、昨日は車のパンク。旅行に来てからトラブル続きで嫌になるよね。」\nB「本当だよ。最終日の＿＿＿＿ ＿＿＿＿ ＿＿★＿＿ ＿＿＿＿。」",
           "options": [
             "何も",
             "今日こそ",
@@ -470,11 +507,12 @@
             "起きません"
           ],
           "correctIndex": 3,
-          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Urutan yang benar: 今日こそ(2) 何も(1) 起きません(4) ように(3). Posisi ★ ada di urutan ke-3, yaitu「起きません」.\nArti kalimat: Iya. Semoga hari terakhir ini setidaknya tidak terjadi apa-apa."
         },
         {
           "id": "n1_2020_12_bd_soal-39",
-          "prompt": "2025年には介護を必要とする高齢者が著しく増加することから、多くの専門家が「介護施設職員の給与を引き上げる＿＿＿＿ ★ ＿＿＿」と指摘する。",
+          "prompt": "2025年には介護を必要とする高齢者が著しく増加することから、多くの専門家が「介護施設職員の給与を引き上げる＿＿＿＿ ＿＿＿＿ ＿＿★＿＿ ＿＿＿＿」と指摘する。",
           "options": [
             "などして",
             "緊急の課題",
@@ -482,11 +520,12 @@
             "介護に携わる"
           ],
           "correctIndex": 2,
-          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Urutan yang benar: などして(1) 介護に携わる(4) 人材を確保することが(3) 緊急の課題(2). Posisi ★ ada di urutan ke-3, yaitu「人材を確保することが」.\nArti kalimat: Karena pada 2025 lansia yang membutuhkan perawatan akan bertambah pesat, banyak ahli menyatakan, \"Menjamin tenaga perawat, misalnya dengan menaikkan gaji staf panti, adalah tugas mendesak.\""
         },
         {
           "id": "n1_2020_12_bd_soal-40",
-          "prompt": "川北市出身の画家平（たいら）一（かず）明（あき）の＿＿＿＿ ★ ＿＿＿先週20日に完成した。",
+          "prompt": "川北市出身の画家平（たいら）一（かず）明（あき）の＿＿＿＿ ＿＿＿＿ ＿＿★＿＿ ＿＿＿＿先週20日に完成した。",
           "options": [
             "建設を進めていた",
             "川北市が",
@@ -494,7 +533,8 @@
             "業績を後世に伝えようと"
           ],
           "correctIndex": 0,
-          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Urutan yang benar: 業績を後世に伝えようと(4) 川北市が(2) 建設を進めていた(1) 記念美術館が(3). Posisi ★ ada di urutan ke-3, yaitu「建設を進めていた」.\nArti kalimat: Museum peringatan yang dibangun Kota Kawakita untuk mewariskan karya pelukis kelahiran kota itu, Taira Kazuaki, kepada generasi berikutnya, selesai pada tanggal 20 minggu lalu."
         },
         {
           "id": "n1_2020_12_bd_soal-41",
@@ -507,7 +547,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題7 次の文章を読んで、文章全体の趣旨を踏まえて、41から44の中に入る最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "「事実は小説よりも奇（注１）なり——と言われるのは、たいていの場合、事実は平凡で小説が奇であるからこそ、いや、そうでないこともあるのだぞ、という警告をこめてのことであろう。\n\n実物よりもそれを写した写真や絵の方が美しく、実在の悪党よりもそれを主人公として描いた小説や映画の中に出てくるそいつの方が、ずっと、悪辣残虐な印象を与えるということがある。芸術の力、言葉の【41】。\n\n私は永井荷風（注２）の小品「春のおとずれ」（明治四十二年作）を読んだとき、かるい衝撃を受けた。生れてこの方、何十回もの春の訪れを実験（実際に体験）してきたにもかかわらず、荷風がたった七、八ページの文章の中で描写した春の息吹き、鼓動の一万分の一すらも私は実感したことがないということに気付いたのである。\n\n私は荷風の文章——庭の土の色の変化や庭先に生動する楓や野菊の様子、流れ渡る日の光、風ともつかぬゆるやかな大気の動き、鶯や雀の声、それらの仔細を美しい言葉にのせて綴った文章を読んで、はじめて、訪れる春の本質というものを感じ、かつ知ったような気がした。大自然を凌駕する文芸の力がそこにあった。\n\n私の敬愛する知人の一人が【42】言った。——「昔、文学をやろうと思ったこともあったが、永井荷風がいるんでやめたよ。荷風があれだけのことをやっているんだもの。おれが何か書いたってかないっこないし、またその必要もないしね」。\n\nはじめ、冗談半分のつくりごとか、照れかくしのための大げさな言い回しかと思っていた。この言葉を聞いて二十年経ち、その間、この人と文学談めいた話は二度と交わしたことはないが、このごろ、あれはホンネだったのだと【43】。\n\n文筆の才があり、今も若い人たちに慕われている人である。表立ったところには一切ものを書こうとはしない。著書なんかとんでもないという人である。私はこの人は荷風の毒にあたったのではないかと思う。あまりにもすぐれた文芸は、そのつよい毒でのちに来る人の意気（注３）を沮喪してしまうことがあるのではないか。【44】、明治四十二年いらい、有名作家の筆になるもので、春の訪れそのものを描いた作品はほとんど見当らないようであるが？"
+          "passage": "「事実は小説よりも奇（注１）なり——と言われるのは、たいていの場合、事実は平凡で小説が奇であるからこそ、いや、そうでないこともあるのだぞ、という警告をこめてのことであろう。\n\n実物よりもそれを写した写真や絵の方が美しく、実在の悪党よりもそれを主人公として描いた小説や映画の中に出てくるそいつの方が、ずっと、悪辣残虐な印象を与えるということがある。芸術の力、言葉の【41】。\n\n私は永井荷風（注２）の小品「春のおとずれ」（明治四十二年作）を読んだとき、かるい衝撃を受けた。生れてこの方、何十回もの春の訪れを実験（実際に体験）してきたにもかかわらず、荷風がたった七、八ページの文章の中で描写した春の息吹き、鼓動の一万分の一すらも私は実感したことがないということに気付いたのである。\n\n私は荷風の文章——庭の土の色の変化や庭先に生動する楓や野菊の様子、流れ渡る日の光、風ともつかぬゆるやかな大気の動き、鶯や雀の声、それらの仔細を美しい言葉にのせて綴った文章を読んで、はじめて、訪れる春の本質というものを感じ、かつ知ったような気がした。大自然を凌駕する文芸の力がそこにあった。\n\n私の敬愛する知人の一人が【42】言った。——「昔、文学をやろうと思ったこともあったが、永井荷風がいるんでやめたよ。荷風があれだけのことをやっているんだもの。おれが何か書いたってかないっこないし、またその必要もないしね」。\n\nはじめ、冗談半分のつくりごとか、照れかくしのための大げさな言い回しかと思っていた。この言葉を聞いて二十年経ち、その間、この人と文学談めいた話は二度と交わしたことはないが、このごろ、あれはホンネだったのだと【43】。\n\n文筆の才があり、今も若い人たちに慕われている人である。表立ったところには一切ものを書こうとはしない。著書なんかとんでもないという人である。私はこの人は荷風の毒にあたったのではないかと思う。あまりにもすぐれた文芸は、そのつよい毒でのちに来る人の意気（注３）を沮喪してしまうことがあるのではないか。【44】、明治四十二年いらい、有名作家の筆になるもので、春の訪れそのものを描いた作品はほとんど見当らないようであるが？",
+          "explanation": "Kalimat sebelumnya memberi contoh bahwa karya seni bisa lebih kuat kesannya daripada kenyataan. Penulis lalu menyimpulkan dengan tegas:「芸術の力、言葉の力である」.\nArti kalimat: Itulah kekuatan seni, kekuatan kata-kata."
         },
         {
           "id": "n1_2020_12_bd_soal-42",
@@ -520,7 +561,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題7 次の文章を読んで、文章全体の趣旨を踏まえて、41から44の中に入る最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "「事実は小説よりも奇（注１）なり——と言われるのは、たいていの場合、事実は平凡で小説が奇であるからこそ、いや、そうでないこともあるのだぞ、という警告をこめてのことであろう。\n\n実物よりもそれを写した写真や絵の方が美しく、実在の悪党よりもそれを主人公として描いた小説や映画の中に出てくるそいつの方が、ずっと、悪辣残虐な印象を与えるということがある。芸術の力、言葉の【41】。\n\n私は永井荷風（注２）の小品「春のおとずれ」（明治四十二年作）を読んだとき、かるい衝撃を受けた。生れてこの方、何十回もの春の訪れを実験（実際に体験）してきたにもかかわらず、荷風がたった七、八ページの文章の中で描写した春の息吹き、鼓動の一万分の一すらも私は実感したことがないということに気付いたのである。\n\n私は荷風の文章——庭の土の色の変化や庭先に生動する楓や野菊の様子、流れ渡る日の光、風ともつかぬゆるやかな大気の動き、鶯や雀の声、それらの仔細を美しい言葉にのせて綴った文章を読んで、はじめて、訪れる春の本質というものを感じ、かつ知ったような気がした。大自然を凌駕する文芸の力がそこにあった。\n\n私の敬愛する知人の一人が【42】言った。——「昔、文学をやろうと思ったこともあったが、永井荷風がいるんでやめたよ。荷風があれだけのことをやっているんだもの。おれが何か書いたってかないっこないし、またその必要もないしね」。\n\nはじめ、冗談半分のつくりごとか、照れかくしのための大げさな言い回しかと思っていた。この言葉を聞いて二十年経ち、その間、この人と文学談めいた話は二度と交わしたことはないが、このごろ、あれはホンネだったのだと【43】。\n\n文筆の才があり、今も若い人たちに慕われている人である。表立ったところには一切ものを書こうとはしない。著書なんかとんでもないという人である。私はこの人は荷風の毒にあたったのではないかと思う。あまりにもすぐれた文芸は、そのつよい毒でのちに来る人の意気（注３）を沮喪してしまうことがあるのではないか。【44】、明治四十二年いらい、有名作家の筆になるもので、春の訪れそのものを描いた作品はほとんど見当らないようであるが？"
+          "passage": "「事実は小説よりも奇（注１）なり——と言われるのは、たいていの場合、事実は平凡で小説が奇であるからこそ、いや、そうでないこともあるのだぞ、という警告をこめてのことであろう。\n\n実物よりもそれを写した写真や絵の方が美しく、実在の悪党よりもそれを主人公として描いた小説や映画の中に出てくるそいつの方が、ずっと、悪辣残虐な印象を与えるということがある。芸術の力、言葉の【41】。\n\n私は永井荷風（注２）の小品「春のおとずれ」（明治四十二年作）を読んだとき、かるい衝撃を受けた。生れてこの方、何十回もの春の訪れを実験（実際に体験）してきたにもかかわらず、荷風がたった七、八ページの文章の中で描写した春の息吹き、鼓動の一万分の一すらも私は実感したことがないということに気付いたのである。\n\n私は荷風の文章——庭の土の色の変化や庭先に生動する楓や野菊の様子、流れ渡る日の光、風ともつかぬゆるやかな大気の動き、鶯や雀の声、それらの仔細を美しい言葉にのせて綴った文章を読んで、はじめて、訪れる春の本質というものを感じ、かつ知ったような気がした。大自然を凌駕する文芸の力がそこにあった。\n\n私の敬愛する知人の一人が【42】言った。——「昔、文学をやろうと思ったこともあったが、永井荷風がいるんでやめたよ。荷風があれだけのことをやっているんだもの。おれが何か書いたってかないっこないし、またその必要もないしね」。\n\nはじめ、冗談半分のつくりごとか、照れかくしのための大げさな言い回しかと思っていた。この言葉を聞いて二十年経ち、その間、この人と文学談めいた話は二度と交わしたことはないが、このごろ、あれはホンネだったのだと【43】。\n\n文筆の才があり、今も若い人たちに慕われている人である。表立ったところには一切ものを書こうとはしない。著書なんかとんでもないという人である。私はこの人は荷風の毒にあたったのではないかと思う。あまりにもすぐれた文芸は、そのつよい毒でのちに来る人の意気（注３）を沮喪してしまうことがあるのではないか。【44】、明治四十二年いらい、有名作家の筆になるもので、春の訪れそのものを描いた作品はほとんど見当らないようであるが？",
+          "explanation": "「あるとき」= suatu ketika, dipakai saat memperkenalkan kejadian di masa lalu yang belum pernah disebut. このとき/そのとき/あのとき merujuk waktu yang sudah disebut sebelumnya.\nArti kalimat: Suatu ketika, salah satu kenalan yang saya hormati berkata."
         },
         {
           "id": "n1_2020_12_bd_soal-43",
@@ -533,7 +575,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題7 次の文章を読んで、文章全体の趣旨を踏まえて、41から44の中に入る最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "「事実は小説よりも奇（注１）なり——と言われるのは、たいていの場合、事実は平凡で小説が奇であるからこそ、いや、そうでないこともあるのだぞ、という警告をこめてのことであろう。\n\n実物よりもそれを写した写真や絵の方が美しく、実在の悪党よりもそれを主人公として描いた小説や映画の中に出てくるそいつの方が、ずっと、悪辣残虐な印象を与えるということがある。芸術の力、言葉の【41】。\n\n私は永井荷風（注２）の小品「春のおとずれ」（明治四十二年作）を読んだとき、かるい衝撃を受けた。生れてこの方、何十回もの春の訪れを実験（実際に体験）してきたにもかかわらず、荷風がたった七、八ページの文章の中で描写した春の息吹き、鼓動の一万分の一すらも私は実感したことがないということに気付いたのである。\n\n私は荷風の文章——庭の土の色の変化や庭先に生動する楓や野菊の様子、流れ渡る日の光、風ともつかぬゆるやかな大気の動き、鶯や雀の声、それらの仔細を美しい言葉にのせて綴った文章を読んで、はじめて、訪れる春の本質というものを感じ、かつ知ったような気がした。大自然を凌駕する文芸の力がそこにあった。\n\n私の敬愛する知人の一人が【42】言った。——「昔、文学をやろうと思ったこともあったが、永井荷風がいるんでやめたよ。荷風があれだけのことをやっているんだもの。おれが何か書いたってかないっこないし、またその必要もないしね」。\n\nはじめ、冗談半分のつくりごとか、照れかくしのための大げさな言い回しかと思っていた。この言葉を聞いて二十年経ち、その間、この人と文学談めいた話は二度と交わしたことはないが、このごろ、あれはホンネだったのだと【43】。\n\n文筆の才があり、今も若い人たちに慕われている人である。表立ったところには一切ものを書こうとはしない。著書なんかとんでもないという人である。私はこの人は荷風の毒にあたったのではないかと思う。あまりにもすぐれた文芸は、そのつよい毒でのちに来る人の意気（注３）を沮喪してしまうことがあるのではないか。【44】、明治四十二年いらい、有名作家の筆になるもので、春の訪れそのものを描いた作品はほとんど見当らないようであるが？"
+          "passage": "「事実は小説よりも奇（注１）なり——と言われるのは、たいていの場合、事実は平凡で小説が奇であるからこそ、いや、そうでないこともあるのだぞ、という警告をこめてのことであろう。\n\n実物よりもそれを写した写真や絵の方が美しく、実在の悪党よりもそれを主人公として描いた小説や映画の中に出てくるそいつの方が、ずっと、悪辣残虐な印象を与えるということがある。芸術の力、言葉の【41】。\n\n私は永井荷風（注２）の小品「春のおとずれ」（明治四十二年作）を読んだとき、かるい衝撃を受けた。生れてこの方、何十回もの春の訪れを実験（実際に体験）してきたにもかかわらず、荷風がたった七、八ページの文章の中で描写した春の息吹き、鼓動の一万分の一すらも私は実感したことがないということに気付いたのである。\n\n私は荷風の文章——庭の土の色の変化や庭先に生動する楓や野菊の様子、流れ渡る日の光、風ともつかぬゆるやかな大気の動き、鶯や雀の声、それらの仔細を美しい言葉にのせて綴った文章を読んで、はじめて、訪れる春の本質というものを感じ、かつ知ったような気がした。大自然を凌駕する文芸の力がそこにあった。\n\n私の敬愛する知人の一人が【42】言った。——「昔、文学をやろうと思ったこともあったが、永井荷風がいるんでやめたよ。荷風があれだけのことをやっているんだもの。おれが何か書いたってかないっこないし、またその必要もないしね」。\n\nはじめ、冗談半分のつくりごとか、照れかくしのための大げさな言い回しかと思っていた。この言葉を聞いて二十年経ち、その間、この人と文学談めいた話は二度と交わしたことはないが、このごろ、あれはホンネだったのだと【43】。\n\n文筆の才があり、今も若い人たちに慕われている人である。表立ったところには一切ものを書こうとはしない。著書なんかとんでもないという人である。私はこの人は荷風の毒にあたったのではないかと思う。あまりにもすぐれた文芸は、そのつよい毒でのちに来る人の意気（注３）を沮喪してしまうことがあるのではないか。【44】、明治四十二年いらい、有名作家の筆になるもので、春の訪れそのものを描いた作品はほとんど見当らないようであるが？",
+          "explanation": "「〜と思えてきた」= lama-kelamaan mulai terasa ~. Dua puluh tahun kemudian, penulis berubah pikiran dan mulai merasa ucapan itu jujur.\nArti kalimat: Akhir-akhir ini saya mulai merasa bahwa ucapan itu memang perasaan sebenarnya."
         },
         {
           "id": "n1_2020_12_bd_soal-44",
@@ -546,7 +589,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題7 次の文章を読んで、文章全体の趣旨を踏まえて、41から44の中に入る最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "「事実は小説よりも奇（注１）なり——と言われるのは、たいていの場合、事実は平凡で小説が奇であるからこそ、いや、そうでないこともあるのだぞ、という警告をこめてのことであろう。\n\n実物よりもそれを写した写真や絵の方が美しく、実在の悪党よりもそれを主人公として描いた小説や映画の中に出てくるそいつの方が、ずっと、悪辣残虐な印象を与えるということがある。芸術の力、言葉の【41】。\n\n私は永井荷風（注２）の小品「春のおとずれ」（明治四十二年作）を読んだとき、かるい衝撃を受けた。生れてこの方、何十回もの春の訪れを実験（実際に体験）してきたにもかかわらず、荷風がたった七、八ページの文章の中で描写した春の息吹き、鼓動の一万分の一すらも私は実感したことがないということに気付いたのである。\n\n私は荷風の文章——庭の土の色の変化や庭先に生動する楓や野菊の様子、流れ渡る日の光、風ともつかぬゆるやかな大気の動き、鶯や雀の声、それらの仔細を美しい言葉にのせて綴った文章を読んで、はじめて、訪れる春の本質というものを感じ、かつ知ったような気がした。大自然を凌駕する文芸の力がそこにあった。\n\n私の敬愛する知人の一人が【42】言った。——「昔、文学をやろうと思ったこともあったが、永井荷風がいるんでやめたよ。荷風があれだけのことをやっているんだもの。おれが何か書いたってかないっこないし、またその必要もないしね」。\n\nはじめ、冗談半分のつくりごとか、照れかくしのための大げさな言い回しかと思っていた。この言葉を聞いて二十年経ち、その間、この人と文学談めいた話は二度と交わしたことはないが、このごろ、あれはホンネだったのだと【43】。\n\n文筆の才があり、今も若い人たちに慕われている人である。表立ったところには一切ものを書こうとはしない。著書なんかとんでもないという人である。私はこの人は荷風の毒にあたったのではないかと思う。あまりにもすぐれた文芸は、そのつよい毒でのちに来る人の意気（注３）を沮喪してしまうことがあるのではないか。【44】、明治四十二年いらい、有名作家の筆になるもので、春の訪れそのものを描いた作品はほとんど見当らないようであるが？"
+          "passage": "「事実は小説よりも奇（注１）なり——と言われるのは、たいていの場合、事実は平凡で小説が奇であるからこそ、いや、そうでないこともあるのだぞ、という警告をこめてのことであろう。\n\n実物よりもそれを写した写真や絵の方が美しく、実在の悪党よりもそれを主人公として描いた小説や映画の中に出てくるそいつの方が、ずっと、悪辣残虐な印象を与えるということがある。芸術の力、言葉の【41】。\n\n私は永井荷風（注２）の小品「春のおとずれ」（明治四十二年作）を読んだとき、かるい衝撃を受けた。生れてこの方、何十回もの春の訪れを実験（実際に体験）してきたにもかかわらず、荷風がたった七、八ページの文章の中で描写した春の息吹き、鼓動の一万分の一すらも私は実感したことがないということに気付いたのである。\n\n私は荷風の文章——庭の土の色の変化や庭先に生動する楓や野菊の様子、流れ渡る日の光、風ともつかぬゆるやかな大気の動き、鶯や雀の声、それらの仔細を美しい言葉にのせて綴った文章を読んで、はじめて、訪れる春の本質というものを感じ、かつ知ったような気がした。大自然を凌駕する文芸の力がそこにあった。\n\n私の敬愛する知人の一人が【42】言った。——「昔、文学をやろうと思ったこともあったが、永井荷風がいるんでやめたよ。荷風があれだけのことをやっているんだもの。おれが何か書いたってかないっこないし、またその必要もないしね」。\n\nはじめ、冗談半分のつくりごとか、照れかくしのための大げさな言い回しかと思っていた。この言葉を聞いて二十年経ち、その間、この人と文学談めいた話は二度と交わしたことはないが、このごろ、あれはホンネだったのだと【43】。\n\n文筆の才があり、今も若い人たちに慕われている人である。表立ったところには一切ものを書こうとはしない。著書なんかとんでもないという人である。私はこの人は荷風の毒にあたったのではないかと思う。あまりにもすぐれた文芸は、そのつよい毒でのちに来る人の意気（注３）を沮喪してしまうことがあるのではないか。【44】、明治四十二年いらい、有名作家の筆になるもので、春の訪れそのものを描いた作品はほとんど見当らないようであるが？",
+          "explanation": "「そういえば」= ngomong-ngomong (teringat sesuatu yang berhubungan). Penulis teringat bahwa sejak karya Kafu, hampir tidak ada penulis terkenal yang menggambarkan kedatangan musim semi, sesuai gagasan \"racun sastra\".\nArti kalimat: Ngomong-ngomong, sejak tahun Meiji 42, sepertinya hampir tidak ada karya penulis terkenal yang menggambarkan kedatangan musim semi itu sendiri, ya?"
         },
         {
           "id": "n1_2020_12_bd_soal-45",
@@ -559,7 +603,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題8 次の（１）から（４）の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "昨今の雑誌はあまりにもレイアウトに凝りすぎる。最初に倉庫をこまかく仕切っておいて、それに合わせて原稿をつくるから、読んでいても書いていても息苦しい。デザイナーは設計図に合わせて材料に手をくわえる。足りなければ増やし、はみだせば切りちぢめる。でも編集者はちがう。編集とは本来、すでにある材料をそのまま組み合わせ、そのことによって新しい意味の深さやひろがりをつくりだす作業なのだ。私はデザイナーではなく編集者がつくった雑誌が読みたい。"
+          "passage": "昨今の雑誌はあまりにもレイアウトに凝りすぎる。最初に倉庫をこまかく仕切っておいて、それに合わせて原稿をつくるから、読んでいても書いていても息苦しい。デザイナーは設計図に合わせて材料に手をくわえる。足りなければ増やし、はみだせば切りちぢめる。でも編集者はちがう。編集とは本来、すでにある材料をそのまま組み合わせ、そのことによって新しい意味の深さやひろがりをつくりだす作業なのだ。私はデザイナーではなく編集者がつくった雑誌が読みたい。",
+          "explanation": "Penulis ingin membaca majalah buatan editor:「編集とは本来、すでにある材料をそのまま組み合わせ、そのことによって新しい意味の深さやひろがりをつくりだす作業」.\nArti jawaban: Majalah yang memberi makna baru lewat penggabungan bahan-bahan."
         },
         {
           "id": "n1_2020_12_bd_soal-46",
@@ -572,7 +617,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題8 次の（１）から（４）の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "並木は四季折々に変化する自然の壁である。葉を落として列柱のような状態があったり、花を咲かせて賑やかなトンネル状の壁をつくったり、葉を繁らせて密な緑陰の壁になったりする。この連続、柔らかな透けた壁が、どれほど街並みの一体化に役立っているか、まとまりがなく不揃いな街路も、並木によってまとめられ、緩やかな連結を成功させている例など、数え上げればきりがないのである。"
+          "passage": "並木は四季折々に変化する自然の壁である。葉を落として列柱のような状態があったり、花を咲かせて賑やかなトンネル状の壁をつくったり、葉を繁らせて密な緑陰の壁になったりする。この連続、柔らかな透けた壁が、どれほど街並みの一体化に役立っているか、まとまりがなく不揃いな街路も、並木によってまとめられ、緩やかな連結を成功させている例など、数え上げればきりがないのである。",
+          "explanation": "Teks:「まとまりがなく不揃いな街路も、並木によってまとめられ、緩やかな連結を成功させている」. Deretan pohon menyatukan pemandangan kota.\nArti jawaban: Dengan adanya dinding pepohonan, kota menjadi satu kesatuan yang tertata."
         },
         {
           "id": "n1_2020_12_bd_soal-47",
@@ -585,7 +631,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題8 次の（１）から（４）の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "わたしが幼児期から青年期までをすごした半世紀まえの「日本」は現在の「日本」からみれば「外国」である。\n\nあるいはわたしにとっての「母国」はすでにどこかに消え去って、いまのわたしは馴（な）れない「外国暮らし」をしているのかもしれぬ。国名だけはかわっていないが、ひとつの「時代」は「外国」であり、そこにあるのはあきらかに「異文化」なのである。"
+          "passage": "わたしが幼児期から青年期までをすごした半世紀まえの「日本」は現在の「日本」からみれば「外国」である。\n\nあるいはわたしにとっての「母国」はすでにどこかに消え去って、いまのわたしは馴（な）れない「外国暮らし」をしているのかもしれぬ。国名だけはかわっていないが、ひとつの「時代」は「外国」であり、そこにあるのはあきらかに「異文化」なのである。",
+          "explanation": "Penulis merasa Jepang 50 tahun lalu adalah \"negeri asing\":「ひとつの『時代』は『外国』であり、そこにあるのはあきらかに『異文化』」. Ketika zaman berubah, budaya pun berubah.\nArti jawaban: Ketika zaman berubah, budaya berubah, dan negeri sendiri pun terasa seperti negeri asing."
         },
         {
           "id": "n1_2020_12_bd_soal-48",
@@ -598,7 +645,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題8 次の（１）から（４）の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "筆者がレコード会社の宣伝担当者から聞いた言葉に「流（は）行（や）っていると思わせれば、本当に流行る」というのがある。こうした宣伝の場面において音楽産業が力を注ぐのは「事実」ではなく「買い手にそう思わせること」、つまり「認識の形成」である。こうした手法を音楽産業は「夢を売る」とよく呼ぶ。つまり音楽産業は買い手がほしがる「ファンタジー（注１）」を先じて（注２）キャッチし、商品化し、売ることに長けている（注３）。\n\n（注１）ファンタジー：幻想\n\n（注２）先じて：ここでは、誰よりも早く\n\n（注３）長けている：優れている"
+          "passage": "筆者がレコード会社の宣伝担当者から聞いた言葉に「流（は）行（や）っていると思わせれば、本当に流行る」というのがある。こうした宣伝の場面において音楽産業が力を注ぐのは「事実」ではなく「買い手にそう思わせること」、つまり「認識の形成」である。こうした手法を音楽産業は「夢を売る」とよく呼ぶ。つまり音楽産業は買い手がほしがる「ファンタジー（注１）」を先じて（注２）キャッチし、商品化し、売ることに長けている（注３）。\n\n（注１）ファンタジー：幻想\n\n（注２）先じて：ここでは、誰よりも早く\n\n（注３）長けている：優れている",
+          "explanation": "Industri musik berfokus pada「買い手にそう思わせること」(membuat pembeli berpikir begitu), yaitu membentuk persepsi agar orang ingin membeli.\nArti jawaban: Membuat pembeli merasa ingin membeli."
         },
         {
           "id": "n1_2020_12_bd_soal-49",
@@ -611,7 +659,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題9 次の（１）から（３）の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "近年、わが国では、物事を解説したり、考えや視点を明確に伝えたりする際に、難解な言葉や文章を使うことは敬遠され、よりわかりやすい言葉や文章、語りが求められる傾向が顕著である。テレビの番組などでニュース解説を担当するキャスターの中には、そのわかりやすい解説で人気を博す（注１）者もある。わかりやすさは確かに重要であり、学校の授業でもよい授業、子どもたちの効率のよい学習活動が展開される授業における指導者の言葉や解説は、わかりやすく的確である。さらに各種の映像装置を駆使するなど、わかりやすさを実現するための技術も進歩している。そこでは、言葉が思考と伝達のための主たる役目を担うことになるが、そのわかりやすさはときとして、受け取る側の思考の多様性や広がり、深まりを妨害することがある。\n\nわかりにくいものとわかりやすいものがあれば、人は当然わかりやすい方を選択する。わかりやすく的確な言葉は、そのまま学習者の中に蓄えられる。そして、多くの人はその時点で学習が終了したと考えるのである。わからなかったことがわかった、新しい知識を得た、これが学習の最終段階だと思ってしまうのである。しかしそれは、自身の中にその解説を発した人の言葉や考えを取り入れたにすぎない。「学びの真正性（注２）」とは、そこから自身の新たな思考を広げ、それらが表現される段階まで進むことである。そして、その多くは自分１人で行われるものではなく、他者との関係性の中で成立することが多い。\n\n（注１）博す：得る\n\n（注２）学びの真正性：ここでは、本物の学び"
+          "passage": "近年、わが国では、物事を解説したり、考えや視点を明確に伝えたりする際に、難解な言葉や文章を使うことは敬遠され、よりわかりやすい言葉や文章、語りが求められる傾向が顕著である。テレビの番組などでニュース解説を担当するキャスターの中には、そのわかりやすい解説で人気を博す（注１）者もある。わかりやすさは確かに重要であり、学校の授業でもよい授業、子どもたちの効率のよい学習活動が展開される授業における指導者の言葉や解説は、わかりやすく的確である。さらに各種の映像装置を駆使するなど、わかりやすさを実現するための技術も進歩している。そこでは、言葉が思考と伝達のための主たる役目を担うことになるが、そのわかりやすさはときとして、受け取る側の思考の多様性や広がり、深まりを妨害することがある。\n\nわかりにくいものとわかりやすいものがあれば、人は当然わかりやすい方を選択する。わかりやすく的確な言葉は、そのまま学習者の中に蓄えられる。そして、多くの人はその時点で学習が終了したと考えるのである。わからなかったことがわかった、新しい知識を得た、これが学習の最終段階だと思ってしまうのである。しかしそれは、自身の中にその解説を発した人の言葉や考えを取り入れたにすぎない。「学びの真正性（注２）」とは、そこから自身の新たな思考を広げ、それらが表現される段階まで進むことである。そして、その多くは自分１人で行われるものではなく、他者との関係性の中で成立することが多い。\n\n（注１）博す：得る\n\n（注２）学びの真正性：ここでは、本物の学び",
+          "explanation": "Teks:「難解な言葉や文章を使うことは敬遠され、よりわかりやすい言葉や文章、語りが求められる傾向が顕著」.\nArti jawaban: Penyampaian yang mudah dipahami semakin diutamakan."
         },
         {
           "id": "n1_2020_12_bd_soal-50",
@@ -624,7 +673,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題9 次の（１）から（３）の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "近年、わが国では、物事を解説したり、考えや視点を明確に伝えたりする際に、難解な言葉や文章を使うことは敬遠され、よりわかりやすい言葉や文章、語りが求められる傾向が顕著である。テレビの番組などでニュース解説を担当するキャスターの中には、そのわかりやすい解説で人気を博す（注１）者もある。わかりやすさは確かに重要であり、学校の授業でもよい授業、子どもたちの効率のよい学習活動が展開される授業における指導者の言葉や解説は、わかりやすく的確である。さらに各種の映像装置を駆使するなど、わかりやすさを実現するための技術も進歩している。そこでは、言葉が思考と伝達のための主たる役目を担うことになるが、そのわかりやすさはときとして、受け取る側の思考の多様性や広がり、深まりを妨害することがある。\n\nわかりにくいものとわかりやすいものがあれば、人は当然わかりやすい方を選択する。わかりやすく的確な言葉は、そのまま学習者の中に蓄えられる。そして、多くの人はその時点で学習が終了したと考えるのである。わからなかったことがわかった、新しい知識を得た、これが学習の最終段階だと思ってしまうのである。しかしそれは、自身の中にその解説を発した人の言葉や考えを取り入れたにすぎない。「学びの真正性（注２）」とは、そこから自身の新たな思考を広げ、それらが表現される段階まで進むことである。そして、その多くは自分１人で行われるものではなく、他者との関係性の中で成立することが多い。\n\n（注１）博す：得る\n\n（注２）学びの真正性：ここでは、本物の学び"
+          "passage": "近年、わが国では、物事を解説したり、考えや視点を明確に伝えたりする際に、難解な言葉や文章を使うことは敬遠され、よりわかりやすい言葉や文章、語りが求められる傾向が顕著である。テレビの番組などでニュース解説を担当するキャスターの中には、そのわかりやすい解説で人気を博す（注１）者もある。わかりやすさは確かに重要であり、学校の授業でもよい授業、子どもたちの効率のよい学習活動が展開される授業における指導者の言葉や解説は、わかりやすく的確である。さらに各種の映像装置を駆使するなど、わかりやすさを実現するための技術も進歩している。そこでは、言葉が思考と伝達のための主たる役目を担うことになるが、そのわかりやすさはときとして、受け取る側の思考の多様性や広がり、深まりを妨害することがある。\n\nわかりにくいものとわかりやすいものがあれば、人は当然わかりやすい方を選択する。わかりやすく的確な言葉は、そのまま学習者の中に蓄えられる。そして、多くの人はその時点で学習が終了したと考えるのである。わからなかったことがわかった、新しい知識を得た、これが学習の最終段階だと思ってしまうのである。しかしそれは、自身の中にその解説を発した人の言葉や考えを取り入れたにすぎない。「学びの真正性（注２）」とは、そこから自身の新たな思考を広げ、それらが表現される段階まで進むことである。そして、その多くは自分１人で行われるものではなく、他者との関係性の中で成立することが多い。\n\n（注１）博す：得る\n\n（注２）学びの真正性：ここでは、本物の学び",
+          "explanation": "Orang menerima penjelasan yang mudah dipahami lalu「その時点で学習が終了したと考える」. Karena merasa sudah paham, ia tidak lagi berpikir lebih jauh.\nArti jawaban: Karena merasa sudah paham, orang tidak lagi mau berpikir lebih jauh."
         },
         {
           "id": "n1_2020_12_bd_soal-51",
@@ -637,7 +687,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題9 次の（１）から（３）の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "近年、わが国では、物事を解説したり、考えや視点を明確に伝えたりする際に、難解な言葉や文章を使うことは敬遠され、よりわかりやすい言葉や文章、語りが求められる傾向が顕著である。テレビの番組などでニュース解説を担当するキャスターの中には、そのわかりやすい解説で人気を博す（注１）者もある。わかりやすさは確かに重要であり、学校の授業でもよい授業、子どもたちの効率のよい学習活動が展開される授業における指導者の言葉や解説は、わかりやすく的確である。さらに各種の映像装置を駆使するなど、わかりやすさを実現するための技術も進歩している。そこでは、言葉が思考と伝達のための主たる役目を担うことになるが、そのわかりやすさはときとして、受け取る側の思考の多様性や広がり、深まりを妨害することがある。\n\nわかりにくいものとわかりやすいものがあれば、人は当然わかりやすい方を選択する。わかりやすく的確な言葉は、そのまま学習者の中に蓄えられる。そして、多くの人はその時点で学習が終了したと考えるのである。わからなかったことがわかった、新しい知識を得た、これが学習の最終段階だと思ってしまうのである。しかしそれは、自身の中にその解説を発した人の言葉や考えを取り入れたにすぎない。「学びの真正性（注２）」とは、そこから自身の新たな思考を広げ、それらが表現される段階まで進むことである。そして、その多くは自分１人で行われるものではなく、他者との関係性の中で成立することが多い。\n\n（注１）博す：得る\n\n（注２）学びの真正性：ここでは、本物の学び"
+          "passage": "近年、わが国では、物事を解説したり、考えや視点を明確に伝えたりする際に、難解な言葉や文章を使うことは敬遠され、よりわかりやすい言葉や文章、語りが求められる傾向が顕著である。テレビの番組などでニュース解説を担当するキャスターの中には、そのわかりやすい解説で人気を博す（注１）者もある。わかりやすさは確かに重要であり、学校の授業でもよい授業、子どもたちの効率のよい学習活動が展開される授業における指導者の言葉や解説は、わかりやすく的確である。さらに各種の映像装置を駆使するなど、わかりやすさを実現するための技術も進歩している。そこでは、言葉が思考と伝達のための主たる役目を担うことになるが、そのわかりやすさはときとして、受け取る側の思考の多様性や広がり、深まりを妨害することがある。\n\nわかりにくいものとわかりやすいものがあれば、人は当然わかりやすい方を選択する。わかりやすく的確な言葉は、そのまま学習者の中に蓄えられる。そして、多くの人はその時点で学習が終了したと考えるのである。わからなかったことがわかった、新しい知識を得た、これが学習の最終段階だと思ってしまうのである。しかしそれは、自身の中にその解説を発した人の言葉や考えを取り入れたにすぎない。「学びの真正性（注２）」とは、そこから自身の新たな思考を広げ、それらが表現される段階まで進むことである。そして、その多くは自分１人で行われるものではなく、他者との関係性の中で成立することが多い。\n\n（注１）博す：得る\n\n（注２）学びの真正性：ここでは、本物の学び",
+          "explanation": "Inti:「学びの真正性とは、そこから自身の新たな思考を広げ、それらが表現される段階まで進むこと」.\nArti jawaban: Yang penting adalah memperdalam pikiran dari pengetahuan yang didapat sampai bisa mengungkapkannya."
         },
         {
           "id": "n1_2020_12_bd_soal-52",
@@ -650,7 +701,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題9 次の（１）から（３）の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "ある行動を何度も繰り返せば、それが自動化され、あまりそのことに思考を向けないようになっていくことが多いが、いつもそうなるとは限らない。たとえば、人との雑談の中で、自分の考えを率直に述べるということをいつもやっていれば、確かに①そのことは自動化され、自分の考えを述べようと特に意識しないでも、気楽に自分の考えを話すような習慣ができる。（中略）\n\nしかし、もし、率直に自分の考えを述べた時に、周囲の人から非難されたり、拒否されたりするということが繰り返されると、多くの場合、率直に話すと自分にマイナスになるという考えが起こって、率直に話すという行動に自分でブレーキをかけるようになる。何回もブレーキをかけていると、ブレーキをかけること自体が自動化して、自分では行動の結果をとりたてて予測することなしに、何となく、率直に発言することが少なくなり、おとなしくなるといった変化が起こってくる。\n\n②このような現象を行動の抑制の自動化という。\n\n行動の抑制の場合も、それが自動化すればするほど、思考の果たす役割は少なくなるのだが、思考の仕方や内容によって抑制の度合いは変わってくる。たとえば、自分の述べようとする意見について、何回も繰り返し考えていると、だんだん抑制が弱まってきて、気楽に発言できるようになることもあり、逆に、考えれば考えるほど、発言後のいやな予想と結びつき、抑制が強まったりもする。このように、行動の抑制に対しても、暗示とまではいかないが、思考が影響を及ぼすのである。"
+          "passage": "ある行動を何度も繰り返せば、それが自動化され、あまりそのことに思考を向けないようになっていくことが多いが、いつもそうなるとは限らない。たとえば、人との雑談の中で、自分の考えを率直に述べるということをいつもやっていれば、確かに①そのことは自動化され、自分の考えを述べようと特に意識しないでも、気楽に自分の考えを話すような習慣ができる。（中略）\n\nしかし、もし、率直に自分の考えを述べた時に、周囲の人から非難されたり、拒否されたりするということが繰り返されると、多くの場合、率直に話すと自分にマイナスになるという考えが起こって、率直に話すという行動に自分でブレーキをかけるようになる。何回もブレーキをかけていると、ブレーキをかけること自体が自動化して、自分では行動の結果をとりたてて予測することなしに、何となく、率直に発言することが少なくなり、おとなしくなるといった変化が起こってくる。\n\n②このような現象を行動の抑制の自動化という。\n\n行動の抑制の場合も、それが自動化すればするほど、思考の果たす役割は少なくなるのだが、思考の仕方や内容によって抑制の度合いは変わってくる。たとえば、自分の述べようとする意見について、何回も繰り返し考えていると、だんだん抑制が弱まってきて、気楽に発言できるようになることもあり、逆に、考えれば考えるほど、発言後のいやな予想と結びつき、抑制が強まったりもする。このように、行動の抑制に対しても、暗示とまではいかないが、思考が影響を及ぼすのである。",
+          "explanation": "「そのこと」merujuk pada tindakan yang dilakukan berulang di kalimat itu:「自分の考えを率直に述べるということ」.\nArti jawaban: Menyampaikan pendapat sendiri secara terus terang."
         },
         {
           "id": "n1_2020_12_bd_soal-53",
@@ -663,7 +715,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題9 次の（１）から（３）の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "ある行動を何度も繰り返せば、それが自動化され、あまりそのことに思考を向けないようになっていくことが多いが、いつもそうなるとは限らない。たとえば、人との雑談の中で、自分の考えを率直に述べるということをいつもやっていれば、確かに①そのことは自動化され、自分の考えを述べようと特に意識しないでも、気楽に自分の考えを話すような習慣ができる。（中略）\n\nしかし、もし、率直に自分の考えを述べた時に、周囲の人から非難されたり、拒否されたりするということが繰り返されると、多くの場合、率直に話すと自分にマイナスになるという考えが起こって、率直に話すという行動に自分でブレーキをかけるようになる。何回もブレーキをかけていると、ブレーキをかけること自体が自動化して、自分では行動の結果をとりたてて予測することなしに、何となく、率直に発言することが少なくなり、おとなしくなるといった変化が起こってくる。\n\n②このような現象を行動の抑制の自動化という。\n\n行動の抑制の場合も、それが自動化すればするほど、思考の果たす役割は少なくなるのだが、思考の仕方や内容によって抑制の度合いは変わってくる。たとえば、自分の述べようとする意見について、何回も繰り返し考えていると、だんだん抑制が弱まってきて、気楽に発言できるようになることもあり、逆に、考えれば考えるほど、発言後のいやな予想と結びつき、抑制が強まったりもする。このように、行動の抑制に対しても、暗示とまではいかないが、思考が影響を及ぼすのである。"
+          "passage": "ある行動を何度も繰り返せば、それが自動化され、あまりそのことに思考を向けないようになっていくことが多いが、いつもそうなるとは限らない。たとえば、人との雑談の中で、自分の考えを率直に述べるということをいつもやっていれば、確かに①そのことは自動化され、自分の考えを述べようと特に意識しないでも、気楽に自分の考えを話すような習慣ができる。（中略）\n\nしかし、もし、率直に自分の考えを述べた時に、周囲の人から非難されたり、拒否されたりするということが繰り返されると、多くの場合、率直に話すと自分にマイナスになるという考えが起こって、率直に話すという行動に自分でブレーキをかけるようになる。何回もブレーキをかけていると、ブレーキをかけること自体が自動化して、自分では行動の結果をとりたてて予測することなしに、何となく、率直に発言することが少なくなり、おとなしくなるといった変化が起こってくる。\n\n②このような現象を行動の抑制の自動化という。\n\n行動の抑制の場合も、それが自動化すればするほど、思考の果たす役割は少なくなるのだが、思考の仕方や内容によって抑制の度合いは変わってくる。たとえば、自分の述べようとする意見について、何回も繰り返し考えていると、だんだん抑制が弱まってきて、気楽に発言できるようになることもあり、逆に、考えれば考えるほど、発言後のいやな予想と結びつき、抑制が強まったりもする。このように、行動の抑制に対しても、暗示とまではいかないが、思考が影響を及ぼすのである。",
+          "explanation": "Fenomena ini adalah ketika rem pada perilaku menjadi otomatis:「自分では行動の結果をとりたてて予測することなしに、何となく、率直に発言することが少なくなる」.\nArti jawaban: Tanpa disadari, berbicara terus terang menjadi berkurang."
         },
         {
           "id": "n1_2020_12_bd_soal-54",
@@ -676,7 +729,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題9 次の（１）から（３）の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "ある行動を何度も繰り返せば、それが自動化され、あまりそのことに思考を向けないようになっていくことが多いが、いつもそうなるとは限らない。たとえば、人との雑談の中で、自分の考えを率直に述べるということをいつもやっていれば、確かに①そのことは自動化され、自分の考えを述べようと特に意識しないでも、気楽に自分の考えを話すような習慣ができる。（中略）\n\nしかし、もし、率直に自分の考えを述べた時に、周囲の人から非難されたり、拒否されたりするということが繰り返されると、多くの場合、率直に話すと自分にマイナスになるという考えが起こって、率直に話すという行動に自分でブレーキをかけるようになる。何回もブレーキをかけていると、ブレーキをかけること自体が自動化して、自分では行動の結果をとりたてて予測することなしに、何となく、率直に発言することが少なくなり、おとなしくなるといった変化が起こってくる。\n\n②このような現象を行動の抑制の自動化という。\n\n行動の抑制の場合も、それが自動化すればするほど、思考の果たす役割は少なくなるのだが、思考の仕方や内容によって抑制の度合いは変わってくる。たとえば、自分の述べようとする意見について、何回も繰り返し考えていると、だんだん抑制が弱まってきて、気楽に発言できるようになることもあり、逆に、考えれば考えるほど、発言後のいやな予想と結びつき、抑制が強まったりもする。このように、行動の抑制に対しても、暗示とまではいかないが、思考が影響を及ぼすのである。"
+          "passage": "ある行動を何度も繰り返せば、それが自動化され、あまりそのことに思考を向けないようになっていくことが多いが、いつもそうなるとは限らない。たとえば、人との雑談の中で、自分の考えを率直に述べるということをいつもやっていれば、確かに①そのことは自動化され、自分の考えを述べようと特に意識しないでも、気楽に自分の考えを話すような習慣ができる。（中略）\n\nしかし、もし、率直に自分の考えを述べた時に、周囲の人から非難されたり、拒否されたりするということが繰り返されると、多くの場合、率直に話すと自分にマイナスになるという考えが起こって、率直に話すという行動に自分でブレーキをかけるようになる。何回もブレーキをかけていると、ブレーキをかけること自体が自動化して、自分では行動の結果をとりたてて予測することなしに、何となく、率直に発言することが少なくなり、おとなしくなるといった変化が起こってくる。\n\n②このような現象を行動の抑制の自動化という。\n\n行動の抑制の場合も、それが自動化すればするほど、思考の果たす役割は少なくなるのだが、思考の仕方や内容によって抑制の度合いは変わってくる。たとえば、自分の述べようとする意見について、何回も繰り返し考えていると、だんだん抑制が弱まってきて、気楽に発言できるようになることもあり、逆に、考えれば考えるほど、発言後のいやな予想と結びつき、抑制が強まったりもする。このように、行動の抑制に対しても、暗示とまではいかないが、思考が影響を及ぼすのである。",
+          "explanation": "Teks:「思考の仕方や内容によって抑制の度合いは変わってくる」.\nArti jawaban: Tingkat penahanan perilaku berubah tergantung cara dan isi pikiran."
         },
         {
           "id": "n1_2020_12_bd_soal-55",
@@ -689,7 +743,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題9 次の（１）から（３）の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "「教師と生徒」「師と弟子」は、位相（注１）は似ているがまったく質の異なるものだ。弟子は師を選べるが、生徒は教師を選べない。師も弟子を選べるが、教師は生徒を選べない。師はいわば固有の独りの人だが、教師はたくさんいるなかの偶然的な一人である。「師と弟子」は「教師と生徒」の煮つめられた（注２）範型（モデル）ではない。「教師と生徒」は近代のものだが、「師と弟子」は思想（宗教）や武術や技能や芸術の世界には昔からあったもので、「特別に卓越した人」からその「優れたもの」を真摯に学ぼうとするごく特殊な個別的なつながりである。「師と弟子」の場合、弟子は何を学ぼうとしているかはっきりと意識している。生徒の場合は、自分が学ぶことになる近代の膨大な知や生活や技術についてほとんど認知していない。（中略）\n\n「教師と生徒」は私（個人）と私（個人）のつながりではなく、公（社会的役割）と公（社会的役割）の関係であり、心的なつながりは二次的なものである。個人と個人が求め合って結びついたものではなく、社会システムに媒介されたつながりである。それに対して、「師と弟子」はもともと個人的なつながりであり、「求めるもの」「到達すべきもの」「語るべきもの」を共有している。かなりの心的部分が同志的につながっていると考えられよう。「教師と生徒」のつながりの目的は、子ども（生徒）の市民（個人）形成に還元されるものであり、「師と弟子」というような濃い密度のつながりに昇華する（注３）ことは通常考えられない。\n\n（注１）位相：ここでは、関係性\n\n（注２）煮つめられた：ここでは、究極的な\n\n（注３）昇華する：ここでは、高まる"
+          "passage": "「教師と生徒」「師と弟子」は、位相（注１）は似ているがまったく質の異なるものだ。弟子は師を選べるが、生徒は教師を選べない。師も弟子を選べるが、教師は生徒を選べない。師はいわば固有の独りの人だが、教師はたくさんいるなかの偶然的な一人である。「師と弟子」は「教師と生徒」の煮つめられた（注２）範型（モデル）ではない。「教師と生徒」は近代のものだが、「師と弟子」は思想（宗教）や武術や技能や芸術の世界には昔からあったもので、「特別に卓越した人」からその「優れたもの」を真摯に学ぼうとするごく特殊な個別的なつながりである。「師と弟子」の場合、弟子は何を学ぼうとしているかはっきりと意識している。生徒の場合は、自分が学ぶことになる近代の膨大な知や生活や技術についてほとんど認知していない。（中略）\n\n「教師と生徒」は私（個人）と私（個人）のつながりではなく、公（社会的役割）と公（社会的役割）の関係であり、心的なつながりは二次的なものである。個人と個人が求め合って結びついたものではなく、社会システムに媒介されたつながりである。それに対して、「師と弟子」はもともと個人的なつながりであり、「求めるもの」「到達すべきもの」「語るべきもの」を共有している。かなりの心的部分が同志的につながっていると考えられよう。「教師と生徒」のつながりの目的は、子ども（生徒）の市民（個人）形成に還元されるものであり、「師と弟子」というような濃い密度のつながりに昇華する（注３）ことは通常考えられない。\n\n（注１）位相：ここでは、関係性\n\n（注２）煮つめられた：ここでは、究極的な\n\n（注３）昇華する：ここでは、高まる",
+          "explanation": "Teks:「『特別に卓越した人』からその『優れたもの』を真摯に学ぼうとするごく特殊な個別的なつながり」.\nArti jawaban: Hubungan pribadi di mana murid belajar hal-hal unggul dari gurunya."
         },
         {
           "id": "n1_2020_12_bd_soal-56",
@@ -702,7 +757,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題9 次の（１）から（３）の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "「教師と生徒」「師と弟子」は、位相（注１）は似ているがまったく質の異なるものだ。弟子は師を選べるが、生徒は教師を選べない。師も弟子を選べるが、教師は生徒を選べない。師はいわば固有の独りの人だが、教師はたくさんいるなかの偶然的な一人である。「師と弟子」は「教師と生徒」の煮つめられた（注２）範型（モデル）ではない。「教師と生徒」は近代のものだが、「師と弟子」は思想（宗教）や武術や技能や芸術の世界には昔からあったもので、「特別に卓越した人」からその「優れたもの」を真摯に学ぼうとするごく特殊な個別的なつながりである。「師と弟子」の場合、弟子は何を学ぼうとしているかはっきりと意識している。生徒の場合は、自分が学ぶことになる近代の膨大な知や生活や技術についてほとんど認知していない。（中略）\n\n「教師と生徒」は私（個人）と私（個人）のつながりではなく、公（社会的役割）と公（社会的役割）の関係であり、心的なつながりは二次的なものである。個人と個人が求め合って結びついたものではなく、社会システムに媒介されたつながりである。それに対して、「師と弟子」はもともと個人的なつながりであり、「求めるもの」「到達すべきもの」「語るべきもの」を共有している。かなりの心的部分が同志的につながっていると考えられよう。「教師と生徒」のつながりの目的は、子ども（生徒）の市民（個人）形成に還元されるものであり、「師と弟子」というような濃い密度のつながりに昇華する（注３）ことは通常考えられない。\n\n（注１）位相：ここでは、関係性\n\n（注２）煮つめられた：ここでは、究極的な\n\n（注３）昇華する：ここでは、高まる"
+          "passage": "「教師と生徒」「師と弟子」は、位相（注１）は似ているがまったく質の異なるものだ。弟子は師を選べるが、生徒は教師を選べない。師も弟子を選べるが、教師は生徒を選べない。師はいわば固有の独りの人だが、教師はたくさんいるなかの偶然的な一人である。「師と弟子」は「教師と生徒」の煮つめられた（注２）範型（モデル）ではない。「教師と生徒」は近代のものだが、「師と弟子」は思想（宗教）や武術や技能や芸術の世界には昔からあったもので、「特別に卓越した人」からその「優れたもの」を真摯に学ぼうとするごく特殊な個別的なつながりである。「師と弟子」の場合、弟子は何を学ぼうとしているかはっきりと意識している。生徒の場合は、自分が学ぶことになる近代の膨大な知や生活や技術についてほとんど認知していない。（中略）\n\n「教師と生徒」は私（個人）と私（個人）のつながりではなく、公（社会的役割）と公（社会的役割）の関係であり、心的なつながりは二次的なものである。個人と個人が求め合って結びついたものではなく、社会システムに媒介されたつながりである。それに対して、「師と弟子」はもともと個人的なつながりであり、「求めるもの」「到達すべきもの」「語るべきもの」を共有している。かなりの心的部分が同志的につながっていると考えられよう。「教師と生徒」のつながりの目的は、子ども（生徒）の市民（個人）形成に還元されるものであり、「師と弟子」というような濃い密度のつながりに昇華する（注３）ことは通常考えられない。\n\n（注１）位相：ここでは、関係性\n\n（注２）煮つめられた：ここでは、究極的な\n\n（注３）昇華する：ここでは、高まる",
+          "explanation": "Teks:「弟子は何を学ぼうとしているかはっきりと意識している。生徒の場合は…ほとんど認知していない」.\nArti jawaban: Murid (弟子) sadar apa yang harus ia pelajari, sedangkan siswa hampir tidak menyadarinya."
         },
         {
           "id": "n1_2020_12_bd_soal-57",
@@ -715,7 +771,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題9 次の（１）から（３）の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "「教師と生徒」「師と弟子」は、位相（注１）は似ているがまったく質の異なるものだ。弟子は師を選べるが、生徒は教師を選べない。師も弟子を選べるが、教師は生徒を選べない。師はいわば固有の独りの人だが、教師はたくさんいるなかの偶然的な一人である。「師と弟子」は「教師と生徒」の煮つめられた（注２）範型（モデル）ではない。「教師と生徒」は近代のものだが、「師と弟子」は思想（宗教）や武術や技能や芸術の世界には昔からあったもので、「特別に卓越した人」からその「優れたもの」を真摯に学ぼうとするごく特殊な個別的なつながりである。「師と弟子」の場合、弟子は何を学ぼうとしているかはっきりと意識している。生徒の場合は、自分が学ぶことになる近代の膨大な知や生活や技術についてほとんど認知していない。（中略）\n\n「教師と生徒」は私（個人）と私（個人）のつながりではなく、公（社会的役割）と公（社会的役割）の関係であり、心的なつながりは二次的なものである。個人と個人が求め合って結びついたものではなく、社会システムに媒介されたつながりである。それに対して、「師と弟子」はもともと個人的なつながりであり、「求めるもの」「到達すべきもの」「語るべきもの」を共有している。かなりの心的部分が同志的につながっていると考えられよう。「教師と生徒」のつながりの目的は、子ども（生徒）の市民（個人）形成に還元されるものであり、「師と弟子」というような濃い密度のつながりに昇華する（注３）ことは通常考えられない。\n\n（注１）位相：ここでは、関係性\n\n（注２）煮つめられた：ここでは、究極的な\n\n（注３）昇華する：ここでは、高まる"
+          "passage": "「教師と生徒」「師と弟子」は、位相（注１）は似ているがまったく質の異なるものだ。弟子は師を選べるが、生徒は教師を選べない。師も弟子を選べるが、教師は生徒を選べない。師はいわば固有の独りの人だが、教師はたくさんいるなかの偶然的な一人である。「師と弟子」は「教師と生徒」の煮つめられた（注２）範型（モデル）ではない。「教師と生徒」は近代のものだが、「師と弟子」は思想（宗教）や武術や技能や芸術の世界には昔からあったもので、「特別に卓越した人」からその「優れたもの」を真摯に学ぼうとするごく特殊な個別的なつながりである。「師と弟子」の場合、弟子は何を学ぼうとしているかはっきりと意識している。生徒の場合は、自分が学ぶことになる近代の膨大な知や生活や技術についてほとんど認知していない。（中略）\n\n「教師と生徒」は私（個人）と私（個人）のつながりではなく、公（社会的役割）と公（社会的役割）の関係であり、心的なつながりは二次的なものである。個人と個人が求め合って結びついたものではなく、社会システムに媒介されたつながりである。それに対して、「師と弟子」はもともと個人的なつながりであり、「求めるもの」「到達すべきもの」「語るべきもの」を共有している。かなりの心的部分が同志的につながっていると考えられよう。「教師と生徒」のつながりの目的は、子ども（生徒）の市民（個人）形成に還元されるものであり、「師と弟子」というような濃い密度のつながりに昇華する（注３）ことは通常考えられない。\n\n（注１）位相：ここでは、関係性\n\n（注２）煮つめられた：ここでは、究極的な\n\n（注３）昇華する：ここでは、高まる",
+          "explanation": "Teks:「社会システムに媒介されたつながり」dan tujuannya「子ども（生徒）の市民（個人）形成に還元される」.\nArti jawaban: Hubungan dalam sistem sosial yang bertujuan membentuk pribadi siswa."
         },
         {
           "id": "n1_2020_12_bd_soal-58",
@@ -728,7 +785,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題10 次の文章を読んで、後の問いに対する答えとして最もよいものを、１．２．３．４から一つ選びなさい。",
-          "passage": "地球の長い歴史の中で生物は進化と分化をし、生物種の数は基本的には増える傾向にある。地球上の生物の種類が急激に増えたのが、カンブリア紀と呼ばれる約五億年前のことで、生物種の「ビッグバン」と呼ばれることもある。だが、その後生物の歴史の中では、過去五回、生物種の数が急激に減少する「大絶滅の時代」があったことが化石の分析などから分かっている。（中略）\n\n現在確認されている種の絶滅は、ほんの氷山の一角である。多様な生物が生息している熱帯林が減少する速度からすると、一年間に一千種のうち二万七千種が絶滅していると推定されるとの研究結果が報告されている。現代は地球の歴史の中で六回目の生物の大絶滅時代だと言えるのだ。\n\n六回目の大絶滅時代は、過去の五回と多くの点で異なる。一つは生物が絶滅する速度が非常に速いということだ。化石の分析などから推定された自然界での生物絶滅の速度は百万種に対して一年間に一種というペースだ。多くの研究は、現在の生物絶滅の速度は自然に起こる生物絶滅の速度の百〜千倍で、その速度はどんどん速くなっていると指摘している。今回の大絶滅が、ほとんどが人間活動が原因で起こっているという点も過去と大きく異なる。自然に起こる絶滅は止めることはできなかった。だが、今回の大絶滅は人間の行動パターンが違っていれば起こることはなかった。逆に言えば、人間が行動を改めれば、絶滅を食い止めることができるかもしれないということになる。\n\n過去の大絶滅の後では、恐竜が減った後で哺乳類が栄えるようになったように、ある種の生物がいなくなったことで、他の生物が生息地を広げることができるようになり、その後比較的短時間のうちに種の数は増加に転じている。\n\nだが、今回の大絶滅の場合は、速度が速いために生物が変化についていけない可能性がある。しかも、新たな生物が生まれる「ゆりかご」（注）となるような湿地や熱帯林、浅い海などの場所は、人間の開発行為によって破壊され、汚染されている。大絶滅からの復活につながる生物進化の力も、人間が奪っている可能性が高い。今この地球上で起こっている「第六の大絶滅」は、過去の五回とは質的に大きく異なり、地球の生態系にとって取り返しがつかないものとなる可能性が否定できない。\n\n現在のペースで熱帯林やサンゴ礁、湿地などが破壊されたら、生物種の絶滅や生物多様性の損失は今後も急速に進むことが心配されている。しかも、今世紀半ばくらいには、地球温暖化の進行が生物種の絶滅に拍車を掛けることになることも懸念されている。このままでは、地球の長い歴史の中で例がないほど生物多様性の減少が著しい、傷ついた地球を次世代に引き渡すことになってしまうのである。\n\n（注）ゆりかご：ここでは、生物の生育に適した環境"
+          "passage": "地球の長い歴史の中で生物は進化と分化をし、生物種の数は基本的には増える傾向にある。地球上の生物の種類が急激に増えたのが、カンブリア紀と呼ばれる約五億年前のことで、生物種の「ビッグバン」と呼ばれることもある。だが、その後生物の歴史の中では、過去五回、生物種の数が急激に減少する「大絶滅の時代」があったことが化石の分析などから分かっている。（中略）\n\n現在確認されている種の絶滅は、ほんの氷山の一角である。多様な生物が生息している熱帯林が減少する速度からすると、一年間に一千種のうち二万七千種が絶滅していると推定されるとの研究結果が報告されている。現代は地球の歴史の中で六回目の生物の大絶滅時代だと言えるのだ。\n\n六回目の大絶滅時代は、過去の五回と多くの点で異なる。一つは生物が絶滅する速度が非常に速いということだ。化石の分析などから推定された自然界での生物絶滅の速度は百万種に対して一年間に一種というペースだ。多くの研究は、現在の生物絶滅の速度は自然に起こる生物絶滅の速度の百〜千倍で、その速度はどんどん速くなっていると指摘している。今回の大絶滅が、ほとんどが人間活動が原因で起こっているという点も過去と大きく異なる。自然に起こる絶滅は止めることはできなかった。だが、今回の大絶滅は人間の行動パターンが違っていれば起こることはなかった。逆に言えば、人間が行動を改めれば、絶滅を食い止めることができるかもしれないということになる。\n\n過去の大絶滅の後では、恐竜が減った後で哺乳類が栄えるようになったように、ある種の生物がいなくなったことで、他の生物が生息地を広げることができるようになり、その後比較的短時間のうちに種の数は増加に転じている。\n\nだが、今回の大絶滅の場合は、速度が速いために生物が変化についていけない可能性がある。しかも、新たな生物が生まれる「ゆりかご」（注）となるような湿地や熱帯林、浅い海などの場所は、人間の開発行為によって破壊され、汚染されている。大絶滅からの復活につながる生物進化の力も、人間が奪っている可能性が高い。今この地球上で起こっている「第六の大絶滅」は、過去の五回とは質的に大きく異なり、地球の生態系にとって取り返しがつかないものとなる可能性が否定できない。\n\n現在のペースで熱帯林やサンゴ礁、湿地などが破壊されたら、生物種の絶滅や生物多様性の損失は今後も急速に進むことが心配されている。しかも、今世紀半ばくらいには、地球温暖化の進行が生物種の絶滅に拍車を掛けることになることも懸念されている。このままでは、地球の長い歴史の中で例がないほど生物多様性の減少が著しい、傷ついた地球を次世代に引き渡すことになってしまうのである。\n\n（注）ゆりかご：ここでは、生物の生育に適した環境",
+          "explanation": "Jumlah spesies bertambah pesat sekitar 500 juta tahun lalu (Kambrium), lalu mengalami 5 kali kepunahan massal, tetapi setelah tiap kepunahan jumlahnya kembali naik (「その後比較的短時間のうちに種の数は増加に転じている」). Secara umum spesies「増える傾向にある」.\nArti jawaban: Setelah melonjak sekitar 500 juta tahun lalu, sempat mengalami lima kali penurunan drastis, tetapi tetap bertambah."
         },
         {
           "id": "n1_2020_12_bd_soal-59",
@@ -741,7 +799,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題10 次の文章を読んで、後の問いに対する答えとして最もよいものを、１．２．３．４から一つ選びなさい。",
-          "passage": "地球の長い歴史の中で生物は進化と分化をし、生物種の数は基本的には増える傾向にある。地球上の生物の種類が急激に増えたのが、カンブリア紀と呼ばれる約五億年前のことで、生物種の「ビッグバン」と呼ばれることもある。だが、その後生物の歴史の中では、過去五回、生物種の数が急激に減少する「大絶滅の時代」があったことが化石の分析などから分かっている。（中略）\n\n現在確認されている種の絶滅は、ほんの氷山の一角である。多様な生物が生息している熱帯林が減少する速度からすると、一年間に一千種のうち二万七千種が絶滅していると推定されるとの研究結果が報告されている。現代は地球の歴史の中で六回目の生物の大絶滅時代だと言えるのだ。\n\n六回目の大絶滅時代は、過去の五回と多くの点で異なる。一つは生物が絶滅する速度が非常に速いということだ。化石の分析などから推定された自然界での生物絶滅の速度は百万種に対して一年間に一種というペースだ。多くの研究は、現在の生物絶滅の速度は自然に起こる生物絶滅の速度の百〜千倍で、その速度はどんどん速くなっていると指摘している。今回の大絶滅が、ほとんどが人間活動が原因で起こっているという点も過去と大きく異なる。自然に起こる絶滅は止めることはできなかった。だが、今回の大絶滅は人間の行動パターンが違っていれば起こることはなかった。逆に言えば、人間が行動を改めれば、絶滅を食い止めることができるかもしれないということになる。\n\n過去の大絶滅の後では、恐竜が減った後で哺乳類が栄えるようになったように、ある種の生物がいなくなったことで、他の生物が生息地を広げることができるようになり、その後比較的短時間のうちに種の数は増加に転じている。\n\nだが、今回の大絶滅の場合は、速度が速いために生物が変化についていけない可能性がある。しかも、新たな生物が生まれる「ゆりかご」（注）となるような湿地や熱帯林、浅い海などの場所は、人間の開発行為によって破壊され、汚染されている。大絶滅からの復活につながる生物進化の力も、人間が奪っている可能性が高い。今この地球上で起こっている「第六の大絶滅」は、過去の五回とは質的に大きく異なり、地球の生態系にとって取り返しがつかないものとなる可能性が否定できない。\n\n現在のペースで熱帯林やサンゴ礁、湿地などが破壊されたら、生物種の絶滅や生物多様性の損失は今後も急速に進むことが心配されている。しかも、今世紀半ばくらいには、地球温暖化の進行が生物種の絶滅に拍車を掛けることになることも懸念されている。このままでは、地球の長い歴史の中で例がないほど生物多様性の減少が著しい、傷ついた地球を次世代に引き渡すことになってしまうのである。\n\n（注）ゆりかご：ここでは、生物の生育に適した環境"
+          "passage": "地球の長い歴史の中で生物は進化と分化をし、生物種の数は基本的には増える傾向にある。地球上の生物の種類が急激に増えたのが、カンブリア紀と呼ばれる約五億年前のことで、生物種の「ビッグバン」と呼ばれることもある。だが、その後生物の歴史の中では、過去五回、生物種の数が急激に減少する「大絶滅の時代」があったことが化石の分析などから分かっている。（中略）\n\n現在確認されている種の絶滅は、ほんの氷山の一角である。多様な生物が生息している熱帯林が減少する速度からすると、一年間に一千種のうち二万七千種が絶滅していると推定されるとの研究結果が報告されている。現代は地球の歴史の中で六回目の生物の大絶滅時代だと言えるのだ。\n\n六回目の大絶滅時代は、過去の五回と多くの点で異なる。一つは生物が絶滅する速度が非常に速いということだ。化石の分析などから推定された自然界での生物絶滅の速度は百万種に対して一年間に一種というペースだ。多くの研究は、現在の生物絶滅の速度は自然に起こる生物絶滅の速度の百〜千倍で、その速度はどんどん速くなっていると指摘している。今回の大絶滅が、ほとんどが人間活動が原因で起こっているという点も過去と大きく異なる。自然に起こる絶滅は止めることはできなかった。だが、今回の大絶滅は人間の行動パターンが違っていれば起こることはなかった。逆に言えば、人間が行動を改めれば、絶滅を食い止めることができるかもしれないということになる。\n\n過去の大絶滅の後では、恐竜が減った後で哺乳類が栄えるようになったように、ある種の生物がいなくなったことで、他の生物が生息地を広げることができるようになり、その後比較的短時間のうちに種の数は増加に転じている。\n\nだが、今回の大絶滅の場合は、速度が速いために生物が変化についていけない可能性がある。しかも、新たな生物が生まれる「ゆりかご」（注）となるような湿地や熱帯林、浅い海などの場所は、人間の開発行為によって破壊され、汚染されている。大絶滅からの復活につながる生物進化の力も、人間が奪っている可能性が高い。今この地球上で起こっている「第六の大絶滅」は、過去の五回とは質的に大きく異なり、地球の生態系にとって取り返しがつかないものとなる可能性が否定できない。\n\n現在のペースで熱帯林やサンゴ礁、湿地などが破壊されたら、生物種の絶滅や生物多様性の損失は今後も急速に進むことが心配されている。しかも、今世紀半ばくらいには、地球温暖化の進行が生物種の絶滅に拍車を掛けることになることも懸念されている。このままでは、地球の長い歴史の中で例がないほど生物多様性の減少が著しい、傷ついた地球を次世代に引き渡すことになってしまうのである。\n\n（注）ゆりかご：ここでは、生物の生育に適した環境",
+          "explanation": "Perbedaannya: kecepatan kepunahan sangat tinggi (100-1.000 kali alami), dan「ほとんどが人間活動が原因で起こっている」.\nArti jawaban: Karena tindakan manusia, kecepatan kepunahan menjadi sangat tinggi."
         },
         {
           "id": "n1_2020_12_bd_soal-60",
@@ -754,7 +813,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題10 次の文章を読んで、後の問いに対する答えとして最もよいものを、１．２．３．４から一つ選びなさい。",
-          "passage": "地球の長い歴史の中で生物は進化と分化をし、生物種の数は基本的には増える傾向にある。地球上の生物の種類が急激に増えたのが、カンブリア紀と呼ばれる約五億年前のことで、生物種の「ビッグバン」と呼ばれることもある。だが、その後生物の歴史の中では、過去五回、生物種の数が急激に減少する「大絶滅の時代」があったことが化石の分析などから分かっている。（中略）\n\n現在確認されている種の絶滅は、ほんの氷山の一角である。多様な生物が生息している熱帯林が減少する速度からすると、一年間に一千種のうち二万七千種が絶滅していると推定されるとの研究結果が報告されている。現代は地球の歴史の中で六回目の生物の大絶滅時代だと言えるのだ。\n\n六回目の大絶滅時代は、過去の五回と多くの点で異なる。一つは生物が絶滅する速度が非常に速いということだ。化石の分析などから推定された自然界での生物絶滅の速度は百万種に対して一年間に一種というペースだ。多くの研究は、現在の生物絶滅の速度は自然に起こる生物絶滅の速度の百〜千倍で、その速度はどんどん速くなっていると指摘している。今回の大絶滅が、ほとんどが人間活動が原因で起こっているという点も過去と大きく異なる。自然に起こる絶滅は止めることはできなかった。だが、今回の大絶滅は人間の行動パターンが違っていれば起こることはなかった。逆に言えば、人間が行動を改めれば、絶滅を食い止めることができるかもしれないということになる。\n\n過去の大絶滅の後では、恐竜が減った後で哺乳類が栄えるようになったように、ある種の生物がいなくなったことで、他の生物が生息地を広げることができるようになり、その後比較的短時間のうちに種の数は増加に転じている。\n\nだが、今回の大絶滅の場合は、速度が速いために生物が変化についていけない可能性がある。しかも、新たな生物が生まれる「ゆりかご」（注）となるような湿地や熱帯林、浅い海などの場所は、人間の開発行為によって破壊され、汚染されている。大絶滅からの復活につながる生物進化の力も、人間が奪っている可能性が高い。今この地球上で起こっている「第六の大絶滅」は、過去の五回とは質的に大きく異なり、地球の生態系にとって取り返しがつかないものとなる可能性が否定できない。\n\n現在のペースで熱帯林やサンゴ礁、湿地などが破壊されたら、生物種の絶滅や生物多様性の損失は今後も急速に進むことが心配されている。しかも、今世紀半ばくらいには、地球温暖化の進行が生物種の絶滅に拍車を掛けることになることも懸念されている。このままでは、地球の長い歴史の中で例がないほど生物多様性の減少が著しい、傷ついた地球を次世代に引き渡すことになってしまうのである。\n\n（注）ゆりかご：ここでは、生物の生育に適した環境"
+          "passage": "地球の長い歴史の中で生物は進化と分化をし、生物種の数は基本的には増える傾向にある。地球上の生物の種類が急激に増えたのが、カンブリア紀と呼ばれる約五億年前のことで、生物種の「ビッグバン」と呼ばれることもある。だが、その後生物の歴史の中では、過去五回、生物種の数が急激に減少する「大絶滅の時代」があったことが化石の分析などから分かっている。（中略）\n\n現在確認されている種の絶滅は、ほんの氷山の一角である。多様な生物が生息している熱帯林が減少する速度からすると、一年間に一千種のうち二万七千種が絶滅していると推定されるとの研究結果が報告されている。現代は地球の歴史の中で六回目の生物の大絶滅時代だと言えるのだ。\n\n六回目の大絶滅時代は、過去の五回と多くの点で異なる。一つは生物が絶滅する速度が非常に速いということだ。化石の分析などから推定された自然界での生物絶滅の速度は百万種に対して一年間に一種というペースだ。多くの研究は、現在の生物絶滅の速度は自然に起こる生物絶滅の速度の百〜千倍で、その速度はどんどん速くなっていると指摘している。今回の大絶滅が、ほとんどが人間活動が原因で起こっているという点も過去と大きく異なる。自然に起こる絶滅は止めることはできなかった。だが、今回の大絶滅は人間の行動パターンが違っていれば起こることはなかった。逆に言えば、人間が行動を改めれば、絶滅を食い止めることができるかもしれないということになる。\n\n過去の大絶滅の後では、恐竜が減った後で哺乳類が栄えるようになったように、ある種の生物がいなくなったことで、他の生物が生息地を広げることができるようになり、その後比較的短時間のうちに種の数は増加に転じている。\n\nだが、今回の大絶滅の場合は、速度が速いために生物が変化についていけない可能性がある。しかも、新たな生物が生まれる「ゆりかご」（注）となるような湿地や熱帯林、浅い海などの場所は、人間の開発行為によって破壊され、汚染されている。大絶滅からの復活につながる生物進化の力も、人間が奪っている可能性が高い。今この地球上で起こっている「第六の大絶滅」は、過去の五回とは質的に大きく異なり、地球の生態系にとって取り返しがつかないものとなる可能性が否定できない。\n\n現在のペースで熱帯林やサンゴ礁、湿地などが破壊されたら、生物種の絶滅や生物多様性の損失は今後も急速に進むことが心配されている。しかも、今世紀半ばくらいには、地球温暖化の進行が生物種の絶滅に拍車を掛けることになることも懸念されている。このままでは、地球の長い歴史の中で例がないほど生物多様性の減少が著しい、傷ついた地球を次世代に引き渡すことになってしまうのである。\n\n（注）ゆりかご：ここでは、生物の生育に適した環境",
+          "explanation": "Penulis khawatir:「現在のペースで熱帯林やサンゴ礁、湿地などが破壊されたら、…損失は今後も急速に進む」. Teks tidak menyatakan kepunahan pasti terhenti, juga tidak bilang pasti tak bisa dihindari.\nArti jawaban: Jika manusia terus melakukan pembangunan, ekosistem bumi akan semakin rusak."
         },
         {
           "id": "n1_2020_12_bd_soal-61",
@@ -767,7 +827,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題11 次のＡとＢの文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "A: 変化の激しい時代に必要な頭の使い方というと、できるだけ多くの情報を集めて、できるだけ正しく未来を予測するといったことを、イメージする人は少なくないでしょう。しかし、多くの情報を集めても、世の中が予想もしない形で変わると、それらがあまり役に立たなくなってしまう可能性があります。つまり、変化の時代とは、将来が見通しにくい時代でもあるのです。\n\nこのような時代に必要なのは、ただ情報をかき集めることではなく、自分なりの発想や、自分なりの考え方を組み立て、情報を処理することです。\n\n（中略）\n\n情報収集が劇的に楽になった分、「考える」ウエイトはますます重くなっています。いわば、みんなと同じ情報を材料にしながら、いかに新しく、人とは違う発想で、おもしろいことを考えつくか、そういう点での「考える」力がより求められているのです。\n\nB: 今は多くの情報があふれ、インターネットで何でも調べられるようになった。しかしただ待っているだけでは何も手に入らない。あくまで自分から情報を求めていかなければ、あっという間に取り残されてしまう。\n\n技術が高度に発展した現代では、ゼロから何かを生み出したり、人とは異なるものを考え出すのは困難だと思うかもしれない。しかし、独自の視点を持って既存の ものやアイデアを組み合わせていくことで、これまでになかったものを創造することは可能だ。そのためにもやはり、土台となる情報が必要だ。現代は、どれだけ多くの情報を手にしているかで決まるといっても過言ではない。"
+          "passage": "A: 変化の激しい時代に必要な頭の使い方というと、できるだけ多くの情報を集めて、できるだけ正しく未来を予測するといったことを、イメージする人は少なくないでしょう。しかし、多くの情報を集めても、世の中が予想もしない形で変わると、それらがあまり役に立たなくなってしまう可能性があります。つまり、変化の時代とは、将来が見通しにくい時代でもあるのです。\n\nこのような時代に必要なのは、ただ情報をかき集めることではなく、自分なりの発想や、自分なりの考え方を組み立て、情報を処理することです。\n\n（中略）\n\n情報収集が劇的に楽になった分、「考える」ウエイトはますます重くなっています。いわば、みんなと同じ情報を材料にしながら、いかに新しく、人とは違う発想で、おもしろいことを考えつくか、そういう点での「考える」力がより求められているのです。\n\nB: 今は多くの情報があふれ、インターネットで何でも調べられるようになった。しかしただ待っているだけでは何も手に入らない。あくまで自分から情報を求めていかなければ、あっという間に取り残されてしまう。\n\n技術が高度に発展した現代では、ゼロから何かを生み出したり、人とは異なるものを考え出すのは困難だと思うかもしれない。しかし、独自の視点を持って既存の ものやアイデアを組み合わせていくことで、これまでになかったものを創造することは可能だ。そのためにもやはり、土台となる情報が必要だ。現代は、どれだけ多くの情報を手にしているかで決まるといっても過言ではない。",
+          "explanation": "A: mengumpulkan banyak informasi saja tidak cukup, yang lebih penting adalah「考える」力. B:「どれだけ多くの情報を手にしているかで決まる」, jadi informasi itu penting.\nArti jawaban: A bilang itu saja tidak cukup; B bilang itu penting."
         },
         {
           "id": "n1_2020_12_bd_soal-62",
@@ -780,7 +841,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題11 次のＡとＢの文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "A: 変化の激しい時代に必要な頭の使い方というと、できるだけ多くの情報を集めて、できるだけ正しく未来を予測するといったことを、イメージする人は少なくないでしょう。しかし、多くの情報を集めても、世の中が予想もしない形で変わると、それらがあまり役に立たなくなってしまう可能性があります。つまり、変化の時代とは、将来が見通しにくい時代でもあるのです。\n\nこのような時代に必要なのは、ただ情報をかき集めることではなく、自分なりの発想や、自分なりの考え方を組み立て、情報を処理することです。\n\n（中略）\n\n情報収集が劇的に楽になった分、「考える」ウエイトはますます重くなっています。いわば、みんなと同じ情報を材料にしながら、いかに新しく、人とは違う発想で、おもしろいことを考えつくか、そういう点での「考える」力がより求められているのです。\n\nB: 今は多くの情報があふれ、インターネットで何でも調べられるようになった。しかしただ待っているだけでは何も手に入らない。あくまで自分から情報を求めていかなければ、あっという間に取り残されてしまう。\n\n技術が高度に発展した現代では、ゼロから何かを生み出したり、人とは異なるものを考え出すのは困難だと思うかもしれない。しかし、独自の視点を持って既存の ものやアイデアを組み合わせていくことで、これまでになかったものを創造することは可能だ。そのためにもやはり、土台となる情報が必要だ。現代は、どれだけ多くの情報を手にしているかで決まるといっても過言ではない。"
+          "passage": "A: 変化の激しい時代に必要な頭の使い方というと、できるだけ多くの情報を集めて、できるだけ正しく未来を予測するといったことを、イメージする人は少なくないでしょう。しかし、多くの情報を集めても、世の中が予想もしない形で変わると、それらがあまり役に立たなくなってしまう可能性があります。つまり、変化の時代とは、将来が見通しにくい時代でもあるのです。\n\nこのような時代に必要なのは、ただ情報をかき集めることではなく、自分なりの発想や、自分なりの考え方を組み立て、情報を処理することです。\n\n（中略）\n\n情報収集が劇的に楽になった分、「考える」ウエイトはますます重くなっています。いわば、みんなと同じ情報を材料にしながら、いかに新しく、人とは違う発想で、おもしろいことを考えつくか、そういう点での「考える」力がより求められているのです。\n\nB: 今は多くの情報があふれ、インターネットで何でも調べられるようになった。しかしただ待っているだけでは何も手に入らない。あくまで自分から情報を求めていかなければ、あっという間に取り残されてしまう。\n\n技術が高度に発展した現代では、ゼロから何かを生み出したり、人とは異なるものを考え出すのは困難だと思うかもしれない。しかし、独自の視点を持って既存の ものやアイデアを組み合わせていくことで、これまでになかったものを創造することは可能だ。そのためにもやはり、土台となる情報が必要だ。現代は、どれだけ多くの情報を手にしているかで決まるといっても過言ではない。",
+          "explanation": "A:「人とは違う発想で、おもしろいことを考えつく」. B:「独自の視点を持って…これまでになかったものを創造する」. Keduanya menekankan ide orisinal.\nArti jawaban: Memiliki ide yang orisinal."
         },
         {
           "id": "n1_2020_12_bd_soal-63",
@@ -793,7 +855,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題12 次の文章を読んで、後の問いに対する答えとして最もよいものを、１．２．３．４から一つ選びなさい。",
-          "passage": "例えば、３年間ずっとノーミスでやってきた諭田くんが、はじめてミスを出した。\n\n３年前からずっとその仕事ぶりを観てきた上司と、異動していきなり諭田くんのミスに出くわした上司と、諭田くんへの印象は同じだろうか？\n\n両者のミスの「情報占有率」がちがう。つまり、３年間のつきあいの中で、ミスが占める割合と、たった１回初めて諭田くんと接した中で、ミスが占める割合と。\n\n相手は、あなたが過去からずっと積み上げてきたすべての情報で、あなたを判断するのではない。結局は、そのとき相手が持っている情報だけで判断される。その中で、いい情報の占める割合が多ければ「いい人」となる。\n\nあなたが「優しい人」で10年間怒ったことがなかったとしても、10年ぶりに怒ったとき、たまたでくわした初対面の相手にとっては、それが100%だ。あなたを「恐（こわ）い人」だと思う。\n\n自分にふさわしい「メディア力」を相手の中に刻むために、ちょっと「情報占有率」を意識してみるといい。\n\nコミュニケーションでは、出会いからはじまって、相手から見たあなたの「メディア力」が決まるまでの間が肝心だ。つまり、初めの方が慎重さがいる。ここで、かっこつけるのでもなく、でも、あなた以下にもならず、等身大（注１）のあなたの良さが伝わるのが理想だ。\n\nいつも質の高い仕事をしているなら、はじめての仕事先に対して、決していつもの質を落としてはいけない。ふだん静かな人なら、初対面の相手にも、奇（注２）をてらったりせず、普段どおり静かにしていればいい。自分にうそのないふるまいをする、ということは、初対面の相手にこそ大切だ。\n\nさて、ここで問題なのは、ふだんとても穏やかなあなたが、その日はたまたま嫌なことが重なり、攻撃的になっているという場合だ。自分にうそのないということで、相手にきついことを言ってしまったらどうだろう。あなたにとっては、年に１回の、「たまたま不機嫌な日」でも、相手にとっては、あなたに関する情報の100%になる。\n\n初対面の相手、まだ付き合いの浅い相手には、すこし慎重になって考えてほしい。\n\n何が、自分にうそのないふるまいか？自分の正直な姿を伝えるとはどういうことか？\n\n日ごろ99%穏やかなあなたなら、１%の異常よりも、いつもの穏やかさを伝えるほうが、結局は、正直な姿を伝えている。相手の中に、あなたの実像に近い「メディア力」が形成されるからだ。初対面の相手にこそ、平常心であること、普段どおりにやることが大切だ。\n\n（注１）等身大の：誇張のない\n\n（注２）奇をてらう：変わったことをして、他人の気をひこうとする"
+          "passage": "例えば、３年間ずっとノーミスでやってきた諭田くんが、はじめてミスを出した。\n\n３年前からずっとその仕事ぶりを観てきた上司と、異動していきなり諭田くんのミスに出くわした上司と、諭田くんへの印象は同じだろうか？\n\n両者のミスの「情報占有率」がちがう。つまり、３年間のつきあいの中で、ミスが占める割合と、たった１回初めて諭田くんと接した中で、ミスが占める割合と。\n\n相手は、あなたが過去からずっと積み上げてきたすべての情報で、あなたを判断するのではない。結局は、そのとき相手が持っている情報だけで判断される。その中で、いい情報の占める割合が多ければ「いい人」となる。\n\nあなたが「優しい人」で10年間怒ったことがなかったとしても、10年ぶりに怒ったとき、たまたでくわした初対面の相手にとっては、それが100%だ。あなたを「恐（こわ）い人」だと思う。\n\n自分にふさわしい「メディア力」を相手の中に刻むために、ちょっと「情報占有率」を意識してみるといい。\n\nコミュニケーションでは、出会いからはじまって、相手から見たあなたの「メディア力」が決まるまでの間が肝心だ。つまり、初めの方が慎重さがいる。ここで、かっこつけるのでもなく、でも、あなた以下にもならず、等身大（注１）のあなたの良さが伝わるのが理想だ。\n\nいつも質の高い仕事をしているなら、はじめての仕事先に対して、決していつもの質を落としてはいけない。ふだん静かな人なら、初対面の相手にも、奇（注２）をてらったりせず、普段どおり静かにしていればいい。自分にうそのないふるまいをする、ということは、初対面の相手にこそ大切だ。\n\nさて、ここで問題なのは、ふだんとても穏やかなあなたが、その日はたまたま嫌なことが重なり、攻撃的になっているという場合だ。自分にうそのないということで、相手にきついことを言ってしまったらどうだろう。あなたにとっては、年に１回の、「たまたま不機嫌な日」でも、相手にとっては、あなたに関する情報の100%になる。\n\n初対面の相手、まだ付き合いの浅い相手には、すこし慎重になって考えてほしい。\n\n何が、自分にうそのないふるまいか？自分の正直な姿を伝えるとはどういうことか？\n\n日ごろ99%穏やかなあなたなら、１%の異常よりも、いつもの穏やかさを伝えるほうが、結局は、正直な姿を伝えている。相手の中に、あなたの実像に近い「メディア力」が形成されるからだ。初対面の相手にこそ、平常心であること、普段どおりにやることが大切だ。\n\n（注１）等身大の：誇張のない\n\n（注２）奇をてらう：変わったことをして、他人の気をひこうとする",
+          "explanation": "\"Pangsa informasi\" kesalahan adalah porsi kesalahan dari seluruh informasi yang dimiliki atasan. Porsinya paling besar bila hubungannya singkat (informasi lain sedikit) dan kesalahannya banyak (3 kali).\nArti jawaban: Jika Yuta melakukan 3 kesalahan dalam hubungan dengan atasan yang baru sebentar."
         },
         {
           "id": "n1_2020_12_bd_soal-64",
@@ -806,7 +869,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題12 次の文章を読んで、後の問いに対する答えとして最もよいものを、１．２．３．４から一つ選びなさい。",
-          "passage": "例えば、３年間ずっとノーミスでやってきた諭田くんが、はじめてミスを出した。\n\n３年前からずっとその仕事ぶりを観てきた上司と、異動していきなり諭田くんのミスに出くわした上司と、諭田くんへの印象は同じだろうか？\n\n両者のミスの「情報占有率」がちがう。つまり、３年間のつきあいの中で、ミスが占める割合と、たった１回初めて諭田くんと接した中で、ミスが占める割合と。\n\n相手は、あなたが過去からずっと積み上げてきたすべての情報で、あなたを判断するのではない。結局は、そのとき相手が持っている情報だけで判断される。その中で、いい情報の占める割合が多ければ「いい人」となる。\n\nあなたが「優しい人」で10年間怒ったことがなかったとしても、10年ぶりに怒ったとき、たまたでくわした初対面の相手にとっては、それが100%だ。あなたを「恐（こわ）い人」だと思う。\n\n自分にふさわしい「メディア力」を相手の中に刻むために、ちょっと「情報占有率」を意識してみるといい。\n\nコミュニケーションでは、出会いからはじまって、相手から見たあなたの「メディア力」が決まるまでの間が肝心だ。つまり、初めの方が慎重さがいる。ここで、かっこつけるのでもなく、でも、あなた以下にもならず、等身大（注１）のあなたの良さが伝わるのが理想だ。\n\nいつも質の高い仕事をしているなら、はじめての仕事先に対して、決していつもの質を落としてはいけない。ふだん静かな人なら、初対面の相手にも、奇（注２）をてらったりせず、普段どおり静かにしていればいい。自分にうそのないふるまいをする、ということは、初対面の相手にこそ大切だ。\n\nさて、ここで問題なのは、ふだんとても穏やかなあなたが、その日はたまたま嫌なことが重なり、攻撃的になっているという場合だ。自分にうそのないということで、相手にきついことを言ってしまったらどうだろう。あなたにとっては、年に１回の、「たまたま不機嫌な日」でも、相手にとっては、あなたに関する情報の100%になる。\n\n初対面の相手、まだ付き合いの浅い相手には、すこし慎重になって考えてほしい。\n\n何が、自分にうそのないふるまいか？自分の正直な姿を伝えるとはどういうことか？\n\n日ごろ99%穏やかなあなたなら、１%の異常よりも、いつもの穏やかさを伝えるほうが、結局は、正直な姿を伝えている。相手の中に、あなたの実像に近い「メディア力」が形成されるからだ。初対面の相手にこそ、平常心であること、普段どおりにやることが大切だ。\n\n（注１）等身大の：誇張のない\n\n（注２）奇をてらう：変わったことをして、他人の気をひこうとする"
+          "passage": "例えば、３年間ずっとノーミスでやってきた諭田くんが、はじめてミスを出した。\n\n３年前からずっとその仕事ぶりを観てきた上司と、異動していきなり諭田くんのミスに出くわした上司と、諭田くんへの印象は同じだろうか？\n\n両者のミスの「情報占有率」がちがう。つまり、３年間のつきあいの中で、ミスが占める割合と、たった１回初めて諭田くんと接した中で、ミスが占める割合と。\n\n相手は、あなたが過去からずっと積み上げてきたすべての情報で、あなたを判断するのではない。結局は、そのとき相手が持っている情報だけで判断される。その中で、いい情報の占める割合が多ければ「いい人」となる。\n\nあなたが「優しい人」で10年間怒ったことがなかったとしても、10年ぶりに怒ったとき、たまたでくわした初対面の相手にとっては、それが100%だ。あなたを「恐（こわ）い人」だと思う。\n\n自分にふさわしい「メディア力」を相手の中に刻むために、ちょっと「情報占有率」を意識してみるといい。\n\nコミュニケーションでは、出会いからはじまって、相手から見たあなたの「メディア力」が決まるまでの間が肝心だ。つまり、初めの方が慎重さがいる。ここで、かっこつけるのでもなく、でも、あなた以下にもならず、等身大（注１）のあなたの良さが伝わるのが理想だ。\n\nいつも質の高い仕事をしているなら、はじめての仕事先に対して、決していつもの質を落としてはいけない。ふだん静かな人なら、初対面の相手にも、奇（注２）をてらったりせず、普段どおり静かにしていればいい。自分にうそのないふるまいをする、ということは、初対面の相手にこそ大切だ。\n\nさて、ここで問題なのは、ふだんとても穏やかなあなたが、その日はたまたま嫌なことが重なり、攻撃的になっているという場合だ。自分にうそのないということで、相手にきついことを言ってしまったらどうだろう。あなたにとっては、年に１回の、「たまたま不機嫌な日」でも、相手にとっては、あなたに関する情報の100%になる。\n\n初対面の相手、まだ付き合いの浅い相手には、すこし慎重になって考えてほしい。\n\n何が、自分にうそのないふるまいか？自分の正直な姿を伝えるとはどういうことか？\n\n日ごろ99%穏やかなあなたなら、１%の異常よりも、いつもの穏やかさを伝えるほうが、結局は、正直な姿を伝えている。相手の中に、あなたの実像に近い「メディア力」が形成されるからだ。初対面の相手にこそ、平常心であること、普段どおりにやることが大切だ。\n\n（注１）等身大の：誇張のない\n\n（注２）奇をてらう：変わったことをして、他人の気をひこうとする",
+          "explanation": "Bertingkah tanpa berbohong pada diri sendiri berarti tampil seperti biasa: orang yang biasanya tenang tetap tenang, kerja berkualitas tetap berkualitas (「普段どおり」).\nArti jawaban: Menunjukkan diri seperti biasanya."
         },
         {
           "id": "n1_2020_12_bd_soal-65",
@@ -819,7 +883,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題12 次の文章を読んで、後の問いに対する答えとして最もよいものを、１．２．３．４から一つ選びなさい。",
-          "passage": "例えば、３年間ずっとノーミスでやってきた諭田くんが、はじめてミスを出した。\n\n３年前からずっとその仕事ぶりを観てきた上司と、異動していきなり諭田くんのミスに出くわした上司と、諭田くんへの印象は同じだろうか？\n\n両者のミスの「情報占有率」がちがう。つまり、３年間のつきあいの中で、ミスが占める割合と、たった１回初めて諭田くんと接した中で、ミスが占める割合と。\n\n相手は、あなたが過去からずっと積み上げてきたすべての情報で、あなたを判断するのではない。結局は、そのとき相手が持っている情報だけで判断される。その中で、いい情報の占める割合が多ければ「いい人」となる。\n\nあなたが「優しい人」で10年間怒ったことがなかったとしても、10年ぶりに怒ったとき、たまたでくわした初対面の相手にとっては、それが100%だ。あなたを「恐（こわ）い人」だと思う。\n\n自分にふさわしい「メディア力」を相手の中に刻むために、ちょっと「情報占有率」を意識してみるといい。\n\nコミュニケーションでは、出会いからはじまって、相手から見たあなたの「メディア力」が決まるまでの間が肝心だ。つまり、初めの方が慎重さがいる。ここで、かっこつけるのでもなく、でも、あなた以下にもならず、等身大（注１）のあなたの良さが伝わるのが理想だ。\n\nいつも質の高い仕事をしているなら、はじめての仕事先に対して、決していつもの質を落としてはいけない。ふだん静かな人なら、初対面の相手にも、奇（注２）をてらったりせず、普段どおり静かにしていればいい。自分にうそのないふるまいをする、ということは、初対面の相手にこそ大切だ。\n\nさて、ここで問題なのは、ふだんとても穏やかなあなたが、その日はたまたま嫌なことが重なり、攻撃的になっているという場合だ。自分にうそのないということで、相手にきついことを言ってしまったらどうだろう。あなたにとっては、年に１回の、「たまたま不機嫌な日」でも、相手にとっては、あなたに関する情報の100%になる。\n\n初対面の相手、まだ付き合いの浅い相手には、すこし慎重になって考えてほしい。\n\n何が、自分にうそのないふるまいか？自分の正直な姿を伝えるとはどういうことか？\n\n日ごろ99%穏やかなあなたなら、１%の異常よりも、いつもの穏やかさを伝えるほうが、結局は、正直な姿を伝えている。相手の中に、あなたの実像に近い「メディア力」が形成されるからだ。初対面の相手にこそ、平常心であること、普段どおりにやることが大切だ。\n\n（注１）等身大の：誇張のない\n\n（注２）奇をてらう：変わったことをして、他人の気をひこうとする"
+          "passage": "例えば、３年間ずっとノーミスでやってきた諭田くんが、はじめてミスを出した。\n\n３年前からずっとその仕事ぶりを観てきた上司と、異動していきなり諭田くんのミスに出くわした上司と、諭田くんへの印象は同じだろうか？\n\n両者のミスの「情報占有率」がちがう。つまり、３年間のつきあいの中で、ミスが占める割合と、たった１回初めて諭田くんと接した中で、ミスが占める割合と。\n\n相手は、あなたが過去からずっと積み上げてきたすべての情報で、あなたを判断するのではない。結局は、そのとき相手が持っている情報だけで判断される。その中で、いい情報の占める割合が多ければ「いい人」となる。\n\nあなたが「優しい人」で10年間怒ったことがなかったとしても、10年ぶりに怒ったとき、たまたでくわした初対面の相手にとっては、それが100%だ。あなたを「恐（こわ）い人」だと思う。\n\n自分にふさわしい「メディア力」を相手の中に刻むために、ちょっと「情報占有率」を意識してみるといい。\n\nコミュニケーションでは、出会いからはじまって、相手から見たあなたの「メディア力」が決まるまでの間が肝心だ。つまり、初めの方が慎重さがいる。ここで、かっこつけるのでもなく、でも、あなた以下にもならず、等身大（注１）のあなたの良さが伝わるのが理想だ。\n\nいつも質の高い仕事をしているなら、はじめての仕事先に対して、決していつもの質を落としてはいけない。ふだん静かな人なら、初対面の相手にも、奇（注２）をてらったりせず、普段どおり静かにしていればいい。自分にうそのないふるまいをする、ということは、初対面の相手にこそ大切だ。\n\nさて、ここで問題なのは、ふだんとても穏やかなあなたが、その日はたまたま嫌なことが重なり、攻撃的になっているという場合だ。自分にうそのないということで、相手にきついことを言ってしまったらどうだろう。あなたにとっては、年に１回の、「たまたま不機嫌な日」でも、相手にとっては、あなたに関する情報の100%になる。\n\n初対面の相手、まだ付き合いの浅い相手には、すこし慎重になって考えてほしい。\n\n何が、自分にうそのないふるまいか？自分の正直な姿を伝えるとはどういうことか？\n\n日ごろ99%穏やかなあなたなら、１%の異常よりも、いつもの穏やかさを伝えるほうが、結局は、正直な姿を伝えている。相手の中に、あなたの実像に近い「メディア力」が形成されるからだ。初対面の相手にこそ、平常心であること、普段どおりにやることが大切だ。\n\n（注１）等身大の：誇張のない\n\n（注２）奇をてらう：変わったことをして、他人の気をひこうとする",
+          "explanation": "Bagi orang yang baru bertemu, satu kejadian bisa menjadi「あなたに関する情報の100%」. Jadi ia bisa menilai diri kita dari sebagian kecil informasi saja.\nArti jawaban: Karena orang itu mungkin menilai segalanya dari sebagian informasi tentang diri kita."
         },
         {
           "id": "n1_2020_12_bd_soal-66",
@@ -832,7 +897,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題12 次の文章を読んで、後の問いに対する答えとして最もよいものを、１．２．３．４から一つ選びなさい。",
-          "passage": "例えば、３年間ずっとノーミスでやってきた諭田くんが、はじめてミスを出した。\n\n３年前からずっとその仕事ぶりを観てきた上司と、異動していきなり諭田くんのミスに出くわした上司と、諭田くんへの印象は同じだろうか？\n\n両者のミスの「情報占有率」がちがう。つまり、３年間のつきあいの中で、ミスが占める割合と、たった１回初めて諭田くんと接した中で、ミスが占める割合と。\n\n相手は、あなたが過去からずっと積み上げてきたすべての情報で、あなたを判断するのではない。結局は、そのとき相手が持っている情報だけで判断される。その中で、いい情報の占める割合が多ければ「いい人」となる。\n\nあなたが「優しい人」で10年間怒ったことがなかったとしても、10年ぶりに怒ったとき、たまたでくわした初対面の相手にとっては、それが100%だ。あなたを「恐（こわ）い人」だと思う。\n\n自分にふさわしい「メディア力」を相手の中に刻むために、ちょっと「情報占有率」を意識してみるといい。\n\nコミュニケーションでは、出会いからはじまって、相手から見たあなたの「メディア力」が決まるまでの間が肝心だ。つまり、初めの方が慎重さがいる。ここで、かっこつけるのでもなく、でも、あなた以下にもならず、等身大（注１）のあなたの良さが伝わるのが理想だ。\n\nいつも質の高い仕事をしているなら、はじめての仕事先に対して、決していつもの質を落としてはいけない。ふだん静かな人なら、初対面の相手にも、奇（注２）をてらったりせず、普段どおり静かにしていればいい。自分にうそのないふるまいをする、ということは、初対面の相手にこそ大切だ。\n\nさて、ここで問題なのは、ふだんとても穏やかなあなたが、その日はたまたま嫌なことが重なり、攻撃的になっているという場合だ。自分にうそのないということで、相手にきついことを言ってしまったらどうだろう。あなたにとっては、年に１回の、「たまたま不機嫌な日」でも、相手にとっては、あなたに関する情報の100%になる。\n\n初対面の相手、まだ付き合いの浅い相手には、すこし慎重になって考えてほしい。\n\n何が、自分にうそのないふるまいか？自分の正直な姿を伝えるとはどういうことか？\n\n日ごろ99%穏やかなあなたなら、１%の異常よりも、いつもの穏やかさを伝えるほうが、結局は、正直な姿を伝えている。相手の中に、あなたの実像に近い「メディア力」が形成されるからだ。初対面の相手にこそ、平常心であること、普段どおりにやることが大切だ。\n\n（注１）等身大の：誇張のない\n\n（注２）奇をてらう：変わったことをして、他人の気をひこうとする"
+          "passage": "例えば、３年間ずっとノーミスでやってきた諭田くんが、はじめてミスを出した。\n\n３年前からずっとその仕事ぶりを観てきた上司と、異動していきなり諭田くんのミスに出くわした上司と、諭田くんへの印象は同じだろうか？\n\n両者のミスの「情報占有率」がちがう。つまり、３年間のつきあいの中で、ミスが占める割合と、たった１回初めて諭田くんと接した中で、ミスが占める割合と。\n\n相手は、あなたが過去からずっと積み上げてきたすべての情報で、あなたを判断するのではない。結局は、そのとき相手が持っている情報だけで判断される。その中で、いい情報の占める割合が多ければ「いい人」となる。\n\nあなたが「優しい人」で10年間怒ったことがなかったとしても、10年ぶりに怒ったとき、たまたでくわした初対面の相手にとっては、それが100%だ。あなたを「恐（こわ）い人」だと思う。\n\n自分にふさわしい「メディア力」を相手の中に刻むために、ちょっと「情報占有率」を意識してみるといい。\n\nコミュニケーションでは、出会いからはじまって、相手から見たあなたの「メディア力」が決まるまでの間が肝心だ。つまり、初めの方が慎重さがいる。ここで、かっこつけるのでもなく、でも、あなた以下にもならず、等身大（注１）のあなたの良さが伝わるのが理想だ。\n\nいつも質の高い仕事をしているなら、はじめての仕事先に対して、決していつもの質を落としてはいけない。ふだん静かな人なら、初対面の相手にも、奇（注２）をてらったりせず、普段どおり静かにしていればいい。自分にうそのないふるまいをする、ということは、初対面の相手にこそ大切だ。\n\nさて、ここで問題なのは、ふだんとても穏やかなあなたが、その日はたまたま嫌なことが重なり、攻撃的になっているという場合だ。自分にうそのないということで、相手にきついことを言ってしまったらどうだろう。あなたにとっては、年に１回の、「たまたま不機嫌な日」でも、相手にとっては、あなたに関する情報の100%になる。\n\n初対面の相手、まだ付き合いの浅い相手には、すこし慎重になって考えてほしい。\n\n何が、自分にうそのないふるまいか？自分の正直な姿を伝えるとはどういうことか？\n\n日ごろ99%穏やかなあなたなら、１%の異常よりも、いつもの穏やかさを伝えるほうが、結局は、正直な姿を伝えている。相手の中に、あなたの実像に近い「メディア力」が形成されるからだ。初対面の相手にこそ、平常心であること、普段どおりにやることが大切だ。\n\n（注１）等身大の：誇張のない\n\n（注２）奇をてらう：変わったことをして、他人の気をひこうとする",
+          "explanation": "Penulis ingin agar terbentuk「あなたの実像に近い『メディア力』」di benak orang lain, yaitu gambaran yang sesuai diri yang sebenarnya.\nArti jawaban: Berusaha agar \"daya media\" diri tersampaikan dengan tepat kepada orang lain."
         },
         {
           "id": "n1_2020_12_bd_soal-67",
@@ -845,7 +911,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題13 右のページは、ある助成制度の案内である。下の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "田原陶芸 工場見学・陶芸体験のご案内\n\n田原陶芸では、陶磁器の生地の製造から絵付けまでを見学したり、カップや茶わん作りを体験したりすることができます。ご自身がお作りになったものは、後日お送りいたします。\n\n開始時間: ①9時、②10時、③14時\n\n所要時間: A. 工場見学と陶芸体験：約80分 / B. 工場見学：約30分 / 注意 土、日、祝日は工場の一部が見学できない場合もございます。\n\n予約方法: インターネット https://www.tahara-togei/kojo-kengaku/yoyaku/ / 電話 0731-92-3604（8：30〜16：50）\n\n休業日: 年末年始、お盆\n\n費用: 工場見学：無料、陶芸体験：2,000円（送料込み）\n\n所在地: 安見市西町5982\n\n※１ インターネットでのご予約は、見学希望日の３日前まで承っております。\n\n※２ お電話でのご予約は、見学希望日の前日まで承っております。\n\n以下のお客様に関しましては、必ずお電話でご予約ください。準備等ございますので、見学希望日の７日前までにお申し込みをお願いいたします。\n\n●10名以上の団体で利用されるお客様\n\n●学校にかかわる活動で利用されるお客様"
+          "passage": "田原陶芸 工場見学・陶芸体験のご案内\n\n田原陶芸では、陶磁器の生地の製造から絵付けまでを見学したり、カップや茶わん作りを体験したりすることができます。ご自身がお作りになったものは、後日お送りいたします。\n\n開始時間: ①9時、②10時、③14時\n\n所要時間: A. 工場見学と陶芸体験：約80分 / B. 工場見学：約30分 / 注意 土、日、祝日は工場の一部が見学できない場合もございます。\n\n予約方法: インターネット https://www.tahara-togei/kojo-kengaku/yoyaku/ / 電話 0731-92-3604（8：30〜16：50）\n\n休業日: 年末年始、お盆\n\n費用: 工場見学：無料、陶芸体験：2,000円（送料込み）\n\n所在地: 安見市西町5982\n\n※１ インターネットでのご予約は、見学希望日の３日前まで承っております。\n\n※２ お電話でのご予約は、見学希望日の前日まで承っております。\n\n以下のお客様に関しましては、必ずお電話でご予約ください。準備等ございますので、見学希望日の７日前までにお申し込みをお願いいたします。\n\n●10名以上の団体で利用されるお客様\n\n●学校にかかわる活動で利用されるお客様",
+          "explanation": "Kegiatan sekolah (dan rombongan 10 orang ke atas) wajib reservasi lewat telepon paling lambat 7 hari sebelumnya.\nArti jawaban: Reservasi lewat telepon paling lambat 7 hari sebelum tanggal kunjungan."
         },
         {
           "id": "n1_2020_12_bd_soal-68",
@@ -858,7 +925,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題13 右のページは、ある助成制度の案内である。下の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "田原陶芸 工場見学・陶芸体験のご案内\n\n田原陶芸では、陶磁器の生地の製造から絵付けまでを見学したり、カップや茶わん作りを体験したりすることができます。ご自身がお作りになったものは、後日お送りいたします。\n\n開始時間: ①9時、②10時、③14時\n\n所要時間: A. 工場見学と陶芸体験：約80分 / B. 工場見学：約30分 / 注意 土、日、祝日は工場の一部が見学できない場合もございます。\n\n予約方法: インターネット https://www.tahara-togei/kojo-kengaku/yoyaku/ / 電話 0731-92-3604（8：30〜16：50）\n\n休業日: 年末年始、お盆\n\n費用: 工場見学：無料、陶芸体験：2,000円（送料込み）\n\n所在地: 安見市西町5982\n\n※１ インターネットでのご予約は、見学希望日の３日前まで承っております。\n\n※２ お電話でのご予約は、見学希望日の前日まで承っております。\n\n以下のお客様に関しましては、必ずお電話でご予約ください。準備等ございますので、見学希望日の７日前までにお申し込みをお願いいたします。\n\n●10名以上の団体で利用されるお客様\n\n●学校にかかわる活動で利用されるお客様"
+          "passage": "田原陶芸 工場見学・陶芸体験のご案内\n\n田原陶芸では、陶磁器の生地の製造から絵付けまでを見学したり、カップや茶わん作りを体験したりすることができます。ご自身がお作りになったものは、後日お送りいたします。\n\n開始時間: ①9時、②10時、③14時\n\n所要時間: A. 工場見学と陶芸体験：約80分 / B. 工場見学：約30分 / 注意 土、日、祝日は工場の一部が見学できない場合もございます。\n\n予約方法: インターネット https://www.tahara-togei/kojo-kengaku/yoyaku/ / 電話 0731-92-3604（8：30〜16：50）\n\n休業日: 年末年始、お盆\n\n費用: 工場見学：無料、陶芸体験：2,000円（送料込み）\n\n所在地: 安見市西町5982\n\n※１ インターネットでのご予約は、見学希望日の３日前まで承っております。\n\n※２ お電話でのご予約は、見学希望日の前日まで承っております。\n\n以下のお客様に関しましては、必ずお電話でご予約ください。準備等ございますので、見学希望日の７日前までにお申し込みをお願いいたします。\n\n●10名以上の団体で利用されるお客様\n\n●学校にかかわる活動で利用されるお客様",
+          "explanation": "Waktu yang sama-sama kosong bagi ketiganya adalah tanggal 16 sore dan tanggal 20 pagi. Sesuai kunci, yang bisa dipesan adalah tanggal 20 jam 9. Kalender lengkap brosur aslinya tidak tercantum di sini, jadi alasan tanggal 16 sore tidak bisa dipesan tidak terlihat dari teks ini. Tanggal 20 Desember 2020 jatuh pada hari Minggu, dan brosur menyebut pada Sabtu, Minggu, dan hari libur sebagian pabrik mungkin tidak bisa dilihat.\nArti jawaban: Tanggal 20 jam 9; ada bagian pabrik yang tidak bisa dilihat."
         }
       ]
     },
