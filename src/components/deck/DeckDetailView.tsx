@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, lazy, Suspense } from 'react';
 import {
   ArrowLeft,
   Play,
@@ -10,6 +10,7 @@ import {
   Bookmark,
   Trash2,
   Edit2,
+  Puzzle,
 } from 'lucide-react';
 import { UserDeck, DeckItemCategory } from '../../types/rpg';
 import { KotobaItem, KanjiItem, BunpouItem, ItemMasteryRecord } from '../../types/content';
@@ -25,6 +26,16 @@ import { BUNPOU_DATABASE } from '../../data/bunpou';
 import { asWritable } from '../../engine/traits/traits';
 import { resolveDeckItem } from '../../utils/decks';
 import { BookIcon } from '../ui/EngravingIcons';
+import { countBabSentencesForDeck, selectBabsForDeck } from '../../engine/practice/babSentenceBuilder';
+import type { DungeonPayload } from '../../utils/dungeonGenerator';
+
+// Runner dungeon & generator dimuat saat latihan Susun Kalimat dibuka saja.
+const DungeonSessionRunner = lazy(() =>
+  import('../dungeon/DungeonSessionRunner').then(m => ({ default: m.DungeonSessionRunner }))
+);
+
+/** Satu putaran kalimat bab (maks. 15 soal per sesi). */
+const MAX_SENTENCE_FLOORS = 15;
 
 export interface DeckDetailViewProps {
   deck: UserDeck;
@@ -82,6 +93,33 @@ export const DeckDetailView: React.FC<DeckDetailViewProps> = ({
   userDecks = [],
 }) => {
   const [activeRunner, setActiveRunner] = useState<'flashcard' | 'writing' | null>(null);
+  const [sentencePayload, setSentencePayload] = useState<DungeonPayload | null>(null);
+
+  // Susun Kalimat per bab: kalimat dari pola & kotoba bab yang cocok dengan deck ini.
+  const babSentenceCount = useMemo(() => countBabSentencesForDeck(deck), [deck]);
+  const babLabel = useMemo(() => {
+    const babs = selectBabsForDeck(deck);
+    if (!babs.length) return '';
+    return babs.length === 1 ? `Bab ${babs[0]}` : `Bab ${babs[0]}–${babs[babs.length - 1]}`;
+  }, [deck]);
+
+  const startSentencePractice = async () => {
+    playSound('click', soundEnabled);
+    const { generateDungeonSession } = await import('../../utils/dungeonGenerator');
+    const payload = generateDungeonSession(
+      {
+        type: 'sakubun',
+        levelCategory: 'all',
+        floorCount: Math.min(MAX_SENTENCE_FLOORS, Math.max(1, babSentenceCount)),
+        mode: 'standard',
+        deckId: deck.id,
+        deckTitle: deck.title,
+        sourceType: 'deck',
+      },
+      [deck]
+    );
+    setSentencePayload(payload);
+  };
 
   // Extract real database entities scoped to this deck
   const deckKotoba = useMemo<KotobaItem[]>(() => {
@@ -149,6 +187,23 @@ export const DeckDetailView: React.FC<DeckDetailViewProps> = ({
 
   return (
     <div className="space-y-6 animate-fade-in pb-16">
+      {sentencePayload && (
+        <Suspense fallback={null}>
+          <DungeonSessionRunner
+            payload={sentencePayload}
+            onClose={() => setSentencePayload(null)}
+            onRestart={async (cfg) => {
+              const { generateDungeonSession } = await import('../../utils/dungeonGenerator');
+              setSentencePayload(generateDungeonSession(cfg, [deck]));
+            }}
+            onRewardPlayer={onRewardPlayer}
+            onCompleteStudyItem={onCompleteStudyItem}
+            soundEnabled={soundEnabled}
+            userDecks={userDecks}
+          />
+        </Suspense>
+      )}
+
       {/* 1. Back & Breadcrumb Bar */}
       <div className="flex items-center justify-between flex-wrap gap-2">
         <button
@@ -268,6 +323,19 @@ export const DeckDetailView: React.FC<DeckDetailViewProps> = ({
               <PenTool className="w-3.5 h-3.5 text-indigo" />
               <span>Latihan Menulis ({writableCount})</span>
             </button>
+
+            {/* Susun Kalimat per bab (pola & kotoba bab, urut per bab) */}
+            {babSentenceCount > 0 && (
+              <button
+                type="button"
+                onClick={startSentencePractice}
+                className="bg-surface-elevated text-text-primary border border-border-primary shadow-sm hover:scale-105 cursor-pointer px-4 py-2.5 rounded-2xl font-heading font-bold text-xs flex items-center gap-2 transition-all"
+                title={`Susun kalimat memakai pola dan kotoba ${babLabel}`}
+              >
+                <Puzzle className="w-3.5 h-3.5 text-gold" />
+                <span>Susun Kalimat {babLabel} ({babSentenceCount})</span>
+              </button>
+            )}
 
             {/* If Template: Salin ke Buku Saku */}
             {isTemplate && onCloneTemplate && (

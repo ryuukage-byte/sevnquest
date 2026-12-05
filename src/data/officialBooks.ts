@@ -2,6 +2,7 @@ import { OfficialBook, OfficialChapter } from '../types/books';
 import { kanaDojoKotobaIds } from './entityIds';
 import { UserDeck, DeckItemRef } from '../types/rpg';
 import { THEMATIC_BOOKS } from './thematicBooks';
+import { getMinnaBabMaterials, minnaChapterId, MinnaBabMaterial } from './minnaMaterials';
 import bunpouDb from './db/bunpou.json';
 import bunpouW1 from './db/bunpou_w1.json';
 import bunpouW2 from './db/bunpou_w2.json';
@@ -28,19 +29,13 @@ const kotobaList = Object.values(kotobaDb as Record<string, { id: string; jlpt?:
 const allBunpou = bunpouDb as Array<{ id: string; title: string; level?: string }>;
 
 // Helper to get Kanzen/Minna bunpou slices
-const n5Bunpou = allBunpou.filter(b => b.id.includes('_n5_') || b.level === 'N5').map(b => b.id);
-const n4Bunpou = allBunpou.filter(b => b.id.includes('_n4_') || b.level === 'N4').map(b => b.id);
 const n2Bunpou = allBunpou.filter(b => b.id.includes('_n2_') || b.level === 'N2').map(b => b.id);
 const n1Bunpou = allBunpou.filter(b => b.id.includes('_n1_') || b.level === 'N1').map(b => b.id);
 
-const n5Kanji = kanjiList.filter(k => k.jlpt === 'N5').map(k => k.id || k.character);
-const n4Kanji = kanjiList.filter(k => k.jlpt === 'N4').map(k => k.id || k.character);
 const n3Kanji = kanjiList.filter(k => k.jlpt === 'N3').map(k => k.id || k.character);
 const n2Kanji = kanjiList.filter(k => k.jlpt === 'N2').map(k => k.id || k.character);
 const n1Kanji = kanjiList.filter(k => k.jlpt === 'N1').map(k => k.id || k.character);
 
-const n5Kotoba = kotobaList.filter(k => (k.jlpt === 'N5' || k.level === 'N5') && !k.id.startsWith('kt_train_')).map(k => k.id);
-const n4Kotoba = kotobaList.filter(k => k.jlpt === 'N4' || k.level === 'N4').map(k => k.id);
 const n3Kotoba = kotobaList.filter(k => k.jlpt === 'N3' || k.level === 'N3').map(k => k.id);
 const n2Kotoba = kotobaList.filter(k => k.jlpt === 'N2' || k.level === 'N2').map(k => k.id);
 const n1Kotoba = kotobaList.filter(k => k.jlpt === 'N1' || k.level === 'N1').map(k => k.id);
@@ -150,166 +145,36 @@ const kanaChapters: OfficialChapter[] = [
 ];
 
 // -------------------------------------------------------------
-// 2. MINNA NO NIHONGO I (N5)
+// 2 & 3. MINNA NO NIHONGO I & II — satu deck per bab (第1課〜第50課)
+// Pola, kotoba, dan kanji tiap bab diambil dari data bab (data/minnaLessons.ts),
+// bukan potongan daftar JLPT, sehingga urutannya sama dengan buku.
 // -------------------------------------------------------------
-const minnaN5Chapters: OfficialChapter[] = [
-  {
-    id: 'ch_minna1_1',
-    bookId: 'book_minna_n5',
-    chapterNumber: 1,
-    titleJp: '第1課〜第5課：自己紹介・指示代名詞・助詞基礎',
-    titleId: 'Bab 1〜5: Perkenalan & Partikel Dasar (Wa, Ka, No, Mo)',
-    subtitle: 'Dasar Predikat Nominal & Tanya Jawab',
-    description: 'Pola kalimat dasar ~wa ~desu, kalimat sanggah dewa arimasen, kepemilikan no, penunjuk kore/sore/are, dan salam awal.',
-    coverIcon: '初',
+function minnaChapter(m: MinnaBabMaterial, bookId: string, bookNo: 'I' | 'II'): OfficialChapter {
+  const { lesson } = m;
+  return {
+    id: minnaChapterId(lesson.bab),
+    bookId,
+    chapterNumber: lesson.bab,
+    titleJp: `第${lesson.bab}課：${lesson.titleJp}`,
+    titleId: `Bab ${lesson.bab}: ${lesson.title}`,
+    subtitle: `Minna no Nihongo ${bookNo} · Bab ${lesson.bab}`,
+    description: `Pola bab ${lesson.bab}: ${lesson.summary}.`,
+    coverIcon: lesson.coverIcon,
     items: [
-      ...toRefs(n5Bunpou.slice(0, 12), 'bunpou'),
-      ...toRefs(n5Kanji.slice(0, 10), 'kanji'),
-      ...toRefs(n5Kotoba.slice(0, 15), 'kotoba'),
-    ]
-  },
-  {
-    id: 'ch_minna1_2',
-    bookId: 'book_minna_n5',
-    chapterNumber: 2,
-    titleJp: '第6課〜第10課：日常動詞・場所・存在表現',
-    titleId: 'Bab 6〜10: Kata Kerja Harian, Lokasi, & Keberadaan (Imasu/Arimasu)',
-    subtitle: 'Aktivitas Harian & Tata Ruang',
-    description: 'Kata kerja bentuk -masu, partikel o (objek), de (tempat aksi), he/ni (tujuan), serta keberadaan orang/benda (imasu/arimasu).',
-    coverIcon: '日',
-    items: [
-      ...toRefs(n5Bunpou.slice(12, 24), 'bunpou'),
-      ...toRefs(n5Kanji.slice(10, 20), 'kanji'),
-      ...toRefs(n5Kotoba.slice(15, 30), 'kotoba'),
-    ]
-  },
-  {
-    id: 'ch_minna1_3',
-    bookId: 'book_minna_n5',
-    chapterNumber: 3,
-    titleJp: '第11課〜第15課：数・形容詞・て形基礎',
-    titleId: 'Bab 11〜15: Bilangan, Waktu, Kata Sifat, & Bentuk -Te',
-    subtitle: 'Deskripsi Sifat & Rangkaian Tindakan',
-    description: 'Kata bilangan, kata sifat -i dan -na, perbandingan yori/hou ga, konjugasi bentuk -te, serta permintaan sopan ~te kudasai.',
-    coverIcon: '形',
-    items: [
-      ...toRefs(n5Bunpou.slice(24, 38), 'bunpou'),
-      ...toRefs(n5Kanji.slice(20, 32), 'kanji'),
-      ...toRefs(n5Kotoba.slice(30, 45), 'kotoba'),
-    ]
-  },
-  {
-    id: 'ch_minna1_4',
-    bookId: 'book_minna_n5',
-    chapterNumber: 4,
-    titleJp: '第16課〜第20課：継続・許可・ない形・辞書形',
-    titleId: 'Bab 16〜20: Izin, Larangan, Bentuk -Nai, & Bentuk Kamus',
-    subtitle: 'Aturan Sosial & Ragam Biasa (Futsukei)',
-    description: 'Pola izin ~te mo ii desu, larangan ~te wa ikemasen, bentuk negatif ~nakereba narimasen, dan bentuk kamus (jishokei).',
-    coverIcon: '辞',
-    items: [
-      ...toRefs(n5Bunpou.slice(38, 52), 'bunpou'),
-      ...toRefs(n5Kanji.slice(32, 45), 'kanji'),
-      ...toRefs(n5Kotoba.slice(45, 60), 'kotoba'),
-    ]
-  },
-  {
-    id: 'ch_minna1_5',
-    bookId: 'book_minna_n5',
-    chapterNumber: 5,
-    titleJp: '第21課〜第25課：意見・経験・た形・条件 (たら)',
-    titleId: 'Bab 21〜25: Opini, Pengalaman, Bentuk -Ta, & Pengandaian -Tara',
-    subtitle: 'Puncak Minna no Nihongo Shokyū I',
-    description: 'Opini ~to omoimasu, kutipan ~to iimashita, bentuk lampau futsukei (ta-kei), pengalaman ~ta koto ga aru, dan pengandaian ~tara.',
-    coverIcon: '達',
-    items: [
-      ...toRefs(n5Bunpou.slice(52, 68), 'bunpou'),
-      ...toRefs(n5Kanji.slice(45, 60), 'kanji'),
-      ...toRefs(n5Kotoba.slice(60, 80), 'kotoba'),
-    ]
-  }
-];
+      ...toRefs(m.bunpouIds, 'bunpou'),
+      ...toRefs(m.kotobaIds, 'kotoba'),
+      ...toRefs(m.kanjiIds, 'kanji'),
+    ],
+  };
+}
 
-// -------------------------------------------------------------
-// 3. MINNA NO NIHONGO II (N4)
-// -------------------------------------------------------------
-const minnaN4Chapters: OfficialChapter[] = [
-  {
-    id: 'ch_minna2_1',
-    bookId: 'book_minna_n4',
-    chapterNumber: 1,
-    titleJp: '第26課〜第30課：〜んです・可能形・結果の状態',
-    titleId: 'Bab 26〜30: Alasan ~Ndesu, Bentuk Potensial, & Keadaan Selesai',
-    subtitle: 'Penjelasan Alasan & Kemampuan',
-    description: 'Penekanan alasan ~ndesu, konjugasi bentuk bisa/potensial (kanoukei), kondisi aksi selesai ~te shimaimashita, dan benda sengaja ditata ~te arimasu.',
-    coverIcon: '能',
-    items: [
-      ...toRefs(n4Bunpou.slice(0, 15), 'bunpou'),
-      ...toRefs(n4Kanji.slice(0, 12), 'kanji'),
-      ...toRefs(n4Kotoba.slice(0, 15), 'kotoba'),
-    ]
-  },
-  {
-    id: 'ch_minna2_2',
-    bookId: 'book_minna_n4',
-    chapterNumber: 2,
-    titleJp: '第31課〜第35課：意向形・助言・条件形 (〜ば)',
-    titleId: 'Bab 31〜35: Maksud (Ikoukei), Saran, Prediksi, & Pengandaian -Ba',
-    subtitle: 'Rencana Masa Depan & Pengandaian Formal',
-    description: 'Bentuk niat ~ou to omou, saran ~hou ga ii, dugaan ~kamoshiremasen, ramalan cuaca ~deshou, dan konjugasi pengandaian ba-kei.',
-    coverIcon: '意',
-    items: [
-      ...toRefs(n4Bunpou.slice(15, 30), 'bunpou'),
-      ...toRefs(n4Kanji.slice(12, 24), 'kanji'),
-      ...toRefs(n4Kotoba.slice(15, 30), 'kotoba'),
-    ]
-  },
-  {
-    id: 'ch_minna2_3',
-    bookId: 'book_minna_n4',
-    chapterNumber: 3,
-    titleJp: '第36課〜第40課：〜ように・受身形・使役形',
-    titleId: 'Bab 36〜40: Tujuan (You ni), Bentuk Pasif (Ukemi), & Kausatif',
-    subtitle: 'Target Kebiasaan & Kalimat Pasif/Suruh',
-    description: 'Tujuan ~you ni suru, bentuk pasif (terkena aksi orang lain), konjugasi kausatif (membuat/menyuruh orang lain melakukan).',
-    coverIcon: '受',
-    items: [
-      ...toRefs(n4Bunpou.slice(30, 46), 'bunpou'),
-      ...toRefs(n4Kanji.slice(24, 36), 'kanji'),
-      ...toRefs(n4Kotoba.slice(30, 45), 'kotoba'),
-    ]
-  },
-  {
-    id: 'ch_minna2_4',
-    bookId: 'book_minna_n4',
-    chapterNumber: 4,
-    titleJp: '第41課〜第45課：受身使役・授受表現・〜のに',
-    titleId: 'Bab 41〜45: Kausatif-Pasif, Memberi-Menerima, & Kontras ~Noni',
-    subtitle: 'Terpaksa Melakukan & Dinamika Sosial',
-    description: 'Bentuk terpaksa melakukan (shieki ukemi), sopan santun memberi-menerima (itadaku, kudasaru, yaru), dan kekecewaan ~noni.',
-    coverIcon: '授',
-    items: [
-      ...toRefs(n4Bunpou.slice(46, 62), 'bunpou'),
-      ...toRefs(n4Kanji.slice(36, 48), 'kanji'),
-      ...toRefs(n4Kotoba.slice(45, 60), 'kotoba'),
-    ]
-  },
-  {
-    id: 'ch_minna2_5',
-    bookId: 'book_minna_n4',
-    chapterNumber: 5,
-    titleJp: '第46課〜第50課：ところ・ばかり・敬語 (尊敬・謙譲)',
-    titleId: 'Bab 46〜50: Nuansa Waktu (Tokoro/Bakari) & Keigo Lengkap',
-    subtitle: 'Puncak Minna no Nihongo Shokyū II & Etika Bahasa',
-    description: 'Tahapan waktu ~tokoro da, baru saja ~bakari da, perkiraan ~hazuda, serta bahasa hormat Sonkeigo dan bahasa rendah diri Kenjougo.',
-    coverIcon: '敬',
-    items: [
-      ...toRefs(n4Bunpou.slice(62, 80), 'bunpou'),
-      ...toRefs(n4Kanji.slice(48, 60), 'kanji'),
-      ...toRefs(n4Kotoba.slice(60, 80), 'kotoba'),
-    ]
-  }
-];
+const minnaMaterials = getMinnaBabMaterials();
+const minnaN5Chapters: OfficialChapter[] = minnaMaterials
+  .filter(m => m.lesson.bab <= 25)
+  .map(m => minnaChapter(m, 'book_minna_n5', 'I'));
+const minnaN4Chapters: OfficialChapter[] = minnaMaterials
+  .filter(m => m.lesson.bab >= 26)
+  .map(m => minnaChapter(m, 'book_minna_n4', 'II'));
 
 // -------------------------------------------------------------
 // 4. NIHONGO SOUMATOME N3
@@ -800,7 +665,8 @@ export function chapterToUserDeck(chapter: OfficialChapter, book: OfficialBook):
     coverIcon: chapter.coverIcon || book.coverIcon,
     createdAt: now,
     updatedAt: now,
-    items: chapter.items
+    items: chapter.items,
+    sourceChapterId: chapter.id
   };
 }
 
@@ -854,7 +720,8 @@ export function cloneChapterToUserDecks(
     coverIcon: chapter.coverIcon || book.coverIcon,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
-    items: chapter.items.map(item => ({ ...item, addedAt: new Date().toISOString() }))
+    items: chapter.items.map(item => ({ ...item, addedAt: new Date().toISOString() })),
+    sourceChapterId: chapter.id
   };
 
   return {

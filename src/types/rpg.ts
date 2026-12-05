@@ -145,6 +145,8 @@ export interface UserDeck {
   createdAt: string;
   updatedAt: string;
   items: DeckItemRef[];
+  /** ID bab Buku Kurikulum Resmi asal deck (deck salinan), mis. `ch_minna_b06`. */
+  sourceChapterId?: string;
 }
 
 export interface StageClearData {

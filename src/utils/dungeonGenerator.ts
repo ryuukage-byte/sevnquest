@@ -4,7 +4,8 @@ import { BUNPOU_DATABASE } from '../data/bunpou';
 import { LIBRARY_PATTERN_SCHEMAS } from '../data/libraryPatterns';
 import { ResolvedDeckItem, resolveDeckItem } from './decks';
 import { DeckItemRef, UserDeck } from '../types/rpg';
-import { generateSentenceExercise, SentencePracticeExercise, PATTERN_SCHEMAS } from '../engine';
+import { generateSentenceExercise, SentencePracticeExercise, PATTERN_SCHEMAS, NATURAL_PAIRS } from '../engine';
+import { buildBabSentenceExercises, countBabSentencesForDeck } from '../engine/practice/babSentenceBuilder';
 import {
   generateConjugationQuestion,
   ConjugationDrillQuestion,
@@ -99,6 +100,11 @@ export function isDeckCompatibleWithDungeon(
 
   if (dungeonType === 'sakubun') {
     const bunpouItems = items.filter(it => it.category === 'bunpou');
+    // Deck bab (Minna no Nihongo) atau deck yang kotobanya cocok dengan bab: pakai bank kalimat bab.
+    const babSentences = countBabSentencesForDeck(deck);
+    if (babSentences > 0) {
+      return { isCompatible: true, matchedCount: Math.max(babSentences, bunpouItems.length) };
+    }
     if (bunpouItems.length === 0) {
       return {
         isCompatible: false,
@@ -445,6 +451,14 @@ export function generateDungeonSession(config: DungeonConfig, userDecks?: UserDe
 
   // ==================== C. SAKUBUN (SENTENCE BUILDER) DUNGEON ====================
   else if (type === 'sakubun') {
+    // 1. Deck yang cocok dengan bab Minna no Nihongo: kalimat bab itu, kotoba ikut deck, urut per bab.
+    const babExercises = selectedDeck ? buildBabSentenceExercises({ deck: selectedDeck, count }) : [];
+    if (babExercises.length > 0) {
+      payload.sakubunExercises = babExercises;
+      return payload;
+    }
+
+    // 2. Selain itu: pola mesin kalimat (J-LIE).
     const allSchemas = Object.values(PATTERN_SCHEMAS);
     let targetSchemas = allSchemas;
 
@@ -486,14 +500,35 @@ export function generateDungeonSession(config: DungeonConfig, userDecks?: UserDe
     }
 
     const exercises: SentencePracticeExercise[] = [];
-    const shuffledSchemas = shuffleArray(targetSchemas);
+    // Dengan deck: urutan pola mengikuti urutan deck. Tanpa deck: acak.
+    const orderedSchemas = selectedDeck ? targetSchemas : shuffleArray(targetSchemas);
+
+    // Kotoba ikut deck: pakai pasangan kata kerja–objek yang katanya ada di deck.
+    const deckWords = new Set(
+      (selectedDeck?.items || [])
+        .filter(it => it.category === 'kotoba')
+        .map(it => KOTOBA_DATABASE[it.id]?.word)
+        .filter(Boolean) as string[]
+    );
+    const deckPairs = NATURAL_PAIRS.filter(p => deckWords.has(p.verb.word) || deckWords.has(p.object.word));
 
     for (let i = 0; i < count; i++) {
-      const schema = shuffledSchemas[i % shuffledSchemas.length];
+      const schema = orderedSchemas[i % orderedSchemas.length];
+      const pair = deckPairs.length ? deckPairs[i % deckPairs.length] : undefined;
       try {
         const ex = generateSentenceExercise({
           patternId: schema.id,
           includeDistractors: true,
+          ...(pair ? {
+            verbWord: pair.verb.word,
+            verbReading: pair.verb.reading,
+            verbMeaningId: pair.verb.meaningId,
+            verbMeaningEn: pair.verb.meaningEn,
+            objectWord: pair.object.word,
+            objectReading: pair.object.reading,
+            objectMeaningId: pair.object.meaningId,
+            objectMeaningEn: pair.object.meaningEn,
+          } : {}),
         });
         if (ex) {
           exercises.push(ex);

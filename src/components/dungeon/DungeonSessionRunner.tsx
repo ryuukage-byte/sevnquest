@@ -131,6 +131,17 @@ interface DungeonSessionRunnerProps {
   onUpdateDecks?: (decks: UserDeck[]) => void;
 }
 
+/** Teks balok kata; furigana kecil di atasnya bila bacaan berbeda dari tulisan. */
+const TileLabel: React.FC<{ text: string; reading?: string }> = ({ text, reading }) =>
+  reading && reading !== text ? (
+    <span className="inline-flex flex-col items-center leading-tight">
+      <span className="text-[9px] font-normal opacity-70">{reading}</span>
+      <span>{text}</span>
+    </span>
+  ) : (
+    <>{text}</>
+  );
+
 export const DungeonSessionRunner: React.FC<DungeonSessionRunnerProps> = ({
   payload,
   onClose,
@@ -776,6 +787,11 @@ export const DungeonSessionRunner: React.FC<DungeonSessionRunnerProps> = ({
                     <div className="space-y-4">
                       {/* Meaning / Target */}
                       <div className="p-4 rounded-2xl bg-surface-inset border border-border-subtle space-y-1 text-center sm:text-left">
+                        {ex.bab !== undefined && (
+                          <div className="flex justify-center sm:justify-start pb-1">
+                            <span className="rpg-badge-status font-jp">{ex.patternTitle}</span>
+                          </div>
+                        )}
                         <span className="text-[10px] font-mono text-text-muted uppercase">
                           Susun potongan kata menjadi kalimat berikut:
                         </span>
@@ -842,7 +858,7 @@ export const DungeonSessionRunner: React.FC<DungeonSessionRunnerProps> = ({
                                   onClick={() => handleRemoveTile(t)}
                                   className="btn-physical-secondary px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold font-jp cursor-pointer transition-transform"
                                 >
-                                  {t.text}
+                                  <TileLabel text={t.text} reading={t.reading} />
                                 </button>
                               ))
                             )}
@@ -864,7 +880,7 @@ export const DungeonSessionRunner: React.FC<DungeonSessionRunnerProps> = ({
                                       : 'btn-physical-secondary cursor-pointer'
                                   }`}
                                 >
-                                  {t.text}
+                                  <TileLabel text={t.text} reading={t.reading} />
                                 </button>
                               );
                             })}
