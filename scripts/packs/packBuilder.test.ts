@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  aggregate, buildDictIndex, buildPackBook, classifyQuestion, examLabel, extractFromExam,
+  aggregate, buildDictIndex, buildPackBook, classifyQuestion, CORE_CHAPTERS, coreWordStats, examLabel, extractFromExam,
   matchReadingTarget, matchSurface, usageWord, chanceLabel, adminNoteFor, type DictEntry, type Exam,
 } from './packBuilder';
 
@@ -129,4 +129,32 @@ test('examLabel', () => {
   assert.equal(examLabel('n1_2023_07'), 'Jul 2023');
   assert.equal(examLabel('n3_2020_12'), 'Des 2020');
   assert.equal(examLabel('jft_001'), 'jft_001');
+});
+
+test('classifyQuestion mengenali instruksi soal N4/N5 (hiragana, berspasi)', () => {
+  assert.equal(classifyQuestion('もんだい1 ___のことばは ひらがなで どう かきますか。'), 'reading');
+  assert.equal(classifyQuestion('もんだい2 ___のことばは どう かきますか。'), 'writing');
+  assert.equal(classifyQuestion('問題２ のことばはどう書きますか。'), 'writing');
+  assert.equal(classifyQuestion('もんだい3 ( )に なにを いれますか。'), 'context');
+  assert.equal(classifyQuestion('もんだい4 のぶんと だいたい おなじ いみの ぶんが あります。'), 'paraphrase');
+  assert.equal(classifyQuestion('もんだい5 つぎの ことばの つかいかたで いちばん いい ものを'), 'usage');
+});
+
+test('coreWordStats + CORE_CHAPTERS: kata soal di Wajib, pengecoh di Penting, kosakata inti di Pelengkap', () => {
+  const entries = [
+    { id: 'a', word: '雨', jlpt: 'N5' }, { id: 'b', word: '空', jlpt: 'N5' }, { id: 'b2', word: '空', jlpt: 'N5' },
+    { id: 'c', word: '経済', jlpt: 'N3' }, { id: 'd', word: '本', jlpt: 'N5' },
+  ];
+  const fromExam = [
+    { id: 'a', exams: ['n5_001'], target: 1, answer: 0, distractor: 0, lowConfidence: false },
+    { id: 'd', exams: ['n5_001'], target: 0, answer: 0, distractor: 1, lowConfidence: false },
+  ];
+  const core = coreWordStats(entries, 'N5', new Set(fromExam.map(s => s.id)));
+  assert.deepEqual(core.map(s => s.id), ['b'], 'satu entri per tulisan, level lain dan kata ujian dilewati');
+  const book = buildPackBook({ packId: 'kilat-n5', level: 'N5', examIds: ['n5_001'], stats: [...fromExam, ...core], chapters: CORE_CHAPTERS, addedAt: 'x' });
+  assert.deepEqual(book.chapters.map(c => [c.titleId, c.items.map(i => i.id), c.items[0].notes]), [
+    ['Wajib', ['a'], 'Peluang muncul: sangat tinggi'],
+    ['Penting', ['d'], 'Peluang muncul: tinggi'],
+    ['Pelengkap', ['b'], 'Peluang muncul: sedang'],
+  ]);
 });
