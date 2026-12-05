@@ -20,7 +20,8 @@
             "しょうさい"
           ],
           "correctIndex": 3,
-          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「詳細」(rincian, detail) dibaca「しょうさい」. 詳 = しょう, 細 = さい. そうざい = 惣菜 (lauk siap saji).\nArti kalimat: Tolong tuliskan situasinya secara rinci."
         },
         {
           "id": "n2_2024_07_mg_soal-2",
@@ -32,7 +33,8 @@
             "ぶんかつ"
           ],
           "correctIndex": 0,
-          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「分析」(analisis) dibaca「ぶんせき」. ぶんかい = 分解 (penguraian), ぶんせつ = 文節 (frasa), ぶんかつ = 分割 (pembagian).\nArti kalimat: Analisisnya butuh sedikit waktu."
         },
         {
           "id": "n2_2024_07_mg_soal-3",
@@ -44,7 +46,8 @@
             "たまって"
           ],
           "correctIndex": 1,
-          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「絡まって」(terbelit, kusut) dibaca「からまって」. はさまって = 挟まって (terjepit), つまって = 詰まって (tersumbat), たまって = 溜まって (menumpuk).\nArti kalimat: Rambut saya tersangkut kusut di sisir."
         },
         {
           "id": "n2_2024_07_mg_soal-4",
@@ -56,7 +59,8 @@
             "のんらく"
           ],
           "correctIndex": 1,
-          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「農薬」(pestisida) dibaca「のうやく」. 農 = のう (pertanian), 薬 = やく (obat).\nArti kalimat: Di sini sayuran ditanam tanpa memakai pestisida sama sekali."
         },
         {
           "id": "n2_2024_07_mg_soal-5",
@@ -68,7 +72,8 @@
             "なごやか"
           ],
           "correctIndex": 2,
-          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「鮮やか」(cerah, mencolok, jelas) dibaca「あざやか」. おだやか = 穏やか (tenang), さわやか = 爽やか (segar), なごやか = 和やか (hangat, rukun).\nArti kalimat: Saya ingat betul (warnanya) sangat cerah."
         },
         {
           "id": "n2_2024_07_mg_soal-6",
@@ -80,7 +85,8 @@
             "貴望"
           ],
           "correctIndex": 1,
-          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。"
+          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "explanation": "「しぼう」ditulis「志望」(keinginan, cita-cita memilih). 希望 dibaca きぼう (harapan).\nArti kalimat: Tolong ceritakan alasan Anda melamar ke perusahaan ini."
         },
         {
           "id": "n2_2024_07_mg_soal-7",
@@ -92,7 +98,8 @@
             "単遍"
           ],
           "correctIndex": 0,
-          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。"
+          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "explanation": "「たんぺん」ditulis「短編」(cerita pendek). 短 = pendek, 編 = menyusun/karya. 単 berarti tunggal, 遍 berarti merata.\nArti kalimat: Novel cerita pendek pengarang itu sangat menarik."
         },
         {
           "id": "n2_2024_07_mg_soal-8",
@@ -104,7 +111,8 @@
             "失って"
           ],
           "correctIndex": 2,
-          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。"
+          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "explanation": "「ちって」ditulis「散って」(berguguran, dari 散る). 消える = hilang, 去る = pergi, 失う = kehilangan.\nArti kalimat: Memandangi bunga sakura yang berguguran."
         },
         {
           "id": "n2_2024_07_mg_soal-9",
@@ -116,7 +124,8 @@
             "柔らかい"
           ],
           "correctIndex": 3,
-          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。"
+          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "explanation": "「やわらかい」ditulis「柔らかい」(lembut).\nArti kalimat: Sweter ini memakai benang wol yang sangat lembut."
         },
         {
           "id": "n2_2024_07_mg_soal-10",
@@ -128,7 +137,8 @@
             "病老"
           ],
           "correctIndex": 0,
-          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。"
+          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+          "explanation": "「ひろう」ditulis「疲労」(kelelahan). 疲 = lelah, 労 = jerih payah.\nArti kalimat: Kondisi badan akhir-akhir ini kurang baik mungkin karena kelelahan."
         },
         {
           "id": "n2_2024_07_mg_soal-11",
@@ -140,7 +150,8 @@
             "本"
           ],
           "correctIndex": 0,
-          "instruction": "問題3 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題3 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「主原料」= bahan baku utama. 主 (しゅ) sebagai awalan berarti \"utama\". 要 / 正 / 本 tidak membentuk 〜原料.\nArti kalimat: Bahan baku utama kecap adalah kedelai."
         },
         {
           "id": "n2_2024_07_mg_soal-12",
@@ -152,7 +163,8 @@
             "離れ"
           ],
           "correctIndex": 3,
-          "instruction": "問題3 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題3 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜離れ」= menjauh dari / berkurangnya minat pada sesuatu, misalnya 読書離れ (orang makin jarang membaca), 若者の車離れ.\nArti kalimat: Kabarnya anak-anak makin menjauh dari kebiasaan membaca."
         },
         {
           "id": "n2_2024_07_mg_soal-13",
@@ -164,7 +176,8 @@
             "裁"
           ],
           "correctIndex": 2,
-          "instruction": "問題3 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題3 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「決定権」= hak/wewenang memutuskan. 〜権 = hak (選挙権, 著作権).\nArti kalimat: Soal kebijakan manajemen, presiden direkturlah yang memegang wewenang memutuskan."
         },
         {
           "id": "n2_2024_07_mg_soal-14",
@@ -176,7 +189,8 @@
             "救う"
           ],
           "correctIndex": 0,
-          "instruction": "問題4 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題4 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「もてなす」= menjamu, melayani tamu. おだてる = menyanjung, 許す = memaafkan, 救う = menolong.\nArti kalimat: Orang tua saya suka menjamu tamu dengan masakan yang lezat."
         },
         {
           "id": "n2_2024_07_mg_soal-15",
@@ -188,7 +202,8 @@
             "横断"
           ],
           "correctIndex": 2,
-          "instruction": "問題4 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題4 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「通過する」= melewati (tanpa berhenti). 温厚 = ramah lembut, 直進 = maju lurus, 横断 = menyeberang.\nArti kalimat: Di stasiun itu kereta lokal berhenti, tetapi kereta ekspres hanya lewat."
         },
         {
           "id": "n2_2024_07_mg_soal-16",
@@ -200,7 +215,8 @@
             "ショック"
           ],
           "correctIndex": 0,
-          "instruction": "問題4 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題4 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「インパクト」= kesan kuat (impact). プレッシャー = tekanan, チャージ = isi ulang, ショック = guncangan/kaget.\nArti kalimat: Saya ingin membuat poster yang punya kesan kuat sehingga membekas di ingatan orang yang melihatnya."
         },
         {
           "id": "n2_2024_07_mg_soal-17",
@@ -212,7 +228,8 @@
             "報道"
           ],
           "correctIndex": 3,
-          "instruction": "問題4 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題4 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「報道する」= memberitakan (oleh media). 通信 = komunikasi, 普及 = penyebaran/meluas, 伝言 = pesan titipan.\nArti kalimat: Kabar atlet daerah kami meraih medali di Olimpiade diberitakan di televisi."
         },
         {
           "id": "n2_2024_07_mg_soal-18",
@@ -224,7 +241,8 @@
             "多大な"
           ],
           "correctIndex": 3,
-          "instruction": "問題4 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題4 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「多大な」= sangat besar (jumlah/pengaruh), biasa dengan 影響・損害・貢献. 大まかな = garis besar, 偉大な = agung, 大げさな = berlebihan.\nArti kalimat: Kereta berhenti beroperasi karena topan, sehingga berdampak sangat besar bagi orang yang memakainya untuk berangkat kerja dan sekolah."
         },
         {
           "id": "n2_2024_07_mg_soal-19",
@@ -236,7 +254,8 @@
             "触れ合って"
           ],
           "correctIndex": 1,
-          "instruction": "問題4 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題4 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「溶け込む」= berbaur, menyatu dengan lingkungan. 当てはまる = cocok/berlaku, 結びつく = terhubung, 触れ合う = bersentuhan/berinteraksi.\nArti kalimat: Nishikawa-san baru saja pindah sekolah, tetapi sudah punya teman dan sudah benar-benar berbaur dengan kelasnya."
         },
         {
           "id": "n2_2024_07_mg_soal-20",
@@ -248,7 +267,8 @@
             "さわがしい"
           ],
           "correctIndex": 2,
-          "instruction": "問題4 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題4 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「そそっかしい」= ceroboh, teledor. あつかましい = tidak tahu malu, うっとうしい = menjengkelkan/suram, さわがしい = berisik.\nArti kalimat: Saya orangnya ceroboh, jadi kadang pergi belanja tanpa membawa dompet."
         },
         {
           "id": "n2_2024_07_mg_soal-21",
@@ -260,7 +280,8 @@
             "もう"
           ],
           "correctIndex": 0,
-          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「おおよそ」= kurang lebih, garis besarnya, sama dengan「だいたい」. すべて = semua, やっと = akhirnya, もう = sudah.\nArti kalimat: Jadwal perjalanan dinas sudah kurang lebih ditentukan."
         },
         {
           "id": "n2_2024_07_mg_soal-22",
@@ -272,7 +293,8 @@
             "イメージ"
           ],
           "correctIndex": 2,
-          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「行儀」= sopan santun, tata krama, paling dekat dengan「マナー」.\nArti kalimat: Dia sangat sopan (tata kramanya baik)."
         },
         {
           "id": "n2_2024_07_mg_soal-23",
@@ -284,7 +306,8 @@
             "嫌そうにして"
           ],
           "correctIndex": 1,
-          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「威張る」= bersikap sombong, sok berkuasa, sama dengan「偉そうにする」. 眠そう = tampak mengantuk, 暇そう = tampak senggang, 嫌そう = tampak tidak suka.\nArti kalimat: Nakanishi-san selalu bersikap sok."
         },
         {
           "id": "n2_2024_07_mg_soal-24",
@@ -296,7 +319,8 @@
             "しまって"
           ],
           "correctIndex": 3,
-          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「収納する」= menyimpan (barang ke tempatnya), sama dengan「しまう」. 並べる = menjajarkan, 捨てる = membuang, 預ける = menitipkan.\nArti kalimat: Barang yang tidak dipakai tolong disimpan di sini."
         },
         {
           "id": "n2_2024_07_mg_soal-25",
@@ -308,7 +332,8 @@
             "わがまま"
           ],
           "correctIndex": 1,
-          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「不平」= ketidakpuasan, keluhan, sama dengan「文句」. 冗談 = lelucon, うそ = bohong, わがまま = egois.\nArti kalimat: Yokoyama-san sering mengeluh."
         },
         {
           "id": "n2_2024_07_mg_soal-26",
@@ -320,7 +345,8 @@
             "結婚してから購入した物は、夫婦の共有の財産になる。"
           ],
           "correctIndex": 3,
-          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Jawaban: 4.「共有」= dimiliki/dipakai bersama, cocok untuk 共有の財産 (harta bersama). Pilihan 1 seharusnya 協力 (kerja sama), pilihan 2 seharusnya 共同 (bersama-sama), pilihan 3 seharusnya 共通 (kesamaan).\nArti kalimat: Barang yang dibeli setelah menikah menjadi harta bersama suami istri."
         },
         {
           "id": "n2_2024_07_mg_soal-27",
@@ -332,7 +358,8 @@
             "運動の能力が鋭い人は、どんなスポーツでもすぐに上達する。"
           ],
           "correctIndex": 0,
-          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Jawaban: 1.「鋭い感覚」= indra yang tajam. Pilihan 2 seharusnya 記憶力がいい, pilihan 3 seharusnya 敏感 / 弱い (kulit sensitif), pilihan 4 seharusnya 運動能力が高い.\nArti kalimat: Hewan butuh indra yang tajam untuk bertahan hidup di alam."
         },
         {
           "id": "n2_2024_07_mg_soal-28",
@@ -344,7 +371,8 @@
             "ミスの原因をはきはきとさせるために、調査が行われた。"
           ],
           "correctIndex": 2,
-          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Jawaban: 3.「はきはき」= (menjawab/berbicara) dengan jelas dan tegas. Pilihan 1 seharusnya すっきり, pilihan 2 seharusnya はっきり (terlihat jelas), pilihan 4 seharusnya 明らかに / はっきり.\nArti kalimat: Mahasiswa itu menjawab pertanyaan dengan jelas dan tegas."
         },
         {
           "id": "n2_2024_07_mg_soal-29",
@@ -356,7 +384,8 @@
             "レストランで、素材の良さを生かした料理を舌でじっくり鑑賞した。"
           ],
           "correctIndex": 1,
-          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Jawaban: 2.「鑑賞」= menikmati karya seni (musik, film, lukisan). Pilihan 1 seharusnya 見学 (kunjungan belajar), pilihan 3 seharusnya 考察 / 学習, pilihan 4 seharusnya 味わう.\nArti kalimat: Waktu SMP saya menikmati musik klasik di gedung konser kota."
         },
         {
           "id": "n2_2024_07_mg_soal-30",
@@ -368,7 +397,8 @@
             "夕方になって、外は着々と涼しくなってきている。"
           ],
           "correctIndex": 2,
-          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Jawaban: 3.「着々と」= (persiapan/pekerjaan) maju selangkah demi selangkah dengan lancar. Pilihan 1 seharusnya だんだん, pilihan 2 seharusnya いつの間にか, pilihan 4 seharusnya だんだん / 次第に.\nArti kalimat: Persiapan pesta minggu depan tampaknya berjalan lancar."
         }
       ]
     },
@@ -386,7 +416,8 @@
             "なんか"
           ],
           "correctIndex": 3,
-          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜なんか」= merendahkan diri sendiri / meremehkan: \"orang seperti saya\". Dipakai bersama kalimat negatif atau rendah hati seperti まだまだです.\nArti kalimat: Yamaya-san dari klub tenis meja sudah berkali-kali juara di turnamen besar, tetapi selalu bilang, \"Saya sih masih belum apa-apa.\""
         },
         {
           "id": "n2_2024_07_bd_soal-32",
@@ -398,7 +429,8 @@
             "どんなに"
           ],
           "correctIndex": 1,
-          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「どれほど〜だろうか」= kira-kira seberapa banyak ~ ya? Menanyakan jumlah/kadar dengan nada ragu.\nArti kalimat: Di zaman sekarang yang menganggap wajar setiap orang punya satu ponsel, kira-kira ada berapa banyak orang seperti saya yang hidup tanpa ponsel?"
         },
         {
           "id": "n2_2024_07_bd_soal-33",
@@ -410,7 +442,8 @@
             "にそった"
           ],
           "correctIndex": 2,
-          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「A、B、C といった N」= N seperti A, B, C (menyebut contoh).\nArti kalimat: Di Kota Hanayama banyak diproduksi sayuran musim panas seperti mentimun, tomat, dan terung."
         },
         {
           "id": "n2_2024_07_bd_soal-34",
@@ -422,7 +455,8 @@
             "会ったところ"
           ],
           "correctIndex": 0,
-          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜たきり」= sejak ~ (lalu) tidak pernah lagi. 会ったきりだ = hanya bertemu waktu itu saja.\nArti kalimat: Saya hanya bertemu dia beberapa tahun lalu di pernikahan senior, dan sejak itu tidak pernah bertemu lagi."
         },
         {
           "id": "n2_2024_07_bd_soal-35",
@@ -434,7 +468,8 @@
             "参加させてみてよかった"
           ],
           "correctIndex": 1,
-          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Yang ikut les adalah anak, jadi pakai bentuk kausatif「参加させる」(menyuruh/membiarkan ikut) +「てみようか」(bagaimana kalau mencoba). Belum dibuka, jadi bukan bentuk lampau.\nArti kalimat: Katanya di dekat rumah akan dibuka sekolah tari untuk anak-anak. Saya bilang, kalau sudah buka, bagaimana kalau anak kita ikut les percobaan."
         },
         {
           "id": "n2_2024_07_bd_soal-36",
@@ -446,7 +481,8 @@
             "ことであって"
           ],
           "correctIndex": 0,
-          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜のであれば」= kalau memang ~ (berdasarkan informasi dari lawan bicara).\nArti kalimat: Kalau memang air laut sudah masuk, mungkin sulit diperbaiki, tetapi akan saya periksa dulu."
         },
         {
           "id": "n2_2024_07_bd_soal-37",
@@ -458,7 +494,8 @@
             "少しずつならよくて"
           ],
           "correctIndex": 2,
-          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「少しずつやっておこう」= ayo dikerjakan sedikit demi sedikit dari sekarang. 〜ておく = melakukan sebagai persiapan.\nArti kalimat: Ibu: \"Masih ada waktu sampai pindahan, tapi supaya tidak panik menjelang hari-H, ayo dikerjakan sedikit demi sedikit. Rapikan juga barang-barangmu.\""
         },
         {
           "id": "n2_2024_07_bd_soal-38",
@@ -470,7 +507,8 @@
             "までになった"
           ],
           "correctIndex": 3,
-          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜までになった」= sampai mencapai tingkat ~ (perkembangan besar).\nArti kalimat: Jumlah negara dan wilayah peserta Olimpiade pertama tahun 1896 adalah 14, tetapi pada 2004 sudah mencapai lebih dari 200."
         },
         {
           "id": "n2_2024_07_bd_soal-39",
@@ -482,7 +520,8 @@
             "とのことだ"
           ],
           "correctIndex": 1,
-          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜が欠かせない」= ~ sangat diperlukan, tidak boleh tidak ada.\nArti kalimat: Agar pekerjaan tim berjalan lancar, komunikasi yang cukup antaranggota sangat diperlukan."
         },
         {
           "id": "n2_2024_07_bd_soal-40",
@@ -494,7 +533,8 @@
             "行きたくてしかたがなかった"
           ],
           "correctIndex": 0,
-          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜ばよかった」= seharusnya ~ (menyesal karena tidak melakukannya).\nArti kalimat: Kemarin saya pergi ke taman hiburan yang baru dibuka. Saya kira naik mobil lebih cepat daripada kereta, tetapi ternyata macet parah dan malah makan waktu lebih lama. Memang seharusnya naik kereta saja."
         },
         {
           "id": "n2_2024_07_bd_soal-41",
@@ -506,7 +546,8 @@
             "せいだった"
           ],
           "correctIndex": 2,
-          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜べきだった」= seharusnya ~ (penyesalan). しかなかった = tidak ada pilihan lain, ほどではなかった = tidak sampai segitu, せいだった = gara-gara.\nArti kalimat: Saya mengajak teman ke kafe baru di depan stasiun, ternyata sedang tutup. Seharusnya saya mengecek dulu sebelumnya."
         },
         {
           "id": "n2_2024_07_bd_soal-42",
@@ -518,7 +559,8 @@
             "お伝えしてもよろしいでしょうか"
           ],
           "correctIndex": 1,
-          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題7 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「伺ってもよろしいでしょうか」= bolehkah saya menanyakan (伺う = kenjougo dari 聞く). Petugas meminta izin menanyakan nama penelepon.\nArti kalimat: A: \"Maaf, bolehkah saya tahu nama Anda?\""
         },
         {
           "id": "n2_2024_07_bd_soal-43",
@@ -530,7 +572,8 @@
             "春を代表する"
           ],
           "correctIndex": 1,
-          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Urutan yang benar: ことから(3) わかる(2) ように(1) 春を代表する(4). Posisi ★ ada di urutan ke-2, yaitu「わかる」.\nArti kalimat: Ikan sawara ditulis dengan kanji「鰆」, dan seperti terlihat dari situ, ia adalah salah satu ikan yang mewakili musim semi."
         },
         {
           "id": "n2_2024_07_bd_soal-44",
@@ -542,7 +585,8 @@
             "褒めることがない"
           ],
           "correctIndex": 2,
-          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Urutan yang benar: 褒めることがない(4) 部長が(2) 褒める(3) ぐらい(1). Posisi ★ ada di urutan ke-3, yaitu「褒める」.\nArti kalimat: Presentasi Nishiyama-san di rapat begitu bagus sampai-sampai kepala bagian yang biasanya jarang memuji pun memujinya."
         },
         {
           "id": "n2_2024_07_bd_soal-45",
@@ -554,7 +598,8 @@
             "によって"
           ],
           "correctIndex": 3,
-          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Urutan yang benar: でも(2) 温度や風の強さなど(3) によって(4) 感じ方(1). Posisi ★ ada di urutan ke-3, yaitu「によって」.\nArti kalimat: Meskipun sama-sama panas, cara merasakannya sangat berbeda tergantung suhu, kekuatan angin, dan sebagainya."
         },
         {
           "id": "n2_2024_07_bd_soal-46",
@@ -566,7 +611,8 @@
             "好きでたまらないという"
           ],
           "correctIndex": 0,
-          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Urutan yang benar: アニメが(3) 好きでたまらないという(4) 学生が(1) 集まって(2). Posisi ★ ada di urutan ke-3, yaitu「学生が」.\nArti kalimat: \"Klub Riset Anime Universitas Yamakawa\" adalah organisasi yang terbentuk dari berkumpulnya mahasiswa yang sangat menyukai anime."
         },
         {
           "id": "n2_2024_07_bd_soal-47",
@@ -578,7 +624,8 @@
             "わからないことばかりの"
           ],
           "correctIndex": 2,
-          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Urutan yang benar: 新人で(1) わからないことばかりの(4) 私からすると(3) 何でも完璧にできている(2). Posisi ★ ada di urutan ke-3, yaitu「私からすると」.\nArti kalimat: Senior saya, Imai-san, selalu bilang dirinya sering salah, tetapi bagi saya yang masih karyawan baru dan banyak tidak tahu, ia tampak bisa melakukan apa saja dengan sempurna."
         },
         {
           "id": "n2_2024_07_bd_soal-48",
@@ -591,7 +638,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題9 次の文章を読んで、文章全体の内容を考えて、【48】から【51】の中に入る最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "以下は、留学生がスピーチのために書いた文章である。\n\n紅葉の異変　　サリム ソフィア\n\n私は日本の秋の景色が好きです。秋になって紅葉が始まり、緑だった葉が黄色やオレンジ、赤に変わると、とてもきれいです。秋の紅葉は、日本の四季の変化を感じさせてくれるものです。\n\n【48】ですが、先日テレビで、紅葉がピークを迎える時期が年々遅くなっているというニュースを見ました。中には、1月になってからピークを迎えたところもあるそうで、驚きました。温暖化によって平均気温が上昇していることが大きな原因だそうです。私は、夏が過ぎて気温が下がってくれば、必ず紅葉が始まると思っていました。【49】、そうではありませんでした。紅葉には、条件となる気温の変化がありました。\n\n葉の変色が始まるのは、1日の最低気温が大体8度以下になってからです。秋になっても、最低気温が一定の気温まで下がらなければ、紅葉は【50】。その後、さらに寒くなり、5～6度まで下がると、紅葉は一気に進みます。また、5度以下の日が続くと、最も美しい紅葉が見られるといわれています。\n\n紅葉に起きている異変を知り、このまま温暖化が進むと、日本の秋の景色が変わってしまう可能性もあるのではないかと思いました。もしかしたら、紅葉自体が見られなくなる日も来るかもしれません。紅葉を通して、温暖化が身近な問題であることをより強く【51】。"
+          "passage": "以下は、留学生がスピーチのために書いた文章である。\n\n紅葉の異変　　サリム ソフィア\n\n私は日本の秋の景色が好きです。秋になって紅葉が始まり、緑だった葉が黄色やオレンジ、赤に変わると、とてもきれいです。秋の紅葉は、日本の四季の変化を感じさせてくれるものです。\n\n【48】ですが、先日テレビで、紅葉がピークを迎える時期が年々遅くなっているというニュースを見ました。中には、1月になってからピークを迎えたところもあるそうで、驚きました。温暖化によって平均気温が上昇していることが大きな原因だそうです。私は、夏が過ぎて気温が下がってくれば、必ず紅葉が始まると思っていました。【49】、そうではありませんでした。紅葉には、条件となる気温の変化がありました。\n\n葉の変色が始まるのは、1日の最低気温が大体8度以下になってからです。秋になっても、最低気温が一定の気温まで下がらなければ、紅葉は【50】。その後、さらに寒くなり、5～6度まで下がると、紅葉は一気に進みます。また、5度以下の日が続くと、最も美しい紅葉が見られるといわれています。\n\n紅葉に起きている異変を知り、このまま温暖化が進むと、日本の秋の景色が変わってしまう可能性もあるのではないかと思いました。もしかしたら、紅葉自体が見られなくなる日も来るかもしれません。紅葉を通して、温暖化が身近な問題であることをより強く【51】。",
+          "explanation": "「そんな紅葉」merujuk ke daun musim gugur yang baru saja digambarkan di paragraf sebelumnya (indah, membuat terasa perubahan musim). そんな dipakai untuk merujuk hal yang sudah diceritakan.\nArti kalimat: Namun, tentang daun musim gugur yang seperti itu, beberapa waktu lalu saya melihat berita di TV ..."
         },
         {
           "id": "n2_2024_07_bd_soal-49",
@@ -604,7 +652,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題9 次の文章を読んで、文章全体の内容を考えて、【48】から【51】の中に入る最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "以下は、留学生がスピーチのために書いた文章である。\n\n紅葉の異変　　サリム ソフィア\n\n私は日本の秋の景色が好きです。秋になって紅葉が始まり、緑だった葉が黄色やオレンジ、赤に変わると、とてもきれいです。秋の紅葉は、日本の四季の変化を感じさせてくれるものです。\n\n【48】ですが、先日テレビで、紅葉がピークを迎える時期が年々遅くなっているというニュースを見ました。中には、1月になってからピークを迎えたところもあるそうで、驚きました。温暖化によって平均気温が上昇していることが大きな原因だそうです。私は、夏が過ぎて気温が下がってくれば、必ず紅葉が始まると思っていました。【49】、そうではありませんでした。紅葉には、条件となる気温の変化がありました。\n\n葉の変色が始まるのは、1日の最低気温が大体8度以下になってからです。秋になっても、最低気温が一定の気温まで下がらなければ、紅葉は【50】。その後、さらに寒くなり、5～6度まで下がると、紅葉は一気に進みます。また、5度以下の日が続くと、最も美しい紅葉が見られるといわれています。\n\n紅葉に起きている異変を知り、このまま温暖化が進むと、日本の秋の景色が変わってしまう可能性もあるのではないかと思いました。もしかしたら、紅葉自体が見られなくなる日も来るかもしれません。紅葉を通して、温暖化が身近な問題であることをより強く【51】。"
+          "passage": "以下は、留学生がスピーチのために書いた文章である。\n\n紅葉の異変　　サリム ソフィア\n\n私は日本の秋の景色が好きです。秋になって紅葉が始まり、緑だった葉が黄色やオレンジ、赤に変わると、とてもきれいです。秋の紅葉は、日本の四季の変化を感じさせてくれるものです。\n\n【48】ですが、先日テレビで、紅葉がピークを迎える時期が年々遅くなっているというニュースを見ました。中には、1月になってからピークを迎えたところもあるそうで、驚きました。温暖化によって平均気温が上昇していることが大きな原因だそうです。私は、夏が過ぎて気温が下がってくれば、必ず紅葉が始まると思っていました。【49】、そうではありませんでした。紅葉には、条件となる気温の変化がありました。\n\n葉の変色が始まるのは、1日の最低気温が大体8度以下になってからです。秋になっても、最低気温が一定の気温まで下がらなければ、紅葉は【50】。その後、さらに寒くなり、5～6度まで下がると、紅葉は一気に進みます。また、5度以下の日が続くと、最も美しい紅葉が見られるといわれています。\n\n紅葉に起きている異変を知り、このまま温暖化が進むと、日本の秋の景色が変わってしまう可能性もあるのではないかと思いました。もしかしたら、紅葉自体が見られなくなる日も来るかもしれません。紅葉を通して、温暖化が身近な問題であることをより強く【51】。",
+          "explanation": "「しかし」= namun. Penulis tadinya mengira daun pasti berubah warna setelah suhu turun, tetapi ternyata tidak demikian (kalimat berlawanan).\nArti kalimat: Namun, ternyata tidak begitu."
         },
         {
           "id": "n2_2024_07_bd_soal-50",
@@ -617,7 +666,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題9 次の文章を読んで、文章全体の内容を考えて、【48】から【51】の中に入る最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "以下は、留学生がスピーチのために書いた文章である。\n\n紅葉の異変　　サリム ソフィア\n\n私は日本の秋の景色が好きです。秋になって紅葉が始まり、緑だった葉が黄色やオレンジ、赤に変わると、とてもきれいです。秋の紅葉は、日本の四季の変化を感じさせてくれるものです。\n\n【48】ですが、先日テレビで、紅葉がピークを迎える時期が年々遅くなっているというニュースを見ました。中には、1月になってからピークを迎えたところもあるそうで、驚きました。温暖化によって平均気温が上昇していることが大きな原因だそうです。私は、夏が過ぎて気温が下がってくれば、必ず紅葉が始まると思っていました。【49】、そうではありませんでした。紅葉には、条件となる気温の変化がありました。\n\n葉の変色が始まるのは、1日の最低気温が大体8度以下になってからです。秋になっても、最低気温が一定の気温まで下がらなければ、紅葉は【50】。その後、さらに寒くなり、5～6度まで下がると、紅葉は一気に進みます。また、5度以下の日が続くと、最も美しい紅葉が見られるといわれています。\n\n紅葉に起きている異変を知り、このまま温暖化が進むと、日本の秋の景色が変わってしまう可能性もあるのではないかと思いました。もしかしたら、紅葉自体が見られなくなる日も来るかもしれません。紅葉を通して、温暖化が身近な問題であることをより強く【51】。"
+          "passage": "以下は、留学生がスピーチのために書いた文章である。\n\n紅葉の異変　　サリム ソフィア\n\n私は日本の秋の景色が好きです。秋になって紅葉が始まり、緑だった葉が黄色やオレンジ、赤に変わると、とてもきれいです。秋の紅葉は、日本の四季の変化を感じさせてくれるものです。\n\n【48】ですが、先日テレビで、紅葉がピークを迎える時期が年々遅くなっているというニュースを見ました。中には、1月になってからピークを迎えたところもあるそうで、驚きました。温暖化によって平均気温が上昇していることが大きな原因だそうです。私は、夏が過ぎて気温が下がってくれば、必ず紅葉が始まると思っていました。【49】、そうではありませんでした。紅葉には、条件となる気温の変化がありました。\n\n葉の変色が始まるのは、1日の最低気温が大体8度以下になってからです。秋になっても、最低気温が一定の気温まで下がらなければ、紅葉は【50】。その後、さらに寒くなり、5～6度まで下がると、紅葉は一気に進みます。また、5度以下の日が続くと、最も美しい紅葉が見られるといわれています。\n\n紅葉に起きている異変を知り、このまま温暖化が進むと、日本の秋の景色が変わってしまう可能性もあるのではないかと思いました。もしかしたら、紅葉自体が見られなくなる日も来るかもしれません。紅葉を通して、温暖化が身近な問題であることをより強く【51】。",
+          "explanation": "「始まらないのです」= tidak akan dimulai (menjelaskan fakta dengan nada penegasan). Bukan alasan (ため) dan bukan pertanyaan.\nArti kalimat: Meskipun sudah musim gugur, kalau suhu minimum tidak turun sampai suhu tertentu, daun tidak akan mulai berubah warna."
         },
         {
           "id": "n2_2024_07_bd_soal-51",
@@ -630,7 +680,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題9 次の文章を読んで、文章全体の内容を考えて、【48】から【51】の中に入る最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "以下は、留学生がスピーチのために書いた文章である。\n\n紅葉の異変　　サリム ソフィア\n\n私は日本の秋の景色が好きです。秋になって紅葉が始まり、緑だった葉が黄色やオレンジ、赤に変わると、とてもきれいです。秋の紅葉は、日本の四季の変化を感じさせてくれるものです。\n\n【48】ですが、先日テレビで、紅葉がピークを迎える時期が年々遅くなっているというニュースを見ました。中には、1月になってからピークを迎えたところもあるそうで、驚きました。温暖化によって平均気温が上昇していることが大きな原因だそうです。私は、夏が過ぎて気温が下がってくれば、必ず紅葉が始まると思っていました。【49】、そうではありませんでした。紅葉には、条件となる気温の変化がありました。\n\n葉の変色が始まるのは、1日の最低気温が大体8度以下になってからです。秋になっても、最低気温が一定の気温まで下がらなければ、紅葉は【50】。その後、さらに寒くなり、5～6度まで下がると、紅葉は一気に進みます。また、5度以下の日が続くと、最も美しい紅葉が見られるといわれています。\n\n紅葉に起きている異変を知り、このまま温暖化が進むと、日本の秋の景色が変わってしまう可能性もあるのではないかと思いました。もしかしたら、紅葉自体が見られなくなる日も来るかもしれません。紅葉を通して、温暖化が身近な問題であることをより強く【51】。"
+          "passage": "以下は、留学生がスピーチのために書いた文章である。\n\n紅葉の異変　　サリム ソフィア\n\n私は日本の秋の景色が好きです。秋になって紅葉が始まり、緑だった葉が黄色やオレンジ、赤に変わると、とてもきれいです。秋の紅葉は、日本の四季の変化を感じさせてくれるものです。\n\n【48】ですが、先日テレビで、紅葉がピークを迎える時期が年々遅くなっているというニュースを見ました。中には、1月になってからピークを迎えたところもあるそうで、驚きました。温暖化によって平均気温が上昇していることが大きな原因だそうです。私は、夏が過ぎて気温が下がってくれば、必ず紅葉が始まると思っていました。【49】、そうではありませんでした。紅葉には、条件となる気温の変化がありました。\n\n葉の変色が始まるのは、1日の最低気温が大体8度以下になってからです。秋になっても、最低気温が一定の気温まで下がらなければ、紅葉は【50】。その後、さらに寒くなり、5～6度まで下がると、紅葉は一気に進みます。また、5度以下の日が続くと、最も美しい紅葉が見られるといわれています。\n\n紅葉に起きている異変を知り、このまま温暖化が進むと、日本の秋の景色が変わってしまう可能性もあるのではないかと思いました。もしかしたら、紅葉自体が見られなくなる日も来るかもしれません。紅葉を通して、温暖化が身近な問題であることをより強く【51】。",
+          "explanation": "「感じるようになりました」= menjadi (mulai) merasakan, perubahan kesadaran penulis setelah mengetahui fakta ini.\nArti kalimat: Melalui daun musim gugur, saya jadi lebih kuat merasakan bahwa pemanasan global adalah masalah yang dekat dengan kita."
         },
         {
           "id": "n2_2024_07_bd_soal-52",
@@ -643,7 +694,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題10 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(1)\n\n自分の言葉は自分の頭の中にしかなく、相手の言葉は相手の頭の中にしかありません。抽象的な言葉の場合には、まったく同じ意味で使用していることのほうが少ないと言えるでしょう。したがって、議論をする際には、言葉の定義づけ(注)が重要になってきます。相手がどういう意味でその言葉を使用しているのか、自分と同じ意味で使用しているのかを確認することは大切なことです。これは、論理的に会話をするうえでの大前提となるものです。\n\n(注) 定義づけ：ここでは、意味を決めること"
+          "passage": "(1)\n\n自分の言葉は自分の頭の中にしかなく、相手の言葉は相手の頭の中にしかありません。抽象的な言葉の場合には、まったく同じ意味で使用していることのほうが少ないと言えるでしょう。したがって、議論をする際には、言葉の定義づけ(注)が重要になってきます。相手がどういう意味でその言葉を使用しているのか、自分と同じ意味で使用しているのかを確認することは大切なことです。これは、論理的に会話をするうえでの大前提となるものです。\n\n(注) 定義づけ：ここでは、意味を決めること",
+          "explanation": "Teks:「相手がどういう意味でその言葉を使用しているのか、自分と同じ意味で使用しているのかを確認することは大切」dan「論理的に会話をするうえでの大前提」.\nArti jawaban: Memastikan apakah lawan bicara dan diri sendiri memakai kata yang sama dengan makna yang sama."
         },
         {
           "id": "n2_2024_07_bd_soal-53",
@@ -656,7 +708,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題10 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(2) 以下は、ある鉄道会社がホームページに掲載したお知らせである。\n\nトップ＞お知らせ＞定期システム点検実施のお知らせ\n\n6月の定期システム点検実施のお知らせ\n\nいつも北坂鉄道をご利用いただきまして、ありがとうございます。当社では情報管理システムの安全性向上のため、第4土曜日の夜間にシステム点検を実施しております。今月の作業は6月23日(土)午前2時から4時までとなります。この間は、予約システムを休止いたします。インターネットでの特急券予約がご利用いただけなくなりますのでご注意ください。なお、ホームページ内の時刻表や運賃表は通常どおり閲覧が可能です。ご不便をおかけいたしますが、ご理解くださいますようお願い申し上げます。\n\n北坂鉄道株式会社"
+          "passage": "(2) 以下は、ある鉄道会社がホームページに掲載したお知らせである。\n\nトップ＞お知らせ＞定期システム点検実施のお知らせ\n\n6月の定期システム点検実施のお知らせ\n\nいつも北坂鉄道をご利用いただきまして、ありがとうございます。当社では情報管理システムの安全性向上のため、第4土曜日の夜間にシステム点検を実施しております。今月の作業は6月23日(土)午前2時から4時までとなります。この間は、予約システムを休止いたします。インターネットでの特急券予約がご利用いただけなくなりますのでご注意ください。なお、ホームページ内の時刻表や運賃表は通常どおり閲覧が可能です。ご不便をおかけいたしますが、ご理解くださいますようお願い申し上げます。\n\n北坂鉄道株式会社",
+          "explanation": "Teks:「6月23日(土)午前2時から4時まで…予約システムを休止…インターネットでの特急券予約がご利用いただけなくなります」. Jadwal dan tarif tetap bisa dilihat seperti biasa.\nArti jawaban: Tanggal 23 Juni pukul 2.00–4.00 dini hari tiket ekspres tidak bisa dipesan lewat internet."
         },
         {
           "id": "n2_2024_07_bd_soal-54",
@@ -669,7 +722,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題10 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(3) 新緑の時期に森を歩くと、地面に小さなロールキャベツ(注1)状の物体が落ちているのを見かけます。しばしば一か所に大量に落ちていて、とてもよく目立ちます。これはオトシブミという小さな甲虫(注2)の仲間が、自分の幼虫のためにつくったものです。この虫のメスは、数分の産だ卵を木の葉で丁寧に包んでから地面に落とす習性(注3)をもちます。中で孵った(注4)幼虫は、内側からこの巻いた葉を食べて成長します。幼虫にとっては、この葉巻きは隠れ家であるとともに食料なわけです。\n\n(注1) ロールキャベツ：キャベツで肉を包んだ料理\n\n(注2) 甲虫：虫の一種\n\n(注3) 習性：ここでは、特徴的な性質\n\n(注4) 孵った：ここでは、卵から生まれた"
+          "passage": "(3) 新緑の時期に森を歩くと、地面に小さなロールキャベツ(注1)状の物体が落ちているのを見かけます。しばしば一か所に大量に落ちていて、とてもよく目立ちます。これはオトシブミという小さな甲虫(注2)の仲間が、自分の幼虫のためにつくったものです。この虫のメスは、数分の産だ卵を木の葉で丁寧に包んでから地面に落とす習性(注3)をもちます。中で孵った(注4)幼虫は、内側からこの巻いた葉を食べて成長します。幼虫にとっては、この葉巻きは隠れ家であるとともに食料なわけです。\n\n(注1) ロールキャベツ：キャベツで肉を包んだ料理\n\n(注2) 甲虫：虫の一種\n\n(注3) 習性：ここでは、特徴的な性質\n\n(注4) 孵った：ここでは、卵から生まれた",
+          "explanation": "Teks:「メスは、数分の産だ卵を木の葉で丁寧に包んでから地面に落とす」dan「中で孵った幼虫は、内側からこの巻いた葉を食べて成長します」.\nArti jawaban: Telur dibungkus daun lalu dijatuhkan, dan larva yang menetas memakan daun itu dari dalam."
         },
         {
           "id": "n2_2024_07_bd_soal-55",
@@ -682,7 +736,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題10 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(4) 以下は、ある会社に届いたメールである。\n\nコイノ株式会社　営業部　島川英一様\n\nお世話になっております。JC文具の池西です。昨日、商品「軽量ホチキスcx35」の見本が2個届きました。機能性とシンプルなデザインは社内で評価が高く、取り扱い商品に加える方向で検討を進めております。同封されていた最新のカタログによると、来月から新色として3色が追加で発売され、全部で5色になるとのことですので、新色の見本も送付していただけないでしょうか。代金が必要な場合は、お支払いします。取り扱うことが正式に決定しましたら、まずは5色を20個ずつ注文する予定です。よろしくお願いいたします。\n\nJC文具　池西秋子"
+          "passage": "(4) 以下は、ある会社に届いたメールである。\n\nコイノ株式会社　営業部　島川英一様\n\nお世話になっております。JC文具の池西です。昨日、商品「軽量ホチキスcx35」の見本が2個届きました。機能性とシンプルなデザインは社内で評価が高く、取り扱い商品に加える方向で検討を進めております。同封されていた最新のカタログによると、来月から新色として3色が追加で発売され、全部で5色になるとのことですので、新色の見本も送付していただけないでしょうか。代金が必要な場合は、お支払いします。取り扱うことが正式に決定しましたら、まずは5色を20個ずつ注文する予定です。よろしくお願いいたします。\n\nJC文具　池西秋子",
+          "explanation": "Teks:「来月から新色として3色が追加で発売され…新色の見本も送付していただけないでしょうか」. Dua warna lama sudah diterima sebagai sampel, yang diminta hanya 3 warna baru.\nArti jawaban: Minta dikirimi tambahan 3 sampel warna baru."
         },
         {
           "id": "n2_2024_07_bd_soal-56",
@@ -695,7 +750,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題10 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(5) 競争や出世にはあまり関係のない、たとえばだれかを支えたり育んだり(注1)する仕事に喜びを感じる人もいるでしょう。仕事はそこそこに(注2)趣味に生きることを楽しむ人もいるでしょう。たとえ、受験や就職、あるいは出世などの過酷な(注3)競争ゲームのただ中(注4)にあったとしても、そしてそれにある時、敗れてしまったとしても、わたしたちの人生の選択肢はそれだけではないし、「それで終わり」というわけでもありません。視点を変えれば、現代社会にはさまざまな生き方の世界が広がっているのです。\n\n(注1) 育む：育てる\n\n(注2) そこそこに：適度に\n\n(注3) 過酷な：非常に厳しい\n\n(注4) ただ中：最中"
+          "passage": "(5) 競争や出世にはあまり関係のない、たとえばだれかを支えたり育んだり(注1)する仕事に喜びを感じる人もいるでしょう。仕事はそこそこに(注2)趣味に生きることを楽しむ人もいるでしょう。たとえ、受験や就職、あるいは出世などの過酷な(注3)競争ゲームのただ中(注4)にあったとしても、そしてそれにある時、敗れてしまったとしても、わたしたちの人生の選択肢はそれだけではないし、「それで終わり」というわけでもありません。視点を変えれば、現代社会にはさまざまな生き方の世界が広がっているのです。\n\n(注1) 育む：育てる\n\n(注2) そこそこに：適度に\n\n(注3) 過酷な：非常に厳しい\n\n(注4) ただ中：最中",
+          "explanation": "Teks:「わたしたちの人生の選択肢はそれだけではない」dan「現代社会にはさまざまな生き方の世界が広がっている」.\nArti jawaban: Pilihan hidup beragam, cara hidup tidak hanya satu."
         },
         {
           "id": "n2_2024_07_bd_soal-57",
@@ -708,7 +764,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題11 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(1) ほとんどの人が、スマホやタブレット(注1)を通して、大量のSNSやネットニュース(注2)を毎日見ていることでしょう。多くの人がその膨大な情報を読むこと、あるいは見ることに、かなりの時間を費やして(注3)いて、ネット上の情報に追われている印象すら受けます。その結果、じっくり考える時間がどんどん少なくなっているようにも感じられます。\n\nまた、大量の情報がネット上に流されるようになった結果、自分に都合の良い情報にしか接しない人が増えてきています。技術革新(注4)のおかげではあるのですが、SNSやネットニュースでは、その人の履歴(注5)から判断して、その人が関心を持っていると思われる情報やニュースが目につくところに流れるような工夫がされています。このような工夫はとても便利なことで、それによって時間が節約できたりする面は確かにあります。（中略）\n\nしかし、人々が見たいものだけを見て、信じている情報だけに接すると、発想が固定化してしまい、新しい進化が生まれにくくなってしまいます。また、思想的にも偏りのある考えが生まれやすくなってしまいます。そう考えると、この大量情報社会においては、いかに(注6)うまく情報を処理していくかがとても大事なことがわかります。また、大量情報を、一部だけ最初から抜き出して把握する(注7)のではなく、偏りがない形で、大量に処理することも必要です。"
+          "passage": "(1) ほとんどの人が、スマホやタブレット(注1)を通して、大量のSNSやネットニュース(注2)を毎日見ていることでしょう。多くの人がその膨大な情報を読むこと、あるいは見ることに、かなりの時間を費やして(注3)いて、ネット上の情報に追われている印象すら受けます。その結果、じっくり考える時間がどんどん少なくなっているようにも感じられます。\n\nまた、大量の情報がネット上に流されるようになった結果、自分に都合の良い情報にしか接しない人が増えてきています。技術革新(注4)のおかげではあるのですが、SNSやネットニュースでは、その人の履歴(注5)から判断して、その人が関心を持っていると思われる情報やニュースが目につくところに流れるような工夫がされています。このような工夫はとても便利なことで、それによって時間が節約できたりする面は確かにあります。（中略）\n\nしかし、人々が見たいものだけを見て、信じている情報だけに接すると、発想が固定化してしまい、新しい進化が生まれにくくなってしまいます。また、思想的にも偏りのある考えが生まれやすくなってしまいます。そう考えると、この大量情報社会においては、いかに(注6)うまく情報を処理していくかがとても大事なことがわかります。また、大量情報を、一部だけ最初から抜き出して把握する(注7)のではなく、偏りがない形で、大量に処理することも必要です。",
+          "explanation": "Teks:「その人の履歴から判断して、その人が関心を持っていると思われる情報やニュースが目につくところに流れるような工夫」.\nArti jawaban: Menyajikan informasi sesuai kecenderungan minat orang yang melihatnya."
         },
         {
           "id": "n2_2024_07_bd_soal-58",
@@ -721,7 +778,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題11 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(1) ほとんどの人が、スマホやタブレット(注1)を通して、大量のSNSやネットニュース(注2)を毎日見ていることでしょう。多くの人がその膨大な情報を読むこと、あるいは見ることに、かなりの時間を費やして(注3)いて、ネット上の情報に追われている印象すら受けます。その結果、じっくり考える時間がどんどん少なくなっているようにも感じられます。\n\nまた、大量の情報がネット上に流されるようになった結果、自分に都合の良い情報にしか接しない人が増えてきています。技術革新(注4)のおかげではあるのですが、SNSやネットニュースでは、その人の履歴(注5)から判断して、その人が関心を持っていると思われる情報やニュースが目につくところに流れるような工夫がされています。このような工夫はとても便利なことで、それによって時間が節約できたりする面は確かにあります。（中略）\n\nしかし、人々が見たいものだけを見て、信じている情報だけに接すると、発想が固定化してしまい、新しい進化が生まれにくくなってしまいます。また、思想的にも偏りのある考えが生まれやすくなってしまいます。そう考えると、この大量情報社会においては、いかに(注6)うまく情報を処理していくかがとても大事なことがわかります。また、大量情報を、一部だけ最初から抜き出して把握する(注7)のではなく、偏りがない形で、大量に処理することも必要です。"
+          "passage": "(1) ほとんどの人が、スマホやタブレット(注1)を通して、大量のSNSやネットニュース(注2)を毎日見ていることでしょう。多くの人がその膨大な情報を読むこと、あるいは見ることに、かなりの時間を費やして(注3)いて、ネット上の情報に追われている印象すら受けます。その結果、じっくり考える時間がどんどん少なくなっているようにも感じられます。\n\nまた、大量の情報がネット上に流されるようになった結果、自分に都合の良い情報にしか接しない人が増えてきています。技術革新(注4)のおかげではあるのですが、SNSやネットニュースでは、その人の履歴(注5)から判断して、その人が関心を持っていると思われる情報やニュースが目につくところに流れるような工夫がされています。このような工夫はとても便利なことで、それによって時間が節約できたりする面は確かにあります。（中略）\n\nしかし、人々が見たいものだけを見て、信じている情報だけに接すると、発想が固定化してしまい、新しい進化が生まれにくくなってしまいます。また、思想的にも偏りのある考えが生まれやすくなってしまいます。そう考えると、この大量情報社会においては、いかに(注6)うまく情報を処理していくかがとても大事なことがわかります。また、大量情報を、一部だけ最初から抜き出して把握する(注7)のではなく、偏りがない形で、大量に処理することも必要です。",
+          "explanation": "Teks penutup:「大量情報を、一部だけ最初から抜き出して把握するのではなく、偏りがない形で、大量に処理することも必要です」.\nArti jawaban: Walaupun makan waktu, informasi dalam jumlah besar harus diolah tanpa berat sebelah."
         },
         {
           "id": "n2_2024_07_bd_soal-59",
@@ -734,7 +792,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題11 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(2) 勉強にしても、仕事にしても、その能率には必ず波があり、それがないようにみえても、波が小さいだけである。つまり、人間は機械のようにいつも同じ調子ではたらいてはいないから、1時間に50個の製品がつくれるから、10時間で500個がつくれる、という具合いには計算できない。従って、脳が最も快調にはたらいているときを基準にすると、たいていのときは不調ということになってしまう。\n\nそれでも、全く無計画に勉強や仕事をするわけにもゆかないので、一応はスケジュールを立てる。その際に、快調に脳がはたらいているときの能率を基準にしてスケジュールを立てれば、そのスケジュールの通りにことが進行することは絶対にないといってもいい。その度に、自分の才能に失望していれば、失望しつづけることになる。さし迫った(注1)状態では、どうしても脳がフル回転して(注2)いるときを基準にスケジュールを組むので、たいていは不完全な形で終ってしまう。\n\nスケジュールをつくるときには、せめて中等度に脳がはたらいているときの能率を基準にする必要がある。スケジュール以上にはかどっても(注3)誰もこまる人はいない。そして、スケジュールにこだわるよりは、脳の変動の波をできるだけ感じとり、能率が悪くても悲観(注4)せずに、必ず上げ潮のとき(注5)がくることを期待すればいい。そして、上げ潮のときには自分でもおどろくほどに能率が上がるので、そのときに一気に遅れをとり戻せばいいのである。"
+          "passage": "(2) 勉強にしても、仕事にしても、その能率には必ず波があり、それがないようにみえても、波が小さいだけである。つまり、人間は機械のようにいつも同じ調子ではたらいてはいないから、1時間に50個の製品がつくれるから、10時間で500個がつくれる、という具合いには計算できない。従って、脳が最も快調にはたらいているときを基準にすると、たいていのときは不調ということになってしまう。\n\nそれでも、全く無計画に勉強や仕事をするわけにもゆかないので、一応はスケジュールを立てる。その際に、快調に脳がはたらいているときの能率を基準にしてスケジュールを立てれば、そのスケジュールの通りにことが進行することは絶対にないといってもいい。その度に、自分の才能に失望していれば、失望しつづけることになる。さし迫った(注1)状態では、どうしても脳がフル回転して(注2)いるときを基準にスケジュールを組むので、たいていは不完全な形で終ってしまう。\n\nスケジュールをつくるときには、せめて中等度に脳がはたらいているときの能率を基準にする必要がある。スケジュール以上にはかどっても(注3)誰もこまる人はいない。そして、スケジュールにこだわるよりは、脳の変動の波をできるだけ感じとり、能率が悪くても悲観(注4)せずに、必ず上げ潮のとき(注5)がくることを期待すればいい。そして、上げ潮のときには自分でもおどろくほどに能率が上がるので、そのときに一気に遅れをとり戻せばいいのである。",
+          "explanation": "Teks:「快調に脳がはたらいているときの能率を基準にしてスケジュールを立てれば…絶対にない」dan「せめて中等度に脳がはたらいているときの能率を基準にする必要がある」.\nArti jawaban: Jangan menjadikan saat otak sedang prima sebagai patokan."
         },
         {
           "id": "n2_2024_07_bd_soal-60",
@@ -747,7 +806,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題11 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(2) 勉強にしても、仕事にしても、その能率には必ず波があり、それがないようにみえても、波が小さいだけである。つまり、人間は機械のようにいつも同じ調子ではたらいてはいないから、1時間に50個の製品がつくれるから、10時間で500個がつくれる、という具合いには計算できない。従って、脳が最も快調にはたらいているときを基準にすると、たいていのときは不調ということになってしまう。\n\nそれでも、全く無計画に勉強や仕事をするわけにもゆかないので、一応はスケジュールを立てる。その際に、快調に脳がはたらいているときの能率を基準にしてスケジュールを立てれば、そのスケジュールの通りにことが進行することは絶対にないといってもいい。その度に、自分の才能に失望していれば、失望しつづけることになる。さし迫った(注1)状態では、どうしても脳がフル回転して(注2)いるときを基準にスケジュールを組むので、たいていは不完全な形で終ってしまう。\n\nスケジュールをつくるときには、せめて中等度に脳がはたらいているときの能率を基準にする必要がある。スケジュール以上にはかどっても(注3)誰もこまる人はいない。そして、スケジュールにこだわるよりは、脳の変動の波をできるだけ感じとり、能率が悪くても悲観(注4)せずに、必ず上げ潮のとき(注5)がくることを期待すればいい。そして、上げ潮のときには自分でもおどろくほどに能率が上がるので、そのときに一気に遅れをとり戻せばいいのである。"
+          "passage": "(2) 勉強にしても、仕事にしても、その能率には必ず波があり、それがないようにみえても、波が小さいだけである。つまり、人間は機械のようにいつも同じ調子ではたらいてはいないから、1時間に50個の製品がつくれるから、10時間で500個がつくれる、という具合いには計算できない。従って、脳が最も快調にはたらいているときを基準にすると、たいていのときは不調ということになってしまう。\n\nそれでも、全く無計画に勉強や仕事をするわけにもゆかないので、一応はスケジュールを立てる。その際に、快調に脳がはたらいているときの能率を基準にしてスケジュールを立てれば、そのスケジュールの通りにことが進行することは絶対にないといってもいい。その度に、自分の才能に失望していれば、失望しつづけることになる。さし迫った(注1)状態では、どうしても脳がフル回転して(注2)いるときを基準にスケジュールを組むので、たいていは不完全な形で終ってしまう。\n\nスケジュールをつくるときには、せめて中等度に脳がはたらいているときの能率を基準にする必要がある。スケジュール以上にはかどっても(注3)誰もこまる人はいない。そして、スケジュールにこだわるよりは、脳の変動の波をできるだけ感じとり、能率が悪くても悲観(注4)せずに、必ず上げ潮のとき(注5)がくることを期待すればいい。そして、上げ潮のときには自分でもおどろくほどに能率が上がるので、そのときに一気に遅れをとり戻せばいいのである。",
+          "explanation": "Teks:「能率が悪くても悲観せずに、必ず上げ潮のときがくることを期待すればいい…そのときに一気に遅れをとり戻せばいい」.\nArti jawaban: Meskipun tidak sesuai rencana, jangan kecewa; cukup tunggu sampai kondisi otak naik lagi."
         },
         {
           "id": "n2_2024_07_bd_soal-61",
@@ -760,7 +820,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題11 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(3) お祭りの日は町の雰囲気が一変(注1)して、ふだんひっそりとしている町並み(注2)がいきいきとしています。そんな町の様子を「祭りがある町」として撮る。神社の境内(注3)で行われるような祭りであれば、「神社」の風景として撮る。というふうに少し視点を周辺にずらしてみると単なる祭り写真ではない写真に出会えます。祭りの中から自分だけの祭りを探し出すことができるかどうか。写真を見た人から、こういう祭りの見方もあるんだねと言われるような写真が撮れたら「祭りの写真」ではなく「写真として内容のあるもの」になると思います。（中略）\n\n「もう何年もかけて撮ってるんだけど、いい写真が撮れなくてね」とぼやく(注4)人がいますが、そういう人は頭の中で思い描いた「上手い写真」の構図(注5)から離れることができずにいて、すでにいろいろと見慣れている同じような画像を撮らされるだけだからなのです。ねらった被写体(注6)を自分のものにするのだと独占する強引さがないと、被写体が刺激的であるほどその場にふりまわされてしまいます。祭りなら激しい動きに、絶景(注7)なら色彩にのみこまれて被写体に撮らされているみたいになる。被写体に撮らされてしまうような写真は、結局その場の説明でしかない。表現としての写真は自分だけの写真を撮ることになるわけで、それはフィクションでもあるのですから、つねに「私はこう見た」「私はこう撮った」を撮るのです。"
+          "passage": "(3) お祭りの日は町の雰囲気が一変(注1)して、ふだんひっそりとしている町並み(注2)がいきいきとしています。そんな町の様子を「祭りがある町」として撮る。神社の境内(注3)で行われるような祭りであれば、「神社」の風景として撮る。というふうに少し視点を周辺にずらしてみると単なる祭り写真ではない写真に出会えます。祭りの中から自分だけの祭りを探し出すことができるかどうか。写真を見た人から、こういう祭りの見方もあるんだねと言われるような写真が撮れたら「祭りの写真」ではなく「写真として内容のあるもの」になると思います。（中略）\n\n「もう何年もかけて撮ってるんだけど、いい写真が撮れなくてね」とぼやく(注4)人がいますが、そういう人は頭の中で思い描いた「上手い写真」の構図(注5)から離れることができずにいて、すでにいろいろと見慣れている同じような画像を撮らされるだけだからなのです。ねらった被写体(注6)を自分のものにするのだと独占する強引さがないと、被写体が刺激的であるほどその場にふりまわされてしまいます。祭りなら激しい動きに、絶景(注7)なら色彩にのみこまれて被写体に撮らされているみたいになる。被写体に撮らされてしまうような写真は、結局その場の説明でしかない。表現としての写真は自分だけの写真を撮ることになるわけで、それはフィクションでもあるのですから、つねに「私はこう見た」「私はこう撮った」を撮るのです。",
+          "explanation": "Teks:「祭りの中から自分だけの祭りを探し出す」dan「こういう祭りの見方もあるんだねと言われるような写真」.\nArti jawaban: Foto yang memperlihatkan cara pandang si pemotret sendiri terhadap festival."
         },
         {
           "id": "n2_2024_07_bd_soal-62",
@@ -773,7 +834,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題11 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(3) お祭りの日は町の雰囲気が一変(注1)して、ふだんひっそりとしている町並み(注2)がいきいきとしています。そんな町の様子を「祭りがある町」として撮る。神社の境内(注3)で行われるような祭りであれば、「神社」の風景として撮る。というふうに少し視点を周辺にずらしてみると単なる祭り写真ではない写真に出会えます。祭りの中から自分だけの祭りを探し出すことができるかどうか。写真を見た人から、こういう祭りの見方もあるんだねと言われるような写真が撮れたら「祭りの写真」ではなく「写真として内容のあるもの」になると思います。（中略）\n\n「もう何年もかけて撮ってるんだけど、いい写真が撮れなくてね」とぼやく(注4)人がいますが、そういう人は頭の中で思い描いた「上手い写真」の構図(注5)から離れることができずにいて、すでにいろいろと見慣れている同じような画像を撮らされるだけだからなのです。ねらった被写体(注6)を自分のものにするのだと独占する強引さがないと、被写体が刺激的であるほどその場にふりまわされてしまいます。祭りなら激しい動きに、絶景(注7)なら色彩にのみこまれて被写体に撮らされているみたいになる。被写体に撮らされてしまうような写真は、結局その場の説明でしかない。表現としての写真は自分だけの写真を撮ることになるわけで、それはフィクションでもあるのですから、つねに「私はこう見た」「私はこう撮った」を撮るのです。"
+          "passage": "(3) お祭りの日は町の雰囲気が一変(注1)して、ふだんひっそりとしている町並み(注2)がいきいきとしています。そんな町の様子を「祭りがある町」として撮る。神社の境内(注3)で行われるような祭りであれば、「神社」の風景として撮る。というふうに少し視点を周辺にずらしてみると単なる祭り写真ではない写真に出会えます。祭りの中から自分だけの祭りを探し出すことができるかどうか。写真を見た人から、こういう祭りの見方もあるんだねと言われるような写真が撮れたら「祭りの写真」ではなく「写真として内容のあるもの」になると思います。（中略）\n\n「もう何年もかけて撮ってるんだけど、いい写真が撮れなくてね」とぼやく(注4)人がいますが、そういう人は頭の中で思い描いた「上手い写真」の構図(注5)から離れることができずにいて、すでにいろいろと見慣れている同じような画像を撮らされるだけだからなのです。ねらった被写体(注6)を自分のものにするのだと独占する強引さがないと、被写体が刺激的であるほどその場にふりまわされてしまいます。祭りなら激しい動きに、絶景(注7)なら色彩にのみこまれて被写体に撮らされているみたいになる。被写体に撮らされてしまうような写真は、結局その場の説明でしかない。表現としての写真は自分だけの写真を撮ることになるわけで、それはフィクションでもあるのですから、つねに「私はこう見た」「私はこう撮った」を撮るのです。",
+          "explanation": "Teks penutup:「表現としての写真は自分だけの写真を撮ることになる…つねに「私はこう見た」「私はこう撮った」を撮るのです」.\nArti jawaban: Harus memotret dengan niat merekam sesuatu yang hanya bisa diungkapkan oleh diri sendiri."
         },
         {
           "id": "n2_2024_07_bd_soal-63",
@@ -786,7 +848,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題11 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(4) 何事もそうですが、「できる人」は応用がききます。接客が完全にマニュアル化されているファーストフード店に行っても、やはりスタッフの差は出ます。たまたま時間のかかるメニューを頼んでしまった際の事前説明、セットメニューに関する質問への対応など、ちょっと注意して観察してみると、頭の回転と表現力の差は随所(注1)に表れてきます。（中略）\n\nもっと高度な判断を求められる仕事の現場はどうでしょう。どんな仕事にも、マニュアルもしくは(注2)マニュアルに類するような規準があります。その中で「できる人」は、それぞれの仕事にあるマニュアル的なものを咀嚼(注3)して状況に対応します。これがまさに「仕事力の差」につながります。簡単に言えば、「できる人」は勝手に自分で応用してしまうのです。それは本人にとっては良いことであり、暴走(注4)による失敗は別として、お客にとっても会社や店にとってもプラスに作用することが多いと思います。\n\nしかし今度は人を率いる(注5)立場になり、多くの人を育てる番になったとき、今まで意識しなかった壁に突き当たることがあります。自分が自然とやってきたことを、なかなかできない人がたくさんいるという事実。これを頭では理解しても、なかなか感覚でキャッチ(注6)できません。そのため部下への指導が、「マニュアルを越えたものが見えている人の世界」で行われてしまうのです。ところが指導される側は「見えていない世界」の住人ですから、うまく受け取ることができないのは当然です。"
+          "passage": "(4) 何事もそうですが、「できる人」は応用がききます。接客が完全にマニュアル化されているファーストフード店に行っても、やはりスタッフの差は出ます。たまたま時間のかかるメニューを頼んでしまった際の事前説明、セットメニューに関する質問への対応など、ちょっと注意して観察してみると、頭の回転と表現力の差は随所(注1)に表れてきます。（中略）\n\nもっと高度な判断を求められる仕事の現場はどうでしょう。どんな仕事にも、マニュアルもしくは(注2)マニュアルに類するような規準があります。その中で「できる人」は、それぞれの仕事にあるマニュアル的なものを咀嚼(注3)して状況に対応します。これがまさに「仕事力の差」につながります。簡単に言えば、「できる人」は勝手に自分で応用してしまうのです。それは本人にとっては良いことであり、暴走(注4)による失敗は別として、お客にとっても会社や店にとってもプラスに作用することが多いと思います。\n\nしかし今度は人を率いる(注5)立場になり、多くの人を育てる番になったとき、今まで意識しなかった壁に突き当たることがあります。自分が自然とやってきたことを、なかなかできない人がたくさんいるという事実。これを頭では理解しても、なかなか感覚でキャッチ(注6)できません。そのため部下への指導が、「マニュアルを越えたものが見えている人の世界」で行われてしまうのです。ところが指導される側は「見えていない世界」の住人ですから、うまく受け取ることができないのは当然です。",
+          "explanation": "Teks:「「できる人」は、それぞれの仕事にあるマニュアル的なものを咀嚼して状況に対応します」. 咀嚼 = mencerna, memahami betul.\nArti jawaban: Orang yang memahami manual dengan baik, lalu menyesuaikan diri dengan situasi yang dihadapinya."
         },
         {
           "id": "n2_2024_07_bd_soal-64",
@@ -799,7 +862,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題11 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(4) 何事もそうですが、「できる人」は応用がききます。接客が完全にマニュアル化されているファーストフード店に行っても、やはりスタッフの差は出ます。たまたま時間のかかるメニューを頼んでしまった際の事前説明、セットメニューに関する質問への対応など、ちょっと注意して観察してみると、頭の回転と表現力の差は随所(注1)に表れてきます。（中略）\n\nもっと高度な判断を求められる仕事の現場はどうでしょう。どんな仕事にも、マニュアルもしくは(注2)マニュアルに類するような規準があります。その中で「できる人」は、それぞれの仕事にあるマニュアル的なものを咀嚼(注3)して状況に対応します。これがまさに「仕事力の差」につながります。簡単に言えば、「できる人」は勝手に自分で応用してしまうのです。それは本人にとっては良いことであり、暴走(注4)による失敗は別として、お客にとっても会社や店にとってもプラスに作用することが多いと思います。\n\nしかし今度は人を率いる(注5)立場になり、多くの人を育てる番になったとき、今まで意識しなかった壁に突き当たることがあります。自分が自然とやってきたことを、なかなかできない人がたくさんいるという事実。これを頭では理解しても、なかなか感覚でキャッチ(注6)できません。そのため部下への指導が、「マニュアルを越えたものが見えている人の世界」で行われてしまうのです。ところが指導される側は「見えていない世界」の住人ですから、うまく受け取ることができないのは当然です。"
+          "passage": "(4) 何事もそうですが、「できる人」は応用がききます。接客が完全にマニュアル化されているファーストフード店に行っても、やはりスタッフの差は出ます。たまたま時間のかかるメニューを頼んでしまった際の事前説明、セットメニューに関する質問への対応など、ちょっと注意して観察してみると、頭の回転と表現力の差は随所(注1)に表れてきます。（中略）\n\nもっと高度な判断を求められる仕事の現場はどうでしょう。どんな仕事にも、マニュアルもしくは(注2)マニュアルに類するような規準があります。その中で「できる人」は、それぞれの仕事にあるマニュアル的なものを咀嚼(注3)して状況に対応します。これがまさに「仕事力の差」につながります。簡単に言えば、「できる人」は勝手に自分で応用してしまうのです。それは本人にとっては良いことであり、暴走(注4)による失敗は別として、お客にとっても会社や店にとってもプラスに作用することが多いと思います。\n\nしかし今度は人を率いる(注5)立場になり、多くの人を育てる番になったとき、今まで意識しなかった壁に突き当たることがあります。自分が自然とやってきたことを、なかなかできない人がたくさんいるという事実。これを頭では理解しても、なかなか感覚でキャッチ(注6)できません。そのため部下への指導が、「マニュアルを越えたものが見えている人の世界」で行われてしまうのです。ところが指導される側は「見えていない世界」の住人ですから、うまく受け取ることができないのは当然です。",
+          "explanation": "Teks:「自分が自然とやってきたことを、なかなかできない人がたくさんいるという事実。これを頭では理解しても、なかなか感覚でキャッチできません」.\nArti jawaban: Tidak bisa benar-benar merasakan bahwa ada orang yang tidak mampu melakukan hal yang bisa ia lakukan."
         },
         {
           "id": "n2_2024_07_bd_soal-65",
@@ -812,7 +876,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題12 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "A　新しい商品を企画するとき、いいアイデアがなかなか思いつかないことがある。そんなとき、自分には才能がないからだと思い込み、自信をなくしてしまうのはよくない。アイデアは生まれつきの能力に関係なく、努力次第で誰でも生み出すことができる。アイデアは、情報の組み合わせによって生まれることがほとんどだ。そのため、日ごろから情報を集めておくことが有効だ。担当する商品に関連する情報だけを集めていると、似たようなアイデアばかりになってしまう。発想の幅を広げるには、関連する分野以外の情報も頭に入れておくほうがいい。ふだんから視野を広げてさまざまな情報を蓄積しておけば、必ずアイデアの役に立つはずだ。\n\nB　新しい商品を企画するには、これまでとは異なるアイデアが必要だ。現在流行している商品の情報を集めるだけでは、他社に勝つことはできないだろう。私はアイデアを生み出すために、一般的に考えられていることとは逆の発想をするようにしている。現在流行している商品が若者向けの物なら高齢者向けにできないかと考えたり、多機能の物なら機能を一つに絞れないかと考えたりするのである。アイデアは一部の才能がある人しか生み出せないものだという印象があるせいか、生み出し方を知ろうとしない人が多いと思う。才能がないからといってあきらめるのではなく、思い切って発想を転換してみれば、いいアイデアにつながっていく。"
+          "passage": "A　新しい商品を企画するとき、いいアイデアがなかなか思いつかないことがある。そんなとき、自分には才能がないからだと思い込み、自信をなくしてしまうのはよくない。アイデアは生まれつきの能力に関係なく、努力次第で誰でも生み出すことができる。アイデアは、情報の組み合わせによって生まれることがほとんどだ。そのため、日ごろから情報を集めておくことが有効だ。担当する商品に関連する情報だけを集めていると、似たようなアイデアばかりになってしまう。発想の幅を広げるには、関連する分野以外の情報も頭に入れておくほうがいい。ふだんから視野を広げてさまざまな情報を蓄積しておけば、必ずアイデアの役に立つはずだ。\n\nB　新しい商品を企画するには、これまでとは異なるアイデアが必要だ。現在流行している商品の情報を集めるだけでは、他社に勝つことはできないだろう。私はアイデアを生み出すために、一般的に考えられていることとは逆の発想をするようにしている。現在流行している商品が若者向けの物なら高齢者向けにできないかと考えたり、多機能の物なら機能を一つに絞れないかと考えたりするのである。アイデアは一部の才能がある人しか生み出せないものだという印象があるせいか、生み出し方を知ろうとしない人が多いと思う。才能がないからといってあきらめるのではなく、思い切って発想を転換してみれば、いいアイデアにつながっていく。",
+          "explanation": "A:「アイデアは生まれつきの能力に関係なく、努力次第で誰でも生み出すことができる」. B:「才能がないからといってあきらめるのではなく、思い切って発想を転換してみれば、いいアイデアにつながっていく」.\nArti jawaban: Tanpa kemampuan khusus pun, ide bisa dihasilkan."
         },
         {
           "id": "n2_2024_07_bd_soal-66",
@@ -825,7 +890,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題12 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "A　新しい商品を企画するとき、いいアイデアがなかなか思いつかないことがある。そんなとき、自分には才能がないからだと思い込み、自信をなくしてしまうのはよくない。アイデアは生まれつきの能力に関係なく、努力次第で誰でも生み出すことができる。アイデアは、情報の組み合わせによって生まれることがほとんどだ。そのため、日ごろから情報を集めておくことが有効だ。担当する商品に関連する情報だけを集めていると、似たようなアイデアばかりになってしまう。発想の幅を広げるには、関連する分野以外の情報も頭に入れておくほうがいい。ふだんから視野を広げてさまざまな情報を蓄積しておけば、必ずアイデアの役に立つはずだ。\n\nB　新しい商品を企画するには、これまでとは異なるアイデアが必要だ。現在流行している商品の情報を集めるだけでは、他社に勝つことはできないだろう。私はアイデアを生み出すために、一般的に考えられていることとは逆の発想をするようにしている。現在流行している商品が若者向けの物なら高齢者向けにできないかと考えたり、多機能の物なら機能を一つに絞れないかと考えたりするのである。アイデアは一部の才能がある人しか生み出せないものだという印象があるせいか、生み出し方を知ろうとしない人が多いと思う。才能がないからといってあきらめるのではなく、思い切って発想を転換してみれば、いいアイデアにつながっていく。"
+          "passage": "A　新しい商品を企画するとき、いいアイデアがなかなか思いつかないことがある。そんなとき、自分には才能がないからだと思い込み、自信をなくしてしまうのはよくない。アイデアは生まれつきの能力に関係なく、努力次第で誰でも生み出すことができる。アイデアは、情報の組み合わせによって生まれることがほとんどだ。そのため、日ごろから情報を集めておくことが有効だ。担当する商品に関連する情報だけを集めていると、似たようなアイデアばかりになってしまう。発想の幅を広げるには、関連する分野以外の情報も頭に入れておくほうがいい。ふだんから視野を広げてさまざまな情報を蓄積しておけば、必ずアイデアの役に立つはずだ。\n\nB　新しい商品を企画するには、これまでとは異なるアイデアが必要だ。現在流行している商品の情報を集めるだけでは、他社に勝つことはできないだろう。私はアイデアを生み出すために、一般的に考えられていることとは逆の発想をするようにしている。現在流行している商品が若者向けの物なら高齢者向けにできないかと考えたり、多機能の物なら機能を一つに絞れないかと考えたりするのである。アイデアは一部の才能がある人しか生み出せないものだという印象があるせいか、生み出し方を知ろうとしない人が多いと思う。才能がないからといってあきらめるのではなく、思い切って発想を転換してみれば、いいアイデアにつながっていく。",
+          "explanation": "A:「関連する分野以外の情報も頭に入れておくほうがいい」. B:「一般的に考えられていることとは逆の発想をするようにしている」.\nArti jawaban: A menyarankan mencari informasi bidang lain juga, bukan hanya bidang terkait; B menyarankan memikirkan kebalikan dari yang biasa."
         },
         {
           "id": "n2_2024_07_bd_soal-67",
@@ -838,7 +904,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題13 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "読むことは、受動的な(注1)作業だと思っている人は意外に多い。（中略）読んでインプットして、書いてアウトプットする。そうではなくて、両方アウトプットなのだというのが、私の持論(注2)である。そこにある言葉を読む。すると心には、文字以上のものが広がる。たとえば、子どものころ読んだ海外作品に、聞いたこともない料理名が出てくるということが、よくあった。クロスグリのパイだとか、ジンジャークッキーだとか。食べたことのないものを、懸命に想像して味わう。それを食べる主人公の舌を、獲得するわけである。①この行為は、受動ではなく能動(注3)である。「創る」作業である。\n\n本でしか読んだことのない食べものを、大人になってから実際に食べ、「違う」と思った経験を持つ人は、意外に多いのではないだろうか。もちろん違うのは私たちの想像なのだが、しかし自分の頭のなかで創った料理のほうが、断然(注4)おいしかった、ということは、よくある。本を読まない、というのは、だから、私にとって創造の放棄(注5)である。\n\n②つまらない本、相性が悪い本というのはもちろんある。しかしそこで、どこがどんなふうにつまらないのか、どう展開したらおもしろかったのか、自分のどの部分と相性が悪いのか、そんなことを考えていると、つまらない本はおもしろくなるし、相性が悪い本はいつか相性がよくなる日を待とうと思うことができる。私は、おもしろかった本よりつまらなかった本のあらすじを人に話すほうが、ずっと好きだ。どこがどんなふうにつまらなく感じたかを話すのは、それだけ創造の余地(注6)があるからだろう。料理でも、絵画でも、あるいは家事の手順でも、創ることの喜びを知ってしまうと、なかなかそれから離れることができない。読むことの楽しみは、と訊かれれば(注7)、創ることの自由さだと私は答える。"
+          "passage": "読むことは、受動的な(注1)作業だと思っている人は意外に多い。（中略）読んでインプットして、書いてアウトプットする。そうではなくて、両方アウトプットなのだというのが、私の持論(注2)である。そこにある言葉を読む。すると心には、文字以上のものが広がる。たとえば、子どものころ読んだ海外作品に、聞いたこともない料理名が出てくるということが、よくあった。クロスグリのパイだとか、ジンジャークッキーだとか。食べたことのないものを、懸命に想像して味わう。それを食べる主人公の舌を、獲得するわけである。①この行為は、受動ではなく能動(注3)である。「創る」作業である。\n\n本でしか読んだことのない食べものを、大人になってから実際に食べ、「違う」と思った経験を持つ人は、意外に多いのではないだろうか。もちろん違うのは私たちの想像なのだが、しかし自分の頭のなかで創った料理のほうが、断然(注4)おいしかった、ということは、よくある。本を読まない、というのは、だから、私にとって創造の放棄(注5)である。\n\n②つまらない本、相性が悪い本というのはもちろんある。しかしそこで、どこがどんなふうにつまらないのか、どう展開したらおもしろかったのか、自分のどの部分と相性が悪いのか、そんなことを考えていると、つまらない本はおもしろくなるし、相性が悪い本はいつか相性がよくなる日を待とうと思うことができる。私は、おもしろかった本よりつまらなかった本のあらすじを人に話すほうが、ずっと好きだ。どこがどんなふうにつまらなく感じたかを話すのは、それだけ創造の余地(注6)があるからだろう。料理でも、絵画でも、あるいは家事の手順でも、創ることの喜びを知ってしまうと、なかなかそれから離れることができない。読むことの楽しみは、と訊かれれば(注7)、創ることの自由さだと私は答える。",
+          "explanation": "「この行為」merujuk kalimat sebelumnya:「食べたことのないものを、懸命に想像して味わう。それを食べる主人公の舌を、獲得するわけである」.\nArti jawaban: Menjadi tokoh utama dan membayangkan rasa makanan yang belum pernah dimakan."
         },
         {
           "id": "n2_2024_07_bd_soal-68",
@@ -851,7 +918,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題13 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "読むことは、受動的な(注1)作業だと思っている人は意外に多い。（中略）読んでインプットして、書いてアウトプットする。そうではなくて、両方アウトプットなのだというのが、私の持論(注2)である。そこにある言葉を読む。すると心には、文字以上のものが広がる。たとえば、子どものころ読んだ海外作品に、聞いたこともない料理名が出てくるということが、よくあった。クロスグリのパイだとか、ジンジャークッキーだとか。食べたことのないものを、懸命に想像して味わう。それを食べる主人公の舌を、獲得するわけである。①この行為は、受動ではなく能動(注3)である。「創る」作業である。\n\n本でしか読んだことのない食べものを、大人になってから実際に食べ、「違う」と思った経験を持つ人は、意外に多いのではないだろうか。もちろん違うのは私たちの想像なのだが、しかし自分の頭のなかで創った料理のほうが、断然(注4)おいしかった、ということは、よくある。本を読まない、というのは、だから、私にとって創造の放棄(注5)である。\n\n②つまらない本、相性が悪い本というのはもちろんある。しかしそこで、どこがどんなふうにつまらないのか、どう展開したらおもしろかったのか、自分のどの部分と相性が悪いのか、そんなことを考えていると、つまらない本はおもしろくなるし、相性が悪い本はいつか相性がよくなる日を待とうと思うことができる。私は、おもしろかった本よりつまらなかった本のあらすじを人に話すほうが、ずっと好きだ。どこがどんなふうにつまらなく感じたかを話すのは、それだけ創造の余地(注6)があるからだろう。料理でも、絵画でも、あるいは家事の手順でも、創ることの喜びを知ってしまうと、なかなかそれから離れることができない。読むことの楽しみは、と訊かれれば(注7)、創ることの自由さだと私は答える。"
+          "passage": "読むことは、受動的な(注1)作業だと思っている人は意外に多い。（中略）読んでインプットして、書いてアウトプットする。そうではなくて、両方アウトプットなのだというのが、私の持論(注2)である。そこにある言葉を読む。すると心には、文字以上のものが広がる。たとえば、子どものころ読んだ海外作品に、聞いたこともない料理名が出てくるということが、よくあった。クロスグリのパイだとか、ジンジャークッキーだとか。食べたことのないものを、懸命に想像して味わう。それを食べる主人公の舌を、獲得するわけである。①この行為は、受動ではなく能動(注3)である。「創る」作業である。\n\n本でしか読んだことのない食べものを、大人になってから実際に食べ、「違う」と思った経験を持つ人は、意外に多いのではないだろうか。もちろん違うのは私たちの想像なのだが、しかし自分の頭のなかで創った料理のほうが、断然(注4)おいしかった、ということは、よくある。本を読まない、というのは、だから、私にとって創造の放棄(注5)である。\n\n②つまらない本、相性が悪い本というのはもちろんある。しかしそこで、どこがどんなふうにつまらないのか、どう展開したらおもしろかったのか、自分のどの部分と相性が悪いのか、そんなことを考えていると、つまらない本はおもしろくなるし、相性が悪い本はいつか相性がよくなる日を待とうと思うことができる。私は、おもしろかった本よりつまらなかった本のあらすじを人に話すほうが、ずっと好きだ。どこがどんなふうにつまらなく感じたかを話すのは、それだけ創造の余地(注6)があるからだろう。料理でも、絵画でも、あるいは家事の手順でも、創ることの喜びを知ってしまうと、なかなかそれから離れることができない。読むことの楽しみは、と訊かれれば(注7)、創ることの自由さだと私は答える。",
+          "explanation": "Teks:「どこがどんなふうにつまらないのか…そんなことを考えていると、つまらない本はおもしろくなる」.\nArti jawaban: Kalau memikirkan macam-macam hal tentang bagian yang terasa membosankan, buku itu jadi menarik."
         },
         {
           "id": "n2_2024_07_bd_soal-69",
@@ -864,7 +932,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題13 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "読むことは、受動的な(注1)作業だと思っている人は意外に多い。（中略）読んでインプットして、書いてアウトプットする。そうではなくて、両方アウトプットなのだというのが、私の持論(注2)である。そこにある言葉を読む。すると心には、文字以上のものが広がる。たとえば、子どものころ読んだ海外作品に、聞いたこともない料理名が出てくるということが、よくあった。クロスグリのパイだとか、ジンジャークッキーだとか。食べたことのないものを、懸命に想像して味わう。それを食べる主人公の舌を、獲得するわけである。①この行為は、受動ではなく能動(注3)である。「創る」作業である。\n\n本でしか読んだことのない食べものを、大人になってから実際に食べ、「違う」と思った経験を持つ人は、意外に多いのではないだろうか。もちろん違うのは私たちの想像なのだが、しかし自分の頭のなかで創った料理のほうが、断然(注4)おいしかった、ということは、よくある。本を読まない、というのは、だから、私にとって創造の放棄(注5)である。\n\n②つまらない本、相性が悪い本というのはもちろんある。しかしそこで、どこがどんなふうにつまらないのか、どう展開したらおもしろかったのか、自分のどの部分と相性が悪いのか、そんなことを考えていると、つまらない本はおもしろくなるし、相性が悪い本はいつか相性がよくなる日を待とうと思うことができる。私は、おもしろかった本よりつまらなかった本のあらすじを人に話すほうが、ずっと好きだ。どこがどんなふうにつまらなく感じたかを話すのは、それだけ創造の余地(注6)があるからだろう。料理でも、絵画でも、あるいは家事の手順でも、創ることの喜びを知ってしまうと、なかなかそれから離れることができない。読むことの楽しみは、と訊かれれば(注7)、創ることの自由さだと私は答える。"
+          "passage": "読むことは、受動的な(注1)作業だと思っている人は意外に多い。（中略）読んでインプットして、書いてアウトプットする。そうではなくて、両方アウトプットなのだというのが、私の持論(注2)である。そこにある言葉を読む。すると心には、文字以上のものが広がる。たとえば、子どものころ読んだ海外作品に、聞いたこともない料理名が出てくるということが、よくあった。クロスグリのパイだとか、ジンジャークッキーだとか。食べたことのないものを、懸命に想像して味わう。それを食べる主人公の舌を、獲得するわけである。①この行為は、受動ではなく能動(注3)である。「創る」作業である。\n\n本でしか読んだことのない食べものを、大人になってから実際に食べ、「違う」と思った経験を持つ人は、意外に多いのではないだろうか。もちろん違うのは私たちの想像なのだが、しかし自分の頭のなかで創った料理のほうが、断然(注4)おいしかった、ということは、よくある。本を読まない、というのは、だから、私にとって創造の放棄(注5)である。\n\n②つまらない本、相性が悪い本というのはもちろんある。しかしそこで、どこがどんなふうにつまらないのか、どう展開したらおもしろかったのか、自分のどの部分と相性が悪いのか、そんなことを考えていると、つまらない本はおもしろくなるし、相性が悪い本はいつか相性がよくなる日を待とうと思うことができる。私は、おもしろかった本よりつまらなかった本のあらすじを人に話すほうが、ずっと好きだ。どこがどんなふうにつまらなく感じたかを話すのは、それだけ創造の余地(注6)があるからだろう。料理でも、絵画でも、あるいは家事の手順でも、創ることの喜びを知ってしまうと、なかなかそれから離れることができない。読むことの楽しみは、と訊かれれば(注7)、創ることの自由さだと私は答える。",
+          "explanation": "Teks:「この行為は、受動ではなく能動である。「創る」作業である」dan「読むことの楽しみは…創ることの自由さだと私は答える」.\nArti jawaban: Membaca buku adalah kegiatan kreatif yang menyenangkan untuk mengembangkan imajinasi secara bebas."
         },
         {
           "id": "n2_2024_07_bd_soal-70",
@@ -877,7 +946,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題14 右のページは、ある動画コンテストの募集案内である。下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "春口市「動画コンテスト」動画作品募集のご案内\n\n春口市の魅力をアピールする動画を募集します。受賞した作品は、春口市のホームページで公開し、市の魅力を伝える活動に使用させていただきます。\n\n1. 募集する作品\n\n以下の①か②のどちらかの部門に応募してください。応募できるのは、一人1作品で、未発表の作品に限ります。\n\n①緑茶部門：春口市の緑茶をアピールする、20秒から30秒の作品\n\n②観光部門：春口市の歴史、文化、自然に関する、2分から5分の作品\n\n2. 応募資格：高校生以上の方であれば、どなたでも応募可能です。\n\n3. 選考方法と賞品：選考は、春口市出身の映像作家である花山洋子氏を委員長とする選考委員会が行います。賞品として、最優秀賞受賞者(①②各1名)に商品券3万円分を、優秀賞受賞者(①②各2名)に商品券1万円分を、応募者全員に記念品を差し上げます。\n\n4. 応募方法：4月15日(月)から5月10日(金)までの間に、春口市広報課ホームページの応募用ページから必要な情報を送信してください。その後、動画を以下の(1)か(2)のどちらかの方法で送ってください。\n\n(1) DVDに記録して郵送する場合：作品をDVDに記録して、5月17日(金)必着で郵送してください。なお、提出されたDVDは返却いたしません。\n\n(2) インターネットで送信する場合：応募の受付後1週間以内に動画送信用ページの情報をお知らせするので、5月24日(金)までに送信してください。\n\n5. 応募および問い合わせ先：春口市役所広報課(市役所3階)　〒129-9988 春口市東町1丁目1番　電話・FAX 032-451-6879\n\n【応募者情報】\n\nヤンさん：高校生／春口市の自然の魅力／25秒／なし\n\n村木さん：塾講師／春口市の緑茶の魅力／28秒／なし\n\n長島さん：会社員／春口市の歴史的な建物／3分45秒／あり\n\n原田さん：中学生／春口市の祭りの文化／2分15秒／なし"
+          "passage": "春口市「動画コンテスト」動画作品募集のご案内\n\n春口市の魅力をアピールする動画を募集します。受賞した作品は、春口市のホームページで公開し、市の魅力を伝える活動に使用させていただきます。\n\n1. 募集する作品\n\n以下の①か②のどちらかの部門に応募してください。応募できるのは、一人1作品で、未発表の作品に限ります。\n\n①緑茶部門：春口市の緑茶をアピールする、20秒から30秒の作品\n\n②観光部門：春口市の歴史、文化、自然に関する、2分から5分の作品\n\n2. 応募資格：高校生以上の方であれば、どなたでも応募可能です。\n\n3. 選考方法と賞品：選考は、春口市出身の映像作家である花山洋子氏を委員長とする選考委員会が行います。賞品として、最優秀賞受賞者(①②各1名)に商品券3万円分を、優秀賞受賞者(①②各2名)に商品券1万円分を、応募者全員に記念品を差し上げます。\n\n4. 応募方法：4月15日(月)から5月10日(金)までの間に、春口市広報課ホームページの応募用ページから必要な情報を送信してください。その後、動画を以下の(1)か(2)のどちらかの方法で送ってください。\n\n(1) DVDに記録して郵送する場合：作品をDVDに記録して、5月17日(金)必着で郵送してください。なお、提出されたDVDは返却いたしません。\n\n(2) インターネットで送信する場合：応募の受付後1週間以内に動画送信用ページの情報をお知らせするので、5月24日(金)までに送信してください。\n\n5. 応募および問い合わせ先：春口市役所広報課(市役所3階)　〒129-9988 春口市東町1丁目1番　電話・FAX 032-451-6879\n\n【応募者情報】\n\nヤンさん：高校生／春口市の自然の魅力／25秒／なし\n\n村木さん：塾講師／春口市の緑茶の魅力／28秒／なし\n\n長島さん：会社員／春口市の歴史的な建物／3分45秒／あり\n\n原田さん：中学生／春口市の祭りの文化／2分15秒／なし",
+          "explanation": "Syarat: SMA ke atas, satu karya, belum pernah dipublikasikan; kategori teh hijau 20–30 detik, kategori wisata 2–5 menit. Yan: tema alam (kategori wisata) tetapi hanya 25 detik. Nagashima: karyanya sudah pernah dipublikasikan. Harada: masih SMP. Muraki: teh hijau 28 detik, belum dipublikasikan.\nArti jawaban: Muraki-san."
         },
         {
           "id": "n2_2024_07_bd_soal-71",
@@ -890,7 +960,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題14 右のページは、ある動画コンテストの募集案内である。下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "春口市「動画コンテスト」動画作品募集のご案内\n\n春口市の魅力をアピールする動画を募集します。受賞した作品は、春口市のホームページで公開し、市の魅力を伝える活動に使用させていただきます。\n\n1. 募集する作品\n\n以下の①か②のどちらかの部門に応募してください。応募できるのは、一人1作品で、未発表の作品に限ります。\n\n①緑茶部門：春口市の緑茶をアピールする、20秒から30秒の作品\n\n②観光部門：春口市の歴史、文化、自然に関する、2分から5分の作品\n\n2. 応募資格：高校生以上の方であれば、どなたでも応募可能です。\n\n3. 選考方法と賞品：選考は、春口市出身の映像作家である花山洋子氏を委員長とする選考委員会が行います。賞品として、最優秀賞受賞者(①②各1名)に商品券3万円分を、優秀賞受賞者(①②各2名)に商品券1万円分を、応募者全員に記念品を差し上げます。\n\n4. 応募方法：4月15日(月)から5月10日(金)までの間に、春口市広報課ホームページの応募用ページから必要な情報を送信してください。その後、動画を以下の(1)か(2)のどちらかの方法で送ってください。\n\n(1) DVDに記録して郵送する場合：作品をDVDに記録して、5月17日(金)必着で郵送してください。なお、提出されたDVDは返却いたしません。\n\n(2) インターネットで送信する場合：応募の受付後1週間以内に動画送信用ページの情報をお知らせするので、5月24日(金)までに送信してください。\n\n5. 応募および問い合わせ先：春口市役所広報課(市役所3階)　〒129-9988 春口市東町1丁目1番　電話・FAX 032-451-6879\n\n【応募者情報】\n\nヤンさん：高校生／春口市の自然の魅力／25秒／なし\n\n村木さん：塾講師／春口市の緑茶の魅力／28秒／なし\n\n長島さん：会社員／春口市の歴史的な建物／3分45秒／あり\n\n原田さん：中学生／春口市の祭りの文化／2分15秒／なし"
+          "passage": "春口市「動画コンテスト」動画作品募集のご案内\n\n春口市の魅力をアピールする動画を募集します。受賞した作品は、春口市のホームページで公開し、市の魅力を伝える活動に使用させていただきます。\n\n1. 募集する作品\n\n以下の①か②のどちらかの部門に応募してください。応募できるのは、一人1作品で、未発表の作品に限ります。\n\n①緑茶部門：春口市の緑茶をアピールする、20秒から30秒の作品\n\n②観光部門：春口市の歴史、文化、自然に関する、2分から5分の作品\n\n2. 応募資格：高校生以上の方であれば、どなたでも応募可能です。\n\n3. 選考方法と賞品：選考は、春口市出身の映像作家である花山洋子氏を委員長とする選考委員会が行います。賞品として、最優秀賞受賞者(①②各1名)に商品券3万円分を、優秀賞受賞者(①②各2名)に商品券1万円分を、応募者全員に記念品を差し上げます。\n\n4. 応募方法：4月15日(月)から5月10日(金)までの間に、春口市広報課ホームページの応募用ページから必要な情報を送信してください。その後、動画を以下の(1)か(2)のどちらかの方法で送ってください。\n\n(1) DVDに記録して郵送する場合：作品をDVDに記録して、5月17日(金)必着で郵送してください。なお、提出されたDVDは返却いたしません。\n\n(2) インターネットで送信する場合：応募の受付後1週間以内に動画送信用ページの情報をお知らせするので、5月24日(金)までに送信してください。\n\n5. 応募および問い合わせ先：春口市役所広報課(市役所3階)　〒129-9988 春口市東町1丁目1番　電話・FAX 032-451-6879\n\n【応募者情報】\n\nヤンさん：高校生／春口市の自然の魅力／25秒／なし\n\n村木さん：塾講師／春口市の緑茶の魅力／28秒／なし\n\n長島さん：会社員／春口市の歴史的な建物／3分45秒／あり\n\n原田さん：中学生／春口市の祭りの文化／2分15秒／なし",
+          "explanation": "Teks: data pendaftaran dikirim lewat halaman pendaftaran「4月15日(月)から5月10日(金)までの間に」, dan bila lewat internet video dikirim「5月24日(金)までに」.\nArti jawaban: Kirim data pendaftaran paling lambat 10 Mei, lalu kirim video paling lambat 24 Mei."
         }
       ]
     },
