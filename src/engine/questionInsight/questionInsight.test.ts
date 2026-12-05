@@ -62,8 +62,9 @@ test('bank soal: pembahasan asli tryout dipakai, bukan teks generik', () => {
   const q = byId('to_n3_2023_07_bd_n3_2023_07_bd_soal-1');
   assert.equal(q.explanationCurated, true);
   assert.match(q.explanation ?? '', /を中心に/);
+  // Setiap soal tryout kini punya pembahasan tertulis.
   const generic = byId('to_n3_002_mg_mojiGoi_1');
-  assert.equal(generic.explanationCurated, false);
+  assert.equal(generic.explanationCurated, true);
 });
 
 test('bank soal: label dikoreksi dari bentuk soal', () => {
@@ -233,7 +234,9 @@ test('aturan furigana soal tebak-kanji: pilihan bacaan selalu kana, target selal
 // ---------------------------------------------------------------------------
 
 test('bedah soal 漢字読み: bacaan per kanji, jebakan tenten, kata lain', () => {
-  const ins = buildQuestionInsight(byId('to_n3_002_mg_mojiGoi_1'), SRC, POOL)!;
+  // Salinan tanpa pembahasan, untuk menguji ringkasan otomatis.
+  const bare = { ...byId('to_n3_002_mg_mojiGoi_1'), explanation: undefined, explanationCurated: false };
+  const ins = buildQuestionInsight(bare, SRC, POOL)!;
   assert.equal(ins.kind, 'reading');
   assert.equal(ins.target, '容器');
   assert.deepEqual(ins.parts?.filter(p => p.isKanji).map(p => `${p.text}=${p.reading}`), ['容=よう', '器=き']);
