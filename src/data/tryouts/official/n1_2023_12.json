@@ -20,7 +20,8 @@
             "きゅうぜき"
           ],
           "correctIndex": 1,
-          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「軌跡」(jejak, perjalanan hidup) dibaca「きせき」. 軌 = き, 跡 = せき (tanpa tenten).\nArti kalimat: Saya menonton film yang menggambarkan perjalanan hidup seorang pelukis."
         },
         {
           "id": "n1_2023_12_mg_soal-2",
@@ -32,7 +33,8 @@
             "こだわり"
           ],
           "correctIndex": 1,
-          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「偏り」(keberpihakan, ketimpangan) dibaca「かたより」. へだたり = 隔たり (jarak/kesenjangan), あやまり = 誤り (kesalahan), こだわり = keteguhan/kerewelan.\nArti kalimat: Informasi yang tertulis di sini berat sebelah."
         },
         {
           "id": "n1_2023_12_mg_soal-3",
@@ -44,7 +46,8 @@
             "みじゅう"
           ],
           "correctIndex": 0,
-          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「矛盾」(kontradiksi) dibaca「むじゅん」. 矛 = む, 盾 = じゅん.\nArti kalimat: Pendapat Murakami mengandung berbagai kontradiksi."
         },
         {
           "id": "n1_2023_12_mg_soal-4",
@@ -56,7 +59,8 @@
             "ごうちょう"
           ],
           "correctIndex": 2,
-          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「誇張」(melebih-lebihkan) dibaca「こちょう」. 誇 = こ (pendek), 張 = ちょう.\nArti kalimat: Fakta tersampaikan secara berlebihan."
         },
         {
           "id": "n1_2023_12_mg_soal-5",
@@ -68,7 +72,8 @@
             "まかなって"
           ],
           "correctIndex": 3,
-          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「賄って」dari 賄う (menyediakan, menanggung) dibaca「まかなって」. ふるまう = menjamu/bersikap, になう = memikul, あつかう = menangani.\nArti kalimat: Kantin ini menyediakan makan siang untuk seluruh karyawan."
         },
         {
           "id": "n1_2023_12_mg_soal-6",
@@ -80,7 +85,8 @@
             "かいりつ"
           ],
           "correctIndex": 0,
-          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題1 ＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「軽率」(gegabah) dibaca「けいそつ」. 率 dibaca そつ di sini (bukan りつ seperti 確率).\nArti kalimat: Tindakan gegabah mengundang kritik."
         },
         {
           "id": "n1_2023_12_mg_soal-7",
@@ -92,7 +98,8 @@
             "繁栄"
           ],
           "correctIndex": 2,
-          "instruction": "問題2 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題2 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「快挙」= prestasi gemilang. 好況 = ekonomi baik, 喜劇 = komedi, 繁栄 = kemakmuran.\nArti kalimat: Di tengah banyaknya tim unggulan, tim itu meraih prestasi gemilang: juara pada keikutsertaan pertama."
         },
         {
           "id": "n1_2023_12_mg_soal-8",
@@ -104,7 +111,8 @@
             "催促"
           ],
           "correctIndex": 0,
-          "instruction": "問題2 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題2 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「混乱を助長する」= memperparah kekacauan. 拡充 = memperluas dan melengkapi, 主導 = memimpin, 催促 = menagih/mendesak.\nArti kalimat: Ucapan pemimpin yang tidak bertanggung jawab semakin memperparah kekacauan."
         },
         {
           "id": "n1_2023_12_mg_soal-9",
@@ -116,7 +124,8 @@
             "返済"
           ],
           "correctIndex": 1,
-          "instruction": "問題2 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題2 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「見返り」= imbalan atas kebaikan. 仕返し = balas dendam, 返却 = pengembalian barang, 返済 = pelunasan utang.\nArti kalimat: Hanya karena sudah menolong seseorang, kita tidak boleh menuntut imbalan."
         },
         {
           "id": "n1_2023_12_mg_soal-10",
@@ -128,7 +137,8 @@
             "採集"
           ],
           "correctIndex": 2,
-          "instruction": "問題2 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題2 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「チームを結成する」= membentuk tim. 集約 = menghimpun, 結合 = menggabungkan (zat/benda), 採集 = mengumpulkan (spesimen).\nArti kalimat: Tim perwakilan dibentuk dari mahasiswa yang terpilih di kampus."
         },
         {
           "id": "n1_2023_12_mg_soal-11",
@@ -140,7 +150,8 @@
             "整備"
           ],
           "correctIndex": 0,
-          "instruction": "問題2 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題2 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「手配」= mengatur, menyiapkan (tiket, hotel, jadwal). 始末 = membereskan, 実施 = melaksanakan, 整備 = merawat/menata.\nArti kalimat: Semua pengaturan perjalanan dinas, seperti pemesanan pesawat dan hotel serta penyesuaian jadwal, saya serahkan ke sekretaris."
         },
         {
           "id": "n1_2023_12_mg_soal-12",
@@ -152,7 +163,8 @@
             "つくづく"
           ],
           "correctIndex": 3,
-          "instruction": "問題2 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題2 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「つくづく」= benar-benar (merasakan dari lubuk hati). めきめき = pesat, せいぜい = paling banter, はきはき = jelas dan tegas.\nArti kalimat: Setelah dirawat di rumah sakit, saya benar-benar merasakan pentingnya kesehatan."
         },
         {
           "id": "n1_2023_12_mg_soal-13",
@@ -164,7 +176,8 @@
             "ほぐれて"
           ],
           "correctIndex": 3,
-          "instruction": "問題2 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題2 （　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「緊張がほぐれる」= ketegangan mencair. かすれる = (suara) serak, はがれる = mengelupas, くずれる = runtuh.\nArti kalimat: Takagi-san awalnya tegang saat baru masuk kerja, tetapi rupanya lama-lama ketegangannya mencair dan ia mulai tersenyum."
         },
         {
           "id": "n1_2023_12_mg_soal-14",
@@ -176,7 +189,8 @@
             "専門"
           ],
           "correctIndex": 2,
-          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「尺度」= ukuran, tolok ukur, sama dengan「基準」.\nArti kalimat: Sebaiknya punya tolok ukur sendiri."
         },
         {
           "id": "n1_2023_12_mg_soal-15",
@@ -188,7 +202,8 @@
             "余計な"
           ],
           "correctIndex": 1,
-          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「わずらわしい」= merepotkan, sama dengan「面倒な」.\nArti kalimat: Saya jadi harus mengerjakan pekerjaan yang merepotkan."
         },
         {
           "id": "n1_2023_12_mg_soal-16",
@@ -200,7 +215,8 @@
             "重要な"
           ],
           "correctIndex": 3,
-          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「肝心な」= paling penting, sama dengan「重要な」.\nArti kalimat: Saya bisa bertemu Ikeda-san, tetapi tidak bisa membicarakan hal yang paling penting."
         },
         {
           "id": "n1_2023_12_mg_soal-17",
@@ -212,7 +228,8 @@
             "急激に増えました"
           ],
           "correctIndex": 0,
-          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「はかどる」= berjalan lancar dan maju, sama dengan「順調に進む」.\nArti kalimat: Minggu ini pekerjaan berjalan lancar."
         },
         {
           "id": "n1_2023_12_mg_soal-18",
@@ -224,7 +241,8 @@
             "心配"
           ],
           "correctIndex": 1,
-          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「辛抱する」= bersabar menahan, sama dengan「我慢する」.\nArti kalimat: Waktu masih karyawan baru, saya terus bersabar."
         },
         {
           "id": "n1_2023_12_mg_soal-19",
@@ -236,7 +254,8 @@
             "歴史"
           ],
           "correctIndex": 2,
-          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題3 ＿＿の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「しきたり」= adat kebiasaan, sama dengan「慣習」.\nArti kalimat: Saya mendengar cerita tentang adat kebiasaan daerah ini."
         },
         {
           "id": "n1_2023_12_mg_soal-20",
@@ -248,7 +267,8 @@
             "家計の見直しをして、保険を解約することにした。"
           ],
           "correctIndex": 3,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Jawaban: 4.「解約」= membatalkan kontrak (asuransi, langganan):「保険を解約する」. Pilihan 1 seharusnya 解除, pilihan 2 seharusnya 解除してください, pilihan 3 seharusnya 取り消した/キャンセルした."
         },
         {
           "id": "n1_2023_12_mg_soal-21",
@@ -260,7 +280,8 @@
             "わが社特産の技術を生かした新商品を開発する。"
           ],
           "correctIndex": 1,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Jawaban: 2.「特産」= produk khas daerah:「村の特産の黄色いりんご」. Pilihan 1 seharusnya 傑作/最高, pilihan 3 seharusnya 代表する, pilihan 4 seharusnya 独自/得意."
         },
         {
           "id": "n1_2023_12_mg_soal-22",
@@ -272,7 +293,8 @@
             "友人たちから、どうして約束を破ったのかと問い詰められた。"
           ],
           "correctIndex": 3,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Jawaban: 4.「問い詰める」= menginterogasi, mendesak dengan pertanyaan. Pilihan 1 seharusnya 質問されている, pilihan 2 seharusnya 悩んでいた, pilihan 3 seharusnya 追い求めている/探究している."
         },
         {
           "id": "n1_2023_12_mg_soal-23",
@@ -284,7 +306,8 @@
             "この資料は古いので、データを改修してください。"
           ],
           "correctIndex": 2,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Jawaban: 3.「改修」= memperbaiki bangunan/fasilitas:「橋を改修する」. Pilihan 1 seharusnya 調整, pilihan 2 seharusnya 改正, pilihan 4 seharusnya 更新."
         },
         {
           "id": "n1_2023_12_mg_soal-24",
@@ -296,7 +319,8 @@
             "寝ている赤ちゃんを起こさないように、ドアを手厚く閉めた。"
           ],
           "correctIndex": 0,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Jawaban: 1.「手厚くもてなす」= menjamu dengan penuh perhatian. Pilihan 2 seharusnya 詳しく, pilihan 3 seharusnya 慎重に, pilihan 4 seharusnya そっと/静かに."
         },
         {
           "id": "n1_2023_12_mg_soal-25",
@@ -308,7 +332,8 @@
             "二人できちんと話し合って、お互いのデマを解いた。"
           ],
           "correctIndex": 0,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Jawaban: 1.「デマを流す」= menyebarkan kabar bohong. Pilihan 2 seharusnya 偽物, pilihan 3 seharusnya 勘違い/思い違い, pilihan 4 seharusnya 誤解."
         }
       ]
     },
@@ -326,7 +351,8 @@
             "にわたって"
           ],
           "correctIndex": 0,
-          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜を機に」= memanfaatkan ~ sebagai kesempatan (untuk memulai sesuatu).\nArti kalimat: Kulkas tua yang sudah lama dipakai saya ganti dengan yang baru, sekalian karena pindah rumah."
         },
         {
           "id": "n1_2023_12_bd_soal-27",
@@ -338,7 +364,8 @@
             "ならではの"
           ],
           "correctIndex": 2,
-          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「AあってのB」= B ada karena adanya A. Perusahaan bisa berdiri karena ada karyawan.\nArti kalimat: Pengelola perusahaan tidak boleh lupa bahwa perusahaan ada karena karyawannya."
         },
         {
           "id": "n1_2023_12_bd_soal-28",
@@ -350,7 +377,8 @@
             "読み返してこそ"
           ],
           "correctIndex": 2,
-          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜ては」+ bentuk kebiasaan = setiap kali ~, (berulang-ulang). Setiap kali sedang susah, saya membaca ulang manga ini dan mendapat semangat.\nArti kalimat: Saya sangat suka manga ini; setiap kali sedang susah, saya membacanya ulang dan mendapat semangat."
         },
         {
           "id": "n1_2023_12_bd_soal-29",
@@ -362,7 +390,8 @@
             "寝てばかりいたとすると"
           ],
           "correctIndex": 1,
-          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜てばかりいたせいか」= mungkin karena terus-menerus ~. せいか menunjukkan dugaan penyebab hal buruk (badan lemas).\nArti kalimat: Selama libur panjang saya tidak ke mana-mana; mungkin karena terus tidur, sejak pagi badan terasa lemas."
         },
         {
           "id": "n1_2023_12_bd_soal-30",
@@ -374,7 +403,8 @@
             "といたしましては"
           ],
           "correctIndex": 3,
-          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜といたしましては」= kalau dari pihak ~ (bentuk sopan dari としては), untuk menyatakan pendapat diri sendiri dalam rapat.\nArti kalimat: Saya pribadi merasakan perlunya rencana itu, tetapi saya kira warga akan sulit menerimanya."
         },
         {
           "id": "n1_2023_12_bd_soal-31",
@@ -386,7 +416,8 @@
             "買ったきりなのに"
           ],
           "correctIndex": 1,
-          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜たはいいが」= memang sudah ~, tetapi (hasilnya tidak sesuai). Sudah membeli komputer canggih, tetapi tidak bisa memakainya dengan baik.\nArti kalimat: Karena sudah sekalian beli baru, saya membeli komputer berperforma tinggi, tetapi sama sekali tidak bisa memanfaatkannya."
         },
         {
           "id": "n1_2023_12_bd_soal-32",
@@ -398,7 +429,8 @@
             "不快にもほどがある"
           ],
           "correctIndex": 0,
-          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「不快な思いをする」= merasa tidak nyaman/tersinggung. Pilihan lain (極まりない, ほどがある) dipakai untuk menilai sesuatu, bukan cocok dengan「大変」sebagai pengalaman pribadi.\nArti kalimat: Beberapa waktu lalu saat ke restoran, saya sangat tersinggung oleh sikap pelayan yang tidak sopan."
         },
         {
           "id": "n1_2023_12_bd_soal-33",
@@ -410,7 +442,8 @@
             "お目にかかりました"
           ],
           "correctIndex": 1,
-          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「見える」adalah bentuk hormat (sonkeigo) dari 来る. Tamu dari luar (Yamashita dari bank) datang, jadi pakai「見えました」. 参る dan うかがう adalah kenjougo untuk tindakan diri sendiri.\nArti kalimat: Pak, Yamashita-san dari Bank ABC sudah datang. Beliau menunggu di ruang tamu."
         },
         {
           "id": "n1_2023_12_bd_soal-34",
@@ -422,7 +455,8 @@
             "終わるようにしている"
           ],
           "correctIndex": 2,
-          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜ようとしている」= sedang hampir ~ (keadaan menjelang perubahan).\nArti kalimat: Hari ini sudah bulan Desember. Cepat sekali, tahun ini pun hampir berakhir."
         },
         {
           "id": "n1_2023_12_bd_soal-35",
@@ -433,8 +467,9 @@
             "しないほうがいいとは限らない",
             "しないほうがいいに決まっている"
           ],
-          "correctIndex": 1,
-          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。"
+          "correctIndex": 3,
+          "instruction": "問題5 次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜に決まっている」= sudah pasti ~. Kalimat berikutnya (しかし、…ミスは避けられない) membalik pernyataan bahwa kesalahan sebaiknya tidak dilakukan.\nArti kalimat: Dalam pekerjaan, tentu saja lebih baik tidak membuat kesalahan. Namun selama kita manusia, kesalahan tidak bisa dihindari."
         },
         {
           "id": "n1_2023_12_bd_soal-36",
@@ -445,8 +480,9 @@
             "問い合わせが複数寄せられ",
             "調査したところ"
           ],
-          "correctIndex": 1,
-          "instruction": "問題6 次の文の ★ に入る最もよいものを、1・2・3・4から一つ選びなさい。"
+          "correctIndex": 3,
+          "instruction": "問題6 次の文の ★ に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Urutan yang benar: 設定ができないとの(2) 問い合わせが複数寄せられ(3) 調査したところ(4) マニュアルに誤りがある(1). Posisi ★ ada di urutan ke-3, yaitu「調査したところ」.\nArti kalimat: Mengenai komputer yang dijual perusahaan kami bulan lalu, kami menerima beberapa pertanyaan bahwa pengaturan cetak tidak bisa dilakukan, dan setelah diselidiki, ternyata ada kesalahan di buku panduan."
         },
         {
           "id": "n1_2023_12_bd_soal-37",
@@ -458,7 +494,8 @@
             "料理が上手な"
           ],
           "correctIndex": 2,
-          "instruction": "問題6 次の文の ★ に入る最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題6 次の文の ★ に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Urutan yang benar: 料理が上手な(4) 森さんが(1) 勧める(3) だけあって(2). Posisi ★ ada di urutan ke-3, yaitu「勧める」.\nArti kalimat: Wajan ini memang pantas direkomendasikan oleh Mori-san yang jago masak, sangat mudah dipakai."
         },
         {
           "id": "n1_2023_12_bd_soal-38",
@@ -470,7 +507,8 @@
             "久しく"
           ],
           "correctIndex": 0,
-          "instruction": "問題6 次の文の ★ に入る最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題6 次の文の ★ に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Urutan yang benar: 何だったのかも(2) 思い出せない(3) ほど(1) 久しく(4). Posisi ★ ada di urutan ke-3, yaitu「ほど」.\nArti kalimat: Sudah lama sekali saya tidak menonton film, sampai tidak ingat film apa yang terakhir saya tonton."
         },
         {
           "id": "n1_2023_12_bd_soal-39",
@@ -482,7 +520,8 @@
             "このアプローチで"
           ],
           "correctIndex": 2,
-          "instruction": "問題6 次の文の ★ に入る最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題6 次の文の ★ に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Urutan yang benar: 知る限りでは(1) このアプローチで(4) 分析している(3) 論文は(2). Posisi ★ ada di urutan ke-3, yaitu「分析している」.\nArti kalimat: Di antara makalah yang dikumpulkan mahasiswa ada yang menarik. Sejauh yang saya tahu, belum pernah ada makalah yang menganalisis dengan pendekatan ini."
         },
         {
           "id": "n1_2023_12_bd_soal-40",
@@ -494,7 +533,8 @@
             "簡単に本格的な料理が作れると"
           ],
           "correctIndex": 3,
-          "instruction": "問題6 次の文の ★ に入る最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題6 次の文の ★ に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "Urutan yang benar: レシピに沿って(3) 調理するだけで(2) 簡単に本格的な料理が作れると(4) 若い人の間で(1). Posisi ★ ada di urutan ke-3, yaitu「簡単に本格的な料理が作れると」.\nArti kalimat: Konon buku resep ini populer di kalangan anak muda karena orang yang biasanya tidak memasak pun bisa membuat masakan serius dengan mudah hanya dengan memasak mengikuti resep."
         },
         {
           "id": "n1_2023_12_bd_soal-41",
@@ -506,7 +546,8 @@
             "選ばなければならない"
           ],
           "correctIndex": 3,
-          "instruction": "問題7 次の文章を読んで、文章全体の趣旨を踏まえて、41から44の中に入る最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題7 次の文章を読んで、文章全体の趣旨を踏まえて、41から44の中に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜なければならない」= harus ~. Ada bahan yang menarik dan yang tidak, jadi penulis harus memilih yang menarik.\nArti kalimat: Saya harus memilih yang menarik."
         },
         {
           "id": "n1_2023_12_bd_soal-42",
@@ -518,7 +559,8 @@
             "というときだ"
           ],
           "correctIndex": 2,
-          "instruction": "問題7 次の文章を読んで、文章全体の趣旨を踏まえて、41から44の中に入る最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題7 次の文章を読んで、文章全体の趣旨を踏まえて、41から44の中に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜ということだ」= artinya ~ (menjelaskan maksud ungkapan sebelumnya). Penulis menjelaskan arti \"menarik bagi diri sendiri\".\nArti kalimat: Bagi saya, itu berarti menulis \"hal yang sebelumnya tidak saya ketahui\"."
         },
         {
           "id": "n1_2023_12_bd_soal-43",
@@ -530,7 +572,8 @@
             "そういった小説"
           ],
           "correctIndex": 0,
-          "instruction": "問題7 次の文章を読んで、文章全体の趣旨を踏まえて、41から44の中に入る最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題7 次の文章を読んで、文章全体の趣旨を踏まえて、41から44の中に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「エッセイにかぎらず、小説でもそうだ」= bukan hanya esai, novel pun begitu. Yang dibandingkan adalah jenis tulisan secara umum, jadi cukup「小説」tanpa penunjuk.\nArti kalimat: Bukan hanya esai, novel pun begitu."
         },
         {
           "id": "n1_2023_12_bd_soal-44",
@@ -542,7 +585,8 @@
             "アプローチとされているのだ"
           ],
           "correctIndex": 1,
-          "instruction": "問題7 次の文章を読んで、文章全体の趣旨を踏まえて、41から44の中に入る最もよいものを、1・2・3・4から一つ選びなさい。"
+          "instruction": "問題7 次の文章を読んで、文章全体の趣旨を踏まえて、41から44の中に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+          "explanation": "「〜かもしれない」= mungkin ~. Penulis menduga dengan rendah hati bahwa sikap ini mungkin juga pendekatan yang ingin ia pakai dalam hidup.\nArti kalimat: Atau mungkin ini adalah pendekatan yang ingin saya terapkan bukan hanya dalam menulis, tetapi dalam hidup secara keseluruhan."
         },
         {
           "id": "n1_2023_12_bd_soal-45",
@@ -555,7 +599,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題8 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "機械はどんどん精密化し、巨大に進化している。人間の介入を許さないかのような迫力さえ感じさせる。だが、どれほど機械が進化しようとも、本質は変わらない。熟練工(注1)が金槌やドライバーなどの道具を、自分の体の一部のように自在に使いこなすことで最大のパフォーマンスを発揮するように、精密機器や巨大な設備も、人間が活き活きと動かすことが必要である。機械も道具である、という当たり前のことを、私たちは忘れてはいないだろうか。人間が機械に使われたり、単なる番人(注2)になったりするようなことがあってはいけない。\n\n(注1)熟練工：熟練した職人\n\n(注2)番人：監視する人"
+          "passage": "機械はどんどん精密化し、巨大に進化している。人間の介入を許さないかのような迫力さえ感じさせる。だが、どれほど機械が進化しようとも、本質は変わらない。熟練工(注1)が金槌やドライバーなどの道具を、自分の体の一部のように自在に使いこなすことで最大のパフォーマンスを発揮するように、精密機器や巨大な設備も、人間が活き活きと動かすことが必要である。機械も道具である、という当たり前のことを、私たちは忘れてはいないだろうか。人間が機械に使われたり、単なる番人(注2)になったりするようなことがあってはいけない。\n\n(注1)熟練工：熟練した職人\n\n(注2)番人：監視する人",
+          "explanation": "Teks:「機械も道具である…人間が機械に使われたり、単なる番人になったりするようなことがあってはいけない」.\nArti jawaban: Semaju apa pun mesin, manusia tidak boleh sampai dikendalikan mesin."
         },
         {
           "id": "n1_2023_12_bd_soal-46",
@@ -568,7 +613,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題8 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "以下は、ある電気店から届いたメールである。\n\n宛て先：syo_yasuhara@kfy.co.jp\n\n件名：イヤホン「AS-10」の件\n\n日時：9月13日 13:30\n\n安原 正一様\n\nLM電気大木店をご利用いただき、ありがとうございます。\n\nご予約いただいたイヤホン「AS-10」ですが、メーカーの生産が遅れているため、発売日（9月20日）当日に、すべてのお客様にお渡しすることが困難な状況です。\n\n本日、当店で9月20日にお渡しできる数が確定し、安原様のご注文分は確保できないことが分かりました。大変申し訳ございません。\n\n安原様へのお渡しは10月以降になってしまうのですが、いかがいたしましょうか。ご注文のキャンセルも承っております。\n\nお忙しいところ恐縮ですが、ご返信お待ちしております。\n\nLM電気　大木店\n\n担当：上田　映子"
+          "passage": "以下は、ある電気店から届いたメールである。\n\n宛て先：syo_yasuhara@kfy.co.jp\n\n件名：イヤホン「AS-10」の件\n\n日時：9月13日 13:30\n\n安原 正一様\n\nLM電気大木店をご利用いただき、ありがとうございます。\n\nご予約いただいたイヤホン「AS-10」ですが、メーカーの生産が遅れているため、発売日（9月20日）当日に、すべてのお客様にお渡しすることが困難な状況です。\n\n本日、当店で9月20日にお渡しできる数が確定し、安原様のご注文分は確保できないことが分かりました。大変申し訳ございません。\n\n安原様へのお渡しは10月以降になってしまうのですが、いかがいたしましょうか。ご注文のキャンセルも承っております。\n\nお忙しいところ恐縮ですが、ご返信お待ちしております。\n\nLM電気　大木店\n\n担当：上田　映子",
+          "explanation": "Email menyebut barang tidak bisa diserahkan pada hari rilis dan「安原様へのお渡しは10月以降になってしまうのですが、いかがいたしましょうか」, sambil menawarkan pembatalan.\nArti jawaban: Barang akan diserahkan setelah Oktober, bukan pada hari rilis; apakah pesanan tetap dipertahankan."
         },
         {
           "id": "n1_2023_12_bd_soal-47",
@@ -581,7 +627,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題8 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "消費者ニーズの多様化が進む今日、「あらゆる人のための商品」はありえない。経営資源が限られるひとつの企業が、すべての顧客を満足させることは不可能だ。\n\n今の時代、すべての顧客の要望に応えようとすると、結局、誰の要望にも応えないことになってしまう。「万人受け」(注)という言葉はすでに死語かもしれない。\n\n「誰に売らないか」を決めることによって、経営資源を最大限に有効に活用し、「売るべき人」に集中することができる。\n\n(注)万人受け：皆に受け入れられること"
+          "passage": "消費者ニーズの多様化が進む今日、「あらゆる人のための商品」はありえない。経営資源が限られるひとつの企業が、すべての顧客を満足させることは不可能だ。\n\n今の時代、すべての顧客の要望に応えようとすると、結局、誰の要望にも応えないことになってしまう。「万人受け」(注)という言葉はすでに死語かもしれない。\n\n「誰に売らないか」を決めることによって、経営資源を最大限に有効に活用し、「売るべき人」に集中することができる。\n\n(注)万人受け：皆に受け入れられること",
+          "explanation": "Teks:「『誰に売らないか』を決めることによって、…『売るべき人』に集中することができる」.\nArti jawaban: Batasi pelanggan dan buat produk yang memenuhi keinginan mereka."
         },
         {
           "id": "n1_2023_12_bd_soal-48",
@@ -594,7 +641,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題8 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "「自分の悪い部分を露にすると、嫌われたり、敬遠されたりするのではないか」という不安は、もちろんあるだろう。見せ方がまずいと、実際にそうなる危険性もないとは言えない。しかし、世間からの評価や期待に対して神経質になりすぎ、そのせいで常に不安を抱えながら生きていくくらいなら、他人から嫌われるほうがよほどましである。\n\nそもそも他人は、あなたが思っているほどあなたに対して期待などしていない。誰もが皆、自分のことで頭がいっぱいで、他人のことなど気にかけてはいない。"
+          "passage": "「自分の悪い部分を露にすると、嫌われたり、敬遠されたりするのではないか」という不安は、もちろんあるだろう。見せ方がまずいと、実際にそうなる危険性もないとは言えない。しかし、世間からの評価や期待に対して神経質になりすぎ、そのせいで常に不安を抱えながら生きていくくらいなら、他人から嫌われるほうがよほどましである。\n\nそもそも他人は、あなたが思っているほどあなたに対して期待などしていない。誰もが皆、自分のことで頭がいっぱいで、他人のことなど気にかけてはいない。",
+          "explanation": "Teks: daripada hidup selalu cemas karena terlalu memikirkan penilaian dan harapan orang,「他人から嫌われるほうがよほどましである」, dan orang lain sebenarnya tidak terlalu memperhatikan kita.\nArti jawaban: Tidak perlu hidup sambil memikirkan penilaian dan harapan orang."
         },
         {
           "id": "n1_2023_12_bd_soal-49",
@@ -607,7 +655,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題9 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "中等教育(注1)で、生徒たちはいろいろな科目でさまざまな分野の知識に触れていきます。\n\nどのような知識でも必ず前提となる世界観や物事の枠組みがあり、そうした背景なくしては該当する理論や見識が成り立ちません。\n\n生徒たちは、それぞれの科目で分野ごとの専門知識に触れていくことによって、前提とされる世界観や物事の枠組みを、自分の世界観や考え方の一部として固定化させていきます。\n\nつまり、学習を進めて、専門知識を身につければつけるほど、前提とされる価値観や枠組みに縛られていくことになるのです。\n\n一方で、技術革新やグローバル化により、社会の仕組みや共通認識が、目まぐるしく変化する中、現在の自分の世界観から飛び出して、他の価値観を理解する力が必要とされています。\n\n哲学の営みの中核は、物事の根本や前提を問い直して、考察することにあります。\n\n哲学の営みに親しむことで、現在のものの見方や考える枠組みから自分を解き放ち、急速に変化する社会の中で、揺るぎない(注2)自分の価値観を模索していく力を身につけることができるのです。\n\nより深いレベルでの学習が始まる中等教育においてこそ、より柔軟な「哲学する力」を養い始めることが必要とされているのです。\n\n(注1)中等教育：中学、高校での教育\n\n(注2)揺るぎない：強固な"
+          "passage": "中等教育(注1)で、生徒たちはいろいろな科目でさまざまな分野の知識に触れていきます。\n\nどのような知識でも必ず前提となる世界観や物事の枠組みがあり、そうした背景なくしては該当する理論や見識が成り立ちません。\n\n生徒たちは、それぞれの科目で分野ごとの専門知識に触れていくことによって、前提とされる世界観や物事の枠組みを、自分の世界観や考え方の一部として固定化させていきます。\n\nつまり、学習を進めて、専門知識を身につければつけるほど、前提とされる価値観や枠組みに縛られていくことになるのです。\n\n一方で、技術革新やグローバル化により、社会の仕組みや共通認識が、目まぐるしく変化する中、現在の自分の世界観から飛び出して、他の価値観を理解する力が必要とされています。\n\n哲学の営みの中核は、物事の根本や前提を問い直して、考察することにあります。\n\n哲学の営みに親しむことで、現在のものの見方や考える枠組みから自分を解き放ち、急速に変化する社会の中で、揺るぎない(注2)自分の価値観を模索していく力を身につけることができるのです。\n\nより深いレベルでの学習が始まる中等教育においてこそ、より柔軟な「哲学する力」を養い始めることが必要とされているのです。\n\n(注1)中等教育：中学、高校での教育\n\n(注2)揺るぎない：強固な",
+          "explanation": "Teks: dengan mempelajari ilmu,「前提とされる価値観や枠組みに縛られていくことになる」.\nArti jawaban: Mereka jadi berpikir di dalam pandangan dunia dan kerangka yang sudah melekat."
         },
         {
           "id": "n1_2023_12_bd_soal-50",
@@ -620,7 +669,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題9 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "中等教育(注1)で、生徒たちはいろいろな科目でさまざまな分野の知識に触れていきます。\n\nどのような知識でも必ず前提となる世界観や物事の枠組みがあり、そうした背景なくしては該当する理論や見識が成り立ちません。\n\n生徒たちは、それぞれの科目で分野ごとの専門知識に触れていくことによって、前提とされる世界観や物事の枠組みを、自分の世界観や考え方の一部として固定化させていきます。\n\nつまり、学習を進めて、専門知識を身につければつけるほど、前提とされる価値観や枠組みに縛られていくことになるのです。\n\n一方で、技術革新やグローバル化により、社会の仕組みや共通認識が、目まぐるしく変化する中、現在の自分の世界観から飛び出して、他の価値観を理解する力が必要とされています。\n\n哲学の営みの中核は、物事の根本や前提を問い直して、考察することにあります。\n\n哲学の営みに親しむことで、現在のものの見方や考える枠組みから自分を解き放ち、急速に変化する社会の中で、揺るぎない(注2)自分の価値観を模索していく力を身につけることができるのです。\n\nより深いレベルでの学習が始まる中等教育においてこそ、より柔軟な「哲学する力」を養い始めることが必要とされているのです。\n\n(注1)中等教育：中学、高校での教育\n\n(注2)揺るぎない：強固な"
+          "passage": "中等教育(注1)で、生徒たちはいろいろな科目でさまざまな分野の知識に触れていきます。\n\nどのような知識でも必ず前提となる世界観や物事の枠組みがあり、そうした背景なくしては該当する理論や見識が成り立ちません。\n\n生徒たちは、それぞれの科目で分野ごとの専門知識に触れていくことによって、前提とされる世界観や物事の枠組みを、自分の世界観や考え方の一部として固定化させていきます。\n\nつまり、学習を進めて、専門知識を身につければつけるほど、前提とされる価値観や枠組みに縛られていくことになるのです。\n\n一方で、技術革新やグローバル化により、社会の仕組みや共通認識が、目まぐるしく変化する中、現在の自分の世界観から飛び出して、他の価値観を理解する力が必要とされています。\n\n哲学の営みの中核は、物事の根本や前提を問い直して、考察することにあります。\n\n哲学の営みに親しむことで、現在のものの見方や考える枠組みから自分を解き放ち、急速に変化する社会の中で、揺るぎない(注2)自分の価値観を模索していく力を身につけることができるのです。\n\nより深いレベルでの学習が始まる中等教育においてこそ、より柔軟な「哲学する力」を養い始めることが必要とされているのです。\n\n(注1)中等教育：中学、高校での教育\n\n(注2)揺るぎない：強固な",
+          "explanation": "Teks: dengan berfilsafat kita bisa「急速に変化する社会の中で、揺るぎない自分の価値観を模索していく力を身につける」.\nArti jawaban: Agar bisa mencari nilai-nilai diri sendiri di tengah masyarakat yang berubah cepat."
         },
         {
           "id": "n1_2023_12_bd_soal-51",
@@ -633,7 +683,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題9 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "以下は、羽毛を持つ恐竜について述べられた文章である。\n\n恐竜には、鳥のように卵を温める習性があったことがわかっています。（中略）気になるのは、いつから卵を温めるようになったのかということですが、羽毛を持った時点で、卵を温める習性も持っていた可能性があります。\n\n羽毛を持つことで、体温が維持できるようになるので、その体温を使って卵の温度を一定に保つことができます。特に夜間は気温が下がるので、夜に親が卵の上に座って眠っていれば、卵の保温にはとても効果的です。卵が一定の温かさで保たれていれば、さまざまな環境で卵が孵る確率が高くなります。\n\n爬虫類は卵を温めません。爬虫類の卵は、放置されても、1日のうちある程度の時間、気温が30度を超えるなどの条件が整っていれば、自然に孵ります。その代わり、爬虫類は1年のうち気温の高い限られた時期にしか産卵しません。生息地域(注)も限られます。\n\n羽毛のある恐竜が、鳥に近い体温を持っていたとすれば、夏以外の季節でも、寒冷地でも、安定して35～40度ほどの温度で卵を温めることが可能です。\n\n厳密に言うと、羽毛があると体の熱を逃がさないので、卵を温めるには不向きです。人間で言うと、衣服の上からでは温めにくいのと同じです。温めるなら、服の中に入れて直接体温が伝わるようにするはずです。\n\n卵を抱く時期の鳥も、卵と接する部分の羽毛がなくなり、皮膚がむき出しになります。恐竜が卵を温めていたとすれば、おそらく同じように、お腹のあたりの羽毛が抜けていたと思われます。\n\n(注)生息地域：生活している地域"
+          "passage": "以下は、羽毛を持つ恐竜について述べられた文章である。\n\n恐竜には、鳥のように卵を温める習性があったことがわかっています。（中略）気になるのは、いつから卵を温めるようになったのかということですが、羽毛を持った時点で、卵を温める習性も持っていた可能性があります。\n\n羽毛を持つことで、体温が維持できるようになるので、その体温を使って卵の温度を一定に保つことができます。特に夜間は気温が下がるので、夜に親が卵の上に座って眠っていれば、卵の保温にはとても効果的です。卵が一定の温かさで保たれていれば、さまざまな環境で卵が孵る確率が高くなります。\n\n爬虫類は卵を温めません。爬虫類の卵は、放置されても、1日のうちある程度の時間、気温が30度を超えるなどの条件が整っていれば、自然に孵ります。その代わり、爬虫類は1年のうち気温の高い限られた時期にしか産卵しません。生息地域(注)も限られます。\n\n羽毛のある恐竜が、鳥に近い体温を持っていたとすれば、夏以外の季節でも、寒冷地でも、安定して35～40度ほどの温度で卵を温めることが可能です。\n\n厳密に言うと、羽毛があると体の熱を逃がさないので、卵を温めるには不向きです。人間で言うと、衣服の上からでは温めにくいのと同じです。温めるなら、服の中に入れて直接体温が伝わるようにするはずです。\n\n卵を抱く時期の鳥も、卵と接する部分の羽毛がなくなり、皮膚がむき出しになります。恐竜が卵を温めていたとすれば、おそらく同じように、お腹のあたりの羽毛が抜けていたと思われます。\n\n(注)生息地域：生活している地域",
+          "explanation": "Dengan bulu, suhu tubuh terjaga sehingga「卵の温度を一定に保つことができ」, bahkan di musim selain panas atau di daerah dingin.\nArti jawaban: Bahkan di lingkungan bersuhu rendah, telur bisa dijaga tetap hangat secara stabil."
         },
         {
           "id": "n1_2023_12_bd_soal-52",
@@ -646,7 +697,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題9 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "以下は、羽毛を持つ恐竜について述べられた文章である。\n\n恐竜には、鳥のように卵を温める習性があったことがわかっています。（中略）気になるのは、いつから卵を温めるようになったのかということですが、羽毛を持った時点で、卵を温める習性も持っていた可能性があります。\n\n羽毛を持つことで、体温が維持できるようになるので、その体温を使って卵の温度を一定に保つことができます。特に夜間は気温が下がるので、夜に親が卵の上に座って眠っていれば、卵の保温にはとても効果的です。卵が一定の温かさで保たれていれば、さまざまな環境で卵が孵る確率が高くなります。\n\n爬虫類は卵を温めません。爬虫類の卵は、放置されても、1日のうちある程度の時間、気温が30度を超えるなどの条件が整っていれば、自然に孵ります。その代わり、爬虫類は1年のうち気温の高い限られた時期にしか産卵しません。生息地域(注)も限られます。\n\n羽毛のある恐竜が、鳥に近い体温を持っていたとすれば、夏以外の季節でも、寒冷地でも、安定して35～40度ほどの温度で卵を温めることが可能です。\n\n厳密に言うと、羽毛があると体の熱を逃がさないので、卵を温めるには不向きです。人間で言うと、衣服の上からでは温めにくいのと同じです。温めるなら、服の中に入れて直接体温が伝わるようにするはずです。\n\n卵を抱く時期の鳥も、卵と接する部分の羽毛がなくなり、皮膚がむき出しになります。恐竜が卵を温めていたとすれば、おそらく同じように、お腹のあたりの羽毛が抜けていたと思われます。\n\n(注)生息地域：生活している地域"
+          "passage": "以下は、羽毛を持つ恐竜について述べられた文章である。\n\n恐竜には、鳥のように卵を温める習性があったことがわかっています。（中略）気になるのは、いつから卵を温めるようになったのかということですが、羽毛を持った時点で、卵を温める習性も持っていた可能性があります。\n\n羽毛を持つことで、体温が維持できるようになるので、その体温を使って卵の温度を一定に保つことができます。特に夜間は気温が下がるので、夜に親が卵の上に座って眠っていれば、卵の保温にはとても効果的です。卵が一定の温かさで保たれていれば、さまざまな環境で卵が孵る確率が高くなります。\n\n爬虫類は卵を温めません。爬虫類の卵は、放置されても、1日のうちある程度の時間、気温が30度を超えるなどの条件が整っていれば、自然に孵ります。その代わり、爬虫類は1年のうち気温の高い限られた時期にしか産卵しません。生息地域(注)も限られます。\n\n羽毛のある恐竜が、鳥に近い体温を持っていたとすれば、夏以外の季節でも、寒冷地でも、安定して35～40度ほどの温度で卵を温めることが可能です。\n\n厳密に言うと、羽毛があると体の熱を逃がさないので、卵を温めるには不向きです。人間で言うと、衣服の上からでは温めにくいのと同じです。温めるなら、服の中に入れて直接体温が伝わるようにするはずです。\n\n卵を抱く時期の鳥も、卵と接する部分の羽毛がなくなり、皮膚がむき出しになります。恐竜が卵を温めていたとすれば、おそらく同じように、お腹のあたりの羽毛が抜けていたと思われます。\n\n(注)生息地域：生活している地域",
+          "explanation": "Bulu menahan panas sehingga kurang cocok untuk mengerami. Bulu di bagian perut rontok agar「直接体温が伝わるようにする」.\nArti jawaban: Agar panas tubuh tersalur langsung dari kulit ke telur sehingga pengeraman efisien."
         },
         {
           "id": "n1_2023_12_bd_soal-53",
@@ -659,7 +711,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題9 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "以下は、仕事でリーダーの立場にある人に向けて書かれた文章である。\n\n「君は何がやりたいの？」「どんな仕事が好きですか？」と聞いたとき、本人の口から出てくる答えが本当に「向いていること」とは限りません。なぜなら、どんな仕事をやりたいかについては、驚くほど多くの人がイメージに左右されています。特に若い人や新人であれば、その傾向は強くなります。本人の発言を鵜呑みにして(注1)はいけないのです。\n\n仕事の実情を知らずに単純に「あの仕事が好きだ！」と思い込んでいたり、「商品開発のAさんは楽しそう。私も商品開発をやりたい」と憧れていたり。上司に何をやりたいか聞かれたから、それほど強い興味があるわけではなくても「特にありません」と答えるのは気まずいので、「なんとなくやりたいもの」をとりあえず答えただけというケースもあります。\n\nそれを踏まえずに、「君、広報が好きなの？　じゃあ、やってみなさい！　自分で言うならモチベーション(注2)も高いからうまくいくだろう」というリーダーは、マネジメント(注3)という大切な仕事を放棄しているようなものです。\n\n本人も気づかない埋もれたスキルを引き出し、チームの勝利に貢献してもらうには、リーダーがメンバー自身よりも、その人の適性を把握していなければなりません。（中略）\n\n本当に適性があれば、新しいポジションで成果を出します。成果が出ると面白くなり、ますますスキルが上がります。やがて「自分が貢献できている、チームの役に立っている」と実感できるようになれば、それがそのメンバーのやりたい仕事になっていきます。\n\n(注1)鵜呑みにする：そのまま受け入れる\n\n(注2)モチベーション：意欲\n\n(注3)マネジメント：ここでは、チームのメンバーの管理"
+          "passage": "以下は、仕事でリーダーの立場にある人に向けて書かれた文章である。\n\n「君は何がやりたいの？」「どんな仕事が好きですか？」と聞いたとき、本人の口から出てくる答えが本当に「向いていること」とは限りません。なぜなら、どんな仕事をやりたいかについては、驚くほど多くの人がイメージに左右されています。特に若い人や新人であれば、その傾向は強くなります。本人の発言を鵜呑みにして(注1)はいけないのです。\n\n仕事の実情を知らずに単純に「あの仕事が好きだ！」と思い込んでいたり、「商品開発のAさんは楽しそう。私も商品開発をやりたい」と憧れていたり。上司に何をやりたいか聞かれたから、それほど強い興味があるわけではなくても「特にありません」と答えるのは気まずいので、「なんとなくやりたいもの」をとりあえず答えただけというケースもあります。\n\nそれを踏まえずに、「君、広報が好きなの？　じゃあ、やってみなさい！　自分で言うならモチベーション(注2)も高いからうまくいくだろう」というリーダーは、マネジメント(注3)という大切な仕事を放棄しているようなものです。\n\n本人も気づかない埋もれたスキルを引き出し、チームの勝利に貢献してもらうには、リーダーがメンバー自身よりも、その人の適性を把握していなければなりません。（中略）\n\n本当に適性があれば、新しいポジションで成果を出します。成果が出ると面白くなり、ますますスキルが上がります。やがて「自分が貢献できている、チームの役に立っている」と実感できるようになれば、それがそのメンバーのやりたい仕事になっていきます。\n\n(注1)鵜呑みにする：そのまま受け入れる\n\n(注2)モチベーション：意欲\n\n(注3)マネジメント：ここでは、チームのメンバーの管理",
+          "explanation": "「それ」merujuk keadaan sebelumnya: banyak orang menjawab pekerjaan yang diinginkan berdasarkan citra (イメージに左右されている), tanpa tahu kenyataannya.\nArti jawaban: Menjawab berdasarkan citra pekerjaan, bukan isi konkretnya."
         },
         {
           "id": "n1_2023_12_bd_soal-54",
@@ -672,7 +725,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題9 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "以下は、仕事でリーダーの立場にある人に向けて書かれた文章である。\n\n「君は何がやりたいの？」「どんな仕事が好きですか？」と聞いたとき、本人の口から出てくる答えが本当に「向いていること」とは限りません。なぜなら、どんな仕事をやりたいかについては、驚くほど多くの人がイメージに左右されています。特に若い人や新人であれば、その傾向は強くなります。本人の発言を鵜呑みにして(注1)はいけないのです。\n\n仕事の実情を知らずに単純に「あの仕事が好きだ！」と思い込んでいたり、「商品開発のAさんは楽しそう。私も商品開発をやりたい」と憧れていたり。上司に何をやりたいか聞かれたから、それほど強い興味があるわけではなくても「特にありません」と答えるのは気まずいので、「なんとなくやりたいもの」をとりあえず答えただけというケースもあります。\n\nそれを踏まえずに、「君、広報が好きなの？　じゃあ、やってみなさい！　自分で言うならモチベーション(注2)も高いからうまくいくだろう」というリーダーは、マネジメント(注3)という大切な仕事を放棄しているようなものです。\n\n本人も気づかない埋もれたスキルを引き出し、チームの勝利に貢献してもらうには、リーダーがメンバー自身よりも、その人の適性を把握していなければなりません。（中略）\n\n本当に適性があれば、新しいポジションで成果を出します。成果が出ると面白くなり、ますますスキルが上がります。やがて「自分が貢献できている、チームの役に立っている」と実感できるようになれば、それがそのメンバーのやりたい仕事になっていきます。\n\n(注1)鵜呑みにする：そのまま受け入れる\n\n(注2)モチベーション：意欲\n\n(注3)マネジメント：ここでは、チームのメンバーの管理"
+          "passage": "以下は、仕事でリーダーの立場にある人に向けて書かれた文章である。\n\n「君は何がやりたいの？」「どんな仕事が好きですか？」と聞いたとき、本人の口から出てくる答えが本当に「向いていること」とは限りません。なぜなら、どんな仕事をやりたいかについては、驚くほど多くの人がイメージに左右されています。特に若い人や新人であれば、その傾向は強くなります。本人の発言を鵜呑みにして(注1)はいけないのです。\n\n仕事の実情を知らずに単純に「あの仕事が好きだ！」と思い込んでいたり、「商品開発のAさんは楽しそう。私も商品開発をやりたい」と憧れていたり。上司に何をやりたいか聞かれたから、それほど強い興味があるわけではなくても「特にありません」と答えるのは気まずいので、「なんとなくやりたいもの」をとりあえず答えただけというケースもあります。\n\nそれを踏まえずに、「君、広報が好きなの？　じゃあ、やってみなさい！　自分で言うならモチベーション(注2)も高いからうまくいくだろう」というリーダーは、マネジメント(注3)という大切な仕事を放棄しているようなものです。\n\n本人も気づかない埋もれたスキルを引き出し、チームの勝利に貢献してもらうには、リーダーがメンバー自身よりも、その人の適性を把握していなければなりません。（中略）\n\n本当に適性があれば、新しいポジションで成果を出します。成果が出ると面白くなり、ますますスキルが上がります。やがて「自分が貢献できている、チームの役に立っている」と実感できるようになれば、それがそのメンバーのやりたい仕事になっていきます。\n\n(注1)鵜呑みにする：そのまま受け入れる\n\n(注2)モチベーション：意欲\n\n(注3)マネジメント：ここでは、チームのメンバーの管理",
+          "explanation": "Pemimpin harus memahami bakat anggota lebih dari anggota itu sendiri. Jika cocok, anggota berprestasi, merasa berkontribusi, dan pekerjaan itu menjadi「やりたい仕事」.\nArti jawaban: Jika diberi pekerjaan setelah bakatnya dinilai, orang itu akan mengerjakannya dengan rasa puas."
         },
         {
           "id": "n1_2023_12_bd_soal-55",
@@ -685,7 +739,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題9 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "実験科学の世界では、仮説にぴたりと合致するような結果が得られることはまずないといってよい。その際、ほとんどの研究者はこう考える。自分の仮説は間違っていない。ただ、実験の方法がよくないから、よいデータが出ないのだと。そこで条件を少しずつ変えて、繰り返し実験を行うことになる。しかし、ほとんどの場合、実験がうまくいかないのは、実は、仮説そのものが間違っているからなのだ。\n\nだが、研究者は頑迷(注1)なので自説に固執してしまう。かくして膨大な時間と試行錯誤が浪費される。なので、科学研究にほんとうに必要な才能は、天才性やひらめきというよりは、むしろ、自己懐疑、失望に対する耐性(注2)、潔い諦め、といったものとなる。\n\n逆に、実験科学の世界では、時として、思い描いたとおりの、いや、想像以上にすばらしい、見事な実験データが得られることがある。こんな時、研究者に求められることは何か。ぬか喜び(注3)してはならぬ、ということである。実験の方法に穴があるから、見せかけだけの結果が出ているのかもしれない。つまりここでも自己懐疑、（希望に対する）耐性、諦め、が必要となる。\n\n英語にはこんな言い方がある。too good to be true（できすぎは、真実ではない）。もう少しだけ研究者に冷静さがあればあの「発見」はなかった。そんな誤謬(注4)はいくつでもある。\n\n(注1)頑迷：頑固\n\n(注2)～に対する耐性：ここでは、～に影響されない強さ\n\n(注3)ぬか喜び：あとでがっかりする結果になる一時的な喜び\n\n(注4)誤謬：誤り"
+          "passage": "実験科学の世界では、仮説にぴたりと合致するような結果が得られることはまずないといってよい。その際、ほとんどの研究者はこう考える。自分の仮説は間違っていない。ただ、実験の方法がよくないから、よいデータが出ないのだと。そこで条件を少しずつ変えて、繰り返し実験を行うことになる。しかし、ほとんどの場合、実験がうまくいかないのは、実は、仮説そのものが間違っているからなのだ。\n\nだが、研究者は頑迷(注1)なので自説に固執してしまう。かくして膨大な時間と試行錯誤が浪費される。なので、科学研究にほんとうに必要な才能は、天才性やひらめきというよりは、むしろ、自己懐疑、失望に対する耐性(注2)、潔い諦め、といったものとなる。\n\n逆に、実験科学の世界では、時として、思い描いたとおりの、いや、想像以上にすばらしい、見事な実験データが得られることがある。こんな時、研究者に求められることは何か。ぬか喜び(注3)してはならぬ、ということである。実験の方法に穴があるから、見せかけだけの結果が出ているのかもしれない。つまりここでも自己懐疑、（希望に対する）耐性、諦め、が必要となる。\n\n英語にはこんな言い方がある。too good to be true（できすぎは、真実ではない）。もう少しだけ研究者に冷静さがあればあの「発見」はなかった。そんな誤謬(注4)はいくつでもある。\n\n(注1)頑迷：頑固\n\n(注2)～に対する耐性：ここでは、～に影響されない強さ\n\n(注3)ぬか喜び：あとでがっかりする結果になる一時的な喜び\n\n(注4)誤謬：誤り",
+          "explanation": "Teks: peneliti mengira hipotesisnya benar dan metodenya yang salah, lalu「条件を少しずつ変えて、繰り返し実験を行う」.\nArti jawaban: Mengubah kondisi dan mengulang eksperimen demi mendapat hasil yang sesuai hipotesis."
         },
         {
           "id": "n1_2023_12_bd_soal-56",
@@ -698,7 +753,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題9 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "実験科学の世界では、仮説にぴたりと合致するような結果が得られることはまずないといってよい。その際、ほとんどの研究者はこう考える。自分の仮説は間違っていない。ただ、実験の方法がよくないから、よいデータが出ないのだと。そこで条件を少しずつ変えて、繰り返し実験を行うことになる。しかし、ほとんどの場合、実験がうまくいかないのは、実は、仮説そのものが間違っているからなのだ。\n\nだが、研究者は頑迷(注1)なので自説に固執してしまう。かくして膨大な時間と試行錯誤が浪費される。なので、科学研究にほんとうに必要な才能は、天才性やひらめきというよりは、むしろ、自己懐疑、失望に対する耐性(注2)、潔い諦め、といったものとなる。\n\n逆に、実験科学の世界では、時として、思い描いたとおりの、いや、想像以上にすばらしい、見事な実験データが得られることがある。こんな時、研究者に求められることは何か。ぬか喜び(注3)してはならぬ、ということである。実験の方法に穴があるから、見せかけだけの結果が出ているのかもしれない。つまりここでも自己懐疑、（希望に対する）耐性、諦め、が必要となる。\n\n英語にはこんな言い方がある。too good to be true（できすぎは、真実ではない）。もう少しだけ研究者に冷静さがあればあの「発見」はなかった。そんな誤謬(注4)はいくつでもある。\n\n(注1)頑迷：頑固\n\n(注2)～に対する耐性：ここでは、～に影響されない強さ\n\n(注3)ぬか喜び：あとでがっかりする結果になる一時的な喜び\n\n(注4)誤謬：誤り"
+          "passage": "実験科学の世界では、仮説にぴたりと合致するような結果が得られることはまずないといってよい。その際、ほとんどの研究者はこう考える。自分の仮説は間違っていない。ただ、実験の方法がよくないから、よいデータが出ないのだと。そこで条件を少しずつ変えて、繰り返し実験を行うことになる。しかし、ほとんどの場合、実験がうまくいかないのは、実は、仮説そのものが間違っているからなのだ。\n\nだが、研究者は頑迷(注1)なので自説に固執してしまう。かくして膨大な時間と試行錯誤が浪費される。なので、科学研究にほんとうに必要な才能は、天才性やひらめきというよりは、むしろ、自己懐疑、失望に対する耐性(注2)、潔い諦め、といったものとなる。\n\n逆に、実験科学の世界では、時として、思い描いたとおりの、いや、想像以上にすばらしい、見事な実験データが得られることがある。こんな時、研究者に求められることは何か。ぬか喜び(注3)してはならぬ、ということである。実験の方法に穴があるから、見せかけだけの結果が出ているのかもしれない。つまりここでも自己懐疑、（希望に対する）耐性、諦め、が必要となる。\n\n英語にはこんな言い方がある。too good to be true（できすぎは、真実ではない）。もう少しだけ研究者に冷静さがあればあの「発見」はなかった。そんな誤謬(注4)はいくつでもある。\n\n(注1)頑迷：頑固\n\n(注2)～に対する耐性：ここでは、～に影響されない強さ\n\n(注3)ぬか喜び：あとでがっかりする結果になる一時的な喜び\n\n(注4)誤謬：誤り",
+          "explanation": "Penulis menekankan「自己懐疑」, tidak terlena dengan hasil bagus, dan「冷静さ」, baik saat hasil buruk maupun terlalu bagus.\nArti jawaban: Tidak terombang-ambing hasil eksperimen, dan selalu menguji hipotesis serta hasil dengan tenang."
         },
         {
           "id": "n1_2023_12_bd_soal-57",
@@ -711,7 +767,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題10 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "以下は、報道写真を撮る人が書いた文章である。\n\n写真の発表の場が減ったことで、その未来を懸念する声が多いが、私は、そうは思わない。音も動きもなく、数千分の一秒という高速で動きを止める写真は、テレビと比べると臨場感では劣り、「伝えるためのメディア」としては原始的なのかもしれない。しかし、テレビのように用意された答えを差し出し、「こうです」と押しつけるのとは違って、写真には、すべてが提示されていないからこそ、それを補うための想像力が必要となる。（中略）\n\n写真の一瞬に込められた意味を想像すること。その瞬間の前と後、あるいは、写っていないものにまで思いをめぐらせること。さらに写っているものに、どう自分を重ね合わせ、何を感じ取るかということ。想像力を伸びやかに働かせることで、私たちは周りに流されずに、「いまの時代」を自分なりに感じ取ることができるはずだ。\n\nしかし、想像力を呼び起こすためには、写真に「絵」としての力があることが必要条件となる。最初に「絵画」の構成力や力強さといったものがあってこそ、人を惹きつけることができるはずで、そこから何を感じてもらうかはその次のこととなる。\n\n写真を始めた頃、「名作」と呼ばれる写真をたくさん見るように努めた。ロバート・キャパの「倒れし兵士」、カルティエ・ブレッソンの「水たまりを飛ぶ男」、ユージン・スミスの「シュバイッツァー博士」……。それらの写真を前に、「どうして名作なのか」と考えた。その時は、すぐには答えが見つからなかったが、いま思うのは、「名作とは見る人が、それぞれに感じ取れるものがある写真」ということだ。悲しい時、うれしい時、その時々の心のあり様によって、一枚の写真から感じるものは違ってくる。若い時に、私が感動した写真でも、いま見ると、さほど感じないというものもあるし、逆に、若い頃は何も感じなかった写真がいまになって心に迫ってくることもある。様々な人が、心のままに写真に向き合い、そこからいろいろなメッセージをくみとれる写真が、多くの人に支持され、時を越えて残っていく名作なのだと思う。\n\n写真の力が失われていると嘆く人もいるが、いまはカメラ付き携帯電話が普及し、多くの場所で写真を撮ることができる時代でもある。その意味では、一億総カメラマンの時代といえるのかもしれない。誰もが撮ることができる時代だからこそ、独自の視点で、他の人が見逃していたアングル(注)で素晴らしい写真を撮ることができれば、多くの人たちによさが認めてもらえる環境が整ったといえるのではないだろうか。\n\n(注)アングル：角度"
+          "passage": "以下は、報道写真を撮る人が書いた文章である。\n\n写真の発表の場が減ったことで、その未来を懸念する声が多いが、私は、そうは思わない。音も動きもなく、数千分の一秒という高速で動きを止める写真は、テレビと比べると臨場感では劣り、「伝えるためのメディア」としては原始的なのかもしれない。しかし、テレビのように用意された答えを差し出し、「こうです」と押しつけるのとは違って、写真には、すべてが提示されていないからこそ、それを補うための想像力が必要となる。（中略）\n\n写真の一瞬に込められた意味を想像すること。その瞬間の前と後、あるいは、写っていないものにまで思いをめぐらせること。さらに写っているものに、どう自分を重ね合わせ、何を感じ取るかということ。想像力を伸びやかに働かせることで、私たちは周りに流されずに、「いまの時代」を自分なりに感じ取ることができるはずだ。\n\nしかし、想像力を呼び起こすためには、写真に「絵」としての力があることが必要条件となる。最初に「絵画」の構成力や力強さといったものがあってこそ、人を惹きつけることができるはずで、そこから何を感じてもらうかはその次のこととなる。\n\n写真を始めた頃、「名作」と呼ばれる写真をたくさん見るように努めた。ロバート・キャパの「倒れし兵士」、カルティエ・ブレッソンの「水たまりを飛ぶ男」、ユージン・スミスの「シュバイッツァー博士」……。それらの写真を前に、「どうして名作なのか」と考えた。その時は、すぐには答えが見つからなかったが、いま思うのは、「名作とは見る人が、それぞれに感じ取れるものがある写真」ということだ。悲しい時、うれしい時、その時々の心のあり様によって、一枚の写真から感じるものは違ってくる。若い時に、私が感動した写真でも、いま見ると、さほど感じないというものもあるし、逆に、若い頃は何も感じなかった写真がいまになって心に迫ってくることもある。様々な人が、心のままに写真に向き合い、そこからいろいろなメッセージをくみとれる写真が、多くの人に支持され、時を越えて残っていく名作なのだと思う。\n\n写真の力が失われていると嘆く人もいるが、いまはカメラ付き携帯電話が普及し、多くの場所で写真を撮ることができる時代でもある。その意味では、一億総カメラマンの時代といえるのかもしれない。誰もが撮ることができる時代だからこそ、独自の視点で、他の人が見逃していたアングル(注)で素晴らしい写真を撮ることができれば、多くの人たちによさが認めてもらえる環境が整ったといえるのではないだろうか。\n\n(注)アングル：角度",
+          "explanation": "Teks: foto menghentikan gerakan dalam sekejap dan tidak menyajikan semuanya, sehingga「それを補うための想像力が必要」, berbeda dengan TV.\nArti jawaban: Karena foto hanya menampilkan satu momen, penontonnya lebih butuh imajinasi dibanding video."
         },
         {
           "id": "n1_2023_12_bd_soal-58",
@@ -724,7 +781,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題10 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "以下は、報道写真を撮る人が書いた文章である。\n\n写真の発表の場が減ったことで、その未来を懸念する声が多いが、私は、そうは思わない。音も動きもなく、数千分の一秒という高速で動きを止める写真は、テレビと比べると臨場感では劣り、「伝えるためのメディア」としては原始的なのかもしれない。しかし、テレビのように用意された答えを差し出し、「こうです」と押しつけるのとは違って、写真には、すべてが提示されていないからこそ、それを補うための想像力が必要となる。（中略）\n\n写真の一瞬に込められた意味を想像すること。その瞬間の前と後、あるいは、写っていないものにまで思いをめぐらせること。さらに写っているものに、どう自分を重ね合わせ、何を感じ取るかということ。想像力を伸びやかに働かせることで、私たちは周りに流されずに、「いまの時代」を自分なりに感じ取ることができるはずだ。\n\nしかし、想像力を呼び起こすためには、写真に「絵」としての力があることが必要条件となる。最初に「絵画」の構成力や力強さといったものがあってこそ、人を惹きつけることができるはずで、そこから何を感じてもらうかはその次のこととなる。\n\n写真を始めた頃、「名作」と呼ばれる写真をたくさん見るように努めた。ロバート・キャパの「倒れし兵士」、カルティエ・ブレッソンの「水たまりを飛ぶ男」、ユージン・スミスの「シュバイッツァー博士」……。それらの写真を前に、「どうして名作なのか」と考えた。その時は、すぐには答えが見つからなかったが、いま思うのは、「名作とは見る人が、それぞれに感じ取れるものがある写真」ということだ。悲しい時、うれしい時、その時々の心のあり様によって、一枚の写真から感じるものは違ってくる。若い時に、私が感動した写真でも、いま見ると、さほど感じないというものもあるし、逆に、若い頃は何も感じなかった写真がいまになって心に迫ってくることもある。様々な人が、心のままに写真に向き合い、そこからいろいろなメッセージをくみとれる写真が、多くの人に支持され、時を越えて残っていく名作なのだと思う。\n\n写真の力が失われていると嘆く人もいるが、いまはカメラ付き携帯電話が普及し、多くの場所で写真を撮ることができる時代でもある。その意味では、一億総カメラマンの時代といえるのかもしれない。誰もが撮ることができる時代だからこそ、独自の視点で、他の人が見逃していたアングル(注)で素晴らしい写真を撮ることができれば、多くの人たちによさが認めてもらえる環境が整ったといえるのではないだろうか。\n\n(注)アングル：角度"
+          "passage": "以下は、報道写真を撮る人が書いた文章である。\n\n写真の発表の場が減ったことで、その未来を懸念する声が多いが、私は、そうは思わない。音も動きもなく、数千分の一秒という高速で動きを止める写真は、テレビと比べると臨場感では劣り、「伝えるためのメディア」としては原始的なのかもしれない。しかし、テレビのように用意された答えを差し出し、「こうです」と押しつけるのとは違って、写真には、すべてが提示されていないからこそ、それを補うための想像力が必要となる。（中略）\n\n写真の一瞬に込められた意味を想像すること。その瞬間の前と後、あるいは、写っていないものにまで思いをめぐらせること。さらに写っているものに、どう自分を重ね合わせ、何を感じ取るかということ。想像力を伸びやかに働かせることで、私たちは周りに流されずに、「いまの時代」を自分なりに感じ取ることができるはずだ。\n\nしかし、想像力を呼び起こすためには、写真に「絵」としての力があることが必要条件となる。最初に「絵画」の構成力や力強さといったものがあってこそ、人を惹きつけることができるはずで、そこから何を感じてもらうかはその次のこととなる。\n\n写真を始めた頃、「名作」と呼ばれる写真をたくさん見るように努めた。ロバート・キャパの「倒れし兵士」、カルティエ・ブレッソンの「水たまりを飛ぶ男」、ユージン・スミスの「シュバイッツァー博士」……。それらの写真を前に、「どうして名作なのか」と考えた。その時は、すぐには答えが見つからなかったが、いま思うのは、「名作とは見る人が、それぞれに感じ取れるものがある写真」ということだ。悲しい時、うれしい時、その時々の心のあり様によって、一枚の写真から感じるものは違ってくる。若い時に、私が感動した写真でも、いま見ると、さほど感じないというものもあるし、逆に、若い頃は何も感じなかった写真がいまになって心に迫ってくることもある。様々な人が、心のままに写真に向き合い、そこからいろいろなメッセージをくみとれる写真が、多くの人に支持され、時を越えて残っていく名作なのだと思う。\n\n写真の力が失われていると嘆く人もいるが、いまはカメラ付き携帯電話が普及し、多くの場所で写真を撮ることができる時代でもある。その意味では、一億総カメラマンの時代といえるのかもしれない。誰もが撮ることができる時代だからこそ、独自の視点で、他の人が見逃していたアングル(注)で素晴らしい写真を撮ることができれば、多くの人たちによさが認めてもらえる環境が整ったといえるのではないだろうか。\n\n(注)アングル：角度",
+          "explanation": "Teks:「名作とは見る人が、それぞれに感じ取れるものがある写真」, dan yang dirasakan berubah sesuai suasana hati.\nArti jawaban: Pesan yang diterima berbeda tergantung orang yang melihat dan keadaan hatinya."
         },
         {
           "id": "n1_2023_12_bd_soal-59",
@@ -735,9 +793,10 @@
             "他の人にはない視点で想像力を呼び起こすものが撮れれば、力を持ち続ける。",
             "技術の進歩で誰でもよいものが撮れるようになり、力が再認識されている。"
           ],
-          "correctIndex": 1,
+          "correctIndex": 2,
           "instruction": "問題10 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "以下は、報道写真を撮る人が書いた文章である。\n\n写真の発表の場が減ったことで、その未来を懸念する声が多いが、私は、そうは思わない。音も動きもなく、数千分の一秒という高速で動きを止める写真は、テレビと比べると臨場感では劣り、「伝えるためのメディア」としては原始的なのかもしれない。しかし、テレビのように用意された答えを差し出し、「こうです」と押しつけるのとは違って、写真には、すべてが提示されていないからこそ、それを補うための想像力が必要となる。（中略）\n\n写真の一瞬に込められた意味を想像すること。その瞬間の前と後、あるいは、写っていないものにまで思いをめぐらせること。さらに写っているものに、どう自分を重ね合わせ、何を感じ取るかということ。想像力を伸びやかに働かせることで、私たちは周りに流されずに、「いまの時代」を自分なりに感じ取ることができるはずだ。\n\nしかし、想像力を呼び起こすためには、写真に「絵」としての力があることが必要条件となる。最初に「絵画」の構成力や力強さといったものがあってこそ、人を惹きつけることができるはずで、そこから何を感じてもらうかはその次のこととなる。\n\n写真を始めた頃、「名作」と呼ばれる写真をたくさん見るように努めた。ロバート・キャパの「倒れし兵士」、カルティエ・ブレッソンの「水たまりを飛ぶ男」、ユージン・スミスの「シュバイッツァー博士」……。それらの写真を前に、「どうして名作なのか」と考えた。その時は、すぐには答えが見つからなかったが、いま思うのは、「名作とは見る人が、それぞれに感じ取れるものがある写真」ということだ。悲しい時、うれしい時、その時々の心のあり様によって、一枚の写真から感じるものは違ってくる。若い時に、私が感動した写真でも、いま見ると、さほど感じないというものもあるし、逆に、若い頃は何も感じなかった写真がいまになって心に迫ってくることもある。様々な人が、心のままに写真に向き合い、そこからいろいろなメッセージをくみとれる写真が、多くの人に支持され、時を越えて残っていく名作なのだと思う。\n\n写真の力が失われていると嘆く人もいるが、いまはカメラ付き携帯電話が普及し、多くの場所で写真を撮ることができる時代でもある。その意味では、一億総カメラマンの時代といえるのかもしれない。誰もが撮ることができる時代だからこそ、独自の視点で、他の人が見逃していたアングル(注)で素晴らしい写真を撮ることができれば、多くの人たちによさが認めてもらえる環境が整ったといえるのではないだろうか。\n\n(注)アングル：角度"
+          "passage": "以下は、報道写真を撮る人が書いた文章である。\n\n写真の発表の場が減ったことで、その未来を懸念する声が多いが、私は、そうは思わない。音も動きもなく、数千分の一秒という高速で動きを止める写真は、テレビと比べると臨場感では劣り、「伝えるためのメディア」としては原始的なのかもしれない。しかし、テレビのように用意された答えを差し出し、「こうです」と押しつけるのとは違って、写真には、すべてが提示されていないからこそ、それを補うための想像力が必要となる。（中略）\n\n写真の一瞬に込められた意味を想像すること。その瞬間の前と後、あるいは、写っていないものにまで思いをめぐらせること。さらに写っているものに、どう自分を重ね合わせ、何を感じ取るかということ。想像力を伸びやかに働かせることで、私たちは周りに流されずに、「いまの時代」を自分なりに感じ取ることができるはずだ。\n\nしかし、想像力を呼び起こすためには、写真に「絵」としての力があることが必要条件となる。最初に「絵画」の構成力や力強さといったものがあってこそ、人を惹きつけることができるはずで、そこから何を感じてもらうかはその次のこととなる。\n\n写真を始めた頃、「名作」と呼ばれる写真をたくさん見るように努めた。ロバート・キャパの「倒れし兵士」、カルティエ・ブレッソンの「水たまりを飛ぶ男」、ユージン・スミスの「シュバイッツァー博士」……。それらの写真を前に、「どうして名作なのか」と考えた。その時は、すぐには答えが見つからなかったが、いま思うのは、「名作とは見る人が、それぞれに感じ取れるものがある写真」ということだ。悲しい時、うれしい時、その時々の心のあり様によって、一枚の写真から感じるものは違ってくる。若い時に、私が感動した写真でも、いま見ると、さほど感じないというものもあるし、逆に、若い頃は何も感じなかった写真がいまになって心に迫ってくることもある。様々な人が、心のままに写真に向き合い、そこからいろいろなメッセージをくみとれる写真が、多くの人に支持され、時を越えて残っていく名作なのだと思う。\n\n写真の力が失われていると嘆く人もいるが、いまはカメラ付き携帯電話が普及し、多くの場所で写真を撮ることができる時代でもある。その意味では、一億総カメラマンの時代といえるのかもしれない。誰もが撮ることができる時代だからこそ、独自の視点で、他の人が見逃していたアングル(注)で素晴らしい写真を撮ることができれば、多くの人たちによさが認めてもらえる環境が整ったといえるのではないだろうか。\n\n(注)アングル：角度",
+          "explanation": "Penulis menolak anggapan foto kehilangan daya. Foto perlu kekuatan untuk membangkitkan imajinasi, dan di zaman semua orang bisa memotret, foto dengan「独自の視点」yang terlewat orang lain akan diakui banyak orang.\nArti jawaban: Jika bisa memotret dengan sudut pandang yang tidak dimiliki orang lain dan membangkitkan imajinasi, foto akan tetap punya daya."
         },
         {
           "id": "n1_2023_12_bd_soal-60",
@@ -748,9 +807,10 @@
             "本当の小説とはどのようなものかが理解できていないこと",
             "書くのに必要な技術や手法を身につけていると過信すること"
           ],
-          "correctIndex": 3,
+          "correctIndex": 0,
           "instruction": "問題11 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "A\n\n小説を書こうとしている人やすでに何作か書いたことのある人が、よく私にテクニック面での質問をしてくるけれど、そういうとき私は「あなたが技術や手法について誰かに訊(注1)くたびに小説はあなたから離れていく」と答えることにしている。（中略）\n\n自分の小説の行き詰まりをテクニック不足が原因だと考える人は「小説の書き方マニュアル」を信じる律儀(注2)さと同じで、たしかに真面目で素直ないい人ではあるのだろうが、本当に自分が書きたいことが何なのかをきちんと考えていないという意味で、怠けているということになる。\n\n小説の中身と表現・手法・技術の関係は何重にも畳み込まれた(注3)もので、厳密に論じだしたらキリがない(注4)が、まずはそんな面倒なことは考えずに、「本当に書きたいことだったらテクニックなんか関係ない」と、シンプルに考えてほしい。\n\nB\n\n小説を書くには想像以上の気力が必要である。書くことを決めて執筆に取りかかっても、自分には技術がないから下手な文章しか書けないと手を止めてしまう人が多い。しかし、そんなことで悩んでいるくらいなら、まずはどんどん書き進めてみるべきだ。テーマとジャンルを決める、構成と展開を考える、登場人物と舞台を決めるといった必要な手順を踏んだら、あとは書き始めること、そして完結させることが何より重要なのだ。\n\nいくら面白いストーリーでも、完結させないことには小説とはいえない。短編小説でも、納得できる出来栄えでなくてもかまわない。まずは自分の力で一つの作品を書き上げることだ。それができれば、自信が生まれ次の作品につながっていく。\n\n(注1)訊く：ここでは、質問する\n\n(注2)律儀さ：礼儀正しさ\n\n(注3)何重にも畳み込まれた：ここでは、複雑に絡み合った\n\n(注4)キリがない：際限がない"
+          "passage": "A\n\n小説を書こうとしている人やすでに何作か書いたことのある人が、よく私にテクニック面での質問をしてくるけれど、そういうとき私は「あなたが技術や手法について誰かに訊(注1)くたびに小説はあなたから離れていく」と答えることにしている。（中略）\n\n自分の小説の行き詰まりをテクニック不足が原因だと考える人は「小説の書き方マニュアル」を信じる律儀(注2)さと同じで、たしかに真面目で素直ないい人ではあるのだろうが、本当に自分が書きたいことが何なのかをきちんと考えていないという意味で、怠けているということになる。\n\n小説の中身と表現・手法・技術の関係は何重にも畳み込まれた(注3)もので、厳密に論じだしたらキリがない(注4)が、まずはそんな面倒なことは考えずに、「本当に書きたいことだったらテクニックなんか関係ない」と、シンプルに考えてほしい。\n\nB\n\n小説を書くには想像以上の気力が必要である。書くことを決めて執筆に取りかかっても、自分には技術がないから下手な文章しか書けないと手を止めてしまう人が多い。しかし、そんなことで悩んでいるくらいなら、まずはどんどん書き進めてみるべきだ。テーマとジャンルを決める、構成と展開を考える、登場人物と舞台を決めるといった必要な手順を踏んだら、あとは書き始めること、そして完結させることが何より重要なのだ。\n\nいくら面白いストーリーでも、完結させないことには小説とはいえない。短編小説でも、納得できる出来栄えでなくてもかまわない。まずは自分の力で一つの作品を書き上げることだ。それができれば、自信が生まれ次の作品につながっていく。\n\n(注1)訊く：ここでは、質問する\n\n(注2)律儀さ：礼儀正しさ\n\n(注3)何重にも畳み込まれた：ここでは、複雑に絡み合った\n\n(注4)キリがない：際限がない",
+          "explanation": "A mengkritik orang yang mengira kebuntuan menulis「テクニック不足が原因」. B mengkritik orang yang berhenti menulis karena merasa「技術がないから下手な文章しか書けない」. Keduanya mempersoalkan anggapan bahwa masalahnya kurang teknik.\nArti jawaban: Menganggap tidak bisa menulis dengan baik karena kurang teknik."
         },
         {
           "id": "n1_2023_12_bd_soal-61",
@@ -763,7 +823,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題11 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "A\n\n小説を書こうとしている人やすでに何作か書いたことのある人が、よく私にテクニック面での質問をしてくるけれど、そういうとき私は「あなたが技術や手法について誰かに訊(注1)くたびに小説はあなたから離れていく」と答えることにしている。（中略）\n\n自分の小説の行き詰まりをテクニック不足が原因だと考える人は「小説の書き方マニュアル」を信じる律儀(注2)さと同じで、たしかに真面目で素直ないい人ではあるのだろうが、本当に自分が書きたいことが何なのかをきちんと考えていないという意味で、怠けているということになる。\n\n小説の中身と表現・手法・技術の関係は何重にも畳み込まれた(注3)もので、厳密に論じだしたらキリがない(注4)が、まずはそんな面倒なことは考えずに、「本当に書きたいことだったらテクニックなんか関係ない」と、シンプルに考えてほしい。\n\nB\n\n小説を書くには想像以上の気力が必要である。書くことを決めて執筆に取りかかっても、自分には技術がないから下手な文章しか書けないと手を止めてしまう人が多い。しかし、そんなことで悩んでいるくらいなら、まずはどんどん書き進めてみるべきだ。テーマとジャンルを決める、構成と展開を考える、登場人物と舞台を決めるといった必要な手順を踏んだら、あとは書き始めること、そして完結させることが何より重要なのだ。\n\nいくら面白いストーリーでも、完結させないことには小説とはいえない。短編小説でも、納得できる出来栄えでなくてもかまわない。まずは自分の力で一つの作品を書き上げることだ。それができれば、自信が生まれ次の作品につながっていく。\n\n(注1)訊く：ここでは、質問する\n\n(注2)律儀さ：礼儀正しさ\n\n(注3)何重にも畳み込まれた：ここでは、複雑に絡み合った\n\n(注4)キリがない：際限がない"
+          "passage": "A\n\n小説を書こうとしている人やすでに何作か書いたことのある人が、よく私にテクニック面での質問をしてくるけれど、そういうとき私は「あなたが技術や手法について誰かに訊(注1)くたびに小説はあなたから離れていく」と答えることにしている。（中略）\n\n自分の小説の行き詰まりをテクニック不足が原因だと考える人は「小説の書き方マニュアル」を信じる律儀(注2)さと同じで、たしかに真面目で素直ないい人ではあるのだろうが、本当に自分が書きたいことが何なのかをきちんと考えていないという意味で、怠けているということになる。\n\n小説の中身と表現・手法・技術の関係は何重にも畳み込まれた(注3)もので、厳密に論じだしたらキリがない(注4)が、まずはそんな面倒なことは考えずに、「本当に書きたいことだったらテクニックなんか関係ない」と、シンプルに考えてほしい。\n\nB\n\n小説を書くには想像以上の気力が必要である。書くことを決めて執筆に取りかかっても、自分には技術がないから下手な文章しか書けないと手を止めてしまう人が多い。しかし、そんなことで悩んでいるくらいなら、まずはどんどん書き進めてみるべきだ。テーマとジャンルを決める、構成と展開を考える、登場人物と舞台を決めるといった必要な手順を踏んだら、あとは書き始めること、そして完結させることが何より重要なのだ。\n\nいくら面白いストーリーでも、完結させないことには小説とはいえない。短編小説でも、納得できる出来栄えでなくてもかまわない。まずは自分の力で一つの作品を書き上げることだ。それができれば、自信が生まれ次の作品につながっていく。\n\n(注1)訊く：ここでは、質問する\n\n(注2)律儀さ：礼儀正しさ\n\n(注3)何重にも畳み込まれた：ここでは、複雑に絡み合った\n\n(注4)キリがない：際限がない",
+          "explanation": "A: pikirkan baik-baik「本当に自分が書きたいこと」. B:「書き始めること、そして完結させることが何より重要」.\nArti jawaban: A bilang perlu memperjelas apa yang ingin ditulis; B bilang perlu menulis sampai selesai."
         },
         {
           "id": "n1_2023_12_bd_soal-62",
@@ -776,7 +837,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題12 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "SNS(注1)を含むリアルタイムウェブ(注2)の本質は、時間と過程の消去にある。かつてコンテンツ(注3)の拡散には一定の時間がかかった。権威やメディアをすり抜ける必要もあった。けれどもいまや、それらの面倒をすべてすっとばし(注4)、無名の書き手が一晩で何百万もの支持者を集めることができる。それはSNSの良いところだ。\n\nけれども人生にはトラブルがつきもの(注5)である。どれだけ誠実に生きていても、誤解や中傷に曝されることが必ずある。そしてそういうとき、SNSの支持はほとんど役に立たない。匿名の支持者は、トラブルの話題自体すぐに忘れてしまう。あっというま(注6)に集まった人々は、同じくあっというまに離れる。そこで継続的に助けてくれるのは、結局は面倒な人間関係に支えられた家族や友人たちだったりする。\n\nSNSの人間関係には面倒がない。だからSNSの知人は面倒を背負ってくれない。そんなSNSでも、たしかに人生がうまく行っているときは大きな力になる。けれども、本当の困難を抱えたときは、助けにならないのだ。\n\nこれからの時代を生きるうえで、SNSのこの性格を知っておくことはとても重要なように思う。そもそも、人生の困難なるものは自分と世界のズレの表れである。自分はあることを正しいと信じるが、世界はそう思わない――そういう対立が生じたとき、困難が訪れる。だから困難そのものが悪いわけではない。むしろ、概念の発明や政治の変革は必ず困難とともに生じる。その困難を時間をかけて解消し昇華(注7)することで、はじめて自分も相手も社会も進歩するのだ。けれども、いまのSNSにはそのような熟成の余裕がほとんどない。\n\n困難な時期を支えるとは、言いかえれば、支える相手と世界の関係が変化する過程に時間をかけてつきあうということである。ひとりの人間が変わるというのはたいへんなことで、「いいね！」をつけるようにポンポン複製できるものではない。いわゆる「議論」で相手が変わると考えているひとは、人間の本質について無知である。ぼくが一生をかけて変えることができるのは、ごく少数の身の回りの人々だけであり、そしてぼくを変えることができるのもおそらくは彼らだけだ。その小さく面倒な人間関係をどれだけ濃密に作れるかで、人生の広がりが決まるのだと思う。\n\n家族も友人もあっというまには作れない。面倒な存在でもある。だからこそそれは変化の受け皿となる。面倒がないところに変化はない。情報技術は、面倒のない人間関係の調達を可能にしたが、それはまた人間から変化の可能性を奪うものでもあった。そのことを忘れずにおきたいと思う。\n\n(注1)SNS：ウェブ上での情報のやり取りや交流の場を提供するサービス\n\n(注2)リアルタイムウェブ：情報更新が即時に行われるウェブ\n\n(注3)コンテンツ：ここでは、情報\n\n(注4)すっとばす：ここでは、省略する\n\n(注5)つきもの：必ず伴うもの\n\n(注6)あっというまに：短い間に\n\n(注7)昇華する：ここでは、別の良いものに変える"
+          "passage": "SNS(注1)を含むリアルタイムウェブ(注2)の本質は、時間と過程の消去にある。かつてコンテンツ(注3)の拡散には一定の時間がかかった。権威やメディアをすり抜ける必要もあった。けれどもいまや、それらの面倒をすべてすっとばし(注4)、無名の書き手が一晩で何百万もの支持者を集めることができる。それはSNSの良いところだ。\n\nけれども人生にはトラブルがつきもの(注5)である。どれだけ誠実に生きていても、誤解や中傷に曝されることが必ずある。そしてそういうとき、SNSの支持はほとんど役に立たない。匿名の支持者は、トラブルの話題自体すぐに忘れてしまう。あっというま(注6)に集まった人々は、同じくあっというまに離れる。そこで継続的に助けてくれるのは、結局は面倒な人間関係に支えられた家族や友人たちだったりする。\n\nSNSの人間関係には面倒がない。だからSNSの知人は面倒を背負ってくれない。そんなSNSでも、たしかに人生がうまく行っているときは大きな力になる。けれども、本当の困難を抱えたときは、助けにならないのだ。\n\nこれからの時代を生きるうえで、SNSのこの性格を知っておくことはとても重要なように思う。そもそも、人生の困難なるものは自分と世界のズレの表れである。自分はあることを正しいと信じるが、世界はそう思わない――そういう対立が生じたとき、困難が訪れる。だから困難そのものが悪いわけではない。むしろ、概念の発明や政治の変革は必ず困難とともに生じる。その困難を時間をかけて解消し昇華(注7)することで、はじめて自分も相手も社会も進歩するのだ。けれども、いまのSNSにはそのような熟成の余裕がほとんどない。\n\n困難な時期を支えるとは、言いかえれば、支える相手と世界の関係が変化する過程に時間をかけてつきあうということである。ひとりの人間が変わるというのはたいへんなことで、「いいね！」をつけるようにポンポン複製できるものではない。いわゆる「議論」で相手が変わると考えているひとは、人間の本質について無知である。ぼくが一生をかけて変えることができるのは、ごく少数の身の回りの人々だけであり、そしてぼくを変えることができるのもおそらくは彼らだけだ。その小さく面倒な人間関係をどれだけ濃密に作れるかで、人生の広がりが決まるのだと思う。\n\n家族も友人もあっというまには作れない。面倒な存在でもある。だからこそそれは変化の受け皿となる。面倒がないところに変化はない。情報技術は、面倒のない人間関係の調達を可能にしたが、それはまた人間から変化の可能性を奪うものでもあった。そのことを忘れずにおきたいと思う。\n\n(注1)SNS：ウェブ上での情報のやり取りや交流の場を提供するサービス\n\n(注2)リアルタイムウェブ：情報更新が即時に行われるウェブ\n\n(注3)コンテンツ：ここでは、情報\n\n(注4)すっとばす：ここでは、省略する\n\n(注5)つきもの：必ず伴うもの\n\n(注6)あっというまに：短い間に\n\n(注7)昇華する：ここでは、別の良いものに変える",
+          "explanation": "Teks:「匿名の支持者は、トラブルの話題自体すぐに忘れてしまう。あっというまに集まった人々は、同じくあっというまに離れる」.\nArti jawaban: Karena pendukung di SNS cepat kehilangan minat dan pergi."
         },
         {
           "id": "n1_2023_12_bd_soal-63",
@@ -789,7 +851,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題12 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "SNS(注1)を含むリアルタイムウェブ(注2)の本質は、時間と過程の消去にある。かつてコンテンツ(注3)の拡散には一定の時間がかかった。権威やメディアをすり抜ける必要もあった。けれどもいまや、それらの面倒をすべてすっとばし(注4)、無名の書き手が一晩で何百万もの支持者を集めることができる。それはSNSの良いところだ。\n\nけれども人生にはトラブルがつきもの(注5)である。どれだけ誠実に生きていても、誤解や中傷に曝されることが必ずある。そしてそういうとき、SNSの支持はほとんど役に立たない。匿名の支持者は、トラブルの話題自体すぐに忘れてしまう。あっというま(注6)に集まった人々は、同じくあっというまに離れる。そこで継続的に助けてくれるのは、結局は面倒な人間関係に支えられた家族や友人たちだったりする。\n\nSNSの人間関係には面倒がない。だからSNSの知人は面倒を背負ってくれない。そんなSNSでも、たしかに人生がうまく行っているときは大きな力になる。けれども、本当の困難を抱えたときは、助けにならないのだ。\n\nこれからの時代を生きるうえで、SNSのこの性格を知っておくことはとても重要なように思う。そもそも、人生の困難なるものは自分と世界のズレの表れである。自分はあることを正しいと信じるが、世界はそう思わない――そういう対立が生じたとき、困難が訪れる。だから困難そのものが悪いわけではない。むしろ、概念の発明や政治の変革は必ず困難とともに生じる。その困難を時間をかけて解消し昇華(注7)することで、はじめて自分も相手も社会も進歩するのだ。けれども、いまのSNSにはそのような熟成の余裕がほとんどない。\n\n困難な時期を支えるとは、言いかえれば、支える相手と世界の関係が変化する過程に時間をかけてつきあうということである。ひとりの人間が変わるというのはたいへんなことで、「いいね！」をつけるようにポンポン複製できるものではない。いわゆる「議論」で相手が変わると考えているひとは、人間の本質について無知である。ぼくが一生をかけて変えることができるのは、ごく少数の身の回りの人々だけであり、そしてぼくを変えることができるのもおそらくは彼らだけだ。その小さく面倒な人間関係をどれだけ濃密に作れるかで、人生の広がりが決まるのだと思う。\n\n家族も友人もあっというまには作れない。面倒な存在でもある。だからこそそれは変化の受け皿となる。面倒がないところに変化はない。情報技術は、面倒のない人間関係の調達を可能にしたが、それはまた人間から変化の可能性を奪うものでもあった。そのことを忘れずにおきたいと思う。\n\n(注1)SNS：ウェブ上での情報のやり取りや交流の場を提供するサービス\n\n(注2)リアルタイムウェブ：情報更新が即時に行われるウェブ\n\n(注3)コンテンツ：ここでは、情報\n\n(注4)すっとばす：ここでは、省略する\n\n(注5)つきもの：必ず伴うもの\n\n(注6)あっというまに：短い間に\n\n(注7)昇華する：ここでは、別の良いものに変える"
+          "passage": "SNS(注1)を含むリアルタイムウェブ(注2)の本質は、時間と過程の消去にある。かつてコンテンツ(注3)の拡散には一定の時間がかかった。権威やメディアをすり抜ける必要もあった。けれどもいまや、それらの面倒をすべてすっとばし(注4)、無名の書き手が一晩で何百万もの支持者を集めることができる。それはSNSの良いところだ。\n\nけれども人生にはトラブルがつきもの(注5)である。どれだけ誠実に生きていても、誤解や中傷に曝されることが必ずある。そしてそういうとき、SNSの支持はほとんど役に立たない。匿名の支持者は、トラブルの話題自体すぐに忘れてしまう。あっというま(注6)に集まった人々は、同じくあっというまに離れる。そこで継続的に助けてくれるのは、結局は面倒な人間関係に支えられた家族や友人たちだったりする。\n\nSNSの人間関係には面倒がない。だからSNSの知人は面倒を背負ってくれない。そんなSNSでも、たしかに人生がうまく行っているときは大きな力になる。けれども、本当の困難を抱えたときは、助けにならないのだ。\n\nこれからの時代を生きるうえで、SNSのこの性格を知っておくことはとても重要なように思う。そもそも、人生の困難なるものは自分と世界のズレの表れである。自分はあることを正しいと信じるが、世界はそう思わない――そういう対立が生じたとき、困難が訪れる。だから困難そのものが悪いわけではない。むしろ、概念の発明や政治の変革は必ず困難とともに生じる。その困難を時間をかけて解消し昇華(注7)することで、はじめて自分も相手も社会も進歩するのだ。けれども、いまのSNSにはそのような熟成の余裕がほとんどない。\n\n困難な時期を支えるとは、言いかえれば、支える相手と世界の関係が変化する過程に時間をかけてつきあうということである。ひとりの人間が変わるというのはたいへんなことで、「いいね！」をつけるようにポンポン複製できるものではない。いわゆる「議論」で相手が変わると考えているひとは、人間の本質について無知である。ぼくが一生をかけて変えることができるのは、ごく少数の身の回りの人々だけであり、そしてぼくを変えることができるのもおそらくは彼らだけだ。その小さく面倒な人間関係をどれだけ濃密に作れるかで、人生の広がりが決まるのだと思う。\n\n家族も友人もあっというまには作れない。面倒な存在でもある。だからこそそれは変化の受け皿となる。面倒がないところに変化はない。情報技術は、面倒のない人間関係の調達を可能にしたが、それはまた人間から変化の可能性を奪うものでもあった。そのことを忘れずにおきたいと思う。\n\n(注1)SNS：ウェブ上での情報のやり取りや交流の場を提供するサービス\n\n(注2)リアルタイムウェブ：情報更新が即時に行われるウェブ\n\n(注3)コンテンツ：ここでは、情報\n\n(注4)すっとばす：ここでは、省略する\n\n(注5)つきもの：必ず伴うもの\n\n(注6)あっというまに：短い間に\n\n(注7)昇華する：ここでは、別の良いものに変える",
+          "explanation": "Yang terus membantu saat sulit adalah「面倒な人間関係に支えられた家族や友人たち」, yaitu orang yang mau menemani proses perubahan dalam waktu lama.\nArti jawaban: Bisa dilalui berkat hubungan yang dalam dengan orang seperti keluarga dan teman."
         },
         {
           "id": "n1_2023_12_bd_soal-64",
@@ -802,7 +865,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題12 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "SNS(注1)を含むリアルタイムウェブ(注2)の本質は、時間と過程の消去にある。かつてコンテンツ(注3)の拡散には一定の時間がかかった。権威やメディアをすり抜ける必要もあった。けれどもいまや、それらの面倒をすべてすっとばし(注4)、無名の書き手が一晩で何百万もの支持者を集めることができる。それはSNSの良いところだ。\n\nけれども人生にはトラブルがつきもの(注5)である。どれだけ誠実に生きていても、誤解や中傷に曝されることが必ずある。そしてそういうとき、SNSの支持はほとんど役に立たない。匿名の支持者は、トラブルの話題自体すぐに忘れてしまう。あっというま(注6)に集まった人々は、同じくあっというまに離れる。そこで継続的に助けてくれるのは、結局は面倒な人間関係に支えられた家族や友人たちだったりする。\n\nSNSの人間関係には面倒がない。だからSNSの知人は面倒を背負ってくれない。そんなSNSでも、たしかに人生がうまく行っているときは大きな力になる。けれども、本当の困難を抱えたときは、助けにならないのだ。\n\nこれからの時代を生きるうえで、SNSのこの性格を知っておくことはとても重要なように思う。そもそも、人生の困難なるものは自分と世界のズレの表れである。自分はあることを正しいと信じるが、世界はそう思わない――そういう対立が生じたとき、困難が訪れる。だから困難そのものが悪いわけではない。むしろ、概念の発明や政治の変革は必ず困難とともに生じる。その困難を時間をかけて解消し昇華(注7)することで、はじめて自分も相手も社会も進歩するのだ。けれども、いまのSNSにはそのような熟成の余裕がほとんどない。\n\n困難な時期を支えるとは、言いかえれば、支える相手と世界の関係が変化する過程に時間をかけてつきあうということである。ひとりの人間が変わるというのはたいへんなことで、「いいね！」をつけるようにポンポン複製できるものではない。いわゆる「議論」で相手が変わると考えているひとは、人間の本質について無知である。ぼくが一生をかけて変えることができるのは、ごく少数の身の回りの人々だけであり、そしてぼくを変えることができるのもおそらくは彼らだけだ。その小さく面倒な人間関係をどれだけ濃密に作れるかで、人生の広がりが決まるのだと思う。\n\n家族も友人もあっというまには作れない。面倒な存在でもある。だからこそそれは変化の受け皿となる。面倒がないところに変化はない。情報技術は、面倒のない人間関係の調達を可能にしたが、それはまた人間から変化の可能性を奪うものでもあった。そのことを忘れずにおきたいと思う。\n\n(注1)SNS：ウェブ上での情報のやり取りや交流の場を提供するサービス\n\n(注2)リアルタイムウェブ：情報更新が即時に行われるウェブ\n\n(注3)コンテンツ：ここでは、情報\n\n(注4)すっとばす：ここでは、省略する\n\n(注5)つきもの：必ず伴うもの\n\n(注6)あっというまに：短い間に\n\n(注7)昇華する：ここでは、別の良いものに変える"
+          "passage": "SNS(注1)を含むリアルタイムウェブ(注2)の本質は、時間と過程の消去にある。かつてコンテンツ(注3)の拡散には一定の時間がかかった。権威やメディアをすり抜ける必要もあった。けれどもいまや、それらの面倒をすべてすっとばし(注4)、無名の書き手が一晩で何百万もの支持者を集めることができる。それはSNSの良いところだ。\n\nけれども人生にはトラブルがつきもの(注5)である。どれだけ誠実に生きていても、誤解や中傷に曝されることが必ずある。そしてそういうとき、SNSの支持はほとんど役に立たない。匿名の支持者は、トラブルの話題自体すぐに忘れてしまう。あっというま(注6)に集まった人々は、同じくあっというまに離れる。そこで継続的に助けてくれるのは、結局は面倒な人間関係に支えられた家族や友人たちだったりする。\n\nSNSの人間関係には面倒がない。だからSNSの知人は面倒を背負ってくれない。そんなSNSでも、たしかに人生がうまく行っているときは大きな力になる。けれども、本当の困難を抱えたときは、助けにならないのだ。\n\nこれからの時代を生きるうえで、SNSのこの性格を知っておくことはとても重要なように思う。そもそも、人生の困難なるものは自分と世界のズレの表れである。自分はあることを正しいと信じるが、世界はそう思わない――そういう対立が生じたとき、困難が訪れる。だから困難そのものが悪いわけではない。むしろ、概念の発明や政治の変革は必ず困難とともに生じる。その困難を時間をかけて解消し昇華(注7)することで、はじめて自分も相手も社会も進歩するのだ。けれども、いまのSNSにはそのような熟成の余裕がほとんどない。\n\n困難な時期を支えるとは、言いかえれば、支える相手と世界の関係が変化する過程に時間をかけてつきあうということである。ひとりの人間が変わるというのはたいへんなことで、「いいね！」をつけるようにポンポン複製できるものではない。いわゆる「議論」で相手が変わると考えているひとは、人間の本質について無知である。ぼくが一生をかけて変えることができるのは、ごく少数の身の回りの人々だけであり、そしてぼくを変えることができるのもおそらくは彼らだけだ。その小さく面倒な人間関係をどれだけ濃密に作れるかで、人生の広がりが決まるのだと思う。\n\n家族も友人もあっというまには作れない。面倒な存在でもある。だからこそそれは変化の受け皿となる。面倒がないところに変化はない。情報技術は、面倒のない人間関係の調達を可能にしたが、それはまた人間から変化の可能性を奪うものでもあった。そのことを忘れずにおきたいと思う。\n\n(注1)SNS：ウェブ上での情報のやり取りや交流の場を提供するサービス\n\n(注2)リアルタイムウェブ：情報更新が即時に行われるウェブ\n\n(注3)コンテンツ：ここでは、情報\n\n(注4)すっとばす：ここでは、省略する\n\n(注5)つきもの：必ず伴うもの\n\n(注6)あっというまに：短い間に\n\n(注7)昇華する：ここでは、別の良いものに変える",
+          "explanation": "Penutup:「情報技術は、面倒のない人間関係の調達を可能にしたが、それはまた人間から変化の可能性を奪うものでもあった」. Penulis tidak menyuruh berhenti memakainya.\nArti jawaban: Dari hubungan antarmanusia yang dibuat lewat teknologi informasi, perubahan manusia tidak bisa diharapkan."
         },
         {
           "id": "n1_2023_12_bd_soal-65",
@@ -815,7 +879,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題13 右のページは、不用品の買い取りをしている会社のホームページに載っている案内である。下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "マスダ買い取りサービス／買い取りサービスのご利用について\n\n◆買い取り可能な品物\n\n冷蔵庫などの家電、机などの家具、自転車、楽器を受け付けています。詳しくは、「買い取り可能な品物」のページをご確認ください。\n\n◆買い取り方法と流れ\n\n・店頭買取：①店頭へお持ちください。②品物を確認し、買い取り金額をご提示します。③ご納得いただけた場合は、現金をお渡しします。\n\n・出張買取：①最寄りの店舗にお電話ください。②弊社スタッフがご自宅へ伺います。③ご自宅で品物を確認し、買い取り金額をご提示します。④ご納得いただけた場合は、現金をお渡しします。\n\n・宅配買取：①ホームページからご予約ください。②宅配業者が伺いますので、品物をお渡しください。③店舗への品物到着から3営業日以内に、買い取り金額をメールでご連絡します。ご納得いただけた場合は、銀行口座へお振り込みします。\n\n※買い取り金額にご納得いただけずキャンセルされる場合でも、出張料や返送料はかかりません。\n\n◆受け付け可能な品数とサイズ\n\n・店頭買取：受け付け可能な品数＝1点から／1点あたりのサイズ制限＝なし\n\n・出張買取：受け付け可能な品数＝2点から／1点あたりのサイズ制限＝なし\n\n・宅配買取：受け付け可能な品数＝1点から／1点あたりのサイズ制限＝25kg以下で、かつ三辺（縦・横・高さ）の合計が160cm以下のもの（自転車の場合、サイズ内でも宅配買取は利用できません）\n\n◆ご本人確認について\n\n店頭買取、出張買取の場合、本人確認書類（運転免許証等）をご提示いただきます。宅配買取の場合は、品物と一緒にコピーをお送りいただきます。\n\n家電、家具、楽器の場合は、顔写真のない本人確認書類もご利用になれますが、自転車の場合は、顔写真付きのものをご用意ください。"
+          "passage": "マスダ買い取りサービス／買い取りサービスのご利用について\n\n◆買い取り可能な品物\n\n冷蔵庫などの家電、机などの家具、自転車、楽器を受け付けています。詳しくは、「買い取り可能な品物」のページをご確認ください。\n\n◆買い取り方法と流れ\n\n・店頭買取：①店頭へお持ちください。②品物を確認し、買い取り金額をご提示します。③ご納得いただけた場合は、現金をお渡しします。\n\n・出張買取：①最寄りの店舗にお電話ください。②弊社スタッフがご自宅へ伺います。③ご自宅で品物を確認し、買い取り金額をご提示します。④ご納得いただけた場合は、現金をお渡しします。\n\n・宅配買取：①ホームページからご予約ください。②宅配業者が伺いますので、品物をお渡しください。③店舗への品物到着から3営業日以内に、買い取り金額をメールでご連絡します。ご納得いただけた場合は、銀行口座へお振り込みします。\n\n※買い取り金額にご納得いただけずキャンセルされる場合でも、出張料や返送料はかかりません。\n\n◆受け付け可能な品数とサイズ\n\n・店頭買取：受け付け可能な品数＝1点から／1点あたりのサイズ制限＝なし\n\n・出張買取：受け付け可能な品数＝2点から／1点あたりのサイズ制限＝なし\n\n・宅配買取：受け付け可能な品数＝1点から／1点あたりのサイズ制限＝25kg以下で、かつ三辺（縦・横・高さ）の合計が160cm以下のもの（自転車の場合、サイズ内でも宅配買取は利用できません）\n\n◆ご本人確認について\n\n店頭買取、出張買取の場合、本人確認書類（運転免許証等）をご提示いただきます。宅配買取の場合は、品物と一緒にコピーをお送りいただきます。\n\n家電、家具、楽器の場合は、顔写真のない本人確認書類もご利用になれますが、自転車の場合は、顔写真付きのものをご用意ください。",
+          "explanation": "Jumlah tiga sisi meja 220 cm, melebihi batas 160 cm untuk pembelian via kurir. Pembelian kunjungan (出張買取) minimal 2 barang, padahal hanya 1 meja. Jadi hanya bisa dibawa ke toko.\nArti jawaban: Hanya pembelian di toko."
         },
         {
           "id": "n1_2023_12_bd_soal-66",
@@ -828,7 +893,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題13 右のページは、不用品の買い取りをしている会社のホームページに載っている案内である。下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "マスダ買い取りサービス／買い取りサービスのご利用について\n\n◆買い取り可能な品物\n\n冷蔵庫などの家電、机などの家具、自転車、楽器を受け付けています。詳しくは、「買い取り可能な品物」のページをご確認ください。\n\n◆買い取り方法と流れ\n\n・店頭買取：①店頭へお持ちください。②品物を確認し、買い取り金額をご提示します。③ご納得いただけた場合は、現金をお渡しします。\n\n・出張買取：①最寄りの店舗にお電話ください。②弊社スタッフがご自宅へ伺います。③ご自宅で品物を確認し、買い取り金額をご提示します。④ご納得いただけた場合は、現金をお渡しします。\n\n・宅配買取：①ホームページからご予約ください。②宅配業者が伺いますので、品物をお渡しください。③店舗への品物到着から3営業日以内に、買い取り金額をメールでご連絡します。ご納得いただけた場合は、銀行口座へお振り込みします。\n\n※買い取り金額にご納得いただけずキャンセルされる場合でも、出張料や返送料はかかりません。\n\n◆受け付け可能な品数とサイズ\n\n・店頭買取：受け付け可能な品数＝1点から／1点あたりのサイズ制限＝なし\n\n・出張買取：受け付け可能な品数＝2点から／1点あたりのサイズ制限＝なし\n\n・宅配買取：受け付け可能な品数＝1点から／1点あたりのサイズ制限＝25kg以下で、かつ三辺（縦・横・高さ）の合計が160cm以下のもの（自転車の場合、サイズ内でも宅配買取は利用できません）\n\n◆ご本人確認について\n\n店頭買取、出張買取の場合、本人確認書類（運転免許証等）をご提示いただきます。宅配買取の場合は、品物と一緒にコピーをお送りいただきます。\n\n家電、家具、楽器の場合は、顔写真のない本人確認書類もご利用になれますが、自転車の場合は、顔写真付きのものをご用意ください。"
+          "passage": "マスダ買い取りサービス／買い取りサービスのご利用について\n\n◆買い取り可能な品物\n\n冷蔵庫などの家電、机などの家具、自転車、楽器を受け付けています。詳しくは、「買い取り可能な品物」のページをご確認ください。\n\n◆買い取り方法と流れ\n\n・店頭買取：①店頭へお持ちください。②品物を確認し、買い取り金額をご提示します。③ご納得いただけた場合は、現金をお渡しします。\n\n・出張買取：①最寄りの店舗にお電話ください。②弊社スタッフがご自宅へ伺います。③ご自宅で品物を確認し、買い取り金額をご提示します。④ご納得いただけた場合は、現金をお渡しします。\n\n・宅配買取：①ホームページからご予約ください。②宅配業者が伺いますので、品物をお渡しください。③店舗への品物到着から3営業日以内に、買い取り金額をメールでご連絡します。ご納得いただけた場合は、銀行口座へお振り込みします。\n\n※買い取り金額にご納得いただけずキャンセルされる場合でも、出張料や返送料はかかりません。\n\n◆受け付け可能な品数とサイズ\n\n・店頭買取：受け付け可能な品数＝1点から／1点あたりのサイズ制限＝なし\n\n・出張買取：受け付け可能な品数＝2点から／1点あたりのサイズ制限＝なし\n\n・宅配買取：受け付け可能な品数＝1点から／1点あたりのサイズ制限＝25kg以下で、かつ三辺（縦・横・高さ）の合計が160cm以下のもの（自転車の場合、サイズ内でも宅配買取は利用できません）\n\n◆ご本人確認について\n\n店頭買取、出張買取の場合、本人確認書類（運転免許証等）をご提示いただきます。宅配買取の場合は、品物と一緒にコピーをお送りいただきます。\n\n家電、家具、楽器の場合は、顔写真のない本人確認書類もご利用になれますが、自転車の場合は、顔写真付きのものをご用意ください。",
+          "explanation": "Sepeda tidak bisa dijual via kurir, dan Morimura tidak ingin membawa ke toko, jadi pilih pembelian kunjungan (2 barang, memenuhi syarat). Untuk sepeda wajib identitas berfoto.\nArti jawaban: Pembelian kunjungan; siapkan barang dan kartu identitas berfoto."
         }
       ]
     },
