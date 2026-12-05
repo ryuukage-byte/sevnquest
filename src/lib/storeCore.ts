@@ -225,6 +225,25 @@ export function packsNeedingSync(owned: OwnedPackRef[], cached: Record<string, {
   return owned.filter(p => !cached[p.packId] || cached[p.packId]!.contentVersion < p.contentVersion).map(p => p.packId);
 }
 
+/**
+ * Pack yang isinya perlu tersedia penuh di perangkat. Pemain: pack yang dibuka. Admin: juga semua pack katalog
+ * (termasuk draft), karena server mengizinkan admin mengambil isi tanpa membuka; pass tidak terpakai.
+ */
+export function packsToSync(owned: OwnedPackRef[], catalog: StoreCatalog | null, isAdmin: boolean): OwnedPackRef[] {
+  if (!isAdmin || !catalog) return owned;
+  const seen = new Set(owned.map(p => p.packId));
+  const extra = catalog.packs
+    .filter(p => !seen.has(p.id) && p.status !== 'retired')
+    .map(p => ({ packId: p.id, unlockedAt: null, contentVersion: p.contentVersion }));
+  return [...owned, ...extra];
+}
+
+/** Admin: pack katalog yang isinya sudah ada di perangkat dianggap dimiliki (tampil di Pack Saya, bukan pratinjau). */
+export function markAdminAccess(catalog: StoreCatalog, available: (packId: string) => boolean, isAdmin: boolean): StoreCatalog {
+  if (!isAdmin) return catalog;
+  return { ...catalog, packs: catalog.packs.map(p => (p.owned || !available(p.id) ? p : { ...p, owned: true })) };
+}
+
 export type UnlockBlock = 'owned' | 'unavailable' | 'insufficient' | null;
 
 /** Alasan tombol Buka tidak aktif (tampilan saja; server tetap memeriksa). */
