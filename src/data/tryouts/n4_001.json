@@ -17,7 +17,8 @@
             "たのしかった",
             "かなしかった"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「楽しかった」(menyenangkan, lampau) dibaca「たのしかった」. いそがしい = sibuk, すずしい = sejuk, かなしい = sedih.\nArti kalimat: Hari ini sangat menyenangkan, ya."
         },
         {
           "id": "n4_001_mg_2",
@@ -29,7 +30,8 @@
             "におい",
             "あじ"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "Kanji「味」(rasa) dibaca「あじ」. かたち = bentuk, いろ = warna, におい = bau.\nArti kalimat: Saya suka rasa ini."
         },
         {
           "id": "n4_001_mg_3",
@@ -41,7 +43,8 @@
             "ふへん",
             "ぶへん"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「不便」(tidak praktis) dibaca「ふべん」. Pilihan yang disediakan menulisnya「ふぺん」, jadi pilih pilihan 1 sebagai yang paling dekat dengan ふ + べん.\nArti kalimat: Daerah sekitar sini agak tidak praktis, ya."
         },
         {
           "id": "n4_001_mg_4",
@@ -53,7 +56,8 @@
             "あらって",
             "もって"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「切って」dari 切る (memotong) dibaca「きって」. とって = mengambil, あらって = mencuci, もって = membawa.\nArti kalimat: Tolong potong sayurnya."
         },
         {
           "id": "n4_001_mg_5",
@@ -65,7 +69,8 @@
             "いそと",
             "いがい"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「以外」(selain) dibaca「いがい」.\nArti kalimat: Selain Hayashi-san, semua sudah datang."
         },
         {
           "id": "n4_001_mg_6",
@@ -77,7 +82,8 @@
             "くも",
             "そら"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "Kanji「雲」(awan) dibaca「くも」. ほし = bintang, ゆき = salju, そら = langit.\nArti kalimat: Saya terus memandangi awan dari jendela."
         },
         {
           "id": "n4_001_mg_7",
@@ -89,7 +95,8 @@
             "きゅうこ",
             "きゅうこう"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「急行」(kereta ekspres) dibaca「きゅうこう」, kedua suku kata panjang.\nArti kalimat: Kereta itu kereta ekspres, lho."
         },
         {
           "id": "n4_001_mg_8",
@@ -101,7 +108,8 @@
             "けさないで",
             "おとさないで"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「写さないで」dari 写す (menyalin/memotret) dibaca「うつさないで」. おす = mendorong, けす = menghapus, おとす = menjatuhkan.\nArti kalimat: Tolong jangan salin ini."
         },
         {
           "id": "n4_001_mg_9",
@@ -113,7 +121,8 @@
             "はんだい",
             "ほんだい"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「反対」(menentang) dibaca「はんたい」.\nArti kalimat: Saya menentang pendapat itu."
         },
         {
           "id": "n4_001_mg_10",
@@ -125,7 +134,8 @@
             "赤い",
             "青い"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「くろい」(hitam) ditulis「黒い」. 白い = putih, 赤い = merah, 青い = biru.\nArti kalimat: Saya ingin kaus kaki hitam."
         },
         {
           "id": "n4_001_mg_11",
@@ -137,7 +147,8 @@
             "計画",
             "訂書"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「けいかく」(rencana) ditulis「計画」. 訂 dan 書 bukan kanji yang tepat.\nArti kalimat: Rencana liburan musim panas belum ditentukan."
         },
         {
           "id": "n4_001_mg_12",
@@ -149,7 +160,8 @@
             "匠者",
             "医者"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「いしゃ」(dokter) ditulis「医者」.\nArti kalimat: Saya ingin menjadi dokter."
         },
         {
           "id": "n4_001_mg_13",
@@ -161,7 +173,8 @@
             "夕",
             "朝"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「よる」(malam) ditulis「夜」. 昼 = siang, 夕 = sore, 朝 = pagi.\nArti kalimat: Besok malam saya pergi bersama keluarga."
         },
         {
           "id": "n4_001_mg_14",
@@ -173,7 +186,8 @@
             "貸して",
             "質して"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「かして」dari かす (meminjamkan) ditulis「貸して」. 資 dan 質 hanya mirip bentuknya.\nArti kalimat: Tolong pinjamkan payung."
         },
         {
           "id": "n4_001_mg_15",
@@ -185,7 +199,8 @@
             "試会",
             "試合"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「しあい」(pertandingan) ditulis「試合」.\nArti kalimat: Besok ada pertandingan sepak bola."
         },
         {
           "id": "n4_001_mg_16",
@@ -197,7 +212,8 @@
             "しつれい",
             "おじぎ"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "Mendengar teman terluka, semua merasa「しんぱい」(khawatir). けいけん = pengalaman, しつれい = tidak sopan, おじぎ = membungkuk.\nArti kalimat: Mendengar Sato-san terluka, semua orang khawatir."
         },
         {
           "id": "n4_001_mg_17",
@@ -209,7 +225,8 @@
             "おもいで",
             "せわ"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「〜という ゆめ」= cita-cita/mimpi bahwa…. けしき = pemandangan, おもいで = kenangan, せわ = perawatan.\nArti kalimat: Saya punya mimpi menjadi penyanyi di masa depan."
         },
         {
           "id": "n4_001_mg_18",
@@ -221,7 +238,8 @@
             "じゅうぶん",
             "いつも"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「ぜひ 来てください」= pastikan datang ya (ajakan kuat).\nArti kalimat: Lee-san juga, datanglah ke pesta berikutnya, ya."
         },
         {
           "id": "n4_001_mg_19",
@@ -233,7 +251,8 @@
             "せつめい",
             "せいさん"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「つかいかたを せつめいする」= menjelaskan cara pakai. じゅんび = persiapan, りよう = penggunaan, せいさん = produksi.\nArti kalimat: Sekarang saya akan menjelaskan cara memakai mesin ini, jadi dengarkan baik-baik."
         },
         {
           "id": "n4_001_mg_20",
@@ -245,7 +264,8 @@
             "はやい",
             "ふかい"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Gigi bermasalah → tidak bisa makan yang「かたい」(keras).\nArti kalimat: Karena gigi saya sakit, saya tidak bisa makan makanan yang keras."
         },
         {
           "id": "n4_001_mg_21",
@@ -257,7 +277,8 @@
             "あんないしました",
             "しょうかいしました"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「デートに さそう」= mengajak kencan. つたえる = menyampaikan, あんないする = memandu, しょうかいする = memperkenalkan.\nArti kalimat: Saya mengajak Mori-san berkencan, tetapi ia bilang tidak bisa."
         },
         {
           "id": "n4_001_mg_22",
@@ -269,7 +290,8 @@
             "けん",
             "センチ"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "Tinggi badan diukur dengan「センチ」(sentimeter).\nArti kalimat: Dalam setahun anak laki-laki saya bertambah tinggi sekitar 5 cm."
         },
         {
           "id": "n4_001_mg_23",
@@ -281,7 +303,8 @@
             "くらべて",
             "はらって"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「くらべる」= membandingkan; membandingkan 3 komputer lalu memilih yang paling ringan.\nArti kalimat: Di toko saya membandingkan 3 komputer dan memilih yang paling ringan."
         },
         {
           "id": "n4_001_mg_24",
@@ -293,7 +316,8 @@
             "ちゅうし",
             "るす"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "Lampu rumah tidak menyala → pemiliknya「るす」(tidak di rumah).\nArti kalimat: Lampu rumah Tanaka-san tidak menyala. Sepertinya Tanaka-san sedang tidak di rumah."
         },
         {
           "id": "n4_001_mg_25",
@@ -305,7 +329,8 @@
             "しりません",
             "さわりません"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "Kunci yang dicari「みつかりません」(belum ketemu). つかまえる = menangkap, さわる = menyentuh.\nArti kalimat: Saya sedang mencari kunci kamar, tetapi belum ketemu."
         },
         {
           "id": "n4_001_mg_26",
@@ -317,7 +342,8 @@
             "おとうとは あの きっさてんで コーヒーを 飲んで います。",
             "おとうとは あの きっさてんで 友だちと 話して います。"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「アルバイトを する」= bekerja paruh waktu =「はたらいて いる」.\nArti kalimat: Adik laki-laki saya bekerja paruh waktu di kedai kopi itu."
         },
         {
           "id": "n4_001_mg_27",
@@ -329,7 +355,8 @@
             "わたしは ごはんを 食べるのが すきです。",
             "わたしは 本を 読むのが すきです。"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「すいえい」(berenang) =「およぐこと」.\nArti kalimat: Saya suka berenang."
         },
         {
           "id": "n4_001_mg_28",
@@ -341,7 +368,8 @@
             "それを 聞いて おこりました。",
             "それを 聞いて おどろきました。"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「びっくりする」(terkejut) =「おどろく」.\nArti kalimat: Saya terkejut mendengar hal itu."
         },
         {
           "id": "n4_001_mg_29",
@@ -353,7 +381,8 @@
             "あの 人は おもしろいですね。",
             "あの 人は わかいですね。"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「うつくしい」(cantik/indah) =「きれい」.\nArti kalimat: Orang itu cantik, ya."
         },
         {
           "id": "n4_001_mg_30",
@@ -365,7 +394,8 @@
             "この 国は こめを ほかの 国から 買って います。",
             "この 国は こめを ほかの 国に あげて います。"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「ゆにゅうする」(mengimpor) = membeli dari negara lain (ほかの国から買う).\nArti kalimat: Negara ini mengimpor beras."
         },
         {
           "id": "n4_001_mg_31",
@@ -377,7 +407,8 @@
             "きむらさんは さいきん けっこんした そうです。",
             "さいきん 電車が 来ますから、いそいで えきに 行きましょう。"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「さいきん」= akhir-akhir ini, untuk hal yang terjadi belum lama. Pilihan 3: Kimura-san katanya baru-baru ini menikah. Pilihan lain seharusnya memakai もうすぐ/すぐ."
         },
         {
           "id": "n4_001_mg_32",
@@ -389,7 +420,8 @@
             "店の人に 大きな おとで 名前を よばれました。",
             "すずきさんが ギターで ゆうめいな おとを ひいて くれました。"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「おと」= suara/bunyi benda (radio, musik). Pilihan 1 tepat. Suara manusia memakai こえ, pelafalan memakai はつおん, lagu memakai きょく."
         },
         {
           "id": "n4_001_mg_33",
@@ -401,7 +433,8 @@
             "先生や 友だちと こうじょうを けんがくしました。",
             "まいばん テレビで ニュースを けんがくして います。"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「けんがく」= kunjungan untuk melihat dan belajar (pabrik, fasilitas). Pilihan 3 tepat. Mencari di kamus = しらべる, menonton TV = みる."
         },
         {
           "id": "n4_001_mg_34",
@@ -413,7 +446,8 @@
             "天気が わるいので、せんたくものは うちの 中に かざります。",
             "こっちの エアコンは、となりの へやの かべに かざって ください。"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「かざる」= menghias/memajang. Pilihan 2: memajang bunga di kamar. Pengumuman ditempel (はる), jemuran dijemur (ほす), AC dipasang (つける)."
         },
         {
           "id": "n4_001_mg_35",
@@ -425,7 +459,8 @@
             "ほんだなが こわれて しまったので、こうじを しました。",
             "この みちは こうじを して いるので、とおれません。"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「こうじ」= pekerjaan konstruksi/perbaikan jalan. Pilihan 4: jalan ini tidak bisa dilalui karena ada konstruksi. Gigi dirawat (ちりょう), rak dibetulkan (しゅうり)."
         }
       ]
     },
@@ -443,7 +478,8 @@
             "20分で",
             "20分を"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「で」setelah jumlah waktu menyatakan batas waktu yang diperlukan: 20分で終わる = selesai dalam 20 menit. 「しか」harus diikuti bentuk negatif.\nArti kalimat: PR kemarin sedikit, jadi selesai dalam 20 menit."
         },
         {
           "id": "n4_001_bp_2",
@@ -455,7 +491,8 @@
             "へ",
             "と"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「〜と会話する」= bercakap-cakap dengan seseorang.\nArti kalimat: Robot ini bisa bercakap-cakap dengan manusia."
         },
         {
           "id": "n4_001_bp_3",
@@ -467,7 +504,8 @@
             "の",
             "や"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Kalimat kausatif: 「両親を 心配させる」= membuat orang tua khawatir. Objek yang dibuat khawatir ditandai を.\nArti kalimat: Waktu kecil adik saya sering terluka dan membuat orang tua khawatir."
         },
         {
           "id": "n4_001_bp_4",
@@ -479,7 +517,8 @@
             "が",
             "で"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「も」setelah jumlah menekankan banyaknya: 八つも = sampai delapan buah.\nArti kalimat: Roti sarapan di hotel sangat enak, jadi saya makan sampai delapan buah."
         },
         {
           "id": "n4_001_bp_5",
@@ -491,7 +530,8 @@
             "について",
             "によって"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "Kalimat pasif dengan pembuat/pencipta: 「〜によって作られた」= dibuat oleh.\nArti kalimat: Kamus bahasa Jepang ini dibuat oleh orang asing 150 tahun yang lalu."
         },
         {
           "id": "n4_001_bp_6",
@@ -503,7 +543,8 @@
             "だれに",
             "だれが"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「だれでも」= siapa pun.\nArti kalimat: Lapangan olahraga Kota A bisa dipakai siapa saja, tetapi perlu reservasi."
         },
         {
           "id": "n4_001_bp_7",
@@ -515,7 +556,8 @@
             "どうやって",
             "どういう"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「どうやって」= dengan cara apa. Jawabannya \"biasanya menulis email\".\nArti kalimat: Lee-san, biasanya dengan cara apa menghubungi keluarga di negara asal?"
         },
         {
           "id": "n4_001_bp_8",
@@ -527,7 +569,8 @@
             "だいたい",
             "もうすぐ"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「もうすぐ」= sebentar lagi. Bulan lalu lulus SMA, sebentar lagi upacara masuk universitas.\nArti kalimat: Putri saya lulus SMA bulan lalu. Sebentar lagi upacara penerimaan mahasiswa baru."
         },
         {
           "id": "n4_001_bp_9",
@@ -539,7 +582,8 @@
             "きっと",
             "いつか"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「なかなか〜ない」= tidak kunjung. Bus tidak kunjung datang, jadi naik taksi.\nArti kalimat: Pagi ini bus ke stasiun tidak kunjung datang, jadi saya naik taksi."
         },
         {
           "id": "n4_001_bp_10",
@@ -551,7 +595,8 @@
             "でも",
             "なら"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「〜なら」= kalau (soal) …, menyatakan syarat yang cocok: lusa kalau begitu bisa.\nArti kalimat: Besok aku tidak bisa, tetapi kalau lusa tidak masalah."
         },
         {
           "id": "n4_001_bp_11",
@@ -563,7 +608,8 @@
             "夏休みの",
             "夏休み"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「〜の間」= selama. Kata benda + の + 間: 夏休みの間 = selama liburan musim panas.\nArti kalimat: Selama liburan musim panas saya bekerja paruh waktu di supermarket."
         },
         {
           "id": "n4_001_bp_12",
@@ -575,7 +621,8 @@
             "切りに",
             "切るか どうか"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「Vる + のに (時間が) かかる」= butuh (waktu) untuk melakukan.\nArti kalimat: Minggu lalu saya memotong dahan pohon di taman. Untuk memotong semuanya butuh 2 jam."
         },
         {
           "id": "n4_001_bp_13",
@@ -587,7 +634,8 @@
             "遅れるかもしれません",
             "遅れては いけません"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "Ada urusan pagi hari, jadi mungkin terlambat:「遅れるかもしれません」.\nArti kalimat: Ya, saya ikut. Tapi karena ada urusan pagi, mungkin saya terlambat."
         },
         {
           "id": "n4_001_bp_14",
@@ -599,7 +647,8 @@
             "空いて います",
             "空いたようです"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「Vます-stem + そうです」= kelihatannya akan. Kursi itu kelihatannya akan kosong, lalu mereka menunggu sampai kosong.\nArti kalimat: Tapi kursi di sana sepertinya akan kosong."
         },
         {
           "id": "n4_001_bp_15",
@@ -611,7 +660,8 @@
             "持って こないといけませんか",
             "持って きて いませんか"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「〜て もらえますか」= bisakah Anda (melakukan) untuk saya — permintaan sopan.\nArti kalimat: Kursinya kurang satu, jadi bisakah Anda membawakannya dari ruang rapat sebelah?"
         },
         {
           "id": "n4_001_bp_16",
@@ -623,7 +673,8 @@
             "きっさてんは",
             "場所に"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "Urutan yang benar: 場所に(4) できた(1) きっさてんは(3) りんごの ケーキが(2). Posisi ★ ada di urutan ke-3, yaitu「きっさてんは」.\nArti kalimat: Kedai kopi yang baru buka di tempat bekas toko bunga sampai bulan lalu, kue apelnya enak."
         },
         {
           "id": "n4_001_bp_17",
@@ -635,7 +686,8 @@
             "に",
             "か"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Urutan yang benar: どこ(1) に(3) 置いた(2) か(4). Posisi ★ ada di urutan ke-3, yaitu「置いた」.\nArti kalimat: Setelah pulang semalam, saya tidak ingat di mana menaruh kunci."
         },
         {
           "id": "n4_001_bp_18",
@@ -647,7 +699,8 @@
             "最近 いそがしくて",
             "好きですが"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "Urutan yang benar: ひくのが(1) 好きですが(4) 最近 いそがしくて(3) ひく(2). Posisi ★ ada di urutan ke-3, yaitu「最近 いそがしくて」.\nArti kalimat: Saya suka main piano, tetapi akhir-akhir ini sibuk sehingga tidak ada waktu untuk bermain."
         },
         {
           "id": "n4_001_bp_19",
@@ -659,7 +712,8 @@
             "使って",
             "カメラを"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "Urutan yang benar: くれた(2) カメラを(4) 大切に(1) 使って(3). Posisi ★ ada di urutan ke-3, yaitu「大切に」.\nArti kalimat: Saya memakai dengan hati-hati kamera yang diberikan kakek pada ulang tahun ke-20 saya."
         },
         {
           "id": "n4_001_bp_20",
@@ -671,7 +725,8 @@
             "見に 行った",
             "ので"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "Urutan yang benar: 見に 行った(3) ことが ない(2) ので(4) ぜひ 行きたい(1). Posisi ★ ada di urutan ke-3, yaitu「ので」.\nArti kalimat: Saya belum pernah pergi menonton, jadi saya ingin sekali ikut."
         },
         {
           "id": "n4_001_bp_21",
@@ -684,7 +739,8 @@
             "たとえば",
             "それに"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「しかし」= namun. Sekarang hobinya berenang, namun setengah tahun lalu ia belum bisa berenang (kontras)."
         },
         {
           "id": "n4_001_bp_22",
@@ -696,7 +752,8 @@
             "より",
             "でも"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「は」menandai kontras: teman berenang jauh, tetapi \"saya\" tidak bisa berenang."
         },
         {
           "id": "n4_001_bp_23",
@@ -708,7 +765,8 @@
             "教えて あげました",
             "教えて もらいました"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「教えて もらいました」= diajari (oleh teman). Penerima manfaat adalah \"saya\" sebagai subjek; partikel に menandai teman yang mengajar."
         },
         {
           "id": "n4_001_bp_24",
@@ -720,7 +778,8 @@
             "泳げる ことに なりました",
             "泳げる ように なりました"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「Vる/Vれる + ように なる」= menjadi bisa (perubahan kemampuan). Sedikit demi sedikit menjadi bisa berenang."
         },
         {
           "id": "n4_001_bp_25",
@@ -732,7 +791,8 @@
             "練習したようです",
             "練習するそうです"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "Penulis menyatakan keinginannya sendiri: sebelum ke laut lagi ia ingin banyak berlatih (練習したいです)."
         },
         {
           "id": "n4_001_bp_26",
@@ -745,7 +805,8 @@
             "試験が終わるまで待ちます。",
             "先生たちの部屋へ取りに行きます。"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Teks: 5–7 Desember masa ujian sehingga tidak bisa masuk ruang guru; 「教室でクラスの先生に言ってください」."
         },
         {
           "id": "n4_001_bp_27",
@@ -758,7 +819,8 @@
             "冬に暖かい部屋で毎日アイスクリームを食べること",
             "冬に暖かい部屋で高いアイスクリームを食べること"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "Teks: 「暖かい部屋でいいアイスクリームを食べるのが、私の楽しみ」— di musim dingin ia membeli yang mahal. Kata 毎日 hanya untuk musim panas."
         },
         {
           "id": "n4_001_bp_28",
@@ -771,7 +833,8 @@
             "工場見学に行く日と時間だけ",
             "工場見学に行く人の数だけ"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Hayashi ingin ditelepon setelah hari dan jam ditentukan, dan juga ingin diberi tahu jumlah orang yang datang (行く人の数も)."
         },
         {
           "id": "n4_001_bp_29",
@@ -784,7 +847,8 @@
             "黒い消しゴムのほうが字をきれいに消せるから",
             "黒い消しゴムを買う人が多いと店の人に聞いたから"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "Teks: 「私は色がかっこいいから買った」. Alasan dari kasir (tidak kotor) baru ia dengar setelah membeli."
         },
         {
           "id": "n4_001_bp_30",
@@ -797,7 +861,8 @@
             "友達が見つからないから",
             "乗りたい電車の場所がわからないから"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "Ia tidak tahu letak kereta untuk transit di Stasiun Tokyo yang terlalu luas (乗り換える電車の場所がわかりませんでした)."
         },
         {
           "id": "n4_001_bp_31",
@@ -809,7 +874,8 @@
             "「私」を山田さんの友達と間違えたから",
             "「私」と一緒にお茶を飲みたいと思ったから"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Yamada-san melihat \"saya\" mondar-mandir di dalam stasiun dari kedai kopi (行ったり来たりしているのを見ていた)."
         },
         {
           "id": "n4_001_bp_32",
@@ -821,7 +887,8 @@
             "山田さんが、「私」の国のいろいろな人に親切にしてくれたと聞いたから",
             "山田さんが、「私」が乗る予定の電車の時間のことを心配してくれたから"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Yamada-san mengantar \"saya\" sampai ke kereta, padahal ia sendiri sedang dalam perjalanan pulang ke Kyoto dan bisa jadi terlambat."
         },
         {
           "id": "n4_001_bp_33",
@@ -833,7 +900,8 @@
             "仕事を頑張ろう",
             "東京駅のことをよく知りたい"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "Tersentuh oleh kebaikan Yamada-san, penulis ingin juga bersikap baik kepada orang yang sedang kesulitan."
         },
         {
           "id": "n4_001_bp_34",
@@ -846,7 +914,8 @@
             "(5)",
             "(6)"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "Syarat: bulan April, di dalam toko, mendengarkan musik sambil makan siang. Hanya (6) konser di restoran「黒川」4/29 pukul 12–14."
         },
         {
           "id": "n4_001_bp_35",
@@ -858,7 +927,8 @@
             "(2)と(3)と(5)",
             "(3)と(5)"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "Syarat: hari Sabtu, waktu kumpul tidak sebelum 13.00, biaya ≤ 1.000 yen. (2) Sab 13.50 800 yen dan (3) Sab 16.50 950 yen memenuhi. (4) kumpul jam 8, (6) 1.200 yen, (5) hari Minggu."
         }
       ]
     },

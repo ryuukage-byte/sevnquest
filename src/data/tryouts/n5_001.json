@@ -17,7 +17,8 @@
             "くもり",
             "はれ"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Kanji「雨」(hujan) dibaca「あめ」. ゆき = salju, くもり = mendung, はれ = cerah.\nArti kalimat: Apakah besok hujan?"
         },
         {
           "id": "n5_001_mg_2",
@@ -29,7 +30,8 @@
             "かいて",
             "ひいて"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「書いて」adalah bentuk て dari 書く (menulis), dibaca「かいて」. はいて = memakai (sepatu), きいて = mendengar, ひいて = menarik/memainkan.\nArti kalimat: Tolong tulis di ruang kelas."
         },
         {
           "id": "n5_001_mg_3",
@@ -41,7 +43,8 @@
             "そと",
             "そば"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Kanji「中」(dalam) dibaca「なか」. よこ = samping, そと = luar, そば = dekat.\nArti kalimat: Foto ada di dalam kotak."
         },
         {
           "id": "n5_001_mg_4",
@@ -53,7 +56,8 @@
             "ちいさい",
             "ちさい"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「小さい」(kecil) dibaca「ちいさい」, dengan vokal panjang ちい.\nArti kalimat: Kursi ini kecil."
         },
         {
           "id": "n5_001_mg_5",
@@ -65,7 +69,8 @@
             "すいようび",
             "にちようび"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「火よう日」(hari Selasa) dibaca「かようび」. どようび = Sabtu, すいようび = Rabu, にちようび = Minggu.\nArti kalimat: Besok hari Selasa."
         },
         {
           "id": "n5_001_mg_6",
@@ -77,7 +82,8 @@
             "そら",
             "いえ"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "Kanji「空」(langit) dibaca「そら」. にわ = taman, うみ = laut, いえ = rumah.\nArti kalimat: Langitnya indah, ya."
         },
         {
           "id": "n5_001_mg_7",
@@ -89,7 +95,8 @@
             "ひゃくじん",
             "ひゃくにん"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「百人」(seratus orang) dibaca「ひゃくにん」. 百 = ひゃく, 人 sebagai penghitung orang = にん.\nArti kalimat: Ada seratus murid."
         },
         {
           "id": "n5_001_mg_8",
@@ -101,7 +108,8 @@
             "とり",
             "ねこ"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "Kanji「魚」(ikan) dibaca「さかな」. いぬ = anjing, とり = burung, ねこ = kucing.\nArti kalimat: Ada banyak ikan, lho."
         },
         {
           "id": "n5_001_mg_9",
@@ -113,7 +121,8 @@
             "はんふん",
             "はんぶん"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「半分」(setengah) dibaca「はんぶん」; 分 berubah bunyi menjadi ぶん.\nArti kalimat: Saya memberikan setengah roti kepada teman."
         },
         {
           "id": "n5_001_mg_10",
@@ -125,7 +134,8 @@
             "どなり",
             "となり"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「間」(di antara) dibaca「あいだ」. となり = sebelah.\nArti kalimat: Ada jalan sempit di antara bank dan supermarket."
         },
         {
           "id": "n5_001_mg_11",
@@ -137,7 +147,8 @@
             "さんつ",
             "ごつ"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「三つ」(tiga buah) dibaca「みっつ」. いつつ = lima buah.\nArti kalimat: Tolong ambilkan tiga butir telur."
         },
         {
           "id": "n5_001_mg_12",
@@ -149,7 +160,8 @@
             "でんき",
             "てんき"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「天気」(cuaca) dibaca「てんき」. げんき = sehat, でんき = listrik/lampu.\nArti kalimat: Hari ini cuacanya bagus, ya."
         },
         {
           "id": "n5_001_mg_13",
@@ -161,7 +173,8 @@
             "ウイシャツ",
             "ウイシャツ"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「わいしゃつ」(kemeja) ditulis dengan katakana「ワイシャツ」. ワ untuk わ dan ツ (bukan ン) untuk つ.\nArti kalimat: Tolong berikan kemeja ini."
         },
         {
           "id": "n5_001_mg_14",
@@ -173,7 +186,8 @@
             "山",
             "花"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「かわ」(sungai) ditulis「川」. 木 = pohon, 山 = gunung, 花 = bunga.\nArti kalimat: Di negara saya banyak sungai."
         },
         {
           "id": "n5_001_mg_15",
@@ -185,7 +199,8 @@
             "宇校",
             "学校"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「がっこう」(sekolah) ditulis「学校」. 宇 bukan kanji yang benar untuk がく.\nArti kalimat: Sekolah Yang-san di mana?"
         },
         {
           "id": "n5_001_mg_16",
@@ -197,7 +212,8 @@
             "目て",
             "貝て"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「みて」(melihat) ditulis「見て」dari kata kerja 見る. 買 = membeli, 目 = mata, 貝 = kerang.\nArti kalimat: Tolong lihat majalah ini."
         },
         {
           "id": "n5_001_mg_17",
@@ -209,7 +225,8 @@
             "高い",
             "安い"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「たかい」(mahal/tinggi) ditulis「高い」. 古い = tua, 新しい = baru, 安い = murah.\nArti kalimat: Kamera ini mahal, ya."
         },
         {
           "id": "n5_001_mg_18",
@@ -221,7 +238,8 @@
             "公社",
             "会社"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「かいしゃ」(perusahaan/kantor) ditulis「会社」.\nArti kalimat: Kemarin saya libur dari kantor."
         },
         {
           "id": "n5_001_mg_19",
@@ -233,7 +251,8 @@
             "言わないで",
             "食わないで"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「いわないで」(jangan katakan) ditulis「言わないで」dari 言う (berkata).\nArti kalimat: Tolong jangan bilang dulu."
         },
         {
           "id": "n5_001_mg_20",
@@ -245,7 +264,8 @@
             "今週",
             "来週"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「らいげつ」(bulan depan) ditulis「来月」. 今月 = bulan ini, 今週 = minggu ini, 来週 = minggu depan.\nArti kalimat: Bulan depan saya menikah."
         },
         {
           "id": "n5_001_mg_21",
@@ -257,7 +277,8 @@
             "さつ",
             "かい"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "Penghitung lantai bangunan adalah「〜かい」(階). 2かい = lantai 2. ほん = benda panjang, だい = mesin/kendaraan, さつ = buku.\nArti kalimat: Kamar saya di lantai 2 apartemen ini."
         },
         {
           "id": "n5_001_mg_22",
@@ -269,7 +290,8 @@
             "きって",
             "つけて"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "Memotong apel dengan pisau =「きって」(切る). しめて = menutup, おきて = bangun, つけて = menyalakan.\nArti kalimat: Tolong potong apel dengan pisau itu."
         },
         {
           "id": "n5_001_mg_23",
@@ -281,7 +303,8 @@
             "ちず",
             "さいふ"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Tidak tahu jam karena lupa「とけい」(jam). じしょ = kamus, ちず = peta, さいふ = dompet.\nArti kalimat: Karena lupa membawa jam, saya tidak tahu waktunya."
         },
         {
           "id": "n5_001_mg_24",
@@ -293,7 +316,8 @@
             "いっぱい",
             "べんり"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "Rumah dekat stasiun berarti「べんり」(praktis/nyaman). じょうぶ = kuat, へた = tidak pandai, いっぱい = penuh.\nArti kalimat: Rumah saya dekat stasiun, jadi praktis."
         },
         {
           "id": "n5_001_mg_25",
@@ -305,7 +329,8 @@
             "ビル",
             "エレベーター"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "Tempat berenang adalah「プール」(kolam renang).\nArti kalimat: Saat liburan musim panas, setiap hari saya berenang di kolam renang."
         },
         {
           "id": "n5_001_mg_26",
@@ -317,7 +342,8 @@
             "べんきょう",
             "れんしゅう"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「しつもんしました」= bertanya. Ada kata yang tidak diketahui, maka bertanya kepada guru.\nArti kalimat: Karena ada kata yang tidak saya ketahui, saya bertanya kepada guru."
         },
         {
           "id": "n5_001_mg_27",
@@ -329,7 +355,8 @@
             "エアコン",
             "テーブル"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Kamar panas, maka membuka「まど」(jendela). エアコン tidak \"dibuka\" (あける).\nArti kalimat: Kamar ini panas, ayo buka jendelanya."
         },
         {
           "id": "n5_001_mg_28",
@@ -341,7 +368,8 @@
             "もちました",
             "うりました"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "Kanji dihafal:「おぼえました」(menghafal). こまりました = kesulitan, もちました = memegang, うりました = menjual.\nArti kalimat: Kemarin saya menghafal banyak kanji di sekolah."
         },
         {
           "id": "n5_001_mg_29",
@@ -353,7 +381,8 @@
             "まるい",
             "わかい"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Banyak gula → rasanya「あまい」(manis). からい = pedas, まるい = bulat, わかい = muda.\nArti kalimat: Kopi ini manis karena diberi banyak gula."
         },
         {
           "id": "n5_001_mg_30",
@@ -365,7 +394,8 @@
             "とんで",
             "ふいて"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "Angin bertiup:「かぜが ふいて います」(吹く).\nArti kalimat: Angin kencang sedang bertiup."
         },
         {
           "id": "n5_001_mg_31",
@@ -377,7 +407,8 @@
             "これは ちちと ははの しゃしんです。",
             "これは そふと そぼの しゃしんです。"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「りょうしん」(両親) = orang tua, yaitu「ちちと はは」(ayah dan ibu).\nArti kalimat: Ini foto orang tua saya."
         },
         {
           "id": "n5_001_mg_32",
@@ -389,7 +420,8 @@
             "この ダンスは たのしいです。",
             "この ダンスは つまらないです。"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「やさしい」(易しい) di sini berarti mudah = 「かんたん」.\nArti kalimat: Tarian ini mudah."
         },
         {
           "id": "n5_001_mg_33",
@@ -401,7 +433,8 @@
             "ふくを わたしました。",
             "ふくを あらいました。"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「せんたくする」(mencuci pakaian) = 「ふくを あらう」(mencuci baju).\nArti kalimat: Saya mencuci baju."
         },
         {
           "id": "n5_001_mg_34",
@@ -413,7 +446,8 @@
             "この へやは しずかですね。",
             "この へやは しずかじゃないですね。"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「くらい」(gelap) = 「あかるくない」(tidak terang).\nArti kalimat: Kamar ini gelap, ya."
         },
         {
           "id": "n5_001_mg_35",
@@ -425,7 +459,8 @@
             "リーさんは もりさんに ペンを もらいました。",
             "もりさんは リーさんに ペンを もらいました。"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Lee meminjamkan (かす) pena kepada Mori = Mori meminjam (かりる) pena dari Lee.\nArti kalimat: Lee meminjamkan pena kepada Mori."
         }
       ]
     },
@@ -443,7 +478,8 @@
             "で",
             "に"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "Partikel「で」menandai alat/sarana transportasi: ひこうきで = dengan pesawat.\nArti kalimat: Saya pulang ke negara saya dengan pesawat besok."
         },
         {
           "id": "n5_001_bp_2",
@@ -455,7 +491,8 @@
             "も",
             "へ"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「AやBなど」= A, B, dan lain-lain (menyebut sebagian contoh).\nArti kalimat: Minggu lalu saya membeli tas, sepatu, dan lain-lain di department store."
         },
         {
           "id": "n5_001_bp_3",
@@ -467,7 +504,8 @@
             "と",
             "を"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "Partikel「を」menandai tempat yang ditinggalkan: 家を出る = keluar dari rumah.\nArti kalimat: Setiap pagi saya keluar rumah sekitar jam 7."
         },
         {
           "id": "n5_001_bp_4",
@@ -479,7 +517,8 @@
             "に",
             "で"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「〜に会う」= bertemu dengan seseorang.\nArti kalimat: Kemarin saya bertemu Tanaka-san di supermarket."
         },
         {
           "id": "n5_001_bp_5",
@@ -491,7 +530,8 @@
             "で",
             "や"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「が」menandai pelaku dalam anak kalimat yang menerangkan benda: 父が作りました = ayah yang membuat.\nArti kalimat: Rak buku di rumah saya dibuat oleh ayah tahun lalu."
         },
         {
           "id": "n5_001_bp_6",
@@ -503,7 +543,8 @@
             "や",
             "と"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「で」setelah jumlah menyatakan total harga: 五つで1,000円 = lima buah seharga 1.000 yen.\nArti kalimat: Hari ini saya membeli apel di toko sayur. Lima buah 1.000 yen."
         },
         {
           "id": "n5_001_bp_7",
@@ -515,7 +556,8 @@
             "も／も",
             "を／を"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「は」dipakai untuk kontras dua hal: きのうは〜、今日は〜.\nArti kalimat: Kemarin agak dingin, tetapi hari ini tidak dingin."
         },
         {
           "id": "n5_001_bp_8",
@@ -527,7 +569,8 @@
             "で",
             "も"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "Bentuk sambung kata sifat な adalah「〜で」: きれいで、静かです = indah dan tenang.\nArti kalimat: Kota Minami lautnya indah dan tenang."
         },
         {
           "id": "n5_001_bp_9",
@@ -539,7 +582,8 @@
             "その",
             "どの"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「そこに ある」= yang ada di situ (dekat lawan bicara). その harus diikuti kata benda, どこ adalah kata tanya.\nArti kalimat: Hayashi-san, kamera yang ada di situ milik Hayashi-san?"
         },
         {
           "id": "n5_001_bp_10",
@@ -551,7 +595,8 @@
             "いくつ",
             "いかが"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「いかがでしたか」= bagaimana (kesannya)? Dijawab \"sangat menyenangkan\".\nArti kalimat: Begitu ya. Bagaimana rasanya?"
         },
         {
           "id": "n5_001_bp_11",
@@ -563,7 +608,8 @@
             "まだ",
             "ちょっと"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「まだです」= belum. Kuliah baru dimulai minggu depan.\nArti kalimat: Belum. Mulainya minggu depan."
         },
         {
           "id": "n5_001_bp_12",
@@ -575,7 +621,8 @@
             "たくさん",
             "だんだん"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「また」= lagi/kembali. Dokter meminta datang kembali hari Senin.\nArti kalimat: Mulai hari ini minum obat selama seminggu, lalu datang lagi Senin depan."
         },
         {
           "id": "n5_001_bp_13",
@@ -587,7 +634,8 @@
             "飲んで",
             "飲んだ"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「Vます-stem + ながら」= sambil melakukan. 飲みながら = sambil minum.\nArti kalimat: Setiap pagi ayah membaca koran sambil minum kopi."
         },
         {
           "id": "n5_001_bp_14",
@@ -599,7 +647,8 @@
             "ありません",
             "じゃありません"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "Bentuk lampau negatif sopan kata sifat な: 好きじゃありませんでした.\nArti kalimat: Waktu kecil saya tidak suka natto."
         },
         {
           "id": "n5_001_bp_15",
@@ -611,7 +660,8 @@
             "ありますか",
             "ほしいですか"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「〜をください」= tolong berikan/saya minta (saat memesan).\nArti kalimat: Permisi, saya minta dua kue stroberi."
         },
         {
           "id": "n5_001_bp_16",
@@ -623,7 +673,8 @@
             "来て いますか",
             "来て いましたか"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「〜ませんか」= ajakan: mau ikut datang?\nArti kalimat: Hari Minggu saya belajar dengan An-san di rumah saya. Kim-san mau datang juga?"
         },
         {
           "id": "n5_001_bp_17",
@@ -635,7 +686,8 @@
             "に",
             "しんごう"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Urutan yang benar: しんごう(4) を(1) 右(2) に(3). Posisi ★ ada di urutan ke-3, yaitu「右」.\nArti kalimat: Permisi, tolong belok kanan di lampu lalu lintas berikutnya."
         },
         {
           "id": "n5_001_bp_18",
@@ -647,7 +699,8 @@
             "の",
             "子ども"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "Urutan yang benar: の(3) 子ども(4) と(1) いっしょに(2). Posisi ★ ada di urutan ke-3, yaitu「と」.\nArti kalimat: Hari Minggu saya pergi bersama anak kakak laki-laki saya."
         },
         {
           "id": "n5_001_bp_19",
@@ -659,7 +712,8 @@
             "きれい",
             "まるくて"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Urutan yang benar: まるくて(4) 色(1) が(2) きれい(3). Posisi ★ ada di urutan ke-3, yaitu「が」.\nArti kalimat: Kue yang saya beli kemarin bulat dan warnanya indah."
         },
         {
           "id": "n5_001_bp_20",
@@ -671,7 +725,8 @@
             "に",
             "ある"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "Urutan yang benar: 近く(1) に(3) ある(4) 本屋(2). Posisi ★ ada di urutan ke-3, yaitu「ある」.\nArti kalimat: Saya membeli majalah di toko buku yang ada di dekat stasiun."
         },
         {
           "id": "n5_001_bp_21",
@@ -683,7 +738,8 @@
             "もらった",
             "ともだち"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "Urutan yang benar: ともだち(4) に(2) もらった(3) 外国(1). Posisi ★ ada di urutan ke-3, yaitu「もらった」.\nArti kalimat: Teh dari luar negeri yang saya terima dari teman minggu lalu sangat enak."
         },
         {
           "id": "n5_001_bp_22",
@@ -696,7 +752,8 @@
             "だから",
             "いつも"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「でも」= tetapi. Di negara penulis jus semangka ada di banyak toko, tetapi di Jepang tidak tahu toko yang menjualnya."
         },
         {
           "id": "n5_001_bp_23",
@@ -708,7 +765,8 @@
             "教えて ください",
             "教えて います"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「教えてください」= tolong beri tahu. Penulis bertanya kepada pembaca jus apa yang mereka sukai."
         },
         {
           "id": "n5_001_bp_24",
@@ -721,7 +779,8 @@
             "入りました",
             "入ったからです"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "Kejadian Sabtu lalu → bentuk lampau「入りました」(masuk ke kedai kopi)."
         },
         {
           "id": "n5_001_bp_25",
@@ -733,7 +792,8 @@
             "より",
             "から"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「の」menghubungkan dua kata benda: 「はな」のコーヒー = kopi (dari kedai) Hana."
         },
         {
           "id": "n5_001_bp_26",
@@ -745,7 +805,8 @@
             "飲みに 来ます",
             "飲みに 行きます"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「Vます-stem + に行きます」= pergi untuk melakukan. 飲みに行きます = pergi untuk minum."
         },
         {
           "id": "n5_001_bp_27",
@@ -758,7 +819,8 @@
             "なにも 食べませんでした。",
             "バナナを 食べました。"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "Teks: 「けさは なにも 食べませんでした」. Pisang hanya dibawa ke sekolah, tidak dimakan sebelum berangkat."
         },
         {
           "id": "n5_001_bp_28",
@@ -771,7 +833,8 @@
             "今日 クラスは ありません。しゅくだいは 午後 出して ください。",
             "今日 クラスは ありません。しゅくだいは 来週 出して ください。"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "Teks: kelas 日本語1 pagi ditiadakan, dan PR 日本語1 dikumpulkan minggu depan (「来週 出して ください」)."
         },
         {
           "id": "n5_001_bp_29",
@@ -784,7 +847,8 @@
             "ゆうびんきょくの 人に にもつを もらいます。",
             "ゆうびんきょくの 人に 荷物と お金を わたします。"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "Uang ada pada Nakanishi-san dan harus diambil sebelum petugas pos datang (「来る前に もらいに 行って ください」). Jadi pertama-tama minta uang ke Nakanishi-san."
         },
         {
           "id": "n5_001_bp_30",
@@ -797,7 +861,8 @@
             "かんじテストの べんきょうが したかったから",
             "学校へ 行って、べんきょうが したかったから"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "Ia tidak bisa belajar semalam karena lelah, jadi pagi ini bangun jam 8 untuk belajar kanji sebelum ke sekolah."
         },
         {
           "id": "n5_001_bp_31",
@@ -809,7 +874,8 @@
             "かんじの テキストの ページ",
             "かんじの テキスト"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Teks: 「テストは 今日では なくて、あしたでした」. Yang keliru adalah hari ujiannya."
         },
         {
           "id": "n5_001_bp_32",
@@ -822,7 +888,8 @@
             "(3)",
             "(4)"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "Dari Hanada atau Itokawa dengan biaya maksimal 500 yen: (3) 450 yen/40 menit dan (4) 430 yen/35 menit. (2) 550 yen melebihi batas. Yang tercepat adalah (4)."
         }
       ]
     },
