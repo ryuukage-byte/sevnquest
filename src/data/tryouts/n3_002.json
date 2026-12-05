@@ -711,8 +711,8 @@
             "そんな温泉",
             "これらの温泉"
           ],
-          "correctIndex": 3,
-          "explanation": "「これらの〜」merujuk kembali ke beberapa hal yang sudah disebut sebelumnya. Karena beberapa sumber air panas sudah diperkenalkan, dipakai「これらの温泉」."
+          "correctIndex": 0,
+          "explanation": "「温泉」= pemandian air panas. Penulis pertama kali menginap di ryokan dengan onsen di Kyoto."
         },
         {
           "id": "bunpouDokkai_20",
@@ -724,8 +724,8 @@
             "は",
             "が"
           ],
-          "correctIndex": 2,
-          "explanation": "「は」menandai topik pembanding: menonjolkan satu hal dibandingkan yang lain."
+          "correctIndex": 3,
+          "explanation": "「が」partikel subjek. Kalimat: 「腕時計がない」= jam tangan tidak ada (hilang)."
         },
         {
           "id": "bunpouDokkai_21",
@@ -737,8 +737,8 @@
             "落ちていたそうです",
             "落ちていたことです"
           ],
-          "correctIndex": 1,
-          "explanation": "「Vた + ばかりです」= baru saja. Sesuatu baru saja jatuh ketika penulis melihatnya."
+          "correctIndex": 2,
+          "explanation": "「落ちていたそうです」= kabarnya tergeletak. Jam ditemukan tergeletak di dekat pintu onsen."
         },
         {
           "id": "bunpouDokkai_22",
@@ -750,8 +750,8 @@
             "なったのではないでしょうか",
             "なるでしょうか"
           ],
-          "correctIndex": 1,
-          "explanation": "「〜のだと感じました」menyatakan kesadaran/kesimpulan penulis dari pengalamannya sendiri."
+          "correctIndex": 2,
+          "explanation": "「なったのではないでしょうか」= bukankah telah menjadi...? Bentuk dugaan sopan untuk kesimpulan."
         },
         {
           "id": "bunpouDokkai_23",
@@ -942,8 +942,8 @@
             "ぬるめの風呂にゆっくり入ってから寝ょう。",
             "軽く走ってから寝ょう。"
           ],
-          "correctIndex": 3,
-          "explanation": "Kesimpulan penulis setelah memahami peran suhu tubuh: olahraga ringan (lari santai) sebelum tidur, bukan sampai kelelahan."
+          "correctIndex": 2,
+          "explanation": "Teks: penulis menyimpulkan bahwa mengatur suhu tubuh dan lingkungan adalah kunci agar cepat tidur."
         },
         {
           "id": "bunpouDokkai_37",
@@ -955,8 +955,8 @@
             "③。",
             "④。"
           ],
-          "correctIndex": 1,
-          "explanation": "Syarat Tanaka: tur bus berangkat hari Sabtu, sudah termasuk makan siang, dan mengunjungi pemandian air panas. Yang memenuhi ketiganya adalah tur ②."
+          "correctIndex": 3,
+          "explanation": "Berdasarkan tabel paket wisata bus (tidak tersimpan di data ini): pilihan yang cocok adalah paket dengan keberangkatan hari Sabtu, termasuk makan siang, dan mengunjungi onsen (pemandian air panas)."
         }
       ]
     },
