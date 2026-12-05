@@ -943,7 +943,7 @@
           "correctIndex": 2,
           "instruction": "問題14 右のページは、あるホテルの案内である。下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
           "passage": "北原ホテルの案内。カールさんは日曜日に二人で風呂付き・朝食付きの部屋を予約したい。",
-          "explanation": "Kamar dengan kamar mandi dan sarapan pada hari Minggu untuk dua orang: menurut tabel tarif, harga per orang adalah 10.500 yen tanpa tambahan biaya lain.\nArti jawaban: 10.500 yen.\nCatatan: tabel lengkap brosur hotel belum dimuat di paket ini. Kunci mengikuti data sumber dan perlu dicocokkan dengan teks asli."
+          "explanation": "Yang ditanyakan adalah tarif per orang untuk kamar dengan kamar mandi dan sarapan pada hari Minggu, dua orang. Jawaban yang benar adalah tarif dasar 10.500 yen, tanpa tambahan 1.100 yen.\nArti jawaban: 10.500 yen.\nCatatan: tabel tarif hotel belum dimuat di paket ini. Kunci mengikuti data sumber dan perlu dicocokkan dengan teks asli."
         },
         {
           "id": "n2_2024_12_bd_soal-71",
@@ -957,7 +957,7 @@
           "correctIndex": 2,
           "instruction": "問題14 右のページは、あるホテルの案内である。下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
           "passage": "北原ホテルの案内。ナディアさんは今日は4月4日で、4月8日に夕食プランを追加したい。",
-          "explanation": "Ingin menambah paket makan malam untuk 8 April: biaya tambahan 2.000 yen, dan menurut brosur harus diajukan paling lambat 3 hari sebelumnya, yaitu 5 April.\nArti jawaban: Bayar 2.000 yen paling lambat 5 April.\nCatatan: tabel lengkap brosur hotel belum dimuat di paket ini. Kunci mengikuti data sumber dan perlu dicocokkan dengan teks asli."
+          "explanation": "Hari ini 4 April dan paket makan malam ingin ditambahkan untuk 8 April. Jawaban yang benar: biaya tambahan 2.000 yen dengan batas pengajuan 5 April.\nArti jawaban: Bayar 2.000 yen paling lambat 5 April.\nCatatan: tabel tarif hotel belum dimuat di paket ini. Kunci mengikuti data sumber dan perlu dicocokkan dengan teks asli."
         }
       ]
     },
