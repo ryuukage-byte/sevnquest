@@ -10,8 +10,13 @@ export interface RubySegment {
 }
 
 interface FuriganaDict {
+  /** Bacaan kun (batang okurigana) per kanji, dipakai bila kanji berdiri sendiri / diikuti okurigana. */
   kanji: Record<string, string>;
   words: Record<string, string>;
+  /** Bacaan on per kanji, dipakai untuk kanji di dalam kata majemuk yang tidak ada di kamus (自動化 → か). */
+  kanjiOn?: Record<string, string>;
+  /** Bacaan kun berokurigana per kanji ("お.わる", "か.く"), untuk memilih batang yang cocok dengan okurigana. */
+  kanjiKun?: Record<string, string[]>;
 }
 
 const furiganaDict: FuriganaDict = furiganaDictRaw as FuriganaDict;
@@ -299,21 +304,201 @@ function getInflectedKanjiReading(kanjiChar: string, followingText: string): str
   return null;
 }
 
+/** Hiragana yang biasanya partikel, bukan okurigana (脳の, 書を). */
+const PARTICLE_START = /^[のはがをでともへやになだ]/;
+
+/** Huruf yang dapat menggantikan huruf terakhir bentuk kamus saat berkonjugasi. */
+const CONJUGATION_ROW: Record<string, string> = {
+  う: 'わいうえおっ', く: 'かきくけこい', ぐ: 'がぎぐげごい', す: 'さしすせそ', つ: 'たちつてとっ',
+  ぬ: 'なにぬねのん', ぶ: 'ばびぶべぼん', む: 'まみむめもん', る: 'らりるれろっ', い: 'かくけさ',
+};
+
+/**
+ * Batang kun yang okuriganya cocok dengan teks sesudah kanji: 上がる → あ (あ.がる, bukan あ.げる),
+ * 生まれ → う, 書いて → か (godan: huruf terakhir okurigana berubah). null bila tidak ada yang cocok.
+ */
+function pickKunStem(kanjiChar: string, following: string): string | null {
+  const entries = furiganaDict.kanjiKun?.[kanjiChar];
+  if (!entries || !following || !isHiragana(following[0])) return null;
+  let best: string | null = null;
+  let bestScore = 0;
+  for (const entry of entries) {
+    const dot = entry.indexOf('.');
+    const stem = entry.slice(0, dot);
+    const okuri = entry.slice(dot + 1);
+    let common = 0;
+    while (common < okuri.length && common < following.length && okuri[common] === following[common]) common++;
+    let score = common;
+    // Konjugasi godan/adjektiva-i: semua okurigana cocok kecuali huruf terakhirnya, dan huruf penggantinya
+    // sebaris dengan huruf kamus (書く → 書いて, 話す → 話して, 多い → 多く; 発つ tidak menjadi 発さ).
+    const lastOkuri = okuri[okuri.length - 1];
+    const conjugatesLast =
+      common === okuri.length - 1 &&
+      common < following.length &&
+      (CONJUGATION_ROW[lastOkuri]?.includes(following[common]) ?? false);
+    if (conjugatesLast && !(common === 0 && PARTICLE_START.test(following))) score = common + 0.5;
+    if (score > bestScore) {
+      bestScore = score;
+      best = stem;
+    }
+  }
+  return best;
+}
+
+/**
+ * Kanji tunggal di posisi i berada di dalam kata majemuk yang tidak ada di kamus: bertetangga kanji lain
+ * (tanpa okurigana, atau diikuti する/partikel). Di sana bacaan on jauh lebih mungkin daripada bacaan kun/kata
+ * tunggal (自動化 → か, 占有率 → せん・ゆう・りつ).
+ */
+function isInsideCompound(text: string, i: number): boolean {
+  const prev = i > 0 ? text[i - 1] : '';
+  const next = text[i + 1] ?? '';
+  return (
+    (isKanji(prev) && prev !== '々' && (!isHiragana(next) || /^[さしすせ]/.test(next) || PARTICLE_START.test(next))) ||
+    (isKanji(next) && next !== '々')
+  );
+}
+
+/** Akhiran yang di ujung kata majemuk dibaca kun, bukan on (試験前 → まえ, 担当者様 → さま, 靴屋 → や). */
+const COMPOUND_SUFFIX_READING: Record<string, string> = { 前: 'まえ', 様: 'さま', 屋: 'や', 達: 'たち', 先: 'さき', 君: 'くん' };
+
+/**
+ * Kanji yang juga kata tunggal tetapi di ujung kata majemuk menjadi akhiran berbacaan on
+ * (指導者 → しゃ bukan もの, 完成度 → ど bukan たび, 想像力 → りょく bukan ちから). Kata tunggal lain
+ * sesudah kata majemuk tetap dibaca sebagai kata sendiri (一日中雨が → あめ).
+ */
+const ON_SUFFIX_WORDS = new Set(Array.from('者力度性的化感費料率論員課店室券席欲類品用式製学史界法権層量額数金書部長会館場中内外後時上下間業国市分児名心形色所林生物鏡成風'));
+
+/** Bacaan kanji tunggal di dalam kata majemuk yang tidak ada di kamus. */
+function compoundReading(text: string, i: number): string | undefined {
+  const char = text[i];
+  const prev = i > 0 ? text[i - 1] : '';
+  const next = text[i + 1] ?? '';
+  // 何 + penggolong (何年, 何日, 何歳, 何回) → なん
+  if (char === '何' && isKanji(next)) return 'なん';
+  if (COMPOUND_SUFFIX_READING[char] && isKanji(prev) && !isKanji(next)) return COMPOUND_SUFFIX_READING[char];
+  return furiganaDict.kanjiOn?.[char];
+}
+
+interface WordEntry {
+  word: string;
+  reading: string;
+  /** Batang kata kerja/adjektiva-i (間違え dari 間違える, 手伝 dari 手伝う) untuk bentuk berkonjugasi. */
+  stem: boolean;
+}
+
+const CONJUGABLE_ENDING = /[うくぐすつぬぶむるい]$/;
+let wordIndex: Map<string, WordEntry[]> | null = null;
+
+/**
+ * Indeks kata kamus per huruf pertama (hanya kata yang berkanji; kata kana murni tidak diberi furigana).
+ * Kata kerja/adjektiva-i juga didaftarkan sebagai batang, supaya 間違えて, 手伝って, 頑張って memakai bacaan
+ * kamus kata utuhnya, bukan bacaan per kanji. Batang satu kanji (見, 来) tidak didaftarkan: bacaannya
+ * bergantung pada konjugasi dan sudah ditangani getInflectedKanjiReading.
+ */
+function getWordIndex(): Map<string, WordEntry[]> {
+  if (wordIndex) return wordIndex;
+  const index = new Map<string, WordEntry[]>();
+  const add = (e: WordEntry) => {
+    const bucket = index.get(e.word[0]);
+    if (bucket) bucket.push(e);
+    else index.set(e.word[0], [e]);
+  };
+  const words = furiganaDict.words;
+  for (const [word, reading] of Object.entries(words)) {
+    if (!reading || !Array.from(word).some(c => isKanji(c))) continue;
+    add({ word, reading, stem: false });
+    const stem = word.slice(0, -1);
+    const isSingleKanjiStem = stem.length === 1 && isKanji(stem);
+    if (
+      word.length >= 2 &&
+      !isSingleKanjiStem &&
+      CONJUGABLE_ENDING.test(word) &&
+      reading.length >= 2 &&
+      reading.endsWith(word.slice(-1)) &&
+      Array.from(stem).some(c => isKanji(c)) &&
+      !(stem in words)
+    ) {
+      add({ word: stem, reading: reading.slice(0, -1), stem: true });
+    }
+  }
+  for (const bucket of index.values()) {
+    bucket.sort((a, b) => b.word.length - a.word.length || Number(a.stem) - Number(b.stem));
+  }
+  wordIndex = index;
+  return index;
+}
+
+/** Kata kamus terpanjang yang dimulai di posisi i (batang hanya bila diikuti hiragana/okurigana). */
+function matchWordAt(text: string, i: number, excludeKanji?: Set<string>): WordEntry | null {
+  const bucket = getWordIndex().get(text[i]);
+  if (!bucket) return null;
+  for (const e of bucket) {
+    if (!text.startsWith(e.word, i)) continue;
+    if (e.stem && !isHiragana(text[i + e.word.length] ?? '')) continue;
+    if (excludeKanji && Array.from(e.word).some(c => excludeKanji.has(c))) continue;
+    return e;
+  }
+  return null;
+}
+
 /**
  * Automatically annotate kanji words in Japanese text using the comprehensive built-in dictionary.
  * Used as an automatic fallback when no explicit reading string is provided for a question.
  */
+const KANJI_NUMERAL = /[一二三四五六七八九十百千万〇]/;
+const DIGIT = /[0-9０-９]/;
+const DAY_READING: Record<number, string> = {
+  2: 'ふつか', 3: 'みっか', 4: 'よっか', 5: 'いつか', 6: 'むいか', 7: 'なのか', 8: 'ようか', 9: 'ここのか',
+  10: 'とおか', 14: 'じゅうよっか', 20: 'はつか', 24: 'にじゅうよっか',
+};
+/** Penggolong yang bunyinya berubah setelah angka (1・6・8・10 → p, 3 → b): [biasa, p, b]. */
+const HANDAKU_COUNTER: Record<string, [string, string, string]> = {
+  本: ['ほん', 'ぽん', 'ぼん'], 杯: ['はい', 'ぱい', 'ばい'], 匹: ['ひき', 'ぴき', 'びき'], 泊: ['はく', 'ぱく', 'ぱく'],
+  分: ['ふん', 'ぷん', 'ぷん'], 百: ['ひゃく', 'ぴゃく', 'びゃく'],
+};
+const PLAIN_COUNTER: Record<string, string> = {
+  年: 'ねん', 月: 'がつ', 日: 'にち', 人: 'にん', 時: 'じ', 回: 'かい', 歳: 'さい', 才: 'さい', 円: 'えん', 階: 'かい',
+  個: 'こ', 枚: 'まい', 冊: 'さつ', 台: 'だい', 番: 'ばん', 号: 'ごう', 名: 'めい', 度: 'ど', 倍: 'ばい', 割: 'わり',
+  件: 'けん', 点: 'てん', 位: 'い', 週: 'しゅう', 秒: 'びょう', 曲: 'きょく', 軒: 'けん', 足: 'そく', 万: 'まん',
+  億: 'おく', 千: 'せん', 問: 'もん', 級: 'きゅう', 期: 'き', 席: 'せき', 部: 'ぶ', 列: 'れつ', 社: 'しゃ', 校: 'こう',
+};
+
+/**
+ * Penggolong setelah angka Arab (3人, 5分, 10日, 2023年). Mengembalikan teks segmen + bacaannya; bacaan khusus
+ * (1人 → ひとり, 3日 → みっか, 4月 → しがつ) menelan angkanya ke dalam ruby.
+ */
+function digitCounterReading(digits: string, counter: string): { withNumber: boolean; ruby: string } | null {
+  const n = Number(digits.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xfee0)));
+  if (!Number.isFinite(n)) return null;
+  const last = n % 10;
+  if (counter === '日' && DAY_READING[n]) return { withNumber: true, ruby: DAY_READING[n] };
+  if (counter === '人' && (n === 1 || n === 2)) return { withNumber: true, ruby: n === 1 ? 'ひとり' : 'ふたり' };
+  if (n === 4 && (counter === '人' || counter === '時' || counter === '年')) {
+    return { withNumber: true, ruby: { 人: 'よにん', 時: 'よじ', 年: 'よねん' }[counter]! };
+  }
+  if (counter === '月' && (n === 4 || n === 7 || n === 9)) {
+    return { withNumber: true, ruby: { 4: 'しがつ', 7: 'しちがつ', 9: 'くがつ' }[n]! };
+  }
+  if (counter === '時' && (n === 7 || n === 9)) return { withNumber: true, ruby: n === 7 ? 'しちじ' : 'くじ' };
+  const handaku = HANDAKU_COUNTER[counter];
+  if (handaku) {
+    if (last === 3) return { withNumber: false, ruby: handaku[2] };
+    if (last === 1 || last === 6 || last === 8 || last === 0) return { withNumber: false, ruby: handaku[1] };
+    return { withNumber: false, ruby: handaku[0] };
+  }
+  if (counter === '階' && last === 3) return { withNumber: false, ruby: 'がい' };
+  if ((counter === '軒' || counter === '足') && last === 3) return { withNumber: false, ruby: counter === '軒' ? 'げん' : 'ぞく' };
+  const plain = PLAIN_COUNTER[counter];
+  return plain ? { withNumber: false, ruby: plain } : null;
+}
+
 function autoAnnotateFurigana(text: string, excludeKanji?: Set<string>): RubySegment[] {
   if (!text) return [];
 
   const segments: RubySegment[] = [];
   let i = 0;
 
-  // Filter dictionary words that actually appear in this text, sorted by length descending
-  // CRITICAL: Only match words containing at least one Kanji! Pure kana words never take furigana.
-  const matchedWords = Object.keys(furiganaDict.words)
-    .filter(w => text.includes(w) && Array.from(w).some(c => isKanji(c)))
-    .sort((a, b) => b.length - a.length);
 
   while (i < text.length) {
     // 1. Suffix pattern 〜方 / ～方 / ~方 (way of doing, e.g. 〜方) is always 'かた'
@@ -329,36 +514,68 @@ function autoAnnotateFurigana(text: string, excludeKanji?: Set<string>): RubySeg
     // it functions as the action-method nominalizer suffix 'かた' (kata).
     if (text[i] === '方') {
       const prev = i > 0 ? text[i - 1] : '';
-      if (prev === '〜' || prev === '～' || prev === '~' || (isHiragana(prev) && prev !== 'の' && prev !== '之')) {
+      // 方法, 方向, 方針 (kata kamus yang dimulai dengan 方) bukan akhiran 〜方.
+      const startsCompound = (matchWordAt(text, i, excludeKanji)?.word.length ?? 0) > 1;
+      if (!startsCompound && (prev === '〜' || prev === '～' || prev === '~' || (isHiragana(prev) && prev !== 'の' && prev !== '之'))) {
         segments.push({ text: '方', ruby: 'かた', isKanji: true });
         i++;
         continue;
       }
     }
 
-    // Check if substring matches known compound word
-    let wordMatch: string | null = null;
-    for (const w of matchedWords) {
-      if (text.startsWith(w, i)) {
-        // If all kanji in word are excluded, skip word match
-        const containsExcluded = excludeKanji && Array.from(w).some(c => excludeKanji.has(c));
-        if (!containsExcluded) {
-          wordMatch = w;
-          break;
+    // Penggolong setelah angka (3人, 5分, 三人, 十分前). Kata kamus yang dimulai di sini (時間, 年生) didahulukan.
+    if (isKanji(text[i]) && !excludeKanji?.has(text[i]) && i > 0 && (matchWordAt(text, i, excludeKanji)?.word.length ?? 0) < 2) {
+      const prev = text[i - 1];
+      if (DIGIT.test(prev)) {
+        let start = i;
+        while (start > 0 && DIGIT.test(text[start - 1])) start--;
+        const counter = digitCounterReading(text.slice(start, i), text[i]);
+        if (counter) {
+          const last = segments[segments.length - 1];
+          const digits = text.slice(start, i);
+          if (counter.withNumber && last && !last.isKanji && last.text.endsWith(digits)) {
+            last.text = last.text.slice(0, -digits.length);
+            if (!last.text) segments.pop();
+            segments.push({ text: digits + text[i], ruby: counter.ruby, isKanji: true });
+          } else {
+            segments.push({ text: text[i], ruby: counter.ruby, isKanji: true });
+          }
+          i++;
+          continue;
         }
+      } else if (KANJI_NUMERAL.test(prev) && !KANJI_NUMERAL.test(text[i]) && PLAIN_COUNTER[text[i]]) {
+        segments.push({ text: text[i], ruby: PLAIN_COUNTER[text[i]], isKanji: true });
+        i++;
+        continue;
       }
     }
 
-    if (wordMatch) {
-      let reading = furiganaDict.words[wordMatch];
+    // Check if substring matches known compound word
+    const entry = matchWordAt(text, i, excludeKanji);
+    const wordMatch = entry?.word ?? null;
+
+    if (entry && wordMatch) {
+      let reading = entry.reading;
       const hasKanji = Array.from(wordMatch).some(c => isKanji(c));
       const hasNonKanji = Array.from(wordMatch).some(c => !isKanji(c));
       const readingHasKanji = reading ? Array.from(reading).some(c => isKanji(c)) : true;
 
       // If a single kanji matched as a word but is immediately followed by hiragana (okurigana),
       // prefer the verb/adjective stem kunyomi from kanji dictionary (e.g. 終わった -> お, 割った -> わ, 乾いた -> かわ)
-      if (wordMatch.length === 1 && i + 1 < text.length && isHiragana(text[i + 1]) && furiganaDict.kanji[wordMatch]) {
-        reading = furiganaDict.kanji[wordMatch];
+      const nextChar = text[i + 1] ?? '';
+      const prevChar = i > 0 ? text[i - 1] : '';
+      const wordInCompound =
+        (isKanji(nextChar) && nextChar !== '々') ||
+        (isInsideCompound(text, i) && (ON_SUFFIX_WORDS.has(wordMatch) || COMPOUND_SUFFIX_READING[wordMatch] !== undefined)) ||
+        (isKanji(prevChar) && prevChar !== '々' && !isHiragana(nextChar) && !PARTICLE_START.test(nextChar));
+      const compoundOn = !entry.stem && wordMatch.length === 1 && wordInCompound ? compoundReading(text, i) : undefined;
+      if (compoundOn) {
+        segments.push({ text: wordMatch, ruby: compoundOn, isKanji: true });
+      } else if (!entry.stem && wordMatch.length === 1 && i + 1 < text.length && isHiragana(text[i + 1])) {
+        // Diikuti partikel (脳の, 心が): kata benda, pakai bacaan kamus kata. Selain itu okurigana.
+        const following = text.slice(i + 1);
+        const kun = getInflectedKanjiReading(wordMatch, following) ?? pickKunStem(wordMatch, following);
+        reading = kun ?? entry.reading;
         segments.push({ text: wordMatch, ruby: reading, isKanji: true });
       } else if (hasKanji && hasNonKanji && !readingHasKanji) {
         // Word contains both kanji and okurigana (e.g. 飽きる, 食べる, 思い出す)
@@ -381,12 +598,14 @@ function autoAnnotateFurigana(text: string, excludeKanji?: Set<string>): RubySeg
       } else {
         // 1. Check dynamic inflection rules for common verbs and adjectives
         const followingText = text.slice(i + 1);
-        const inflectedReading = getInflectedKanjiReading(char, followingText);
+        const inflectedReading = getInflectedKanjiReading(char, followingText) ?? pickKunStem(char, followingText);
         if (inflectedReading) {
           segments.push({ text: char, ruby: inflectedReading, isKanji: true });
         } else {
-          // 2. Fallback to kanji dictionary
-          const singleReading = furiganaDict.kanji[char];
+          // 2. Fallback to kanji dictionary. Di dalam kata majemuk yang tidak ada di kamus (kanji bertetangga
+          // kanji, tanpa okurigana, atau 〜化する), bacaan on jauh lebih mungkin daripada batang kun (化 → か, bukan ば).
+          const onReading = isInsideCompound(text, i) ? compoundReading(text, i) : undefined;
+          const singleReading = onReading || furiganaDict.kanji[char];
           segments.push({ text: char, ruby: singleReading || undefined, isKanji: true });
         }
       }
@@ -398,7 +617,7 @@ function autoAnnotateFurigana(text: string, excludeKanji?: Set<string>): RubySeg
     let nonKanji = '';
     while (i < text.length && !isKanji(text[i])) {
       if (text.startsWith('〜方', i) || text.startsWith('～方', i) || text.startsWith('~方', i)) break;
-      if (matchedWords.some(w => text.startsWith(w, i))) break;
+      if (matchWordAt(text, i, excludeKanji)) break;
       nonKanji += text[i];
       i++;
     }
@@ -638,4 +857,53 @@ export function getFuriganaSegments(
     return alignKanjiReadings(japanese, reading, excludeKanji);
   }
   return autoAnnotateFurigana(japanese, excludeKanji);
+}
+
+const BLANK_PATTERN = /[（(][\s　]*[）)]|＿{2,}|_{2,}/;
+
+/**
+ * Bacaan jawaban kanji di dalam kalimatnya, untuk soal isian (語形成 問題3): 「日本を代表する（　）選手」 + 名
+ * → めい (dari 名選手), bukan な (bacaan 名 berdiri sendiri). Kosong lumpang diisi jawaban, kalimatnya
+ * dianotasi, lalu bacaan bagian jawabannya diambil. undefined bila tidak ada kosong atau bacaannya tak bisa dipisah.
+ */
+export function readingInFilledBlank(prompt: string, answer: string): string | undefined {
+  if (!prompt || !answer || !Array.from(answer).every(c => isKanji(c))) return undefined;
+  const blank = BLANK_PATTERN.exec(prompt);
+  if (!blank) return undefined;
+  const filled = prompt.slice(0, blank.index) + answer + prompt.slice(blank.index + blank[0].length);
+  const start = blank.index;
+  const end = start + answer.length;
+
+  const kanaOf = (text: string): string | undefined => {
+    const word = furiganaDict.words[text];
+    if (word) return word;
+    const segs = autoAnnotateFurigana(text);
+    if (segs.some(s => s.isKanji && !s.ruby)) return undefined;
+    return segs.map(s => (s.isKanji ? s.ruby : s.text)).join('');
+  };
+
+  let pos = 0;
+  let reading = '';
+  for (const seg of getFuriganaSegments(filled)) {
+    const segStart = pos;
+    const segEnd = pos + seg.text.length;
+    pos = segEnd;
+    if (segEnd <= start || segStart >= end) continue;
+    if (!seg.isKanji || !seg.ruby) return undefined;
+    if (segStart >= start && segEnd <= end) {
+      reading += seg.ruby;
+      continue;
+    }
+    // Segmen kata majemuk yang memuat jawaban + tetangganya (名選手): kurangi bacaan bagian tetangganya.
+    const before = seg.text.slice(0, Math.max(0, start - segStart));
+    const after = seg.text.slice(seg.text.length - Math.max(0, segEnd - end));
+    const beforeKana = before ? kanaOf(before) : '';
+    const afterKana = after ? kanaOf(after) : '';
+    if (beforeKana === undefined || afterKana === undefined) return undefined;
+    if (!seg.ruby.startsWith(beforeKana) || !seg.ruby.endsWith(afterKana)) return undefined;
+    const middle = seg.ruby.slice(beforeKana.length, seg.ruby.length - afterKana.length);
+    if (!middle) return undefined;
+    reading += middle;
+  }
+  return reading || undefined;
 }
