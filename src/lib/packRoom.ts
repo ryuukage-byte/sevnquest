@@ -61,7 +61,7 @@ export function packKanjiCount(words: Iterable<string>): number {
 }
 
 /** Pilihan sesi Kartu & Menulis di ruang fokus. */
-export type CardMaterial = 'kotoba' | 'kanji';
+export type CardMaterial = 'kotoba' | 'kanji' | 'bunpou';
 export type CardMode = 'flashcard' | 'writing';
 export type CardOrder = 'random' | 'untried';
 

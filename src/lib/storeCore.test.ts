@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  parseItemRef,
   DEFAULT_PASS_STATE, examSourceLabel, packsNeedingSync, parseOwnedPacks, parsePackContents, parsePassState,
   parseStoreCatalog, passOrderAmount, passShortfall, storeErrorMessage, unlockBlock,
 } from './storeCore';
@@ -109,4 +110,11 @@ test('examSourceLabel dan storeErrorMessage', () => {
   assert.match(storeErrorMessage(new Error('already_owned')), /sudah kamu miliki/);
   assert.match(storeErrorMessage({ message: 'not_full' }), /Full/);
   assert.match(storeErrorMessage('weird'), /Coba lagi/);
+});
+
+test('parseItemRef: customData teks ikut terbawa (untuk kata/pola di luar kamus), yang tidak valid dibuang', () => {
+  const ok = parseItemRef({ id: 'p1', category: 'bunpou', addedAt: 'x', customData: { word: 'につれて', meaning: 'seiring dengan', level: 'N2', extra: 1 } });
+  assert.deepEqual(ok?.customData, { word: 'につれて', meaning: 'seiring dengan', level: 'N2' });
+  assert.equal(parseItemRef({ id: 'p2', category: 'kotoba', addedAt: 'x', customData: { word: 'x' } })?.customData, undefined);
+  assert.equal(parseItemRef({ id: 'p3', category: 'kotoba', addedAt: 'x', customData: 'teks' })?.customData, undefined);
 });

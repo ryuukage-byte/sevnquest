@@ -3,7 +3,7 @@
  * RPC ada di supabase/migrations/20261127_store_packs.sql; spesifikasi di docs/prd/PRD_TOKO_PACK.md.
  */
 import type { OfficialBook, OfficialChapter } from '../types/books';
-import type { DeckItemCategory, DeckItemRef } from '../types/rpg';
+import type { CustomDeckItemPayload, DeckItemCategory, DeckItemRef } from '../types/rpg';
 
 export interface PassState {
   balance: number;
@@ -91,7 +91,21 @@ export function parseItemRef(v: unknown): DeckItemRef | null {
     category,
     addedAt: str(r.addedAt, '1970-01-01T00:00:00.000Z'),
     ...(typeof r.notes === 'string' && r.notes ? { notes: r.notes } : {}),
+    ...(parseCustomData(r.customData) ?? {}),
   };
+}
+
+const CUSTOM_FIELDS = ['reading', 'exampleJp', 'exampleReading', 'exampleId', 'level'] as const;
+
+/** Item pack di luar kamus app: hanya teks (word + meaning wajib), dipotong agar tidak berlebihan. */
+function parseCustomData(v: unknown): { customData: CustomDeckItemPayload } | null {
+  const c = obj(v);
+  const word = str(c.word).slice(0, 80);
+  const meaning = str(c.meaning).slice(0, 300);
+  if (!word || !meaning) return null;
+  const out: CustomDeckItemPayload = { word, meaning };
+  for (const k of CUSTOM_FIELDS) if (typeof c[k] === 'string' && c[k]) out[k] = (c[k] as string).slice(0, 300);
+  return { customData: out };
 }
 
 const items = (v: unknown): DeckItemRef[] => arr(v).map(parseItemRef).filter((x): x is DeckItemRef => x !== null);
