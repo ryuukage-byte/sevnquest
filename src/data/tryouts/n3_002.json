@@ -16,7 +16,8 @@
             "どうぐ",
             "どうく"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「容器」(wadah) dibaca「ようき」. どうぐ = alat (道具).\nArti kalimat: Toko ini menjual berbagai macam wadah."
         },
         {
           "id": "mojiGoi_2",
@@ -28,7 +29,8 @@
             "しらべた",
             "えらべた"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「比べた」dari 比べる (membandingkan) dibaca「くらべた」. ならべる = menjajarkan, しらべる = memeriksa.\nArti kalimat: Yamamoto-san membandingkan apa dengan apa?"
         },
         {
           "id": "mojiGoi_3",
@@ -40,7 +42,8 @@
             "ふくすう",
             "ふうす"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「複数」(lebih dari satu/jamak) dibaca「ふくすう」.\nArti kalimat: Dokumennya ada beberapa, jadi jangan sampai keliru."
         },
         {
           "id": "mojiGoi_4",
@@ -52,7 +55,8 @@
             "ちあつ",
             "ちやつ"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「血圧」(tekanan darah) dibaca「けつあつ」. 血 dalam kata majemuk dibaca けつ.\nArti kalimat: Kemarin saya mengukur tekanan darah di rumah sakit."
         },
         {
           "id": "mojiGoi_5",
@@ -64,7 +68,8 @@
             "ゆうび",
             "ゆうひ"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「夕日」(matahari terbenam) dibaca「ゆうひ」.\nArti kalimat: Matahari terbenam yang terlihat dari sini indah."
         },
         {
           "id": "mojiGoi_6",
@@ -76,7 +81,8 @@
             "さびしい",
             "むずかしい"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「難しい」(sulit) dibaca「むずかしい」. きびしい = ketat, めずらしい = langka, さびしい = kesepian.\nArti kalimat: Menurut saya sulit pergi ke sana sendirian."
         },
         {
           "id": "mojiGoi_7",
@@ -88,7 +94,8 @@
             "けん",
             "よん"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「件」(perkara/urusan) dibaca「けん」. 出張の件 = urusan perjalanan dinas.\nArti kalimat: Ada telepon dari Nakamura-san mengenai urusan perjalanan dinas."
         },
         {
           "id": "mojiGoi_8",
@@ -100,7 +107,8 @@
             "きだん",
             "きざん"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「横断」(menyeberang) dibaca「おうだん」.\nArti kalimat: Hati-hati saat menyeberang di sini."
         },
         {
           "id": "mojiGoi_9",
@@ -112,7 +120,8 @@
             "吸った",
             "叫った"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「すった」dari すう (menghirup) ditulis「吸った」. 吹く = meniup, 呼ぶ = memanggil, 叫ぶ = berteriak.\nArti kalimat: Saya keluar dari mobil dan menghirup udara luar."
         },
         {
           "id": "mojiGoi_10",
@@ -124,7 +133,8 @@
             "短い",
             "遅い"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「みじかい」(pendek) ditulis「短い」. 長い = panjang, 早い = cepat/awal, 遅い = lambat.\nArti kalimat: Kerja paruh waktu besok waktunya lebih pendek dari biasanya."
         },
         {
           "id": "mojiGoi_11",
@@ -136,7 +146,8 @@
             "腰",
             "肌"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「い」(lambung) ditulis「胃」. 肩 = bahu, 腰 = pinggang, 肌 = kulit.\nArti kalimat: Hari ini kondisi lambung saya agak kurang baik."
         },
         {
           "id": "mojiGoi_12",
@@ -148,7 +159,8 @@
             "泣顔",
             "笑顔"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「えがお」(wajah tersenyum) ditulis「笑顔」.\nArti kalimat: Mendengar cerita itu, semua orang tersenyum."
         },
         {
           "id": "mojiGoi_13",
@@ -160,7 +172,8 @@
             "告板",
             "告坂"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「こくばん」(papan tulis) ditulis「黒板」.\nArti kalimat: Silakan lihat papan tulis."
         },
         {
           "id": "mojiGoi_14",
@@ -172,7 +185,8 @@
             "一役的",
             "一設的"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「いっぱんてき」(umum) ditulis「一般的」.\nArti kalimat: Menurut saya itu hal yang umum."
         },
         {
           "id": "mojiGoi_15",
@@ -184,7 +198,8 @@
             "親戚",
             "兄弟"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "Tanaka menikahi keponakan \"saya\", sehingga mereka menjadi「親戚」(kerabat). 夫婦 = suami-istri, 家内 = istri sendiri.\nArti kalimat: Tanaka-san menikah dengan keponakan perempuan saya, jadi kami menjadi kerabat."
         },
         {
           "id": "mojiGoi_16",
@@ -196,7 +211,8 @@
             "たまに",
             "偶然"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「偶然 会う」= bertemu secara kebetulan. ついでに = sekalian, 当然 = tentu saja, たまに = sesekali.\nArti kalimat: Kemarin di stasiun saya kebetulan bertemu teman semasa sekolah, dan terkejut."
         },
         {
           "id": "mojiGoi_17",
@@ -208,7 +224,8 @@
             "疑って",
             "飽きて"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「どれを買おうか迷う」= bingung memilih. 騒ぐ = ribut, 疑う = meragukan, 飽きる = bosan.\nArti kalimat: Jenis deterjen banyak, jadi saya bingung mau beli yang mana."
         },
         {
           "id": "mojiGoi_18",
@@ -220,7 +237,8 @@
             "うっかり",
             "がっかり"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「ぴったり合う」= pas sekali. うっかり = lengah, がっかり = kecewa.\nArti kalimat: Sulit menemukan sepatu yang pas di kaki."
         },
         {
           "id": "mojiGoi_19",
@@ -232,7 +250,8 @@
             "干した",
             "こぼした"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「洗濯物を干す」= menjemur cucian. 混ぜる = mencampur, 揚げる = menggoreng, こぼす = menumpahkan.\nArti kalimat: Cuacanya bagus, jadi saya menjemur cucian di halaman."
         },
         {
           "id": "mojiGoi_20",
@@ -244,7 +263,8 @@
             "サイン",
             "アナウンス"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Memasak dengan melihat「レシピ」(resep).\nArti kalimat: Makan malam hari ini saya buat dengan melihat resep masakan Jepang yang diajarkan Mori-san."
         },
         {
           "id": "mojiGoi_21",
@@ -256,7 +276,8 @@
             "掲示",
             "登場"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「映画に 登場する」= muncul/tampil dalam film. 発生 = terjadi, 支出 = pengeluaran, 掲示 = pengumuman.\nArti kalimat: Pria yang muncul di film itu sangat mirip ayah saya."
         },
         {
           "id": "mojiGoi_22",
@@ -268,7 +289,8 @@
             "ぐうぐう",
             "ざあざあ"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「どきどきする」= berdebar-debar (gugup). だぶだぶ = kedodoran, ぐうぐう = mendengkur, ざあざあ = hujan deras.\nArti kalimat: Baru pertama kali menyanyi di depan banyak orang, jadi saya berdebar-debar."
         },
         {
           "id": "mojiGoi_23",
@@ -280,7 +302,8 @@
             "希望",
             "準備"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「部屋を 希望する」= meminta/menginginkan kamar. 納得 = menerima penjelasan, 承知 = mengerti, 準備 = persiapan.\nArti kalimat: Saya meminta kamar yang menghadap laut di hotel, tetapi tidak ada yang kosong."
         },
         {
           "id": "mojiGoi_24",
@@ -292,7 +315,8 @@
             "しゃべる",
             "どなる"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "Anjing「ほえる」(menggonggong). ひびく = bergema, しゃべる = mengobrol, どなる = membentak (manusia).\nArti kalimat: Kalau malam anjing tetangga menggonggong, jadi berisik dan saya sulit tidur."
         },
         {
           "id": "mojiGoi_25",
@@ -304,7 +328,8 @@
             "押し込む",
             "取り替える"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「前の車を 追い越す」= menyalip mobil di depan.\nArti kalimat: Jalan ini sempit, jadi berbahaya menyalip mobil di depan."
         },
         {
           "id": "mojiGoi_26",
@@ -316,7 +341,8 @@
             "作ろう",
             "使おう"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「あたえる」(memberikan) =「あげる」.\nArti kalimat: Saya berniat memberi sedikit waktu lagi."
         },
         {
           "id": "mojiGoi_27",
@@ -328,7 +354,8 @@
             "まあまあ",
             "やっぱり"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「ずいぶん」(cukup banyak/sangat) =「非常に」.\nArti kalimat: Di sini mobilnya banyak sekali, ya."
         },
         {
           "id": "mojiGoi_28",
@@ -340,7 +367,8 @@
             "近くの",
             "ほかの"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「指定の」(yang ditentukan) =「決められた」.\nArti kalimat: Letakkan barang di tempat yang ditentukan."
         },
         {
           "id": "mojiGoi_29",
@@ -352,7 +380,8 @@
             "心配",
             "反対"
           ],
-          "correctIndex": 2
+          "correctIndex": 2,
+          "explanation": "「不安」(cemas) =「心配」.\nArti kalimat: Saya cemas sampai mendengar cerita Yamada-san."
         },
         {
           "id": "mojiGoi_30",
@@ -364,7 +393,8 @@
             "やり方",
             "予定"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「スケジュール」=「予定」(jadwal).\nArti kalimat: Tanyakan jadwalnya kepada Kawai-san."
         },
         {
           "id": "mojiGoi_31",
@@ -376,7 +406,8 @@
             "林さんは中学校のとき 、成績が急に発展したそうだ 。",
             "この町は歴史的な建物が多く、観光地として発展してきた。"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「発展する」= berkembang (kota, negara, industri). Pilihan 4: kota berkembang sebagai daerah wisata. Kesehatan/nilai membaik = よくなる・上がる, jumlah pelanggan bertambah = 増える."
         },
         {
           "id": "mojiGoi_32",
@@ -388,7 +419,8 @@
             "けがをしないように、包丁をしっかりだいて魚を切った。",
             "引っ越しのとき運びやすいように 、本や雑誌をひもでだいた。"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "「だく」(抱く) = menggendong/memeluk. Pilihan 2: pertama kali menggendong bayi. Membungkus = 包む, memegang = 握る, mengikat = しばる."
         },
         {
           "id": "mojiGoi_33",
@@ -400,7 +432,8 @@
             "このドラマは、海外の小説を原料にしたそうです。",
             "牛乳を原料にして、チーズやバターが作られます。"
           ],
-          "correctIndex": 3
+          "correctIndex": 3,
+          "explanation": "「原料」= bahan baku produksi. Pilihan 4: keju dan mentega dibuat dari susu. Sumber inspirasi karya = もと/題材, memanfaatkan pengalaman = 生かす."
         },
         {
           "id": "mojiGoi_34",
@@ -412,7 +445,8 @@
             "妹の作文は上手に書けていたが、異常な漢字が一つあった。",
             "姉の靴は、私とは異常なサイズなので、借りることができない。"
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "「異常な」= tidak normal/luar biasa (dalam arti buruk). Pilihan 1: panas yang tidak normal. Warna lain/berbeda = 別の・違う."
         }
       ]
     },
@@ -430,7 +464,8 @@
             "子どもの運動会が大切な会議と重なった、見に行けない。",
             "貯金がたくさん重なったら、車を買おうと思っている。"
           ],
-          "correctIndex": 1
+          "correctIndex": 2,
+          "explanation": "「重なる」= bertumpuk/bertabrakan jadwal. Pilihan 3: hari olahraga anak bertabrakan dengan rapat penting. Bank bergabung = 合併する, anggota bertambah = 加わる, tabungan menumpuk = たまる."
         },
         {
           "id": "bunpouDokkai_1",
@@ -442,7 +477,8 @@
             "と",
             "が"
           ],
-          "correctIndex": 0
+          "correctIndex": 1,
+          "explanation": "「これで 大丈夫」= dengan (begini) ini sudah benar? 「で」menandai keadaan/cara yang dinilai.\nArti kalimat: Cara menulis bagian ini, apakah sudah benar begini?"
         },
         {
           "id": "bunpouDokkai_2",
@@ -454,7 +490,8 @@
             "に対して",
             "について"
           ],
-          "correctIndex": 2
+          "correctIndex": 0,
+          "explanation": "「〜において」= di (tempat), bentuk formal dari で untuk acara.\nArti kalimat: Festival musim panas diadakan di Taman Kitayama selama dua hari, 25 dan 26 Juli."
         },
         {
           "id": "bunpouDokkai_3",
@@ -466,7 +503,8 @@
             "にでも",
             "からでも"
           ],
-          "correctIndex": 3
+          "correctIndex": 2,
+          "explanation": "「誰にでも 親切」= baik kepada siapa pun. Sikap baik ditujukan kepada orang dengan partikel に.\nArti kalimat: Saya sangat menghormati kakak saya yang baik dan ramah kepada siapa pun."
         },
         {
           "id": "bunpouDokkai_4",
@@ -478,7 +516,8 @@
             "決して",
             "必ず"
           ],
-          "correctIndex": 0
+          "correctIndex": 3,
+          "explanation": "「必ず」= pasti/jangan lupa. 全く dan 決して dipakai dengan bentuk negatif.\nArti kalimat: Kertas ini dipakai di pelajaran minggu depan, jadi pastikan dibawa."
         },
         {
           "id": "bunpouDokkai_5",
@@ -490,7 +529,8 @@
             "せっかく",
             "つい"
           ],
-          "correctIndex": 3
+          "correctIndex": 0,
+          "explanation": "「どうしても〜ない」= bagaimanapun tidak bisa. せっかく = susah payah/jarang-jarang, つい = tanpa sengaja.\nArti kalimat: Saya diundang ke pernikahan teman, tetapi ada perjalanan dinas sehingga bagaimanapun tidak bisa datang."
         },
         {
           "id": "bunpouDokkai_6",
@@ -502,7 +542,8 @@
             "ように",
             "ために"
           ],
-          "correctIndex": 1
+          "correctIndex": 3,
+          "explanation": "「名詞 + の ために」= karena (sebab). けがのために = karena cedera.\nArti kalimat: Pemain bisbol yang saya dukung tidak bisa bertanding untuk sementara karena cedera bahu."
         },
         {
           "id": "bunpouDokkai_7",
@@ -514,7 +555,8 @@
             "磨くたび",
             "磨かなくて"
           ],
-          "correctIndex": 2
+          "correctIndex": 1,
+          "explanation": "「Vずに」= tanpa melakukan. 磨かずに寝る = tidur tanpa menggosok gigi.\nArti kalimat: Kalau tidur tanpa menggosok gigi, gigi mudah berlubang."
         },
         {
           "id": "bunpouDokkai_8",
@@ -526,7 +568,8 @@
             "出かけるところだから",
             "出かけているところだから"
           ],
-          "correctIndex": 0
+          "correctIndex": 2,
+          "explanation": "「Vる + ところだ」= baru akan melakukan. Hayashi menjawab bahwa ia baru akan pergi, jadi tidak bisa bicara lama:「出かけるところだから」. のに (padahal) tidak cocok."
         },
         {
           "id": "bunpouDokkai_9",
@@ -538,7 +581,8 @@
             "のぼってくるには",
             "のぼってくるとき"
           ],
-          "correctIndex": 3
+          "correctIndex": 0,
+          "explanation": "「〜ていくと」= kalau terus (naik) … maka. Petunjuk arah: kalau menaiki (tanjakan) ini, perpustakaan ada di sana."
         },
         {
           "id": "bunpouDokkai_10",
@@ -550,7 +594,8 @@
             "知ってく",
             "知ってる"
           ],
-          "correctIndex": 1
+          "correctIndex": 3,
+          "explanation": "「知ってる？」adalah bentuk percakapan dari 知っている？(tahu tidak?).\nArti kalimat: Kedai ramen yang baru buka dekat Stasiun Sakura, kamu tahu?"
         },
         {
           "id": "bunpouDokkai_11",
@@ -562,7 +607,8 @@
             "いただきます",
             "ございます"
           ],
-          "correctIndex": 0
+          "correctIndex": 1,
+          "explanation": "Ungkapan bisnis tetap:「いつもお世話になっております」. おります adalah bentuk merendah dari いる."
         },
         {
           "id": "bunpouDokkai_12",
@@ -574,7 +620,8 @@
             "行くこともできる",
             "行くこともできない"
           ],
-          "correctIndex": 2
+          "correctIndex": 0,
+          "explanation": "「〜たことも ある」= pernah juga. Kebanyakan museum dalam negeri, tetapi museum luar negeri juga pernah dikunjungi."
         },
         {
           "id": "bunpouDokkai_13",
@@ -586,7 +633,8 @@
             "履いてみてもいいですか",
             "履くことになりますか"
           ],
-          "correctIndex": 0
+          "correctIndex": 2,
+          "explanation": "「〜てみてもいいですか」= bolehkah saya mencoba …. Di toko sepatu, pelanggan minta izin mencoba memakai sepatu."
         },
         {
           "id": "bunpouDokkai_14",
@@ -598,7 +646,8 @@
             "に",
             "の"
           ],
-          "correctIndex": 3
+          "correctIndex": 0,
+          "explanation": "Urutan yang benar: から(2) の(4) メール(1) に(3). Posisi ★ ada di urutan ke-3, yaitu「メール」.\nArti kalimat: Saya lega karena di email dari anak laki-laki saya yang kuliah di luar negeri tertulis ia menjalani hari-hari dengan gembira."
         },
         {
           "id": "bunpouDokkai_15",
@@ -610,7 +659,8 @@
             "友達が",
             "東京に"
           ],
-          "correctIndex": 2
+          "correctIndex": 3,
+          "explanation": "Urutan yang benar: 友達が(3) いるので(1) 東京に(4) いる間に(2). Posisi ★ ada di urutan ke-3, yaitu「東京に」.\nArti kalimat: Di Tokyo ada teman saya, jadi selama di Tokyo saya ingin makan bersama."
         },
         {
           "id": "bunpouDokkai_16",
@@ -622,7 +672,8 @@
             "弾けば",
             "弾けるようになりたくて"
           ],
-          "correctIndex": 1
+          "correctIndex": 2,
+          "explanation": "Urutan yang benar: 弾けるようになりたくて(4) １年前に習い始めたのだが(1) 弾けば(3) 弾くほど(2). Posisi ★ ada di urutan ke-3, yaitu「弾けば」. 「〜ば〜ほど」= semakin … semakin.\nArti kalimat: Saya mulai belajar setahun lalu karena ingin bisa bermain biola, dan semakin dimainkan, semakin terasa tidak ada alat musik semenarik ini."
         },
         {
           "id": "bunpouDokkai_17",
@@ -634,7 +685,8 @@
             "と思っていた",
             "かばんが"
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "Urutan yang benar: こういう色の(1) かばんが(4) 欲しい(2) と思っていた(3). Posisi ★ ada di urutan ke-3, yaitu「欲しい」.\nArti kalimat: Terima kasih! Aku memang sedang ingin tas dengan warna seperti ini."
         },
         {
           "id": "bunpouDokkai_18",
@@ -646,55 +698,60 @@
             "生活している",
             "ない"
           ],
-          "correctIndex": 0
+          "correctIndex": 1,
+          "explanation": "Urutan yang benar: 生活している(3) という点で(1) 違いは(2) ない(4). Posisi ★ ada di urutan ke-3, yaitu「違いは」.\nArti kalimat: Kota dan desa banyak bedanya, tetapi keduanya tidak berbeda dalam hal orang bekerja dan hidup di sana."
         },
         {
           "id": "bunpouDokkai_19",
           "instruction": "問題 3 つぎの文章を読んで、 文章全体の内容を考えて、 (19)から(22)の中に人る最もよいものを、1・2・3・4 から一つえらびなさい。",
-          "prompt": "1 温泉　2 あの温泉　3 そんな温泉　4 これらの温泉",
+          "prompt": "(19)に入る最もよいものを選びなさい。",
           "options": [
-            "Option 1",
-            "Option 2",
-            "Option 3",
-            "Option 4"
+            "温泉",
+            "あの温泉",
+            "そんな温泉",
+            "これらの温泉"
           ],
-          "correctIndex": 3
+          "correctIndex": 0,
+          "explanation": "「温泉」= pemandian air panas. Penulis pertama kali menginap di ryokan dengan onsen di Kyoto."
         },
         {
           "id": "bunpouDokkai_20",
           "instruction": "問題 3 つぎの文章を読んで、 文章全体の内容を考えて、 (19)から(22)の中に人る最もよいものを、1・2・3・4 から一つえらびなさい。",
-          "prompt": "1 まで　2 しか　3 は　4 が",
+          "prompt": "(20)に入る最もよいものを選びなさい。",
           "options": [
-            "Option 1",
-            "Option 2",
-            "Option 3",
-            "Option 4"
+            "まで",
+            "しか",
+            "は",
+            "が"
           ],
-          "correctIndex": 2
+          "correctIndex": 3,
+          "explanation": "「が」partikel subjek. Kalimat: 「腕時計がない」= jam tangan tidak ada (hilang)."
         },
         {
           "id": "bunpouDokkai_21",
           "instruction": "問題 3 つぎの文章を読んで、 文章全体の内容を考えて、 (19)から(22)の中に人る最もよいものを、1・2・3・4 から一つえらびなさい。",
-          "prompt": "1 落ちたままです　2 落ちたばかりです　3 落ちていたそうです　4 落ちていたことです",
+          "prompt": "(21)に入る最もよいものを選びなさい。",
           "options": [
-            "Option 1",
-            "Option 2",
-            "Option 3",
-            "Option 4"
+            "落ちたままです",
+            "落ちたばかりです",
+            "落ちていたそうです",
+            "落ちていたことです"
           ],
-          "correctIndex": 1
+          "correctIndex": 2,
+          "explanation": "「落ちていたそうです」= kabarnya tergeletak. Jam ditemukan tergeletak di dekat pintu onsen."
         },
         {
           "id": "bunpouDokkai_22",
           "instruction": "問題 3 つぎの文章を読んで、 文章全体の内容を考えて、 (19)から(22)の中に人る最もよいものを、1・2・3・4 から一つえらびなさい。",
-          "prompt": "1 なっただろうと思います　2 なるのだと感じました　3 なったのではないでしょうか　4 なるでしょうか",
+          "prompt": "(22)に入る最もよいものを選びなさい。",
           "options": [
-            "Option 1",
-            "Option 2",
-            "Option 3",
-            "Option 4"
+            "なっただろうと思います",
+            "なるのだと感じました",
+            "なったのではないでしょうか",
+            "なるでしょうか"
           ],
-          "correctIndex": 1
+          "correctIndex": 2,
+          "explanation": "「なったのではないでしょうか」= bukankah telah menjadi...? Bentuk dugaan sopan untuk kesimpulan."
         },
         {
           "id": "bunpouDokkai_23",
@@ -706,8 +763,9 @@
             "中島さんに言ってから、営業課でコピーをする。",
             "中島さんに言ってから、会計課でコピーをする。"
           ],
-          "correctIndex": 3,
-          "passage": "（１）営業課の皆さんヘ\n営業課のコピー機は今、故障していて使えません。修理を頼んでいますが、明日の午後まで来られないそうです。急ぎでないコピーは、明日まで待ってください。\r\n今日中にコピーしなければならない書類がある場合は、会計課のコピー機を使用してください。50 枚以上コピーをする場合は、先に会計課に連絡をしておく必要がありますので、コピーをする前に中島に知らせてください 。"
+          "correctIndex": 1,
+          "passage": "（１）営業課の皆さんヘ\n営業課のコピー機は今、故障していて使えません。修理を頼んでいますが、明日の午後まで来られないそうです。急ぎでないコピーは、明日まで待ってください。\r\n今日中にコピーしなければならない書類がある場合は、会計課のコピー機を使用してください。50 枚以上コピーをする場合は、先に会計課に連絡をしておく必要がありますので、コピーをする前に中島に知らせてください 。",
+          "explanation": "Mesin bagian penjualan rusak, jadi copy yang harus selesai hari ini memakai mesin bagian akuntansi. Kewajiban memberi tahu Nakajima lebih dulu hanya berlaku untuk 50 lembar ke atas (「50枚以上コピーをする場合は」), sedangkan Hon hanya 5 lembar."
         },
         {
           "id": "bunpouDokkai_24",
@@ -719,8 +777,9 @@
             "実際に「私」 が上手に投げているところを見せていなかったから。",
             "ちょうどいい力の入れ方を体で覚える練習をさせていなかったから。"
           ],
-          "correctIndex": 2,
-          "passage": "（２）\n6 歳の娘がボールを上手に投げられるようになりたいと言う。私は娘の投げ方の悪い点をいろいろと説明して、何回もボールを投げさせているが、娘はなかなかうまくならない 。\r\n昨日、あるテレビ番組でボール投げについて取り上げていた。番組では、子供に大きさや重さの違うさまざまなボールを投げさせたり、紙飛行機を飛ばさせたりして、 ちょうどいい力の入れ方を体で覚えさせていた。娘に必要なのは、これかもしれない。次は、このやり方を娘にやらせてみようと思う。"
+          "correctIndex": 3,
+          "passage": "（２）\n6 歳の娘がボールを上手に投げられるようになりたいと言う。私は娘の投げ方の悪い点をいろいろと説明して、何回もボールを投げさせているが、娘はなかなかうまくならない 。\r\n昨日、あるテレビ番組でボール投げについて取り上げていた。番組では、子供に大きさや重さの違うさまざまなボールを投げさせたり、紙飛行機を飛ばさせたりして、 ちょうどいい力の入れ方を体で覚えさせていた。娘に必要なのは、これかもしれない。次は、このやり方を娘にやらせてみようと思う。",
+          "explanation": "Program TV mengajarkan anak merasakan cara mengerahkan tenaga dengan tubuh lewat berbagai bola dan pesawat kertas. Penulis sadar: 「娘に必要なのは、これかもしれない」— ia belum melatih hal itu, hanya menjelaskan."
         },
         {
           "id": "bunpouDokkai_25",
@@ -732,8 +791,9 @@
             "商品が品切れで、届けるまでに時間がかかるから、どうしたいか知らせてほしい。",
             "注文と違う色の商品を送ってしまったから、正しい色のものをすぐに送る。"
           ],
-          "correctIndex": 0,
-          "passage": "（３）これは、ある店が客の寺坂さんに書いたメールである。\n寺坂ゆき様\r\nいつもご利用いただき、ありがとうございます。\r\n2 月 4 日にいただいたご注文についてのご連絡です。寺坂様がホームページからご注文になった革製財布（茶色）ですが、直前の電話注文で品切れになっておりました。大変申し訳ございません。お届けできるのは 3 月上旬になってしまいますが、いかがいたしましょうか。キャンセルもお受けいたしますので、ご希望をお聞かせください。\r\nなお、同じ商品の違う色でしたら、すぐにお送りできます。あわせてご検討ください。\r\n財布専門店タキグチ 広田"
+          "correctIndex": 2,
+          "passage": "（３）これは、ある店が客の寺坂さんに書いたメールである。\n寺坂ゆき様\r\nいつもご利用いただき、ありがとうございます。\r\n2 月 4 日にいただいたご注文についてのご連絡です。寺坂様がホームページからご注文になった革製財布（茶色）ですが、直前の電話注文で品切れになっておりました。大変申し訳ございません。お届けできるのは 3 月上旬になってしまいますが、いかがいたしましょうか。キャンセルもお受けいたしますので、ご希望をお聞かせください。\r\nなお、同じ商品の違う色でしたら、すぐにお送りできます。あわせてご検討ください。\r\n財布専門店タキグチ 広田",
+          "explanation": "Dompet cokelat habis dan baru bisa dikirim awal Maret; toko menanyakan apakah mau menunggu atau membatalkan (「ご希望をお聞かせください」)."
         },
         {
           "id": "bunpouDokkai_26",
@@ -745,8 +805,9 @@
             "古い靴をきれいに直してもらって、もう一度履きたいと思ったから。",
             "古い靴を利用してもらって、環境をよくしたいと思ったから。"
           ],
-          "correctIndex": 3,
-          "passage": "（４）\n私の家には、履かなくなった古い靴がたくさんある。捨てようかと思っていたとき、ある靴屋のちらしを見た。いらない靴を店に持っていけば、その店で使える割引券と交換してくれるそうだ。\r\n回収した靴を燃やすときに出る熱が、電気を作るためのエネルギーに利用できて、環境にいいとも書かれていた 。私一人が持っていっても、環境にそんなに大きい影響はないと思うが、新しい靴が安く買えるなら、古い靴は捨てないで店に持っていこうと思った。"
+          "correctIndex": 0,
+          "passage": "（４）\n私の家には、履かなくなった古い靴がたくさんある。捨てようかと思っていたとき、ある靴屋のちらしを見た。いらない靴を店に持っていけば、その店で使える割引券と交換してくれるそうだ。\r\n回収した靴を燃やすときに出る熱が、電気を作るためのエネルギーに利用できて、環境にいいとも書かれていた 。私一人が持っていっても、環境にそんなに大きい影響はないと思うが、新しい靴が安く買えるなら、古い靴は捨てないで店に持っていこうと思った。",
+          "explanation": "Penulis bilang dampak lingkungan dari dirinya sendiri kecil, tetapi 「新しい靴が安く買えるなら」ia membawa sepatu lama — alasan utamanya tiket diskon."
         },
         {
           "id": "bunpouDokkai_27",
@@ -759,7 +820,8 @@
             "「私」が高校生のころ聞いていたアナウンサーの声。"
           ],
           "correctIndex": 3,
-          "passage": "（１）\n先日、押し入れから父の古いラジオが出てきた。スイッチを入れてみたら、①懐かしい声が流れてきた。高校生のころ、大好きだったラジオの音楽番組のアナウンサーだった。私はつい番組を聞き続けてしまった。\r\nあのころ私はよくラジオを聞いていた 。ラジオのおかげで、勉強をしながらでも、ニュースや最新の音楽などさまざまな情報を知ることができた。今考えると、私にとってラジオはテレビよりも身近で便利なものだった。\r\n今はラジオを聞く人が減っているそうだ。インターネットなどで、好きなときに知りたいニュースが見られるし、聞きたい音楽も聞けるようになったのだから、当然だ。\r\nしかし、考えてみれば、車を運転する人や畑で仕事をする人などは、今でもよくラジオを聞いている。ほかのことをしながらでも、さまざまな情報が手に入るというラジオにしかない良さ、便利さがあるのだ。私も掃除や料理をするようなときには、②また、ラジオを聞こうと思った。"
+          "passage": "（１）\n先日、押し入れから父の古いラジオが出てきた。スイッチを入れてみたら、①懐かしい声が流れてきた。高校生のころ、大好きだったラジオの音楽番組のアナウンサーだった。私はつい番組を聞き続けてしまった。\r\nあのころ私はよくラジオを聞いていた 。ラジオのおかげで、勉強をしながらでも、ニュースや最新の音楽などさまざまな情報を知ることができた。今考えると、私にとってラジオはテレビよりも身近で便利なものだった。\r\n今はラジオを聞く人が減っているそうだ。インターネットなどで、好きなときに知りたいニュースが見られるし、聞きたい音楽も聞けるようになったのだから、当然だ。\r\nしかし、考えてみれば、車を運転する人や畑で仕事をする人などは、今でもよくラジオを聞いている。ほかのことをしながらでも、さまざまな情報が手に入るというラジオにしかない良さ、便利さがあるのだ。私も掃除や料理をするようなときには、②また、ラジオを聞こうと思った。",
+          "explanation": "Teks: suara itu adalah 「大好きだったラジオの音楽番組のアナウンサー」semasa SMA."
         },
         {
           "id": "bunpouDokkai_28",
@@ -771,8 +833,9 @@
             "ラジオは、新しいことだけでなく古いことも伝えてくれるから",
             "ラジオは、何かをしながらでも、いろいろなことを知ることができるから"
           ],
-          "correctIndex": 1,
-          "passage": "（１）\n先日、押し入れから父の古いラジオが出てきた。スイッチを入れてみたら、①懐かしい声が流れてきた。高校生のころ、大好きだったラジオの音楽番組のアナウンサーだった。私はつい番組を聞き続けてしまった。\r\nあのころ私はよくラジオを聞いていた 。ラジオのおかげで、勉強をしながらでも、ニュースや最新の音楽などさまざまな情報を知ることができた。今考えると、私にとってラジオはテレビよりも身近で便利なものだった。\r\n今はラジオを聞く人が減っているそうだ。インターネットなどで、好きなときに知りたいニュースが見られるし、聞きたい音楽も聞けるようになったのだから、当然だ。\r\nしかし、考えてみれば、車を運転する人や畑で仕事をする人などは、今でもよくラジオを聞いている。ほかのことをしながらでも、さまざまな情報が手に入るというラジオにしかない良さ、便利さがあるのだ。私も掃除や料理をするようなときには、②また、ラジオを聞こうと思った。"
+          "correctIndex": 3,
+          "passage": "（１）\n先日、押し入れから父の古いラジオが出てきた。スイッチを入れてみたら、①懐かしい声が流れてきた。高校生のころ、大好きだったラジオの音楽番組のアナウンサーだった。私はつい番組を聞き続けてしまった。\r\nあのころ私はよくラジオを聞いていた 。ラジオのおかげで、勉強をしながらでも、ニュースや最新の音楽などさまざまな情報を知ることができた。今考えると、私にとってラジオはテレビよりも身近で便利なものだった。\r\n今はラジオを聞く人が減っているそうだ。インターネットなどで、好きなときに知りたいニュースが見られるし、聞きたい音楽も聞けるようになったのだから、当然だ。\r\nしかし、考えてみれば、車を運転する人や畑で仕事をする人などは、今でもよくラジオを聞いている。ほかのことをしながらでも、さまざまな情報が手に入るというラジオにしかない良さ、便利さがあるのだ。私も掃除や料理をするようなときには、②また、ラジオを聞こうと思った。",
+          "explanation": "Teks: radio punya kelebihan 「ほかのことをしながらでも、さまざまな情報が手に入る」, jadi saat bersih-bersih atau memasak ia ingin mendengarkan radio lagi."
         },
         {
           "id": "bunpouDokkai_29",
@@ -784,8 +847,9 @@
             "ラジオの歴史の長さ。",
             "ラジオの使い方の工夫。"
           ],
-          "correctIndex": 0,
-          "passage": "（１）\n先日、押し入れから父の古いラジオが出てきた。スイッチを入れてみたら、①懐かしい声が流れてきた。高校生のころ、大好きだったラジオの音楽番組のアナウンサーだった。私はつい番組を聞き続けてしまった。\r\nあのころ私はよくラジオを聞いていた 。ラジオのおかげで、勉強をしながらでも、ニュースや最新の音楽などさまざまな情報を知ることができた。今考えると、私にとってラジオはテレビよりも身近で便利なものだった。\r\n今はラジオを聞く人が減っているそうだ。インターネットなどで、好きなときに知りたいニュースが見られるし、聞きたい音楽も聞けるようになったのだから、当然だ。\r\nしかし、考えてみれば、車を運転する人や畑で仕事をする人などは、今でもよくラジオを聞いている。ほかのことをしながらでも、さまざまな情報が手に入るというラジオにしかない良さ、便利さがあるのだ。私も掃除や料理をするようなときには、②また、ラジオを聞こうと思った。"
+          "correctIndex": 1,
+          "passage": "（１）\n先日、押し入れから父の古いラジオが出てきた。スイッチを入れてみたら、①懐かしい声が流れてきた。高校生のころ、大好きだったラジオの音楽番組のアナウンサーだった。私はつい番組を聞き続けてしまった。\r\nあのころ私はよくラジオを聞いていた 。ラジオのおかげで、勉強をしながらでも、ニュースや最新の音楽などさまざまな情報を知ることができた。今考えると、私にとってラジオはテレビよりも身近で便利なものだった。\r\n今はラジオを聞く人が減っているそうだ。インターネットなどで、好きなときに知りたいニュースが見られるし、聞きたい音楽も聞けるようになったのだから、当然だ。\r\nしかし、考えてみれば、車を運転する人や畑で仕事をする人などは、今でもよくラジオを聞いている。ほかのことをしながらでも、さまざまな情報が手に入るというラジオにしかない良さ、便利さがあるのだ。私も掃除や料理をするようなときには、②また、ラジオを聞こうと思った。",
+          "explanation": "Seluruh teks membahas kelebihan dan kepraktisan radio (ラジオにしかない良さ、便利さ)."
         },
         {
           "id": "bunpouDokkai_30",
@@ -797,8 +861,9 @@
             "町の農業について、アドバイスをしてくれる専門家を募集すること。",
             "町の人口を増やすにはどうしたらいいか、考えてくれる人を募集すること。"
           ],
-          "correctIndex": 3,
-          "passage": "（２）\n私たち夫婦の夢は、田舎に引っ越して農業を始めることです。\r\nそこで先日、ある町が東京で開いた①説明会に参加してみました。その町では人口が減ったので、町民を募集するために説明会を開いています。もう 100 人以上が移り住んでいて、多くの人は楽しく生活しています。しかし、うまくいかなかった例もあるそうです。\r\nそのような例には②共通点があると思いました。ある人は、田舎の生活にあこがれて引っ越して来ましたが、すぐに退屈な毎日が嫌になったそうです。農業がしたくて来たのにあまりにも大変で、都会に戻ってしまった例もありました 。毎月の町内の掃除など、都会では経験したことがなかったことが意外にめんどうくさいと感じる人もいるそうです。説明会では、このような例も知ってから検討してほしいと言っていました。\r\n成功例ばかり見ていた私たちは、考えが甘かったようです。でも、夢はあきらめたくないので、よく調べて、計画を立てて、実行できるように頑張りたいと思います。"
+          "correctIndex": 0,
+          "passage": "（２）\n私たち夫婦の夢は、田舎に引っ越して農業を始めることです。\r\nそこで先日、ある町が東京で開いた①説明会に参加してみました。その町では人口が減ったので、町民を募集するために説明会を開いています。もう 100 人以上が移り住んでいて、多くの人は楽しく生活しています。しかし、うまくいかなかった例もあるそうです。\r\nそのような例には②共通点があると思いました。ある人は、田舎の生活にあこがれて引っ越して来ましたが、すぐに退屈な毎日が嫌になったそうです。農業がしたくて来たのにあまりにも大変で、都会に戻ってしまった例もありました 。毎月の町内の掃除など、都会では経験したことがなかったことが意外にめんどうくさいと感じる人もいるそうです。説明会では、このような例も知ってから検討してほしいと言っていました。\r\n成功例ばかり見ていた私たちは、考えが甘かったようです。でも、夢はあきらめたくないので、よく調べて、計画を立てて、実行できるように頑張りたいと思います。",
+          "explanation": "Teks: kota itu penduduknya berkurang, jadi mengadakan sesi penjelasan 「町民を募集するために」— mencari orang yang mau pindah ke kota itu."
         },
         {
           "id": "bunpouDokkai_31",
@@ -810,8 +875,9 @@
             "期待していた生活と実際の生活が同じではなかったが、満足している点。",
             "期待していた生活と実際の生活が違い、不満を感じた点。"
           ],
-          "correctIndex": 2,
-          "passage": "（２）\n私たち夫婦の夢は、田舎に引っ越して農業を始めることです。\r\nそこで先日、ある町が東京で開いた①説明会に参加してみました。その町では人口が減ったので、町民を募集するために説明会を開いています。もう 100 人以上が移り住んでいて、多くの人は楽しく生活しています。しかし、うまくいかなかった例もあるそうです。\r\nそのような例には②共通点があると思いました。ある人は、田舎の生活にあこがれて引っ越して来ましたが、すぐに退屈な毎日が嫌になったそうです。農業がしたくて来たのにあまりにも大変で、都会に戻ってしまった例もありました 。毎月の町内の掃除など、都会では経験したことがなかったことが意外にめんどうくさいと感じる人もいるそうです。説明会では、このような例も知ってから検討してほしいと言っていました。\r\n成功例ばかり見ていた私たちは、考えが甘かったようです。でも、夢はあきらめたくないので、よく調べて、計画を立てて、実行できるように頑張りたいと思います。"
+          "correctIndex": 3,
+          "passage": "（２）\n私たち夫婦の夢は、田舎に引っ越して農業を始めることです。\r\nそこで先日、ある町が東京で開いた①説明会に参加してみました。その町では人口が減ったので、町民を募集するために説明会を開いています。もう 100 人以上が移り住んでいて、多くの人は楽しく生活しています。しかし、うまくいかなかった例もあるそうです。\r\nそのような例には②共通点があると思いました。ある人は、田舎の生活にあこがれて引っ越して来ましたが、すぐに退屈な毎日が嫌になったそうです。農業がしたくて来たのにあまりにも大変で、都会に戻ってしまった例もありました 。毎月の町内の掃除など、都会では経験したことがなかったことが意外にめんどうくさいと感じる人もいるそうです。説明会では、このような例も知ってから検討してほしいと言っていました。\r\n成功例ばかり見ていた私たちは、考えが甘かったようです。でも、夢はあきらめたくないので、よく調べて、計画を立てて、実行できるように頑張りたいと思います。",
+          "explanation": "Contoh kegagalan: bosan dengan hidup di desa, bertani terlalu berat, kegiatan warga merepotkan — semuanya kehidupan nyata berbeda dari harapan sehingga mereka tidak puas."
         },
         {
           "id": "bunpouDokkai_32",
@@ -823,8 +889,9 @@
             "失敗例のことも考えて、しっかり計画を立てて実行したい。",
             "失敗例より成功例がたくさんあるから、失敗例は気にせずにすぐ実行したい。"
           ],
-          "correctIndex": 0,
-          "passage": "（２）\n私たち夫婦の夢は、田舎に引っ越して農業を始めることです。\r\nそこで先日、ある町が東京で開いた①説明会に参加してみました。その町では人口が減ったので、町民を募集するために説明会を開いています。もう 100 人以上が移り住んでいて、多くの人は楽しく生活しています。しかし、うまくいかなかった例もあるそうです。\r\nそのような例には②共通点があると思いました。ある人は、田舎の生活にあこがれて引っ越して来ましたが、すぐに退屈な毎日が嫌になったそうです。農業がしたくて来たのにあまりにも大変で、都会に戻ってしまった例もありました 。毎月の町内の掃除など、都会では経験したことがなかったことが意外にめんどうくさいと感じる人もいるそうです。説明会では、このような例も知ってから検討してほしいと言っていました。\r\n成功例ばかり見ていた私たちは、考えが甘かったようです。でも、夢はあきらめたくないので、よく調べて、計画を立てて、実行できるように頑張りたいと思います。"
+          "correctIndex": 2,
+          "passage": "（２）\n私たち夫婦の夢は、田舎に引っ越して農業を始めることです。\r\nそこで先日、ある町が東京で開いた①説明会に参加してみました。その町では人口が減ったので、町民を募集するために説明会を開いています。もう 100 人以上が移り住んでいて、多くの人は楽しく生活しています。しかし、うまくいかなかった例もあるそうです。\r\nそのような例には②共通点があると思いました。ある人は、田舎の生活にあこがれて引っ越して来ましたが、すぐに退屈な毎日が嫌になったそうです。農業がしたくて来たのにあまりにも大変で、都会に戻ってしまった例もありました 。毎月の町内の掃除など、都会では経験したことがなかったことが意外にめんどうくさいと感じる人もいるそうです。説明会では、このような例も知ってから検討してほしいと言っていました。\r\n成功例ばかり見ていた私たちは、考えが甘かったようです。でも、夢はあきらめたくないので、よく調べて、計画を立てて、実行できるように頑張りたいと思います。",
+          "explanation": "Teks: 「夢はあきらめたくないので、よく調べて、計画を立てて、実行できるように頑張りたい」."
         },
         {
           "id": "bunpouDokkai_33",
@@ -836,7 +903,8 @@
             "朝、決まった時間に起きられないこと。",
             "1 時間も走り続けられないこと。"
           ],
-          "correctIndex": 1
+          "correctIndex": 0,
+          "explanation": "Penulis mulai berolahraga agar mudah tidur, tetapi keluhan utamanya—setelah masuk futon tetap lama tidak bisa tidur—sama sekali tidak berubah."
         },
         {
           "id": "bunpouDokkai_34",
@@ -848,7 +916,8 @@
             "体の中心の温度を上げて、中心の温度が決まった温度から下がらない状態を作る。",
             "体の中心の温度を上げたり下げたりして、中心の温度が変化し続ける状態を作る 。"
           ],
-          "correctIndex": 0
+          "correctIndex": 1,
+          "explanation": "Kantuk datang saat suhu inti tubuh turun. Karena itu suhu inti dinaikkan dulu (olahraga ringan/mandi), lalu terjadilah keadaan suhu turun."
         },
         {
           "id": "bunpouDokkai_35",
@@ -860,7 +929,8 @@
             "寝る 2、3 時間前に体が疲れるまで運動をすること。",
             "寝る 2、3 時間前に軽い運動をすること。"
           ],
-          "correctIndex": 2
+          "correctIndex": 0,
+          "explanation": "Kesalahannya: berolahraga sampai lelah tepat satu jam sebelum tidur, sehingga suhu inti tubuh belum sempat turun saat masuk futon."
         },
         {
           "id": "bunpouDokkai_36",
@@ -872,7 +942,8 @@
             "ぬるめの風呂にゆっくり入ってから寝ょう。",
             "軽く走ってから寝ょう。"
           ],
-          "correctIndex": 3
+          "correctIndex": 2,
+          "explanation": "Teks: penulis menyimpulkan bahwa mengatur suhu tubuh dan lingkungan adalah kunci agar cepat tidur."
         },
         {
           "id": "bunpouDokkai_37",
@@ -884,7 +955,8 @@
             "③。",
             "④。"
           ],
-          "correctIndex": 1
+          "correctIndex": 3,
+          "explanation": "Berdasarkan tabel paket wisata bus (tidak tersimpan di data ini): pilihan yang cocok adalah paket dengan keberangkatan hari Sabtu, termasuk makan siang, dan mengunjungi onsen (pemandian air panas)."
         }
       ]
     },

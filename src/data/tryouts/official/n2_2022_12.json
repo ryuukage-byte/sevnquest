@@ -20,7 +20,8 @@
             "けび"
           ],
           "correctIndex": 1,
-          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「警備」(penjagaan keamanan) dibaca「けいび」. 警 = けい, 備 = び (bertenten).\nArti kalimat: Di pintu masuk gedung ada petugas keamanan."
         },
         {
           "id": "n2_2022_12_mg_soal-2",
@@ -32,7 +33,8 @@
             "しげき"
           ],
           "correctIndex": 3,
-          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「刺激」(rangsangan) dibaca「しげき」. 刺 = し, 激 = げき.\nArti kalimat: Melihat lukisan itu, daya imajinasi saya terangsang."
         },
         {
           "id": "n2_2022_12_mg_soal-3",
@@ -44,7 +46,8 @@
             "つぶれて"
           ],
           "correctIndex": 0,
-          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「外れて」dari 外れる (lepas, copot) dibaca「はずれて」. みだれる = 乱れる (berantakan), やぶれる = 破れる (robek), つぶれる = 潰れる (hancur/gepeng).\nArti kalimat: Bagian ini lepas, kenapa?"
         },
         {
           "id": "n2_2022_12_mg_soal-4",
@@ -56,7 +59,8 @@
             "せいはん"
           ],
           "correctIndex": 1,
-          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「世間」(masyarakat umum) dibaca「せけん」. 間 dibaca けん di sini, bukan かん.\nArti kalimat: Sepertinya selama ini saya terlalu memikirkan pandangan orang."
         },
         {
           "id": "n2_2022_12_mg_soal-5",
@@ -68,7 +72,8 @@
             "あつかましい"
           ],
           "correctIndex": 2,
-          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「勇ましい」(gagah berani) dibaca「いさましい」. たくましい = 逞しい (tangguh), やかましい = berisik, あつかましい = tidak tahu malu.\nArti kalimat: Honda-san orang yang sangat pemberani."
         },
         {
           "id": "n2_2022_12_mg_soal-6",
@@ -80,7 +85,8 @@
             "情"
           ],
           "correctIndex": 0,
-          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つえらびなさい。"
+          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つえらびなさい。",
+          "explanation": "「よく」ditulis「欲」(keinginan, nafsu). 望 dibaca のぞみ/ぼう, 求 dibaca きゅう.\nArti kalimat: Dia tidak punya keinginan untuk menjadi kaya."
         },
         {
           "id": "n2_2022_12_mg_soal-7",
@@ -92,7 +98,8 @@
             "俳優"
           ],
           "correctIndex": 3,
-          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つえらびなさい。"
+          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つえらびなさい。",
+          "explanation": "「はいゆう」ditulis「俳優」(aktor). 優 bukan 憂 (sedih).\nArti kalimat: Pekerjaan saya adalah aktor."
         },
         {
           "id": "n2_2022_12_mg_soal-8",
@@ -104,7 +111,8 @@
             "避けて"
           ],
           "correctIndex": 2,
-          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つえらびなさい。"
+          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つえらびなさい。",
+          "explanation": "「はなれて」ditulis「離れて」dari 離れる (terpisah, menjauh). 別れる dibaca わかれる.\nArti kalimat: Sepertinya Nakayama-san tinggal sendirian, terpisah dari keluarganya."
         },
         {
           "id": "n2_2022_12_mg_soal-9",
@@ -116,7 +124,8 @@
             "身談"
           ],
           "correctIndex": 1,
-          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つえらびなさい。"
+          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つえらびなさい。",
+          "explanation": "「しんだん」ditulis「診断」(diagnosis). 診 = memeriksa pasien.\nArti kalimat: Saya menerima diagnosis dokter di rumah sakit."
         },
         {
           "id": "n2_2022_12_mg_soal-10",
@@ -128,7 +137,8 @@
             "比しい"
           ],
           "correctIndex": 1,
-          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つえらびなさい。"
+          "instruction": "問題2 ＿＿＿の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つえらびなさい。",
+          "explanation": "「ひとしい」ditulis「等しい」(sama).\nArti kalimat: Ukuran A dan B sama."
         },
         {
           "id": "n2_2022_12_mg_soal-11",
@@ -140,7 +150,8 @@
             "現"
           ],
           "correctIndex": 3,
-          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「現制度」= sistem yang berlaku saat ini.\nArti kalimat: Sistem yang sekarang punya masalah besar."
         },
         {
           "id": "n2_2022_12_mg_soal-12",
@@ -152,7 +163,8 @@
             "高く"
           ],
           "correctIndex": 2,
-          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「用心深い」= sangat berhati-hati.\nArti kalimat: Sejak dompetnya dicuri di kereta, paman saya menjadi sangat berhati-hati."
         },
         {
           "id": "n2_2022_12_mg_soal-13",
@@ -164,7 +176,8 @@
             "偉"
           ],
           "correctIndex": 0,
-          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「貴〜」= awalan hormat untuk pihak lawan bicara:「貴団体」= organisasi Anda.\nArti kalimat: Dalam angket ini, kami menanyakan kegiatan organisasi Anda."
         },
         {
           "id": "n2_2022_12_mg_soal-14",
@@ -176,7 +189,8 @@
             "対抗"
           ],
           "correctIndex": 2,
-          "instruction": "問題4 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題4 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「規則に違反する」= melanggar peraturan. 相違 = perbedaan, 対決 = konfrontasi, 対抗 = melawan.\nArti kalimat: Jika melanggar peraturan, harus membayar denda."
         },
         {
           "id": "n2_2022_12_mg_soal-15",
@@ -188,7 +202,8 @@
             "容器"
           ],
           "correctIndex": 2,
-          "instruction": "問題4 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題4 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「設備」= fasilitas. 用具 = perlengkapan, 物体 = benda, 容器 = wadah.\nArti kalimat: Gedung olahraga ini lengkap fasilitasnya, seperti loker dan shower."
         },
         {
           "id": "n2_2022_12_mg_soal-16",
@@ -200,7 +215,8 @@
             "進出"
           ],
           "correctIndex": 3,
-          "instruction": "問題4 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題4 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「分野に進出する」= merambah ke bidang baru. 到達 = mencapai, 転勤 = mutasi kerja, 直行 = langsung menuju.\nArti kalimat: Ada juga contoh produsen kosmetik yang sukses merambah ke bidang makanan kesehatan."
         },
         {
           "id": "n2_2022_12_mg_soal-17",
@@ -212,7 +228,8 @@
             "かすか"
           ],
           "correctIndex": 0,
-          "instruction": "問題4 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題4 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「まれ」= jarang. なだらか = landai, ささやか = sederhana/kecil, かすか = samar.\nArti kalimat: Pada musim ini salju kadang turun, tetapi jarang sampai menumpuk."
         },
         {
           "id": "n2_2022_12_mg_soal-18",
@@ -224,7 +241,8 @@
             "皮肉"
           ],
           "correctIndex": 1,
-          "instruction": "問題4 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題4 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「苦情」= keluhan. 悪口 = jelek-jelekan, 反論 = sanggahan, 皮肉 = sindiran.\nArti kalimat: Pembangunan apartemen di sebelah rumah berlangsung sampai larut malam dan berisik, jadi saya menelepon perusahaan konstruksi untuk mengeluh."
         },
         {
           "id": "n2_2022_12_mg_soal-19",
@@ -236,7 +254,8 @@
             "ぎっしり"
           ],
           "correctIndex": 3,
-          "instruction": "問題4 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題4 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「ぎっしり」= penuh padat. どしどし = terus-menerus/beruntun, どっしり = kokoh/berat, うじゃうじゃ = berkerumun (serangga).\nArti kalimat: Di dalam kotak, kue-kue tersusun padat tanpa celah."
         },
         {
           "id": "n2_2022_12_mg_soal-20",
@@ -248,7 +267,8 @@
             "そなえて"
           ],
           "correctIndex": 0,
-          "instruction": "問題4 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題4 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「疑問をいだく」(抱く) = menyimpan keraguan.\nArti kalimat: Saya terus meragukan hasil ujian saya yang lalu."
         },
         {
           "id": "n2_2022_12_mg_soal-21",
@@ -260,7 +280,8 @@
             "体力"
           ],
           "correctIndex": 1,
-          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「テクニック」= teknik, sama dengan「技術」.\nArti kalimat: Atlet itu punya teknik."
         },
         {
           "id": "n2_2022_12_mg_soal-22",
@@ -272,7 +293,8 @@
             "手紙"
           ],
           "correctIndex": 2,
-          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「書籍」= buku, sama dengan「本」.\nArti kalimat: Di sini tersimpan banyak sekali buku."
         },
         {
           "id": "n2_2022_12_mg_soal-23",
@@ -284,7 +306,8 @@
             "すぐに決まった"
           ],
           "correctIndex": 0,
-          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「一転する」= berubah total, sama dengan「すっかり変わる」.\nArti kalimat: Tahun ini kebijakan negara berubah total."
         },
         {
           "id": "n2_2022_12_mg_soal-24",
@@ -296,7 +319,8 @@
             "太くなって"
           ],
           "correctIndex": 1,
-          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「とがる」= meruncing, sama dengan「細くなる」.\nArti kalimat: Ujung alat ini runcing."
         },
         {
           "id": "n2_2022_12_mg_soal-25",
@@ -308,7 +332,8 @@
             "価値がない"
           ],
           "correctIndex": 3,
-          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題5 ＿＿＿の言葉に意味が最も近いものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「くだらない」= tidak berharga, sepele, sama dengan「価値がない」.\nArti kalimat: Yang dia lakukan itu tidak ada gunanya."
         },
         {
           "id": "n2_2022_12_mg_soal-26",
@@ -320,7 +345,8 @@
             "相手チームの守りがとても頑固で、点が取れない。"
           ],
           "correctIndex": 0,
-          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Jawaban: 1.「頑固」= keras kepala, tidak mau mengubah pendirian. Pilihan 2 seharusnya 固くて, pilihan 3 seharusnya 丈夫, pilihan 4 seharusnya 堅くて/固くて."
         },
         {
           "id": "n2_2022_12_mg_soal-27",
@@ -332,7 +358,8 @@
             "実験の後、失敗の原因について打ち合わせを行いました。"
           ],
           "correctIndex": 0,
-          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Jawaban: 1.「打ち合わせ」= rapat persiapan untuk mengatur rencana. Pilihan 2 seharusnya 相談, pilihan 3 seharusnya 問い合わせ, pilihan 4 seharusnya 話し合い/検討."
         },
         {
           "id": "n2_2022_12_mg_soal-28",
@@ -344,7 +371,8 @@
             "今日は用事があるため、友人からの誘いを中断した。"
           ],
           "correctIndex": 2,
-          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Jawaban: 3.「中断」= menghentikan sementara di tengah jalan:「試合を中断した」. Pilihan 1 seharusnya 取り消した, pilihan 2 seharusnya 遮った, pilihan 4 seharusnya 断った."
         },
         {
           "id": "n2_2022_12_mg_soal-29",
@@ -356,7 +384,8 @@
             "ここは、私が生まれる前からあるベテランのレストランだ。"
           ],
           "correctIndex": 1,
-          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Jawaban: 2.「ベテラン」= orang yang berpengalaman. Kata ini dipakai untuk orang, bukan benda atau toko. Pilihan 1, 3, 4 seharusnya 古い/年季の入った/老舗."
         },
         {
           "id": "n2_2022_12_mg_soal-30",
@@ -368,7 +397,8 @@
             "今日は海が荒れていて、船で釣りに行くことはできない。"
           ],
           "correctIndex": 3,
-          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題6 次の言葉の使い方として最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Jawaban: 4.「荒れる」= (laut/cuaca) mengamuk, bergelombang. Pilihan 1 seharusnya 傷んでいる, pilihan 2 seharusnya 落ちてしまった, pilihan 3 seharusnya 傷んでしまった."
         }
       ]
     },
@@ -386,7 +416,8 @@
             "読んだ"
           ],
           "correctIndex": 1,
-          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「ます形＋かけ」= setengah jalan ~, belum selesai:「読みかけの本」= buku yang belum selesai dibaca.\nArti kalimat: Akhir pekan lalu, saya menamatkan tiga buku yang tadinya belum selesai saya baca."
         },
         {
           "id": "n2_2022_12_bd_soal-32",
@@ -398,7 +429,8 @@
             "ちっとも"
           ],
           "correctIndex": 0,
-          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「むしろ」= malah, justru (lebih dari itu). Bukan hanya tidak benci, malah termasuk sayur favorit.\nArti kalimat: Waktu kecil saya tidak suka paprika, tetapi sekarang tidak lagi. Malah sekarang itu salah satu sayur favorit saya."
         },
         {
           "id": "n2_2022_12_bd_soal-33",
@@ -410,7 +442,8 @@
             "に向けて"
           ],
           "correctIndex": 3,
-          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜に向けて」= menuju/demi mencapai ~ (target ke depan).\nArti kalimat: Pembangunan gedung olahraga baru berjalan lancar dengan target selesai bulan Maret tahun depan."
         },
         {
           "id": "n2_2022_12_bd_soal-34",
@@ -422,7 +455,8 @@
             "がいいのに"
           ],
           "correctIndex": 1,
-          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜でいいなら」= kalau ~ sudah cukup. Ayah hanya butuh fungsi telepon, jadi anak menyarankan model sederhana.\nArti kalimat: Kalau cukup bisa telepon saja, bagaimana kalau yang ini?"
         },
         {
           "id": "n2_2022_12_bd_soal-35",
@@ -434,7 +468,8 @@
             "読んでこい"
           ],
           "correctIndex": 0,
-          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜ように言われた」= disuruh ~ (kutipan perintah tidak langsung).\nArti kalimat: Saya disuruh kepala bagian membaca dokumen ini sebelum rapat berikutnya."
         },
         {
           "id": "n2_2022_12_bd_soal-36",
@@ -446,7 +481,8 @@
             "だからといって"
           ],
           "correctIndex": 3,
-          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜だからといって」= meskipun ~, bukan berarti (boleh). Hari libur bukan alasan untuk tidur sampai siang.\nArti kalimat: Meskipun hari libur, menurut saya tidur sampai lewat tengah hari itu tidak baik."
         },
         {
           "id": "n2_2022_12_bd_soal-37",
@@ -458,7 +494,8 @@
             "言ってくれるように"
           ],
           "correctIndex": 2,
-          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜てくれるたびに」= setiap kali (orang lain) ~ untuk saya. Pelanggan mengatakan enak kepada pembicara, jadi pakai くれる.\nArti kalimat: Bulan lalu saya mulai kerja paruh waktu di kantin. Setiap kali pelanggan bilang enak, saya senang dan ingin berusaha lebih keras."
         },
         {
           "id": "n2_2022_12_bd_soal-38",
@@ -470,7 +507,8 @@
             "なんじゃないか"
           ],
           "correctIndex": 1,
-          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜だっけ」= ~ ya? (menanyakan hal yang lupa).\nArti kalimat: Aku lupa nomor kursinya. Nomor berapa ya?"
         },
         {
           "id": "n2_2022_12_bd_soal-39",
@@ -482,7 +520,8 @@
             "できるのではないか"
           ],
           "correctIndex": 0,
-          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜ずにいる」= terus dalam keadaan tidak (bisa) ~.\nArti kalimat: Sudah lama saya berpikir harus membereskan gudang, tetapi karena sibuk saya belum juga sempat melakukannya."
         },
         {
           "id": "n2_2022_12_bd_soal-40",
@@ -494,7 +533,8 @@
             "おっしゃいます"
           ],
           "correctIndex": 2,
-          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「ご案内申し上げます」adalah ungkapan merendah (kenjougo) yang dipakai staf saat memberi pengumuman kepada tamu.\nArti kalimat: Kami sampaikan informasi kepada para tamu. Saat ini di lobi lantai satu dijual buku panduan pertunjukan, silakan dimanfaatkan."
         },
         {
           "id": "n2_2022_12_bd_soal-41",
@@ -506,7 +546,8 @@
             "飛んでいきそうになった"
           ],
           "correctIndex": 2,
-          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜を飛ばされそうになる」= (barangnya) hampir diterbangkan (oleh angin). Bentuk pasif karena pembicara yang terkena akibatnya.\nArti kalimat: Kemarin anginnya kencang sekali, topi saya beberapa kali hampir terbang terbawa angin."
         },
         {
           "id": "n2_2022_12_bd_soal-42",
@@ -518,11 +559,12 @@
             "期待していたほどではなかった"
           ],
           "correctIndex": 3,
-          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題7 次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "「〜ほどではなかった」= tidak sebagus yang (diharapkan).\nArti kalimat: Kemarin saya ke restoran yang sedang ramai dibicarakan. Pelayanan dan suasananya sangat baik, tetapi rasanya tidak sebagus yang saya harapkan."
         },
         {
           "id": "n2_2022_12_bd_soal-43",
-          "prompt": "私はとにかく勉強が嫌いで、学校があまり好きではない子供だった。そんな　＿＿　＿★＿　＿＿　きっかけだった。",
+          "prompt": "私はとにかく勉強が嫌いで、学校があまり好きではない子供だった。そんな＿＿＿＿ ＿＿★＿＿ ＿＿＿＿ ＿＿＿＿きっかけだった。",
           "options": [
             "ある先生との",
             "教師になりたいと思ったのは",
@@ -530,11 +572,12 @@
             "出会いが"
           ],
           "correctIndex": 1,
-          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Urutan yang benar: 私が(3) 教師になりたいと思ったのは(2) ある先生との(1) 出会いが(4). Posisi ★ ada di urutan ke-2, yaitu「教師になりたいと思ったのは」.\nArti kalimat: Saya dulu anak yang benci belajar dan tidak terlalu suka sekolah. Yang membuat saya seperti itu ingin menjadi guru adalah pertemuan dengan seorang guru."
         },
         {
           "id": "n2_2022_12_bd_soal-44",
-          "prompt": "若いときに努力して　＿＿　＿★＿　＿＿　なって必ず将来役に立つと思う。",
+          "prompt": "若いときに努力して＿＿＿＿ ＿＿＿＿ ＿＿★＿＿ ＿＿＿＿なって必ず将来役に立つと思う。",
           "options": [
             "経験は",
             "目標を",
@@ -542,11 +585,12 @@
             "達成した"
           ],
           "correctIndex": 0,
-          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Urutan yang benar: 目標を(2) 達成した(4) 経験は(1) 自信と(3). Posisi ★ ada di urutan ke-3, yaitu「経験は」.\nArti kalimat: Menurut saya, pengalaman mencapai target dengan usaha keras di masa muda akan menjadi rasa percaya diri dan pasti berguna di masa depan."
         },
         {
           "id": "n2_2022_12_bd_soal-45",
-          "prompt": "この町では、都心で家を借りる　＿＿　＿★＿　＿＿　家が借りられる。",
+          "prompt": "この町では、都心で家を借りる＿＿＿＿ ＿＿＿＿ ＿＿★＿＿ ＿＿＿＿家が借りられる。",
           "options": [
             "場合",
             "半分程度の",
@@ -554,11 +598,12 @@
             "と比べて"
           ],
           "correctIndex": 1,
-          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Urutan yang benar: 場合(1) と比べて(4) 半分程度の(2) 家賃で(3). Posisi ★ ada di urutan ke-3, yaitu「半分程度の」.\nArti kalimat: Di kota ini, kita bisa menyewa rumah dengan biaya sewa sekitar setengah dibandingkan menyewa rumah di pusat kota."
         },
         {
           "id": "n2_2022_12_bd_soal-46",
-          "prompt": "＿＿　＿★＿　＿＿　酸素や栄養が十分に細胞に届かなくなってしまう。",
+          "prompt": "＿＿＿＿ ＿＿＿＿ ＿＿★＿＿ ＿＿＿＿酸素や栄養が十分に細胞に届かなくなってしまう。",
           "options": [
             "運ばれる",
             "悪くなると",
@@ -566,11 +611,12 @@
             "血液によって"
           ],
           "correctIndex": 3,
-          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Urutan yang benar: 血液の流れが(3) 悪くなると(2) 血液によって(4) 運ばれる(1). Posisi ★ ada di urutan ke-3, yaitu「血液によって」.\nArti kalimat: Jika aliran darah memburuk, oksigen dan nutrisi yang dibawa oleh darah tidak lagi cukup sampai ke sel-sel."
         },
         {
           "id": "n2_2022_12_bd_soal-47",
-          "prompt": "さくら駅周辺の再開発事業を行う　＿＿　＿★＿　＿＿　予定だ。",
+          "prompt": "さくら駅周辺の再開発事業を行う＿＿＿＿ ＿＿＿＿ ＿＿★＿＿ ＿＿＿＿予定だ。",
           "options": [
             "さくら市は",
             "に先立って",
@@ -578,7 +624,8 @@
             "説明会を開催する"
           ],
           "correctIndex": 2,
-          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つえらびなさい。"
+          "instruction": "問題8 次の文の＿★＿に入る最もよいものを、1・2・3・4から一つえらびなさい。",
+          "explanation": "Urutan yang benar: に先立って(2) さくら市は(1) 関係者に対する(3) 説明会を開催する(4). Posisi ★ ada di urutan ke-3, yaitu「関係者に対する」.\nArti kalimat: Sebelum melaksanakan proyek pembangunan ulang sekitar Stasiun Sakura, Kota Sakura berencana mengadakan sesi penjelasan bagi pihak terkait."
         },
         {
           "id": "n2_2022_12_bd_soal-48",
@@ -591,7 +638,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題9 次の文章を読んで、文章全体の内容を考えて、48から51の中に入る最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "現代人は座りすぎだとよく言われます。皆がずっと席に座ってパソコンで作業をしているという職場も珍しくないのではないでしょうか。座りすぎが様々な体の不調の原因になるという研究報告も【48】。座りすぎは、日本人の4人に1人が抱えているという腰の痛みの原因にもなると考えられています。\n\n座っている姿勢は体にあまり負担がかかっていないと思うかもしれません。【49】、座り方によっては、実は立っているときの2倍もの負担が腰にかかるのだそうです。座っている時間が長くなるほど、腰への負担も大きくなり、それが腰痛につながります。かといって、ずっと立ったまま仕事をするというのも現実的ではありません。長時間立っていると、足に疲れがたまってしまうという問題もあります。大切なのは、【50】姿勢を長く続けないことです。理想は30分に1回、少なくとも1時間に一回立って、少し動くのがいいとされています。\n\n実際に、仕事中に時々立って動くようにしてみた人の多くが、腰痛の改善や疲れを感じにくいといった効果を感じているようです。座りっぱなしを避け、時々立って体を動かすことは、気軽にできる腰痛対策であり、仕事中の集中力維持にもつながります。職場で座っている時間が長い人は、【51】。"
+          "passage": "現代人は座りすぎだとよく言われます。皆がずっと席に座ってパソコンで作業をしているという職場も珍しくないのではないでしょうか。座りすぎが様々な体の不調の原因になるという研究報告も【48】。座りすぎは、日本人の4人に1人が抱えているという腰の痛みの原因にもなると考えられています。\n\n座っている姿勢は体にあまり負担がかかっていないと思うかもしれません。【49】、座り方によっては、実は立っているときの2倍もの負担が腰にかかるのだそうです。座っている時間が長くなるほど、腰への負担も大きくなり、それが腰痛につながります。かといって、ずっと立ったまま仕事をするというのも現実的ではありません。長時間立っていると、足に疲れがたまってしまうという問題もあります。大切なのは、【50】姿勢を長く続けないことです。理想は30分に1回、少なくとも1時間に一回立って、少し動くのがいいとされています。\n\n実際に、仕事中に時々立って動くようにしてみた人の多くが、腰痛の改善や疲れを感じにくいといった効果を感じているようです。座りっぱなしを避け、時々立って体を動かすことは、気軽にできる腰痛対策であり、仕事中の集中力維持にもつながります。職場で座っている時間が長い人は、【51】。",
+          "explanation": "「〜てきました」= mulai bertambah sampai sekarang (perubahan dari dulu ke sekarang).\nArti kalimat: Laporan penelitian yang menyebut duduk terlalu lama sebagai penyebab berbagai gangguan tubuh pun semakin banyak."
         },
         {
           "id": "n2_2022_12_bd_soal-49",
@@ -604,7 +652,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題9 次の文章を読んで、文章全体の内容を考えて、48から51の中に入る最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "現代人は座りすぎだとよく言われます。皆がずっと席に座ってパソコンで作業をしているという職場も珍しくないのではないでしょうか。座りすぎが様々な体の不調の原因になるという研究報告も【48】。座りすぎは、日本人の4人に1人が抱えているという腰の痛みの原因にもなると考えられています。\n\n座っている姿勢は体にあまり負担がかかっていないと思うかもしれません。【49】、座り方によっては、実は立っているときの2倍もの負担が腰にかかるのだそうです。座っている時間が長くなるほど、腰への負担も大きくなり、それが腰痛につながります。かといって、ずっと立ったまま仕事をするというのも現実的ではありません。長時間立っていると、足に疲れがたまってしまうという問題もあります。大切なのは、【50】姿勢を長く続けないことです。理想は30分に1回、少なくとも1時間に一回立って、少し動くのがいいとされています。\n\n実際に、仕事中に時々立って動くようにしてみた人の多くが、腰痛の改善や疲れを感じにくいといった効果を感じているようです。座りっぱなしを避け、時々立って体を動かすことは、気軽にできる腰痛対策であり、仕事中の集中力維持にもつながります。職場で座っている時間が長い人は、【51】。"
+          "passage": "現代人は座りすぎだとよく言われます。皆がずっと席に座ってパソコンで作業をしているという職場も珍しくないのではないでしょうか。座りすぎが様々な体の不調の原因になるという研究報告も【48】。座りすぎは、日本人の4人に1人が抱えているという腰の痛みの原因にもなると考えられています。\n\n座っている姿勢は体にあまり負担がかかっていないと思うかもしれません。【49】、座り方によっては、実は立っているときの2倍もの負担が腰にかかるのだそうです。座っている時間が長くなるほど、腰への負担も大きくなり、それが腰痛につながります。かといって、ずっと立ったまま仕事をするというのも現実的ではありません。長時間立っていると、足に疲れがたまってしまうという問題もあります。大切なのは、【50】姿勢を長く続けないことです。理想は30分に1回、少なくとも1時間に一回立って、少し動くのがいいとされています。\n\n実際に、仕事中に時々立って動くようにしてみた人の多くが、腰痛の改善や疲れを感じにくいといった効果を感じているようです。座りっぱなしを避け、時々立って体を動かすことは、気軽にできる腰痛対策であり、仕事中の集中力維持にもつながります。職場で座っている時間が長い人は、【51】。",
+          "explanation": "「ところが」= namun ternyata (berlawanan dengan dugaan sebelumnya). Orang mengira duduk tidak membebani tubuh, padahal bisa dua kali lipat beban berdiri.\nArti kalimat: Namun, tergantung cara duduknya, ternyata beban pada pinggang bisa dua kali lipat dibanding saat berdiri."
         },
         {
           "id": "n2_2022_12_bd_soal-50",
@@ -617,7 +666,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題9 次の文章を読んで、文章全体の内容を考えて、48から51の中に入る最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "現代人は座りすぎだとよく言われます。皆がずっと席に座ってパソコンで作業をしているという職場も珍しくないのではないでしょうか。座りすぎが様々な体の不調の原因になるという研究報告も【48】。座りすぎは、日本人の4人に1人が抱えているという腰の痛みの原因にもなると考えられています。\n\n座っている姿勢は体にあまり負担がかかっていないと思うかもしれません。【49】、座り方によっては、実は立っているときの2倍もの負担が腰にかかるのだそうです。座っている時間が長くなるほど、腰への負担も大きくなり、それが腰痛につながります。かといって、ずっと立ったまま仕事をするというのも現実的ではありません。長時間立っていると、足に疲れがたまってしまうという問題もあります。大切なのは、【50】姿勢を長く続けないことです。理想は30分に1回、少なくとも1時間に一回立って、少し動くのがいいとされています。\n\n実際に、仕事中に時々立って動くようにしてみた人の多くが、腰痛の改善や疲れを感じにくいといった効果を感じているようです。座りっぱなしを避け、時々立って体を動かすことは、気軽にできる腰痛対策であり、仕事中の集中力維持にもつながります。職場で座っている時間が長い人は、【51】。"
+          "passage": "現代人は座りすぎだとよく言われます。皆がずっと席に座ってパソコンで作業をしているという職場も珍しくないのではないでしょうか。座りすぎが様々な体の不調の原因になるという研究報告も【48】。座りすぎは、日本人の4人に1人が抱えているという腰の痛みの原因にもなると考えられています。\n\n座っている姿勢は体にあまり負担がかかっていないと思うかもしれません。【49】、座り方によっては、実は立っているときの2倍もの負担が腰にかかるのだそうです。座っている時間が長くなるほど、腰への負担も大きくなり、それが腰痛につながります。かといって、ずっと立ったまま仕事をするというのも現実的ではありません。長時間立っていると、足に疲れがたまってしまうという問題もあります。大切なのは、【50】姿勢を長く続けないことです。理想は30分に1回、少なくとも1時間に一回立って、少し動くのがいいとされています。\n\n実際に、仕事中に時々立って動くようにしてみた人の多くが、腰痛の改善や疲れを感じにくいといった効果を感じているようです。座りっぱなしを避け、時々立って体を動かすことは、気軽にできる腰痛対策であり、仕事中の集中力維持にもつながります。職場で座っている時間が長い人は、【51】。",
+          "explanation": "Duduk terus maupun berdiri terus sama-sama bermasalah, jadi yang penting tidak bertahan lama dalam「同じ姿勢」(posisi yang sama).\nArti kalimat: Yang penting adalah tidak mempertahankan posisi yang sama dalam waktu lama."
         },
         {
           "id": "n2_2022_12_bd_soal-51",
@@ -630,7 +680,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題9 次の文章を読んで、文章全体の内容を考えて、48から51の中に入る最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "現代人は座りすぎだとよく言われます。皆がずっと席に座ってパソコンで作業をしているという職場も珍しくないのではないでしょうか。座りすぎが様々な体の不調の原因になるという研究報告も【48】。座りすぎは、日本人の4人に1人が抱えているという腰の痛みの原因にもなると考えられています。\n\n座っている姿勢は体にあまり負担がかかっていないと思うかもしれません。【49】、座り方によっては、実は立っているときの2倍もの負担が腰にかかるのだそうです。座っている時間が長くなるほど、腰への負担も大きくなり、それが腰痛につながります。かといって、ずっと立ったまま仕事をするというのも現実的ではありません。長時間立っていると、足に疲れがたまってしまうという問題もあります。大切なのは、【50】姿勢を長く続けないことです。理想は30分に1回、少なくとも1時間に一回立って、少し動くのがいいとされています。\n\n実際に、仕事中に時々立って動くようにしてみた人の多くが、腰痛の改善や疲れを感じにくいといった効果を感じているようです。座りっぱなしを避け、時々立って体を動かすことは、気軽にできる腰痛対策であり、仕事中の集中力維持にもつながります。職場で座っている時間が長い人は、【51】。"
+          "passage": "現代人は座りすぎだとよく言われます。皆がずっと席に座ってパソコンで作業をしているという職場も珍しくないのではないでしょうか。座りすぎが様々な体の不調の原因になるという研究報告も【48】。座りすぎは、日本人の4人に1人が抱えているという腰の痛みの原因にもなると考えられています。\n\n座っている姿勢は体にあまり負担がかかっていないと思うかもしれません。【49】、座り方によっては、実は立っているときの2倍もの負担が腰にかかるのだそうです。座っている時間が長くなるほど、腰への負担も大きくなり、それが腰痛につながります。かといって、ずっと立ったまま仕事をするというのも現実的ではありません。長時間立っていると、足に疲れがたまってしまうという問題もあります。大切なのは、【50】姿勢を長く続けないことです。理想は30分に1回、少なくとも1時間に一回立って、少し動くのがいいとされています。\n\n実際に、仕事中に時々立って動くようにしてみた人の多くが、腰痛の改善や疲れを感じにくいといった効果を感じているようです。座りっぱなしを避け、時々立って体を動かすことは、気軽にできる腰痛対策であり、仕事中の集中力維持にもつながります。職場で座っている時間が長い人は、【51】。",
+          "explanation": "「〜てみてはいかがでしょうか」= bagaimana kalau mencoba ~ (saran sopan untuk pembaca).\nArti kalimat: Bagi yang lama duduk di kantor, bagaimana kalau mencobanya?"
         },
         {
           "id": "n2_2022_12_bd_soal-52",
@@ -643,7 +694,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題10 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(1) 人物の情報を集めるときはひとりの意見だけでなく、複数の意見を聞くのは、そうしないと、人物の全体像がわからないからだ。情景や物体を眺める時、人の判断はあまり変わらない。しかし、人物を見る時、人が感じる印象はかなり違うのである。ある人物のプロフィール（注）を書くのならば、ひとりが会いに行っただけでは不完全だ。ふたりで会いに行って、それぞれがどういう印象を持ったのかを合わせた方がいい。採用の面接を複数で行うのも、同じ理由からだと思う。\n\n（注）プロフィール：ここでは、紹介"
+          "passage": "(1) 人物の情報を集めるときはひとりの意見だけでなく、複数の意見を聞くのは、そうしないと、人物の全体像がわからないからだ。情景や物体を眺める時、人の判断はあまり変わらない。しかし、人物を見る時、人が感じる印象はかなり違うのである。ある人物のプロフィール（注）を書くのならば、ひとりが会いに行っただけでは不完全だ。ふたりで会いに行って、それぞれがどういう印象を持ったのかを合わせた方がいい。採用の面接を複数で行うのも、同じ理由からだと思う。\n\n（注）プロフィール：ここでは、紹介",
+          "explanation": "Teks: saat melihat orang, kesan tiap orang sangat berbeda, jadi「ひとりが会いに行っただけでは不完全だ」.\nArti jawaban: Untuk menilai seseorang, kesan dari satu orang saja tidak cukup."
         },
         {
           "id": "n2_2022_12_bd_soal-53",
@@ -656,7 +708,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題10 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(2) 山森大学　お知らせ　8月10日\n\n移転作業に伴うパソコン自習室の利用について\n\n先日お知らせしたように、キャンパスの整備にあたり、現在2号館のパソコン自習室が4号館に移転します。移転作業に伴い、利用は9月5日までになるとお知らせしましたが、工事期間の変更により8月31日に閉室することになりました。移転先の利用開始は10月1日で変更ありません。移転が完了するまでは、6号館のパソコン自習室、および図書館の情報検索室をご利用ください。"
+          "passage": "(2) 山森大学　お知らせ　8月10日\n\n移転作業に伴うパソコン自習室の利用について\n\n先日お知らせしたように、キャンパスの整備にあたり、現在2号館のパソコン自習室が4号館に移転します。移転作業に伴い、利用は9月5日までになるとお知らせしましたが、工事期間の変更により8月31日に閉室することになりました。移転先の利用開始は10月1日で変更ありません。移転が完了するまでは、6号館のパソコン自習室、および図書館の情報検索室をご利用ください。",
+          "explanation": "Ruang komputer di Gedung 2 tadinya bisa dipakai sampai 5 September, tetapi karena jadwal pekerjaan berubah,「8月31日に閉室することになりました」.\nArti jawaban: Tanggal penutupan ruang komputer Gedung 2 dimajukan."
         },
         {
           "id": "n2_2022_12_bd_soal-54",
@@ -669,7 +722,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題10 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(3) 水温が下がると消化機能も低下するので、えさをあまり多く与えると消化不良を起こして体調をくずしてしまいます。屋内の水槽（注1）で飼育（注2）している場合でも、水温が10度以下になると金魚の動きは鈍くなり、えさもあまりほしがらなくなります。ヒーターを入れて、飼育水の温度を18～20度に保てば、金魚は活発に泳いでえさもよく食べるようになり、一年中元気な金魚と接することができます。"
+          "passage": "(3) 水温が下がると消化機能も低下するので、えさをあまり多く与えると消化不良を起こして体調をくずしてしまいます。屋内の水槽（注1）で飼育（注2）している場合でも、水温が10度以下になると金魚の動きは鈍くなり、えさもあまりほしがらなくなります。ヒーターを入れて、飼育水の温度を18～20度に保てば、金魚は活発に泳いでえさもよく食べるようになり、一年中元気な金魚と接することができます。",
+          "explanation": "Teks: jika suhu air dijaga 18-20 derajat dengan pemanas,「金魚は活発に泳いでえさもよく食べるようになり」.\nArti jawaban: Jika suhu air dijaga dengan tepat, ikan mas akan makan dengan lahap."
         },
         {
           "id": "n2_2022_12_bd_soal-55",
@@ -682,7 +736,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題10 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(4) 営業課　高原様\n\n企画課の山下です。部長から発表がありましたとおり、12日から新モデル発売に向けての営業課・企画課合同の会議を始めます。12日は初回となりますので、営業課では旧モデルの売り上げについての資料をご準備ください。昨年度分だけでなく、販売開始以降のものすべてをお願いします。初回の会議では、まずこちらから新モデルの概要と今後のスケジュール案を示しご説明しますので、営業課の皆さんのご意見をお聞かせください。"
+          "passage": "(4) 営業課　高原様\n\n企画課の山下です。部長から発表がありましたとおり、12日から新モデル発売に向けての営業課・企画課合同の会議を始めます。12日は初回となりますので、営業課では旧モデルの売り上げについての資料をご準備ください。昨年度分だけでなく、販売開始以降のものすべてをお願いします。初回の会議では、まずこちらから新モデルの概要と今後のスケジュール案を示しご説明しますので、営業課の皆さんのご意見をお聞かせください。",
+          "explanation": "Bagian penjualan diminta menyiapkan「旧モデルの売り上げについての資料」, bukan hanya tahun lalu tetapi sejak mulai dijual. Ringkasan model baru disiapkan oleh bagian perencanaan.\nArti jawaban: Membuat dokumen yang menunjukkan seluruh hasil penjualan model lama sampai sekarang."
         },
         {
           "id": "n2_2022_12_bd_soal-56",
@@ -695,20 +750,22 @@
           ],
           "correctIndex": 1,
           "instruction": "問題10 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(5) 自分がのめりこんだ（注1）ことが、仕事として成立したなら、これほど楽しいことはないだろう。もしかしたらその感覚は、世の中の常識とは順番が逆なのかもしれない。本来はまず仕事ありき（注2）なのだろう。与えられた仕事をどう楽しめるかと考えるのがふつうなのかもしれない。でも仕事がただ与えられるだけのものだったら、やっぱり面白くするにも限界がある。自分が何を面白いと感じるか。まずそれありきで仕事を考えた方がいいと思うのだ。"
+          "passage": "(5) 自分がのめりこんだ（注1）ことが、仕事として成立したなら、これほど楽しいことはないだろう。もしかしたらその感覚は、世の中の常識とは順番が逆なのかもしれない。本来はまず仕事ありき（注2）なのだろう。与えられた仕事をどう楽しめるかと考えるのがふつうなのかもしれない。でも仕事がただ与えられるだけのものだったら、やっぱり面白くするにも限界がある。自分が何を面白いと感じるか。まずそれありきで仕事を考えた方がいいと思うのだ。",
+          "explanation": "Teks:「自分が何を面白いと感じるか。まずそれありきで仕事を考えた方がいい」.\nArti jawaban: Sebaiknya menjadikan hal yang diminati sebagai pekerjaan."
         },
         {
           "id": "n2_2022_12_bd_soal-57",
-          "prompt": "コーチが選手と会うときに、まず大切にしていることは何か。",
+          "prompt": "筆者によると、試合の直後に選手に細かい指示を出すと、どうなりやすいか。",
           "options": [
-            "会う前に話す内容を計画しておくこと。",
-            "最初にどんな話し方をするか考えること。",
-            "選手について事前によく調べておくこと。",
-            "話す前の1分間で心を落ち着けること。"
+            "選手が指示をすぐに理解して、次の試合に生かせる。",
+            "選手の頭に入りにくく、反発を招くこともある。",
+            "選手が自分で問題点に気づくようになる。",
+            "選手の高ぶった気持ちが早く落ち着く。"
           ],
           "correctIndex": 1,
           "instruction": "問題11 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(1) スポーツのコーチが選手と話をするときには、タイミングが非常に重要だ。試合後にすぐ選手に細かい指示を出すのではなく、まずは選手の気持ちを受け止め、選手が落ち着いてから具体的な話をする方がよい。試合直後は感情が高ぶっているため、頭に入りにくく、逆に反発を招くこともある。"
+          "passage": "(1) スポーツのコーチが選手と話をするときには、タイミングが非常に重要だ。試合後にすぐ選手に細かい指示を出すのではなく、まずは選手の気持ちを受け止め、選手が落ち着いてから具体的な話をする方がよい。試合直後は感情が高ぶっているため、頭に入りにくく、逆に反発を招くこともある。",
+          "explanation": "Teks:「試合直後は感情が高ぶっているため、頭に入りにくく、逆に反発を招くこともある」.\nArti jawaban: Arahan sulit masuk ke kepala pemain, dan kadang malah memancing perlawanan."
         },
         {
           "id": "n2_2022_12_bd_soal-58",
@@ -716,12 +773,13 @@
           "options": [
             "すぐに問題点を指摘する。",
             "選手を励ましてあげる。",
-            "一日置いてから話す。",
+            "選手が落ち着いてから具体的な話をする。",
             "選手自身に考えさせる。"
           ],
           "correctIndex": 2,
           "instruction": "問題11 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(1) スポーツのコーチが選手と話をするときには、タイミングが非常に重要だ。試合後にすぐ選手に細かい指示を出すのではなく、まずは選手の気持ちを受け止め、選手が落ち着いてから具体的な話をする方がよい。試合直後は感情が高ぶっているため、頭に入りにくく、逆に反発を招くこともある。"
+          "passage": "(1) スポーツのコーチが選手と話をするときには、タイミングが非常に重要だ。試合後にすぐ選手に細かい指示を出すのではなく、まずは選手の気持ちを受け止め、選手が落ち着いてから具体的な話をする方がよい。試合直後は感情が高ぶっているため、頭に入りにくく、逆に反発を招くこともある。",
+          "explanation": "Teks: terima dulu perasaan pemain, lalu「選手が落ち着いてから具体的な話をする方がよい」.\nArti jawaban: Bicarakan hal konkret setelah pemain tenang."
         },
         {
           "id": "n2_2022_12_bd_soal-59",
@@ -732,9 +790,10 @@
             "本を最後まで読み切れなかったから。",
             "本の内容に疑問を感じてしまったから。"
           ],
-          "correctIndex": 2,
+          "correctIndex": 1,
           "instruction": "問題11 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(2) 子供のころ、私は読書感想文が苦手だった。友人は物語の本を楽しそうに読んでいたが、私は事典や図鑑を眺めるのが好きで、物語の本はほとんど読まなかった。事典を読んでも、感想と呼べるものは書けない。子供が本を読むときは、興味の対象は何でもいい。無理に物語を読ませる必要はないと思う。"
+          "passage": "(2) 子供のころ、私は読書感想文が苦手だった。友人は物語の本を楽しそうに読んでいたが、私は事典や図鑑を眺めるのが好きで、物語の本はほとんど読まなかった。事典を読んでも、感想と呼べるものは書けない。子供が本を読むときは、興味の対象は何でもいい。無理に物語を読ませる必要はないと思う。",
+          "explanation": "Penulis lebih suka melihat ensiklopedia dan buku bergambar, hampir tidak membaca cerita, dan「事典を読んでも、感想と呼べるものは書けない」.\nArti jawaban: Karena ia hanya membaca ensiklopedia, bukan buku cerita."
         },
         {
           "id": "n2_2022_12_bd_soal-60",
@@ -747,7 +806,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題11 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(2) 子供のころ、私は読書感想文が苦手だった。友人は物語の本を楽しそうに読んでいたが、私は事典や図鑑を眺めるのが好きで、物語の本はほとんど読まなかった。事典を読んでも、感想と呼べるものは書けない。子供が本を読むときは、興味の対象は何でもいい。無理に物語を読ませる必要はないと思う。"
+          "passage": "(2) 子供のころ、私は読書感想文が苦手だった。友人は物語の本を楽しそうに読んでいたが、私は事典や図鑑を眺めるのが好きで、物語の本はほとんど読まなかった。事典を読んでも、感想と呼べるものは書けない。子供が本を読むときは、興味の対象は何でもいい。無理に物語を読ませる必要はないと思う。",
+          "explanation": "Teks:「子供が本を読むときは、興味の対象は何でもいい。無理に物語を読ませる必要はない」.\nArti jawaban: Buku jenis apa pun boleh, asalkan anak tertarik."
         },
         {
           "id": "n2_2022_12_bd_soal-61",
@@ -760,7 +820,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題11 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(3) 映画やドキュメンタリーを作るとき、話し手と観客との間には一方向のコミュニケーションしかない。作り手は、観客がそのテーマについて何も知らないものと考え、丁寧に順序立てて情報を伝えていく必要がある。これは、人前で話をするときも同じで、話す順番と情報量を意識することが大切だ。"
+          "passage": "(3) 映画やドキュメンタリーを作るとき、話し手と観客との間には一方向のコミュニケーションしかない。作り手は、観客がそのテーマについて何も知らないものと考え、丁寧に順序立てて情報を伝えていく必要がある。これは、人前で話をするときも同じで、話す順番と情報量を意識することが大切だ。",
+          "explanation": "Teks:「作り手は、観客がそのテーマについて何も知らないものと考え、丁寧に順序立てて情報を伝えていく必要がある」.\nArti jawaban: Film sebaiknya dibuat dengan menganggap penonton tidak tahu apa-apa."
         },
         {
           "id": "n2_2022_12_bd_soal-62",
@@ -773,7 +834,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題11 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(3) 映画やドキュメンタリーを作るとき、話し手と観客との間には一方向のコミュニケーションしかない。作り手は、観客がそのテーマについて何も知らないものと考え、丁寧に順序立てて情報を伝えていく必要がある。これは、人前で話をするときも同じで、話す順番と情報量を意識することが大切だ。"
+          "passage": "(3) 映画やドキュメンタリーを作るとき、話し手と観客との間には一方向のコミュニケーションしかない。作り手は、観客がそのテーマについて何も知らないものと考え、丁寧に順序立てて情報を伝えていく必要がある。これは、人前で話をするときも同じで、話す順番と情報量を意識することが大切だ。",
+          "explanation": "Teks: berbicara di depan orang pun「話す順番と情報量を意識することが大切」, sama seperti film yang menyampaikan informasi secara berurutan.\nArti jawaban: Menyusun informasi secara berurutan."
         },
         {
           "id": "n2_2022_12_bd_soal-63",
@@ -786,7 +848,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題11 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(4) 「夢」という言葉は、子供にとっては将来の職業のことを指すが、本来はもっと広い意味を持っている。大人はつい「将来何になりたいか」を子供に聞いてしまうが、子供にとっての夢はもっと自由で、日常の中の小さな願いも含まれる。大人は自分の価値観を押し付けず、子供の気持ちを受け止めることが大切だ。"
+          "passage": "(4) 「夢」という言葉は、子供にとっては将来の職業のことを指すが、本来はもっと広い意味を持っている。大人はつい「将来何になりたいか」を子供に聞いてしまうが、子供にとっての夢はもっと自由で、日常の中の小さな願いも含まれる。大人は自分の価値観を押し付けず、子供の気持ちを受け止めることが大切だ。",
+          "explanation": "Teks: orang dewasa cenderung menanyakan cita-cita sebagai pekerjaan, padahal mereka sebaiknya「自分の価値観を押し付けず」.\nArti jawaban: Orang dewasa memaksakan tujuannya sendiri kepada anak."
         },
         {
           "id": "n2_2022_12_bd_soal-64",
@@ -799,7 +862,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題11 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "(4) 「夢」という言葉は、子供にとっては将来の職業のことを指すが、本来はもっと広い意味を持っている。大人はつい「将来何になりたいか」を子供に聞いてしまうが、子供にとっての夢はもっと自由で、日常の中の小さな願いも含まれる。大人は自分の価値観を押し付けず、子供の気持ちを受け止めることが大切だ。"
+          "passage": "(4) 「夢」という言葉は、子供にとっては将来の職業のことを指すが、本来はもっと広い意味を持っている。大人はつい「将来何になりたいか」を子供に聞いてしまうが、子供にとっての夢はもっと自由で、日常の中の小さな願いも含まれる。大人は自分の価値観を押し付けず、子供の気持ちを受け止めることが大切だ。",
+          "explanation": "Teks: mimpi anak lebih bebas dan mencakup keinginan kecil sehari-hari, jadi「子供の気持ちを受け止めることが大切」.\nArti jawaban: Pahami perasaan anak di balik mimpinya."
         },
         {
           "id": "n2_2022_12_bd_soal-65",
@@ -810,9 +874,10 @@
             "緊張は経験によって減らせる。",
             "緊張は誰にでもあるものだ。"
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "instruction": "問題12 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "A: 大事な場面で緊張してしまうのは自然なことだ。私は緊張を感じたら、まず成功した自分の姿を具体的にイメージするようにしている。そうすると気持ちが落ち着き、実力を発揮しやすくなる。\n\nB: 緊張は決して悪いものではない。人からよく見られたいと思うから緊張するのだ。よく見せようとすることをやめて、自分ができる範囲のことに集中すれば、緊張は自然と和らぐ。"
+          "passage": "A: 大事な場面で緊張してしまうのは自然なことだ。私は緊張を感じたら、まず成功した自分の姿を具体的にイメージするようにしている。そうすると気持ちが落ち着き、実力を発揮しやすくなる。\n\nB: 緊張は決して悪いものではない。人からよく見られたいと思うから緊張するのだ。よく見せようとすることをやめて、自分ができる範囲のことに集中すれば、緊張は自然と和らぐ。",
+          "explanation": "A:「緊張してしまうのは自然なことだ」. B: orang tegang karena ingin terlihat baik di mata orang lain, dan「緊張は決して悪いものではない」. Yang sama-sama tersirat: ketegangan dialami siapa saja. Pilihan 1 hanya dinyatakan B.\nArti jawaban: Ketegangan itu dialami siapa saja."
         },
         {
           "id": "n2_2022_12_bd_soal-66",
@@ -825,7 +890,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題12 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "A: 大事な場面で緊張してしまうのは自然なことだ。私は緊張を感じたら、まず成功した自分の姿を具体的にイメージするようにしている。そうすると気持ちが落ち着き、実力を発揮しやすくなる。\n\nB: 緊張は決して悪いものではない。人からよく見られたいと思うから緊張するのだ。よく見せようとすることをやめて、自分ができる範囲のことに集中すれば、緊張は自然と和らぐ。"
+          "passage": "A: 大事な場面で緊張してしまうのは自然なことだ。私は緊張を感じたら、まず成功した自分の姿を具体的にイメージするようにしている。そうすると気持ちが落ち着き、実力を発揮しやすくなる。\n\nB: 緊張は決して悪いものではない。人からよく見られたいと思うから緊張するのだ。よく見せようとすることをやめて、自分ができる範囲のことに集中すれば、緊張は自然と和らぐ。",
+          "explanation": "A: bayangkan secara konkret diri sendiri yang berhasil. B:「よく見せようとすることをやめて、自分ができる範囲のことに集中」.\nArti jawaban: A bilang bayangkan diri yang berhasil; B bilang berhenti berusaha terlihat baik."
         },
         {
           "id": "n2_2022_12_bd_soal-67",
@@ -838,7 +904,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題13 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "学ぶということは、情報を集めることだけではない。集めた情報を目的に合わせて加工し、時間をかけて自分の中で熟成させることが大切だ。しかし、現代の教育や社会では、情報を集めることばかりが強調され、加工と熟成の過程が軽視されがちだ。情報は、自分の内側でしっかり考え、深めることで初めて力となり、行動につながる。"
+          "passage": "学ぶということは、情報を集めることだけではない。集めた情報を目的に合わせて加工し、時間をかけて自分の中で熟成させることが大切だ。しかし、現代の教育や社会では、情報を集めることばかりが強調され、加工と熟成の過程が軽視されがちだ。情報は、自分の内側でしっかり考え、深めることで初めて力となり、行動につながる。",
+          "explanation": "Teks:「集めた情報を目的に合わせて加工し」, yaitu mengubah bentuk informasi sesuai tujuan.\nArti jawaban: Mengubah bentuk informasi sesuai tujuan."
         },
         {
           "id": "n2_2022_12_bd_soal-68",
@@ -851,7 +918,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題13 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "学ぶということは、情報を集めることだけではない。集めた情報を目的に合わせて加工し、時間をかけて自分の中で熟成させることが大切だ。しかし、現代の教育や社会では、情報を集めることばかりが強調され、加工と熟成の過程が軽視されがちだ。情報は、自分の内側でしっかり考え、深めることで初めて力となり、行動につながる。"
+          "passage": "学ぶということは、情報を集めることだけではない。集めた情報を目的に合わせて加工し、時間をかけて自分の中で熟成させることが大切だ。しかし、現代の教育や社会では、情報を集めることばかりが強調され、加工と熟成の過程が軽視されがちだ。情報は、自分の内側でしっかり考え、深めることで初めて力となり、行動につながる。",
+          "explanation": "Teks:「情報を集めることばかりが強調され、加工と熟成の過程が軽視されがちだ」.\nArti jawaban: Yang ditekankan hanyalah mengumpulkan informasi."
         },
         {
           "id": "n2_2022_12_bd_soal-69",
@@ -864,7 +932,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題13 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "学ぶということは、情報を集めることだけではない。集めた情報を目的に合わせて加工し、時間をかけて自分の中で熟成させることが大切だ。しかし、現代の教育や社会では、情報を集めることばかりが強調され、加工と熟成の過程が軽視されがちだ。情報は、自分の内側でしっかり考え、深めることで初めて力となり、行動につながる。"
+          "passage": "学ぶということは、情報を集めることだけではない。集めた情報を目的に合わせて加工し、時間をかけて自分の中で熟成させることが大切だ。しかし、現代の教育や社会では、情報を集めることばかりが強調され、加工と熟成の過程が軽視されがちだ。情報は、自分の内側でしっかり考え、深めることで初めて力となり、行動につながる。",
+          "explanation": "Kesimpulan:「情報は、自分の内側でしっかり考え、深めることで初めて力となり、行動につながる」.\nArti jawaban: Informasi harus dipikirkan dan diperdalam dalam diri sendiri sebelum diwujudkan dalam tindakan."
         },
         {
           "id": "n2_2022_12_bd_soal-70",
@@ -877,7 +946,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題14 右のページは、あるテニススクールの案内である。下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "テニススクールの案内。年会費・受講料の料金表、家族割引（同じ家族が入会するとき授業料が15％引き）、コース変更の手続き（毎月10日までに申請すれば翌月から変更可能、入会後3か月以内は変更料無料）などが書かれている。"
+          "passage": "テニススクールの案内。年会費・受講料の料金表、家族割引（同じ家族が入会するとき授業料が15％引き）、コース変更の手続き（毎月10日までに申請すれば翌月から変更可能、入会後3か月以内は変更料無料）などが書かれている。",
+          "explanation": "Diskon keluarga memotong biaya kursus 15% ketika anggota keluarga yang sama mendaftar. Iuran tahunan tetap dibayar.\nArti jawaban: Iuran tahunan dan biaya kursus dengan potongan 15%."
         },
         {
           "id": "n2_2022_12_bd_soal-71",
@@ -888,9 +958,10 @@
             "3月末までに手続きをする。",
             "4月に入ってから手続きをする。"
           ],
-          "correctIndex": 1,
+          "correctIndex": 0,
           "instruction": "問題14 右のページは、あるテニススクールの案内である。下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
-          "passage": "テニススクールの案内。年会費・受講料の料金表、家族割引（同じ家族が入会するとき授業料が15％引き）、コース変更の手続き（毎月10日までに申請すれば翌月から変更可能、入会後3か月以内は変更料無料）などが書かれている。"
+          "passage": "テニススクールの案内。年会費・受講料の料金表、家族割引（同じ家族が入会するとき授業料が15％引き）、コース変更の手続き（毎月10日までに申請すれば翌月から変更可能、入会後3か月以内は変更料無料）などが書かれている。",
+          "explanation": "Pindah kursus bisa mulai bulan berikutnya jika diajukan「毎月10日までに」. Untuk mulai April, ajukan paling lambat 10 Maret.\nArti jawaban: Mengurus prosedurnya paling lambat 10 Maret."
         }
       ]
     },

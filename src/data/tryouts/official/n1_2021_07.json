@@ -20,7 +20,8 @@
             "いかり"
           ],
           "correctIndex": 1,
-          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「遺憾」(menyesalkan) dibaca「いかん」. 意外 = いがい (di luar dugaan), 威嚇 = いかく (ancaman), 怒り = いかり (kemarahan).\nArti kalimat: Kami sangat menyesalkan kejadian kali ini."
         },
         {
           "id": "n1_2021_07_mg_soal-2",
@@ -32,7 +33,8 @@
             "へいさ"
           ],
           "correctIndex": 3,
-          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「閉鎖」(penutupan) dibaca「へいさ」. 鎖 dibaca さ. へいそく = 閉塞 (tersumbat).\nArti kalimat: Gerbang ini selalu ditutup."
         },
         {
           "id": "n1_2021_07_mg_soal-3",
@@ -44,7 +46,8 @@
             "こころよい"
           ],
           "correctIndex": 1,
-          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「心遣い」(perhatian, kepedulian) dibaca「こころづかい」. 遣う = つかう, menjadi づかい setelah 心.\nArti kalimat: Kapan pun, jangan lupa memperhatikan orang-orang di sekitar."
         },
         {
           "id": "n1_2021_07_mg_soal-4",
@@ -56,7 +59,8 @@
             "うなった"
           ],
           "correctIndex": 2,
-          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「憤った」dari 憤る (marah, geram) dibaca「いきどおった」. どなる = 怒鳴る (membentak), ののしる = 罵る (mencaci), うなる = 唸る (mengerang).\nArti kalimat: Wajahnya merah padam karena marah."
         },
         {
           "id": "n1_2021_07_mg_soal-5",
@@ -68,7 +72,8 @@
             "びんぷう"
           ],
           "correctIndex": 2,
-          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「貧富」(kaya dan miskin) dibaca「ひんぷ」. 貧 = ひん, 富 = ふ, menjadi ぷ setelah ん.\nArti kalimat: Sepertinya kesenjangan antara kaya dan miskin semakin besar."
         },
         {
           "id": "n1_2021_07_mg_soal-6",
@@ -80,7 +85,8 @@
             "じよ"
           ],
           "correctIndex": 0,
-          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題1 ＿＿＿の言葉の読み方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「治癒」(sembuh) dibaca「ちゆ」. 治 = ち, 癒 = ゆ.\nArti kalimat: Butuh sekitar satu bulan untuk sembuh."
         },
         {
           "id": "n1_2021_07_mg_soal-7",
@@ -92,7 +98,8 @@
             "除去"
           ],
           "correctIndex": 2,
-          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「却下」= menolak (usulan, permohonan). 脱却 = melepaskan diri, 駆除 = membasmi, 除去 = menghilangkan.\nArti kalimat: Atasan menolak usulan saya."
         },
         {
           "id": "n1_2021_07_mg_soal-8",
@@ -104,7 +111,8 @@
             "盛大"
           ],
           "correctIndex": 1,
-          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「好奇心が旺盛」= rasa ingin tahunya besar. 全盛 = masa jaya, 盛況 = ramai pengunjung, 盛大 = meriah.\nArti kalimat: Anak ini rasa ingin tahunya besar, dia ingin tahu apa saja yang tidak ia mengerti."
         },
         {
           "id": "n1_2021_07_mg_soal-9",
@@ -116,7 +124,8 @@
             "施されて"
           ],
           "correctIndex": 3,
-          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「彫刻が施される」= diberi ukiran (hiasan). 設ける = mendirikan/menyediakan, 装う = berpura-pura/berdandan, 据える = memasang di tempat.\nArti kalimat: Bagian kaki meja ini diberi ukiran yang indah."
         },
         {
           "id": "n1_2021_07_mg_soal-10",
@@ -128,7 +137,8 @@
             "余波"
           ],
           "correctIndex": 3,
-          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「余波」= dampak susulan. 転移 = penyebaran (penyakit), 投影 = proyeksi, 感染 = infeksi.\nArti kalimat: Harga minyak mentah melonjak, dan dampaknya meluas ke seluruh dunia."
         },
         {
           "id": "n1_2021_07_mg_soal-11",
@@ -140,7 +150,8 @@
             "背後"
           ],
           "correctIndex": 0,
-          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「目先の利益」= keuntungan jangka pendek. 手中 = dalam genggaman, 足場 = pijakan, 背後 = belakang.\nArti kalimat: Jangan hanya memikirkan keuntungan sesaat, kita harus melihat segala sesuatu dalam jangka panjang."
         },
         {
           "id": "n1_2021_07_mg_soal-12",
@@ -152,7 +163,8 @@
             "うろちょろ"
           ],
           "correctIndex": 1,
-          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「ぎくしゃく」= hubungan menjadi canggung/tidak harmonis. しょんぼり = murung, ぼんやり = melamun, うろちょろ = mondar-mandir.\nArti kalimat: Gara-gara pertengkaran kecil, hubungan saya dengan teman menjadi canggung."
         },
         {
           "id": "n1_2021_07_mg_soal-13",
@@ -164,7 +176,8 @@
             "かかげる"
           ],
           "correctIndex": 0,
-          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題2 （　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「将来を担う」= memikul (bertanggung jawab atas) masa depan. いたわる = menyayangi/merawat, やしなう = memelihara, かかげる = mengibarkan/mengusung.\nArti kalimat: Presiden direktur berfokus mendidik SDM yang akan memikul masa depan perusahaan."
         },
         {
           "id": "n1_2021_07_mg_soal-14",
@@ -176,7 +189,8 @@
             "話題に乏しい"
           ],
           "correctIndex": 0,
-          "instruction": "問題3 ＿＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題3 ＿＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「寡黙」= pendiam, sama dengan「口数が少ない」.\nArti kalimat: Konon kakek saya orang yang pendiam."
         },
         {
           "id": "n1_2021_07_mg_soal-15",
@@ -188,7 +202,8 @@
             "混乱した"
           ],
           "correctIndex": 3,
-          "instruction": "問題3 ＿＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題3 ＿＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「紛糾する」= kacau, berbelit karena pendapat bertentangan, sama dengan「混乱する」.\nArti kalimat: Berbagai pendapat berbeda bermunculan, dan rapat pun menjadi kacau."
         },
         {
           "id": "n1_2021_07_mg_soal-16",
@@ -200,7 +215,8 @@
             "少なくなりそうだ"
           ],
           "correctIndex": 2,
-          "instruction": "問題3 ＿＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題3 ＿＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「ずれ込む」= mundur dari jadwal, sama dengan「遅くなる」.\nArti kalimat: Melihat keadaannya, peluncuran obat baru sepertinya akan cukup mundur."
         },
         {
           "id": "n1_2021_07_mg_soal-17",
@@ -212,7 +228,8 @@
             "事前に"
           ],
           "correctIndex": 1,
-          "instruction": "問題3 ＿＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題3 ＿＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「ろくに〜ない」= tidak dengan semestinya, hampir tidak. Paling dekat dengan「大して〜ない」(tidak terlalu).\nArti kalimat: Alasan pembatalannya hampir tidak dijelaskan."
         },
         {
           "id": "n1_2021_07_mg_soal-18",
@@ -224,7 +241,8 @@
             "意義"
           ],
           "correctIndex": 1,
-          "instruction": "問題3 ＿＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題3 ＿＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「スケール」= skala, sama dengan「規模」. 方針 = kebijakan, 目的 = tujuan, 意義 = makna.\nArti kalimat: Rencana pengembangan kali ini skalanya berbeda dari yang sebelumnya."
         },
         {
           "id": "n1_2021_07_mg_soal-19",
@@ -236,7 +254,8 @@
             "活躍"
           ],
           "correctIndex": 0,
-          "instruction": "問題3 ＿＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題3 ＿＿＿の言葉に意味が最も近いものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「寄与」= sumbangsih, sama dengan「貢献」. 援助 = bantuan (dana/barang), 工夫 = akal/upaya kreatif, 活躍 = kiprah aktif.\nArti kalimat: Perkembangan industri apel di kota ini banyak berkat sumbangsih Oono-san."
         },
         {
           "id": "n1_2021_07_mg_soal-20",
@@ -248,7 +267,8 @@
             "昔は豊作を祈る祭りがこの村で行われていたが、今は絶滅した。"
           ],
           "correctIndex": 1,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Jawaban: 2.「絶滅」= punahnya suatu spesies makhluk hidup:「恐竜は…絶滅した」. Pilihan 1 seharusnya 全滅, pilihan 3 seharusnya 消えた (tanpa 絶滅), pilihan 4 seharusnya 途絶えた/廃れた."
         },
         {
           "id": "n1_2021_07_mg_soal-21",
@@ -260,7 +280,8 @@
             "森氏の小説は人気があって、新しい作品が発売されると素早く売り切れてしまう。"
           ],
           "correctIndex": 0,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Jawaban: 1.「素早い対応」= penanganan yang cepat dan cekatan. Pilihan 2 seharusnya あっという間に飛んで, pilihan 3 seharusnya 早口だ, pilihan 4 seharusnya すぐに売り切れて."
         },
         {
           "id": "n1_2021_07_mg_soal-22",
@@ -272,7 +293,8 @@
             "彼が間違っていることは、誰の目にも露骨だった。"
           ],
           "correctIndex": 2,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Jawaban: 3.「露骨に嫌な顔をする」= terang-terangan menunjukkan wajah tidak suka. Pilihan 1 seharusnya 派手な, pilihan 2 seharusnya 明確/透明, pilihan 4 seharusnya 明らか."
         },
         {
           "id": "n1_2021_07_mg_soal-23",
@@ -284,7 +306,8 @@
             "証明書の交付が必要な人は、こちらで手続きしてください。"
           ],
           "correctIndex": 3,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Jawaban: 4.「交付」= menerbitkan/menyerahkan dokumen resmi dari instansi:「証明書の交付」. Pilihan 1 seharusnya 提供, pilihan 2 seharusnya 散布, pilihan 3 seharusnya 配布/お配り."
         },
         {
           "id": "n1_2021_07_mg_soal-24",
@@ -296,7 +319,8 @@
             "兄は体がかたくなだから、風邪もほとんど引かない。"
           ],
           "correctIndex": 2,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Jawaban: 3.「かたくなに」= keras kepala, bersikukuh:「かたくなに自分の考えを押し通した」. Pilihan 1 seharusnya 固い友情, pilihan 2 seharusnya かたく縛る, pilihan 4 seharusnya 丈夫だ."
         },
         {
           "id": "n1_2021_07_mg_soal-25",
@@ -308,7 +332,8 @@
             "うちの犬は私の友人にとてもなついている。"
           ],
           "correctIndex": 3,
-          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題4 次の言葉の使い方として最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Jawaban: 4.「なつく」= (hewan/anak kecil) menjadi jinak dan akrab dengan seseorang. Pilihan 1 seharusnya 慣れ親しんだ, pilihan 2 seharusnya 慣れている, pilihan 3 seharusnya 目をかけている/頼っている."
         }
       ]
     },
@@ -326,7 +351,8 @@
             "に比して"
           ],
           "correctIndex": 1,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「AならまだしもB」= kalau A masih bisa dimaklumi, tapi B (tidak). Fotografer profesional mungkin bisa, tetapi orang biasa tidak.\nArti kalimat: Kamera ini, kalau fotografer profesional masih mungkin, tetapi orang biasa tidak akan bisa menguasainya."
         },
         {
           "id": "n1_2021_07_bd_soal-27",
@@ -338,7 +364,8 @@
             "危険に"
           ],
           "correctIndex": 0,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「な形容詞の語幹＋極まりない」= sangat ~ sekali. 極まりない langsung menempel pada akar kata sifat-na:「危険極まりない」.\nArti kalimat: Mendaki gunung bersalju di atas 3.000 m sendirian tanpa perlengkapan memadai adalah tindakan yang sangat berbahaya."
         },
         {
           "id": "n1_2021_07_bd_soal-28",
@@ -350,7 +377,8 @@
             "開催されて以来"
           ],
           "correctIndex": 0,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「〜を皮切りに」= dimulai dari ~ (lalu berlanjut ke tempat/acara lain). Cocok dengan「全国を巡回していく」.\nArti kalimat: Acara peluncuran konsol game baru akan dimulai di Tokyo akhir pekan ini, lalu berkeliling ke seluruh negeri."
         },
         {
           "id": "n1_2021_07_bd_soal-29",
@@ -362,7 +390,8 @@
             "雨だろうと雪だろうと"
           ],
           "correctIndex": 3,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「AだろうとBだろうと」= entah A atau B, tetap. Hujan atau salju, dia tetap bersepeda ke kantor.\nArti kalimat: Sepertinya dia sangat suka sepeda. Hujan atau salju, setiap hari dia berangkat kerja naik sepeda dengan riang."
         },
         {
           "id": "n1_2021_07_bd_soal-30",
@@ -374,7 +403,8 @@
             "言ってしまったとおりに"
           ],
           "correctIndex": 2,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「〜たばかりに」= hanya karena ~, akibatnya buruk. Karena kelepasan bicara, malapetaka menimpa diri sendiri.\nArti kalimat: \"Mulut adalah sumber bencana\" berarti hanya karena kelepasan mengucapkan hal yang tidak perlu, diri sendiri tertimpa malapetaka."
         },
         {
           "id": "n1_2021_07_bd_soal-31",
@@ -386,7 +416,8 @@
             "落とせばいいかというと"
           ],
           "correctIndex": 0,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「〜ようとするあまり」= karena terlalu ingin ~ (berlebihan sampai berakibat buruk). Terlalu ingin membersihkan kotoran, akhirnya menyikat terlalu keras.\nArti kalimat: Saat menyikat gigi, karena terlalu ingin menghilangkan kotoran, orang cenderung menyikat dengan keras, padahal kalau terlalu kuat gigi bisa rusak. Mari menyikat dengan lembut."
         },
         {
           "id": "n1_2021_07_bd_soal-32",
@@ -398,7 +429,8 @@
             "やってやれないことはない"
           ],
           "correctIndex": 3,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「やってやれないことはない」= kalau dicoba, bukan tidak mungkin berhasil (bisa kalau berusaha).\nArti kalimat: Yamada-san yang dipercaya memimpin kegiatan bersih-bersih sungai berkata, \"Pekerjaannya berat, tapi saya rasa kalau dicoba pasti bisa.\""
         },
         {
           "id": "n1_2021_07_bd_soal-33",
@@ -410,7 +442,8 @@
             "ということにはなりえない"
           ],
           "correctIndex": 2,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「〜ということになりかねない」= bisa saja berujung pada ~ (akibat buruk). かねない dipakai untuk kemungkinan buruk.\nArti kalimat: Kalau tidak hati-hati memilih tempat kerja, bisa-bisa berakhir dengan \"kok begini jadinya\"."
         },
         {
           "id": "n1_2021_07_bd_soal-34",
@@ -422,7 +455,8 @@
             "でもあるまい"
           ],
           "correctIndex": 1,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「〜にすぎまい」= mungkin tidak lebih dari ~ (= にすぎないだろう). Penulis menilai sistem itu hanya dalih untuk memangkas biaya.\nArti kalimat: Perusahaan X sedang terpuruk. Penerapan sistem berbasis kinerja kali ini, katanya untuk meningkatkan semangat kerja, tetapi pada akhirnya mungkin tidak lebih dari dalih untuk membenarkan pemangkasan biaya tenaga kerja."
         },
         {
           "id": "n1_2021_07_bd_soal-35",
@@ -434,11 +468,12 @@
             "ご連絡したことです"
           ],
           "correctIndex": 1,
-          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題5 次の文の（　）に入れるのに最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "「〜次第です」= itulah alasannya saya ~ (menjelaskan maksud/latar belakang dengan sopan). Cocok untuk email permohonan: ご連絡した次第です.\nArti kalimat: Kami bermaksud memohon kesediaan Bapak Hayashi untuk memberikan ceramah, oleh karena itu kami menghubungi Bapak."
         },
         {
           "id": "n1_2021_07_bd_soal-36",
-          "prompt": "そんな簡単なこと、わざわざあなたに＿＿＿＿＿★＿＿＿＿。",
+          "prompt": "そんな簡単なこと、わざわざあなたに＿＿＿＿ ＿＿＿＿ ＿＿★＿＿ ＿＿＿＿。",
           "options": [
             "もらう",
             "ない",
@@ -446,11 +481,12 @@
             "までも"
           ],
           "correctIndex": 3,
-          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Urutan yang benar: 説明して(3) もらう(1) までも(4) ない(2). Posisi ★ ada di urutan ke-3, yaitu「までも」. 〜までもない = tidak perlu sampai ~.\nArti kalimat: Hal semudah itu, tidak perlu sampai repot-repot minta dijelaskan olehmu."
         },
         {
           "id": "n1_2021_07_bd_soal-37",
-          "prompt": "ちょっと考えれば、さっきの話が冗談＿＿＿＿＿★＿＿＿＿単純な彼は簡単に信じてしまった。",
+          "prompt": "ちょっと考えれば、さっきの話が冗談＿＿＿＿ ＿＿＿＿ ＿＿★＿＿ ＿＿＿＿単純な彼は簡単に信じてしまった。",
           "options": [
             "わかるだろう",
             "だって",
@@ -458,11 +494,12 @@
             "ことくらい"
           ],
           "correctIndex": 0,
-          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Urutan yang benar: だって(2) ことくらい(4) わかるだろう(1) に(3). Posisi ★ ada di urutan ke-3, yaitu「わかるだろう」. 〜だろうに = padahal seharusnya ~.\nArti kalimat: Kalau dipikir sebentar saja, seharusnya tahu bahwa omongan tadi cuma bercanda, tapi dia yang polos langsung percaya."
         },
         {
           "id": "n1_2021_07_bd_soal-38",
-          "prompt": "彼はとても優秀で成績が学年の上位に入っている＿＿＿＿＿★＿＿＿＿真面目で好感が持てる。",
+          "prompt": "彼はとても優秀で成績が学年の上位に入っている＿＿＿＿ ＿＿＿＿ ＿＿★＿＿ ＿＿＿＿真面目で好感が持てる。",
           "options": [
             "授業に取り組む",
             "のみならず",
@@ -470,11 +507,12 @@
             "ことが多い"
           ],
           "correctIndex": 0,
-          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Urutan yang benar: ことが多い(4) のみならず(2) 授業に取り組む(1) 姿勢そのものも(3). Posisi ★ ada di urutan ke-3, yaitu「授業に取り組む」.\nArti kalimat: Dia sangat cerdas; bukan hanya nilainya sering masuk peringkat atas di angkatannya, sikapnya dalam mengikuti pelajaran pun serius dan menyenangkan."
         },
         {
           "id": "n1_2021_07_bd_soal-39",
-          "prompt": "全国高校バスケットボール大会で、惜しくも＿＿＿＿＿★＿＿＿＿しばらくの間、ぼう然としていた。",
+          "prompt": "全国高校バスケットボール大会で、惜しくも＿＿＿＿ ＿＿＿＿ ＿＿★＿＿ ＿＿＿＿しばらくの間、ぼう然としていた。",
           "options": [
             "優勝を逃した",
             "控え室に戻っても",
@@ -482,11 +520,12 @@
             "あと一歩というところで"
           ],
           "correctIndex": 2,
-          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Urutan yang benar: あと一歩というところで(4) 優勝を逃した(1) 選手たちは(3) 控え室に戻っても(2). Posisi ★ ada di urutan ke-3, yaitu「選手たちは」.\nArti kalimat: Di turnamen basket SMA nasional, para pemain yang sayangnya gagal juara padahal tinggal selangkah lagi, masih terpaku linglung untuk beberapa saat meski sudah kembali ke ruang ganti."
         },
         {
           "id": "n1_2021_07_bd_soal-40",
-          "prompt": "私が接客するにあたって＿＿＿＿＿★＿＿＿＿自分は何をすべきかということだ。",
+          "prompt": "私が接客するにあたって＿＿＿＿ ＿＿＿＿ ＿＿★＿＿ ＿＿＿＿自分は何をすべきかということだ。",
           "options": [
             "常に考えているのは",
             "何であって",
@@ -494,7 +533,8 @@
             "お客様が求めていることは"
           ],
           "correctIndex": 1,
-          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。"
+          "instruction": "問題6 次の文の＿★＿に入る最もよいものを、１・２・３・４から一つ選びなさい。",
+          "explanation": "Urutan yang benar: 常に考えているのは(1) お客様が求めていることは(4) 何であって(2) それに応えるために(3). Posisi ★ ada di urutan ke-3, yaitu「何であって」.\nArti kalimat: Yang selalu saya pikirkan saat melayani pelanggan adalah apa yang dicari pelanggan, dan apa yang harus saya lakukan untuk memenuhinya."
         },
         {
           "id": "n1_2021_07_bd_soal-41",
@@ -559,7 +599,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題8 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "ファッションなど、流行は模倣を前提にしている。真似られなければ、ファッションなど成立しない。ミニスカートをデザインしたとしても、特定のデザイナーのものだけが売れるのでは、流行にはならない。多くの者が模倣してはじめて流行は成立するため、ファッションなどには、模倣を誘発させようとする意図が最初から織り込みずみだ。"
+          "passage": "ファッションなど、流行は模倣を前提にしている。真似られなければ、ファッションなど成立しない。ミニスカートをデザインしたとしても、特定のデザイナーのものだけが売れるのでは、流行にはならない。多くの者が模倣してはじめて流行は成立するため、ファッションなどには、模倣を誘発させようとする意図が最初から織り込みずみだ。",
+          "explanation": "Teks:「多くの者が模倣してはじめて流行は成立する」. Tanpa ditiru banyak orang, tren tidak akan terbentuk.\nArti jawaban: Tren tidak akan dimulai tanpa ditiru banyak orang."
         },
         {
           "id": "n1_2021_07_bd_soal-46",
@@ -572,7 +613,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題8 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "下は、書店から送られてきたメールの内容である。\n\n吉川美知子様\n\nこの度は、ブックネットA書店にて、以下の商品をご注文いただき誠にありがとうございました。\n\n注文番号：731-5777427-2785468\n\nご注文商品：『S先生との対話』\n\n在庫の確認をいたしましたところ、ご注文いただきましたこの商品は、絶版（注）になっていることがわかりました。\n\nつきましては、誠に勝手ではございますが、すでにクレジットカードでお支払いいただいた上記ご注文の代金を全額お返しするよう処理させていただきます。\n\n何卒ご了承くださいますようお願い申し上げます。\n\nなお、この件につきましてご不明な点がございましたら、以下のアドレス宛にお問い合わせくださいますようお願いいたします。\n\n■ブックネットA書店■\n\n注文管理担当\n\n武田博\n\nお問い合わせメールアドレス：tyuumon@bukkunetto-a-syoten.jp\n\n（注）絶版：一度発行した書籍の印刷・販売を中止すること"
+          "passage": "下は、書店から送られてきたメールの内容である。\n\n吉川美知子様\n\nこの度は、ブックネットA書店にて、以下の商品をご注文いただき誠にありがとうございました。\n\n注文番号：731-5777427-2785468\n\nご注文商品：『S先生との対話』\n\n在庫の確認をいたしましたところ、ご注文いただきましたこの商品は、絶版（注）になっていることがわかりました。\n\nつきましては、誠に勝手ではございますが、すでにクレジットカードでお支払いいただいた上記ご注文の代金を全額お返しするよう処理させていただきます。\n\n何卒ご了承くださいますようお願い申し上げます。\n\nなお、この件につきましてご不明な点がございましたら、以下のアドレス宛にお問い合わせくださいますようお願いいたします。\n\n■ブックネットA書店■\n\n注文管理担当\n\n武田博\n\nお問い合わせメールアドレス：tyuumon@bukkunetto-a-syoten.jp\n\n（注）絶版：一度発行した書籍の印刷・販売を中止すること",
+          "explanation": "Buku yang dipesan sudah tidak dicetak lagi (絶版), sehingga toko akan mengembalikan seluruh uang yang sudah dibayar dengan kartu kredit.\nArti jawaban: Buku yang dipesan tidak ada, jadi toko ingin mengembalikan uang yang sudah dibayarkan."
         },
         {
           "id": "n1_2021_07_bd_soal-47",
@@ -585,7 +627,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題8 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "「自分は間違っていない」と思うことから始まる怒りは、妥当な怒りです。少しも後ろめたくありません。\n\nむしろ、「間違ってない」と思いながら怒りをごまかしてしまったときのほうが後味は悪いのです。「なんで怒らなかったんだろう」という後悔は、惨めな気持ちになって長く続きます。\n\n怒りを抑えてばかりいると、この惨めな気持ちにも慣れてしまいます。敗北感に慣らされてしまうのです。わたしはこれがいちばん怖いと思っています。"
+          "passage": "「自分は間違っていない」と思うことから始まる怒りは、妥当な怒りです。少しも後ろめたくありません。\n\nむしろ、「間違ってない」と思いながら怒りをごまかしてしまったときのほうが後味は悪いのです。「なんで怒らなかったんだろう」という後悔は、惨めな気持ちになって長く続きます。\n\n怒りを抑えてばかりいると、この惨めな気持ちにも慣れてしまいます。敗北感に慣らされてしまうのです。わたしはこれがいちばん怖いと思っています。",
+          "explanation": "Teks: kemarahan yang berawal dari「自分は間違っていない」adalah kemarahan yang wajar, dan menekannya justru meninggalkan penyesalan serta membuat terbiasa kalah.\nArti jawaban: Kalau merasa diri tidak salah, tidak perlu menahan amarah."
         },
         {
           "id": "n1_2021_07_bd_soal-48",
@@ -598,7 +641,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題8 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "専門家・研究者やマスコミには、ごみ問題や斜面林や里山（注）などの破壊といった身近な環境問題を注視せず、いくつかの代表的な環境問題ばかりを取り扱う傾向が強い。マスコミなどが注目する環境問題に取り組んでいることが、専門家の専門性を誇示し、専門家としてのステータスを維持させることにつながっているかのように見える。環境問題が話題性の高いものに特化されることは、日常的な環境問題が大部分の専門家・研究者から無視され、放置されることになる。\n\n（御代川貴久夫・関啓子『環境教育を学ぶ人のために』による）\n\n（注）里山（さとやま）：人家の近くにあって、人の生活と関係が深い森林や山。"
+          "passage": "専門家・研究者やマスコミには、ごみ問題や斜面林や里山（注）などの破壊といった身近な環境問題を注視せず、いくつかの代表的な環境問題ばかりを取り扱う傾向が強い。マスコミなどが注目する環境問題に取り組んでいることが、専門家の専門性を誇示し、専門家としてのステータスを維持させることにつながっているかのように見える。環境問題が話題性の高いものに特化されることは、日常的な環境問題が大部分の専門家・研究者から無視され、放置されることになる。\n\n（御代川貴久夫・関啓子『環境教育を学ぶ人のために』による）\n\n（注）里山（さとやま）：人家の近くにあって、人の生活と関係が深い森林や山。",
+          "explanation": "Teks: para ahli cenderung hanya menangani「いくつかの代表的な環境問題」yang diperhatikan media, sementara masalah lingkungan sehari-hari diabaikan.\nArti jawaban: Mereka hanya meneliti masalah yang sedang diperhatikan media."
         },
         {
           "id": "n1_2021_07_bd_soal-49",
@@ -611,7 +655,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題9 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "蝶の雄は、雌の翅の色を目じるしにして、配偶者たる相手を探す。モンシロチョウの雌の翅の裏の、黄色と紫外線のまざった色----この色を指示する特定の単語をわれわれ人間はもっていない----は、モンシロチョウの雄にとっては、モンシロチョウの雌であることの記号である。（中略）\n\nさて、この記号は光による記号である。光は直進するから、目によってそれを見た雄は、それにむかって直進すれば、雌のところにゆきつける。匂いのようにそこらじゅうに拡散するものを記号に使う場合より、よほど①かんたんである。\n\nけれど、それなりに不便なこともある。光が直進するからには、その光の進路を、1枚の葉がさえぎっても、もう雌の記号は見えなくなってしまう。ということは、雌の存在を見出すことはできないということだ。\n\nこれに対処するにはどうしたらよいか？ひらひらと舞いながら、すこし上から見たり、ななめから見たりすることだ。\n\nもし蝶が蜂のようにプーンとまっすぐ飛んだとしたら、②雌をみつけだすチャンスはぐっと減ってしまうにちがいない。\n\nそれと同時に、翅が雌の記号である蝶にとっては、翅は大きいほうが好ましい。そのため彼らは、「二つ折りのラブレター」となって、航空力学的にもひらひら飛ぶほかはなくなった。けれど③それは、ひらひら飛ばねば雌が発見できないという要請と、まったく矛盾していなかったのである。"
+          "passage": "蝶の雄は、雌の翅の色を目じるしにして、配偶者たる相手を探す。モンシロチョウの雌の翅の裏の、黄色と紫外線のまざった色----この色を指示する特定の単語をわれわれ人間はもっていない----は、モンシロチョウの雄にとっては、モンシロチョウの雌であることの記号である。（中略）\n\nさて、この記号は光による記号である。光は直進するから、目によってそれを見た雄は、それにむかって直進すれば、雌のところにゆきつける。匂いのようにそこらじゅうに拡散するものを記号に使う場合より、よほど①かんたんである。\n\nけれど、それなりに不便なこともある。光が直進するからには、その光の進路を、1枚の葉がさえぎっても、もう雌の記号は見えなくなってしまう。ということは、雌の存在を見出すことはできないということだ。\n\nこれに対処するにはどうしたらよいか？ひらひらと舞いながら、すこし上から見たり、ななめから見たりすることだ。\n\nもし蝶が蜂のようにプーンとまっすぐ飛んだとしたら、②雌をみつけだすチャンスはぐっと減ってしまうにちがいない。\n\nそれと同時に、翅が雌の記号である蝶にとっては、翅は大きいほうが好ましい。そのため彼らは、「二つ折りのラブレター」となって、航空力学的にもひらひら飛ぶほかはなくなった。けれど③それは、ひらひら飛ばねば雌が発見できないという要請と、まったく矛盾していなかったのである。",
+          "explanation": "Teks:「光は直進するから、目によってそれを見た雄は、それにむかって直進すれば、雌のところにゆきつける」.\nArti jawaban: Karena warna sayap betina berupa cahaya yang bergerak lurus."
         },
         {
           "id": "n1_2021_07_bd_soal-50",
@@ -622,9 +667,10 @@
             "光の進路がさえぎられることがあるから",
             "速度が速くなり、視点を固定することが難しいから"
           ],
-          "correctIndex": 3,
+          "correctIndex": 2,
           "instruction": "問題9 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "蝶の雄は、雌の翅の色を目じるしにして、配偶者たる相手を探す。モンシロチョウの雌の翅の裏の、黄色と紫外線のまざった色----この色を指示する特定の単語をわれわれ人間はもっていない----は、モンシロチョウの雄にとっては、モンシロチョウの雌であることの記号である。（中略）\n\nさて、この記号は光による記号である。光は直進するから、目によってそれを見た雄は、それにむかって直進すれば、雌のところにゆきつける。匂いのようにそこらじゅうに拡散するものを記号に使う場合より、よほど①かんたんである。\n\nけれど、それなりに不便なこともある。光が直進するからには、その光の進路を、1枚の葉がさえぎっても、もう雌の記号は見えなくなってしまう。ということは、雌の存在を見出すことはできないということだ。\n\nこれに対処するにはどうしたらよいか？ひらひらと舞いながら、すこし上から見たり、ななめから見たりすることだ。\n\nもし蝶が蜂のようにプーンとまっすぐ飛んだとしたら、②雌をみつけだすチャンスはぐっと減ってしまうにちがいない。\n\nそれと同時に、翅が雌の記号である蝶にとっては、翅は大きいほうが好ましい。そのため彼らは、「二つ折りのラブレター」となって、航空力学的にもひらひら飛ぶほかはなくなった。けれど③それは、ひらひら飛ばねば雌が発見できないという要請と、まったく矛盾していなかったのである。"
+          "passage": "蝶の雄は、雌の翅の色を目じるしにして、配偶者たる相手を探す。モンシロチョウの雌の翅の裏の、黄色と紫外線のまざった色----この色を指示する特定の単語をわれわれ人間はもっていない----は、モンシロチョウの雄にとっては、モンシロチョウの雌であることの記号である。（中略）\n\nさて、この記号は光による記号である。光は直進するから、目によってそれを見た雄は、それにむかって直進すれば、雌のところにゆきつける。匂いのようにそこらじゅうに拡散するものを記号に使う場合より、よほど①かんたんである。\n\nけれど、それなりに不便なこともある。光が直進するからには、その光の進路を、1枚の葉がさえぎっても、もう雌の記号は見えなくなってしまう。ということは、雌の存在を見出すことはできないということだ。\n\nこれに対処するにはどうしたらよいか？ひらひらと舞いながら、すこし上から見たり、ななめから見たりすることだ。\n\nもし蝶が蜂のようにプーンとまっすぐ飛んだとしたら、②雌をみつけだすチャンスはぐっと減ってしまうにちがいない。\n\nそれと同時に、翅が雌の記号である蝶にとっては、翅は大きいほうが好ましい。そのため彼らは、「二つ折りのラブレター」となって、航空力学的にもひらひら飛ぶほかはなくなった。けれど③それは、ひらひら飛ばねば雌が発見できないという要請と、まったく矛盾していなかったのである。",
+          "explanation": "Cahaya bergerak lurus, jadi jika jalurnya terhalang satu helai daun, tanda betina tidak terlihat lagi. Dengan terbang berkelok, kupu-kupu bisa melihat dari atas atau dari samping. Jika terbang lurus seperti lebah, ia tidak bisa mengatasi halangan itu.\nArti jawaban: Karena jalur cahaya bisa terhalang."
         },
         {
           "id": "n1_2021_07_bd_soal-51",
@@ -637,7 +683,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題9 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "蝶の雄は、雌の翅の色を目じるしにして、配偶者たる相手を探す。モンシロチョウの雌の翅の裏の、黄色と紫外線のまざった色----この色を指示する特定の単語をわれわれ人間はもっていない----は、モンシロチョウの雄にとっては、モンシロチョウの雌であることの記号である。（中略）\n\nさて、この記号は光による記号である。光は直進するから、目によってそれを見た雄は、それにむかって直進すれば、雌のところにゆきつける。匂いのようにそこらじゅうに拡散するものを記号に使う場合より、よほど①かんたんである。\n\nけれど、それなりに不便なこともある。光が直進するからには、その光の進路を、1枚の葉がさえぎっても、もう雌の記号は見えなくなってしまう。ということは、雌の存在を見出すことはできないということだ。\n\nこれに対処するにはどうしたらよいか？ひらひらと舞いながら、すこし上から見たり、ななめから見たりすることだ。\n\nもし蝶が蜂のようにプーンとまっすぐ飛んだとしたら、②雌をみつけだすチャンスはぐっと減ってしまうにちがいない。\n\nそれと同時に、翅が雌の記号である蝶にとっては、翅は大きいほうが好ましい。そのため彼らは、「二つ折りのラブレター」となって、航空力学的にもひらひら飛ぶほかはなくなった。けれど③それは、ひらひら飛ばねば雌が発見できないという要請と、まったく矛盾していなかったのである。"
+          "passage": "蝶の雄は、雌の翅の色を目じるしにして、配偶者たる相手を探す。モンシロチョウの雌の翅の裏の、黄色と紫外線のまざった色----この色を指示する特定の単語をわれわれ人間はもっていない----は、モンシロチョウの雄にとっては、モンシロチョウの雌であることの記号である。（中略）\n\nさて、この記号は光による記号である。光は直進するから、目によってそれを見た雄は、それにむかって直進すれば、雌のところにゆきつける。匂いのようにそこらじゅうに拡散するものを記号に使う場合より、よほど①かんたんである。\n\nけれど、それなりに不便なこともある。光が直進するからには、その光の進路を、1枚の葉がさえぎっても、もう雌の記号は見えなくなってしまう。ということは、雌の存在を見出すことはできないということだ。\n\nこれに対処するにはどうしたらよいか？ひらひらと舞いながら、すこし上から見たり、ななめから見たりすることだ。\n\nもし蝶が蜂のようにプーンとまっすぐ飛んだとしたら、②雌をみつけだすチャンスはぐっと減ってしまうにちがいない。\n\nそれと同時に、翅が雌の記号である蝶にとっては、翅は大きいほうが好ましい。そのため彼らは、「二つ折りのラブレター」となって、航空力学的にもひらひら飛ぶほかはなくなった。けれど③それは、ひらひら飛ばねば雌が発見できないという要請と、まったく矛盾していなかったのである。",
+          "explanation": "「それ」merujuk kalimat sebelumnya: karena sayapnya besar, kupu-kupu「航空力学的にもひらひら飛ぶほかはなくなった」. Hal itu tidak bertentangan dengan kebutuhan terbang berkelok untuk menemukan betina.\nArti jawaban: Sayapnya besar sehingga hanya bisa terbang berkelok-kelok."
         },
         {
           "id": "n1_2021_07_bd_soal-52",
@@ -650,7 +697,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題9 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "私には、「わからない」と思うことがいくらもある。そういうことを一つ一つつぶして行くのが人生だと思っているから、やることはいくらもある。つまりは、人生とは「わからないの迷路」である。だから、そのさまざまに存在する「わからない」を、まず整理しなければならない。「木を見て森を見ず」とは言うが、「わからないの迷路」に圧倒されているだけの人間は、その逆の、①「森を見て木を見ず」なのである。\n\n巨大なる「わからないの森」は、その実、「わかりうる一本の木」の集大成なのである。だからとりあえず、「わかりうるもの」を探す。手をつけるべきは、「こんなくだらないものの答えが全体像の解明につながるはずはない」と思えるようなところである。\n\n「くだらない」----だから「どうでもいい」と思って放り投げてしまうのは、それを「わかりきっている」と思うからである。つまりそれは、「わかる」のである。「わかる」は「わからない」を解明するためのヒントである。つまりは、（ ② ）ということである。\n\nとりあえず「わかる」----どうでもいいようなことでも、とりあえず「わかる」と思えるようなことを確保する。それであなたは、「わかっている」のである。なにかが「わかる」になれば、「“わかる”とはどのようなことか」という理解が訪れる。それがつまりは、「方向の発見」である。"
+          "passage": "私には、「わからない」と思うことがいくらもある。そういうことを一つ一つつぶして行くのが人生だと思っているから、やることはいくらもある。つまりは、人生とは「わからないの迷路」である。だから、そのさまざまに存在する「わからない」を、まず整理しなければならない。「木を見て森を見ず」とは言うが、「わからないの迷路」に圧倒されているだけの人間は、その逆の、①「森を見て木を見ず」なのである。\n\n巨大なる「わからないの森」は、その実、「わかりうる一本の木」の集大成なのである。だからとりあえず、「わかりうるもの」を探す。手をつけるべきは、「こんなくだらないものの答えが全体像の解明につながるはずはない」と思えるようなところである。\n\n「くだらない」----だから「どうでもいい」と思って放り投げてしまうのは、それを「わかりきっている」と思うからである。つまりそれは、「わかる」のである。「わかる」は「わからない」を解明するためのヒントである。つまりは、（ ② ）ということである。\n\nとりあえず「わかる」----どうでもいいようなことでも、とりあえず「わかる」と思えるようなことを確保する。それであなたは、「わかっている」のである。なにかが「わかる」になれば、「“わかる”とはどのようなことか」という理解が訪れる。それがつまりは、「方向の発見」である。",
+          "explanation": "Orang yang hanya「『わからないの迷路』に圧倒されている」melihat hutan (keseluruhan hal yang tidak dimengerti) tanpa melihat pohon (hal kecil yang bisa dimengerti).\nArti jawaban: Terkejut melihat banyaknya hal yang tidak dimengerti dan bingung harus berbuat apa."
         },
         {
           "id": "n1_2021_07_bd_soal-53",
@@ -658,12 +706,13 @@
           "options": [
             "本当に「わかる」ためには、「わかる」ように見えることから「くだらない」ものを選び出す必要がある。",
             "私達は「わかりきっている」と思って放り出してしまうが、よく見ると実は本当に「わかっている」とは言えない。",
-            "「どうでもいい」と思ったこをすっきり捨て去ってしまうことが、「わかる」ことを解明するヒントとなる。",
+            "「どうでもいい」と思ったことをすっきり捨て去ってしまうことが、「わかる」ことを解明するヒントとなる。",
             "「くだらない」とか「どうでもいい」と思われるものには、「わかる」へ至るためのヒントが隠されている。"
           ],
           "correctIndex": 3,
           "instruction": "問題9 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "私には、「わからない」と思うことがいくらもある。そういうことを一つ一つつぶして行くのが人生だと思っているから、やることはいくらもある。つまりは、人生とは「わからないの迷路」である。だから、そのさまざまに存在する「わからない」を、まず整理しなければならない。「木を見て森を見ず」とは言うが、「わからないの迷路」に圧倒されているだけの人間は、その逆の、①「森を見て木を見ず」なのである。\n\n巨大なる「わからないの森」は、その実、「わかりうる一本の木」の集大成なのである。だからとりあえず、「わかりうるもの」を探す。手をつけるべきは、「こんなくだらないものの答えが全体像の解明につながるはずはない」と思えるようなところである。\n\n「くだらない」----だから「どうでもいい」と思って放り投げてしまうのは、それを「わかりきっている」と思うからである。つまりそれは、「わかる」のである。「わかる」は「わからない」を解明するためのヒントである。つまりは、（ ② ）ということである。\n\nとりあえず「わかる」----どうでもいいようなことでも、とりあえず「わかる」と思えるようなことを確保する。それであなたは、「わかっている」のである。なにかが「わかる」になれば、「“わかる”とはどのようなことか」という理解が訪れる。それがつまりは、「方向の発見」である。"
+          "passage": "私には、「わからない」と思うことがいくらもある。そういうことを一つ一つつぶして行くのが人生だと思っているから、やることはいくらもある。つまりは、人生とは「わからないの迷路」である。だから、そのさまざまに存在する「わからない」を、まず整理しなければならない。「木を見て森を見ず」とは言うが、「わからないの迷路」に圧倒されているだけの人間は、その逆の、①「森を見て木を見ず」なのである。\n\n巨大なる「わからないの森」は、その実、「わかりうる一本の木」の集大成なのである。だからとりあえず、「わかりうるもの」を探す。手をつけるべきは、「こんなくだらないものの答えが全体像の解明につながるはずはない」と思えるようなところである。\n\n「くだらない」----だから「どうでもいい」と思って放り投げてしまうのは、それを「わかりきっている」と思うからである。つまりそれは、「わかる」のである。「わかる」は「わからない」を解明するためのヒントである。つまりは、（ ② ）ということである。\n\nとりあえず「わかる」----どうでもいいようなことでも、とりあえず「わかる」と思えるようなことを確保する。それであなたは、「わかっている」のである。なにかが「わかる」になれば、「“わかる”とはどのようなことか」という理解が訪れる。それがつまりは、「方向の発見」である。",
+          "explanation": "Kalimat sebelumnya:「『わかる』は『わからない』を解明するためのヒントである」, dan hal yang dianggap「くだらない」adalah hal yang sebenarnya kita pahami. Jadi petunjuknya tersembunyi dalam hal-hal sepele.\nArti jawaban: Pada hal yang dianggap remeh atau tidak penting tersembunyi petunjuk menuju \"mengerti\"."
         },
         {
           "id": "n1_2021_07_bd_soal-54",
@@ -676,7 +725,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題9 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "私には、「わからない」と思うことがいくらもある。そういうことを一つ一つつぶして行くのが人生だと思っているから、やることはいくらもある。つまりは、人生とは「わからないの迷路」である。だから、そのさまざまに存在する「わからない」を、まず整理しなければならない。「木を見て森を見ず」とは言うが、「わからないの迷路」に圧倒されているだけの人間は、その逆の、①「森を見て木を見ず」なのである。\n\n巨大なる「わからないの森」は、その実、「わかりうる一本の木」の集大成なのである。だからとりあえず、「わかりうるもの」を探す。手をつけるべきは、「こんなくだらないものの答えが全体像の解明につながるはずはない」と思えるようなところである。\n\n「くだらない」----だから「どうでもいい」と思って放り投げてしまうのは、それを「わかりきっている」と思うからである。つまりそれは、「わかる」のである。「わかる」は「わからない」を解明するためのヒントである。つまりは、（ ② ）ということである。\n\nとりあえず「わかる」----どうでもいいようなことでも、とりあえず「わかる」と思えるようなことを確保する。それであなたは、「わかっている」のである。なにかが「わかる」になれば、「“わかる”とはどのようなことか」という理解が訪れる。それがつまりは、「方向の発見」である。"
+          "passage": "私には、「わからない」と思うことがいくらもある。そういうことを一つ一つつぶして行くのが人生だと思っているから、やることはいくらもある。つまりは、人生とは「わからないの迷路」である。だから、そのさまざまに存在する「わからない」を、まず整理しなければならない。「木を見て森を見ず」とは言うが、「わからないの迷路」に圧倒されているだけの人間は、その逆の、①「森を見て木を見ず」なのである。\n\n巨大なる「わからないの森」は、その実、「わかりうる一本の木」の集大成なのである。だからとりあえず、「わかりうるもの」を探す。手をつけるべきは、「こんなくだらないものの答えが全体像の解明につながるはずはない」と思えるようなところである。\n\n「くだらない」----だから「どうでもいい」と思って放り投げてしまうのは、それを「わかりきっている」と思うからである。つまりそれは、「わかる」のである。「わかる」は「わからない」を解明するためのヒントである。つまりは、（ ② ）ということである。\n\nとりあえず「わかる」----どうでもいいようなことでも、とりあえず「わかる」と思えるようなことを確保する。それであなたは、「わかっている」のである。なにかが「わかる」になれば、「“わかる”とはどのようなことか」という理解が訪れる。それがつまりは、「方向の発見」である。",
+          "explanation": "Teks:「巨大なる『わからないの森』は、その実、『わかりうる一本の木』の集大成なのである」.\nArti jawaban: Hal yang tampak tidak dimengerti sebenarnya kumpulan hal kecil yang bisa dimengerti."
         },
         {
           "id": "n1_2021_07_bd_soal-55",
@@ -689,7 +739,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題9 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "書を読むという行為が、人間の成長や知的能力の向上に必須のものであることを、かつての社会は経験法則的に理解していたのではないだろうか。素読（注1）などは強制的、修養（注2）的なものではあるが、読書習慣の形成を何よりも重視する教育メソッド（注3）であったことは確かである。しかし、①私たちの世代はどうであろうか。書物というものが映像や音響メディアなどと単純に比較することを許さない必需品であり、読書は基本的な能力であるという確信をいだいてきたものの、近年の社会経済のあり方によって自信を失いかけていたことは否めないのではなかろうか。\n\n活字以外の表現手段が大きな影響力を持つようになったことを②「時代の流れ」と呼ぶのはいいが、文化の変容があまりにも急激なこと、あるいは一つの有力な文化が別のものに置き換えられることには予測しがたい弊害を伴う。活字にもいろいろあるが、書物に特有の楽しみを与えてくれる本、思索の喜びをもたらしてくれる本、人生の支えになるような本が相対的に少なくなったのは、1980年代の半ばごろからで、書店の棚には情報的な本や、映像文化の書籍化をねらった寿命の短いものばかりが目立つようになった。家庭からはスペースの狭さを言い訳に、本棚が姿を消してしまった。\n\nちょうどその頃から映像文化や活字文化の本質を考えるメディア論が盛んになったが、今から思えば従来の活字文化が衰弱した場合にどうなるかという洞察力において、いささか欠けるところがなかっただろうか。\n\n（注1）素読（そどく）：ここでは、意味を考えずに、声を出して読むこと\n\n（注2）修養（しゅうよう）：学問を修め人格を高めること\n\n（注3）メソッド：方法"
+          "passage": "書を読むという行為が、人間の成長や知的能力の向上に必須のものであることを、かつての社会は経験法則的に理解していたのではないだろうか。素読（注1）などは強制的、修養（注2）的なものではあるが、読書習慣の形成を何よりも重視する教育メソッド（注3）であったことは確かである。しかし、①私たちの世代はどうであろうか。書物というものが映像や音響メディアなどと単純に比較することを許さない必需品であり、読書は基本的な能力であるという確信をいだいてきたものの、近年の社会経済のあり方によって自信を失いかけていたことは否めないのではなかろうか。\n\n活字以外の表現手段が大きな影響力を持つようになったことを②「時代の流れ」と呼ぶのはいいが、文化の変容があまりにも急激なこと、あるいは一つの有力な文化が別のものに置き換えられることには予測しがたい弊害を伴う。活字にもいろいろあるが、書物に特有の楽しみを与えてくれる本、思索の喜びをもたらしてくれる本、人生の支えになるような本が相対的に少なくなったのは、1980年代の半ばごろからで、書店の棚には情報的な本や、映像文化の書籍化をねらった寿命の短いものばかりが目立つようになった。家庭からはスペースの狭さを言い訳に、本棚が姿を消してしまった。\n\nちょうどその頃から映像文化や活字文化の本質を考えるメディア論が盛んになったが、今から思えば従来の活字文化が衰弱した場合にどうなるかという洞察力において、いささか欠けるところがなかっただろうか。\n\n（注1）素読（そどく）：ここでは、意味を考えずに、声を出して読むこと\n\n（注2）修養（しゅうよう）：学問を修め人格を高めること\n\n（注3）メソッド：方法",
+          "explanation": "Generasi penulis yakin membaca adalah kemampuan dasar, tetapi「近年の社会経済のあり方によって自信を失いかけていたことは否めない」.\nArti jawaban: Mereka mulai tidak bisa lagi dengan yakin mengatakan bahwa membaca itu mutlak perlu bagi pertumbuhan manusia."
         },
         {
           "id": "n1_2021_07_bd_soal-56",
@@ -702,7 +753,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題9 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "書を読むという行為が、人間の成長や知的能力の向上に必須のものであることを、かつての社会は経験法則的に理解していたのではないだろうか。素読（注1）などは強制的、修養（注2）的なものではあるが、読書習慣の形成を何よりも重視する教育メソッド（注3）であったことは確かである。しかし、①私たちの世代はどうであろうか。書物というものが映像や音響メディアなどと単純に比較することを許さない必需品であり、読書は基本的な能力であるという確信をいだいてきたものの、近年の社会経済のあり方によって自信を失いかけていたことは否めないのではなかろうか。\n\n活字以外の表現手段が大きな影響力を持つようになったことを②「時代の流れ」と呼ぶのはいいが、文化の変容があまりにも急激なこと、あるいは一つの有力な文化が別のものに置き換えられることには予測しがたい弊害を伴う。活字にもいろいろあるが、書物に特有の楽しみを与えてくれる本、思索の喜びをもたらしてくれる本、人生の支えになるような本が相対的に少なくなったのは、1980年代の半ばごろからで、書店の棚には情報的な本や、映像文化の書籍化をねらった寿命の短いものばかりが目立つようになった。家庭からはスペースの狭さを言い訳に、本棚が姿を消してしまった。\n\nちょうどその頃から映像文化や活字文化の本質を考えるメディア論が盛んになったが、今から思えば従来の活字文化が衰弱した場合にどうなるかという洞察力において、いささか欠けるところがなかっただろうか。\n\n（注1）素読（そどく）：ここでは、意味を考えずに、声を出して読むこと\n\n（注2）修養（しゅうよう）：学問を修め人格を高めること\n\n（注3）メソッド：方法"
+          "passage": "書を読むという行為が、人間の成長や知的能力の向上に必須のものであることを、かつての社会は経験法則的に理解していたのではないだろうか。素読（注1）などは強制的、修養（注2）的なものではあるが、読書習慣の形成を何よりも重視する教育メソッド（注3）であったことは確かである。しかし、①私たちの世代はどうであろうか。書物というものが映像や音響メディアなどと単純に比較することを許さない必需品であり、読書は基本的な能力であるという確信をいだいてきたものの、近年の社会経済のあり方によって自信を失いかけていたことは否めないのではなかろうか。\n\n活字以外の表現手段が大きな影響力を持つようになったことを②「時代の流れ」と呼ぶのはいいが、文化の変容があまりにも急激なこと、あるいは一つの有力な文化が別のものに置き換えられることには予測しがたい弊害を伴う。活字にもいろいろあるが、書物に特有の楽しみを与えてくれる本、思索の喜びをもたらしてくれる本、人生の支えになるような本が相対的に少なくなったのは、1980年代の半ばごろからで、書店の棚には情報的な本や、映像文化の書籍化をねらった寿命の短いものばかりが目立つようになった。家庭からはスペースの狭さを言い訳に、本棚が姿を消してしまった。\n\nちょうどその頃から映像文化や活字文化の本質を考えるメディア論が盛んになったが、今から思えば従来の活字文化が衰弱した場合にどうなるかという洞察力において、いささか欠けるところがなかっただろうか。\n\n（注1）素読（そどく）：ここでは、意味を考えずに、声を出して読むこと\n\n（注2）修養（しゅうよう）：学問を修め人格を高めること\n\n（注3）メソッド：方法",
+          "explanation": "Teks:「書店の棚には情報的な本や、映像文化の書籍化をねらった寿命の短いものばかりが目立つようになった」.\nArti jawaban: Buku yang memberi informasi dan buku yang cepat tidak dibaca lagi bertambah banyak."
         },
         {
           "id": "n1_2021_07_bd_soal-57",
@@ -715,7 +767,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題9 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "書を読むという行為が、人間の成長や知的能力の向上に必須のものであることを、かつての社会は経験法則的に理解していたのではないだろうか。素読（注1）などは強制的、修養（注2）的なものではあるが、読書習慣の形成を何よりも重視する教育メソッド（注3）であったことは確かである。しかし、①私たちの世代はどうであろうか。書物というものが映像や音響メディアなどと単純に比較することを許さない必需品であり、読書は基本的な能力であるという確信をいだいてきたものの、近年の社会経済のあり方によって自信を失いかけていたことは否めないのではなかろうか。\n\n活字以外の表現手段が大きな影響力を持つようになったことを②「時代の流れ」と呼ぶのはいいが、文化の変容があまりにも急激なこと、あるいは一つの有力な文化が別のものに置き換えられることには予測しがたい弊害を伴う。活字にもいろいろあるが、書物に特有の楽しみを与えてくれる本、思索の喜びをもたらしてくれる本、人生の支えになるような本が相対的に少なくなったのは、1980年代の半ばごろからで、書店の棚には情報的な本や、映像文化の書籍化をねらった寿命の短いものばかりが目立つようになった。家庭からはスペースの狭さを言い訳に、本棚が姿を消してしまった。\n\nちょうどその頃から映像文化や活字文化の本質を考えるメディア論が盛んになったが、今から思えば従来の活字文化が衰弱した場合にどうなるかという洞察力において、いささか欠けるところがなかっただろうか。\n\n（注1）素読（そどく）：ここでは、意味を考えずに、声を出して読むこと\n\n（注2）修養（しゅうよう）：学問を修め人格を高めること\n\n（注3）メソッド：方法"
+          "passage": "書を読むという行為が、人間の成長や知的能力の向上に必須のものであることを、かつての社会は経験法則的に理解していたのではないだろうか。素読（注1）などは強制的、修養（注2）的なものではあるが、読書習慣の形成を何よりも重視する教育メソッド（注3）であったことは確かである。しかし、①私たちの世代はどうであろうか。書物というものが映像や音響メディアなどと単純に比較することを許さない必需品であり、読書は基本的な能力であるという確信をいだいてきたものの、近年の社会経済のあり方によって自信を失いかけていたことは否めないのではなかろうか。\n\n活字以外の表現手段が大きな影響力を持つようになったことを②「時代の流れ」と呼ぶのはいいが、文化の変容があまりにも急激なこと、あるいは一つの有力な文化が別のものに置き換えられることには予測しがたい弊害を伴う。活字にもいろいろあるが、書物に特有の楽しみを与えてくれる本、思索の喜びをもたらしてくれる本、人生の支えになるような本が相対的に少なくなったのは、1980年代の半ばごろからで、書店の棚には情報的な本や、映像文化の書籍化をねらった寿命の短いものばかりが目立つようになった。家庭からはスペースの狭さを言い訳に、本棚が姿を消してしまった。\n\nちょうどその頃から映像文化や活字文化の本質を考えるメディア論が盛んになったが、今から思えば従来の活字文化が衰弱した場合にどうなるかという洞察力において、いささか欠けるところがなかっただろうか。\n\n（注1）素読（そどく）：ここでは、意味を考えずに、声を出して読むこと\n\n（注2）修養（しゅうよう）：学問を修め人格を高めること\n\n（注3）メソッド：方法",
+          "explanation": "Teks: teori media saat itu「従来の活字文化が衰弱した場合にどうなるかという洞察力において、いささか欠けるところがなかっただろうか」.\nArti jawaban: Tidak melihat jauh ke depan keadaan setelah budaya cetak melemah."
         },
         {
           "id": "n1_2021_07_bd_soal-58",
@@ -728,7 +781,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題10 次の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "そもそも私は、組織内の人間の目標を無理やり一致させる必要はないと思っている。要は、それぞれの目標を達成することが、結果として組織としての目標達成につながればいいのだ。そのために大切なのは、組織の目標と個人の目的に接点を持たせ、双方が最大限の利益を得られるような柔軟性を持った仕組みをつくることである。\n\nラグビーでいえば、チームの目標はもちろん「勝つこと」である。しかし、チームを構成する選手には、それとは別に、それぞれの目的があるかもしれない。「自分のスキルを向上させたい」「日本代表に入るため」「プロ契約をしてもらうため」「ただ、好きだから」というように……。\n\nこうした個人の目的を無視し、ただ「勝つ」というチームの目標だけのためにプレーを強要してしまっては、チームから活力が失われてしまうだろう。\n\n（中略）\n\nたとえば、職場を選ぶ際に「やりたいことをできるかどうか」「自分の資質や可能性を活かせるかどうか」を第一義（注1）に考えるのは当然であるが、最近の若い人の中には「仕事がおもしろくないのなら、嫌な仕事をするくらいなら、さっさと別の企業に転職したほうがいい」と考える人間が増えているという。自分に関係のあること以外にはまったく興味を示さず、会社全体としての目標達成よりも個人の目的や利益を優先させる人間も少なくないようだ。\n\n①こうした傾向について「最近の若い奴は我慢が足りない」とか「自己中心的だ」と結論づけてしまうのは簡単だ。\n\nだが、私はむしろこう考える--会社に対する「価値観」やそこに所属するための「目的」が多様化しているのだと。つまり、かつてのように組織の中で目標が一元化されえなくなったのが「今」という時代なのである。これはよい悪いとか、正しいか正しくないかという以前に、現実なのだ。\n\nであるならば、そうした状況を②嘆いてもしかたがない。むしろ組織にとって重要なのは、彼らをいかに活かしていくかということだろう。「そんな考え方は通用しない」とか「おれの言うことが正しい」と、指導者が旧来（注2）の価値観を押しつけたりしていては、若い人たちはついてこない。離れていくだけである。結果として組織の力は低下してしまう。\n\nそれならば、まずはそれぞれの目的を「許容」してはどうか。そのうえで、「共有」すべきはチームの目標であると全員の意志を統一させ、各自の役割を責任を持って果たさせるのである。そうすれば、個人のモチベーション（注3）を下げることなく、チームとしての目標達成につながっていくはずである。それは、これからの組織運営に欠かせないことだと思う。\n\n（注1）第一義に：最も重要なこととして\n\n（注2）旧来の：昔からの\n\n（注3）モチベーション：意欲"
+          "passage": "そもそも私は、組織内の人間の目標を無理やり一致させる必要はないと思っている。要は、それぞれの目標を達成することが、結果として組織としての目標達成につながればいいのだ。そのために大切なのは、組織の目標と個人の目的に接点を持たせ、双方が最大限の利益を得られるような柔軟性を持った仕組みをつくることである。\n\nラグビーでいえば、チームの目標はもちろん「勝つこと」である。しかし、チームを構成する選手には、それとは別に、それぞれの目的があるかもしれない。「自分のスキルを向上させたい」「日本代表に入るため」「プロ契約をしてもらうため」「ただ、好きだから」というように……。\n\nこうした個人の目的を無視し、ただ「勝つ」というチームの目標だけのためにプレーを強要してしまっては、チームから活力が失われてしまうだろう。\n\n（中略）\n\nたとえば、職場を選ぶ際に「やりたいことをできるかどうか」「自分の資質や可能性を活かせるかどうか」を第一義（注1）に考えるのは当然であるが、最近の若い人の中には「仕事がおもしろくないのなら、嫌な仕事をするくらいなら、さっさと別の企業に転職したほうがいい」と考える人間が増えているという。自分に関係のあること以外にはまったく興味を示さず、会社全体としての目標達成よりも個人の目的や利益を優先させる人間も少なくないようだ。\n\n①こうした傾向について「最近の若い奴は我慢が足りない」とか「自己中心的だ」と結論づけてしまうのは簡単だ。\n\nだが、私はむしろこう考える--会社に対する「価値観」やそこに所属するための「目的」が多様化しているのだと。つまり、かつてのように組織の中で目標が一元化されえなくなったのが「今」という時代なのである。これはよい悪いとか、正しいか正しくないかという以前に、現実なのだ。\n\nであるならば、そうした状況を②嘆いてもしかたがない。むしろ組織にとって重要なのは、彼らをいかに活かしていくかということだろう。「そんな考え方は通用しない」とか「おれの言うことが正しい」と、指導者が旧来（注2）の価値観を押しつけたりしていては、若い人たちはついてこない。離れていくだけである。結果として組織の力は低下してしまう。\n\nそれならば、まずはそれぞれの目的を「許容」してはどうか。そのうえで、「共有」すべきはチームの目標であると全員の意志を統一させ、各自の役割を責任を持って果たさせるのである。そうすれば、個人のモチベーション（注3）を下げることなく、チームとしての目標達成につながっていくはずである。それは、これからの組織運営に欠かせないことだと思う。\n\n（注1）第一義に：最も重要なこととして\n\n（注2）旧来の：昔からの\n\n（注3）モチベーション：意欲",
+          "explanation": "Teks:「個人の目的を無視し、ただ『勝つ』というチームの目標だけのためにプレーを強要してしまっては、チームから活力が失われてしまう」. Penulis justru berpendapat tujuan pribadi tidak perlu dipaksa sama, jadi pilihan 4 keliru.\nArti jawaban: Jika hanya menuntut kemenangan tanpa memikirkan tujuan tiap orang, tim tidak akan kuat."
         },
         {
           "id": "n1_2021_07_bd_soal-59",
@@ -741,7 +795,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題10 次の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "そもそも私は、組織内の人間の目標を無理やり一致させる必要はないと思っている。要は、それぞれの目標を達成することが、結果として組織としての目標達成につながればいいのだ。そのために大切なのは、組織の目標と個人の目的に接点を持たせ、双方が最大限の利益を得られるような柔軟性を持った仕組みをつくることである。\n\nラグビーでいえば、チームの目標はもちろん「勝つこと」である。しかし、チームを構成する選手には、それとは別に、それぞれの目的があるかもしれない。「自分のスキルを向上させたい」「日本代表に入るため」「プロ契約をしてもらうため」「ただ、好きだから」というように……。\n\nこうした個人の目的を無視し、ただ「勝つ」というチームの目標だけのためにプレーを強要してしまっては、チームから活力が失われてしまうだろう。\n\n（中略）\n\nたとえば、職場を選ぶ際に「やりたいことをできるかどうか」「自分の資質や可能性を活かせるかどうか」を第一義（注1）に考えるのは当然であるが、最近の若い人の中には「仕事がおもしろくないのなら、嫌な仕事をするくらいなら、さっさと別の企業に転職したほうがいい」と考える人間が増えているという。自分に関係のあること以外にはまったく興味を示さず、会社全体としての目標達成よりも個人の目的や利益を優先させる人間も少なくないようだ。\n\n①こうした傾向について「最近の若い奴は我慢が足りない」とか「自己中心的だ」と結論づけてしまうのは簡単だ。\n\nだが、私はむしろこう考える--会社に対する「価値観」やそこに所属するための「目的」が多様化しているのだと。つまり、かつてのように組織の中で目標が一元化されえなくなったのが「今」という時代なのである。これはよい悪いとか、正しいか正しくないかという以前に、現実なのだ。\n\nであるならば、そうした状況を②嘆いてもしかたがない。むしろ組織にとって重要なのは、彼らをいかに活かしていくかということだろう。「そんな考え方は通用しない」とか「おれの言うことが正しい」と、指導者が旧来（注2）の価値観を押しつけたりしていては、若い人たちはついてこない。離れていくだけである。結果として組織の力は低下してしまう。\n\nそれならば、まずはそれぞれの目的を「許容」してはどうか。そのうえで、「共有」すべきはチームの目標であると全員の意志を統一させ、各自の役割を責任を持って果たさせるのである。そうすれば、個人のモチベーション（注3）を下げることなく、チームとしての目標達成につながっていくはずである。それは、これからの組織運営に欠かせないことだと思う。\n\n（注1）第一義に：最も重要なこととして\n\n（注2）旧来の：昔からの\n\n（注3）モチベーション：意欲"
+          "passage": "そもそも私は、組織内の人間の目標を無理やり一致させる必要はないと思っている。要は、それぞれの目標を達成することが、結果として組織としての目標達成につながればいいのだ。そのために大切なのは、組織の目標と個人の目的に接点を持たせ、双方が最大限の利益を得られるような柔軟性を持った仕組みをつくることである。\n\nラグビーでいえば、チームの目標はもちろん「勝つこと」である。しかし、チームを構成する選手には、それとは別に、それぞれの目的があるかもしれない。「自分のスキルを向上させたい」「日本代表に入るため」「プロ契約をしてもらうため」「ただ、好きだから」というように……。\n\nこうした個人の目的を無視し、ただ「勝つ」というチームの目標だけのためにプレーを強要してしまっては、チームから活力が失われてしまうだろう。\n\n（中略）\n\nたとえば、職場を選ぶ際に「やりたいことをできるかどうか」「自分の資質や可能性を活かせるかどうか」を第一義（注1）に考えるのは当然であるが、最近の若い人の中には「仕事がおもしろくないのなら、嫌な仕事をするくらいなら、さっさと別の企業に転職したほうがいい」と考える人間が増えているという。自分に関係のあること以外にはまったく興味を示さず、会社全体としての目標達成よりも個人の目的や利益を優先させる人間も少なくないようだ。\n\n①こうした傾向について「最近の若い奴は我慢が足りない」とか「自己中心的だ」と結論づけてしまうのは簡単だ。\n\nだが、私はむしろこう考える--会社に対する「価値観」やそこに所属するための「目的」が多様化しているのだと。つまり、かつてのように組織の中で目標が一元化されえなくなったのが「今」という時代なのである。これはよい悪いとか、正しいか正しくないかという以前に、現実なのだ。\n\nであるならば、そうした状況を②嘆いてもしかたがない。むしろ組織にとって重要なのは、彼らをいかに活かしていくかということだろう。「そんな考え方は通用しない」とか「おれの言うことが正しい」と、指導者が旧来（注2）の価値観を押しつけたりしていては、若い人たちはついてこない。離れていくだけである。結果として組織の力は低下してしまう。\n\nそれならば、まずはそれぞれの目的を「許容」してはどうか。そのうえで、「共有」すべきはチームの目標であると全員の意志を統一させ、各自の役割を責任を持って果たさせるのである。そうすれば、個人のモチベーション（注3）を下げることなく、チームとしての目標達成につながっていくはずである。それは、これからの組織運営に欠かせないことだと思う。\n\n（注1）第一義に：最も重要なこととして\n\n（注2）旧来の：昔からの\n\n（注3）モチベーション：意欲",
+          "explanation": "「こうした傾向」merujuk anak muda yang berpikir「嫌な仕事をするくらいなら、さっさと別の企業に転職したほうがいい」dan hanya peduli hal yang berhubungan dengan diri sendiri.\nArti jawaban: Tidak mau melakukan pekerjaan yang tidak ingin dilakukan."
         },
         {
           "id": "n1_2021_07_bd_soal-60",
@@ -754,7 +809,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題10 次の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "そもそも私は、組織内の人間の目標を無理やり一致させる必要はないと思っている。要は、それぞれの目標を達成することが、結果として組織としての目標達成につながればいいのだ。そのために大切なのは、組織の目標と個人の目的に接点を持たせ、双方が最大限の利益を得られるような柔軟性を持った仕組みをつくることである。\n\nラグビーでいえば、チームの目標はもちろん「勝つこと」である。しかし、チームを構成する選手には、それとは別に、それぞれの目的があるかもしれない。「自分のスキルを向上させたい」「日本代表に入るため」「プロ契約をしてもらうため」「ただ、好きだから」というように……。\n\nこうした個人の目的を無視し、ただ「勝つ」というチームの目標だけのためにプレーを強要してしまっては、チームから活力が失われてしまうだろう。\n\n（中略）\n\nたとえば、職場を選ぶ際に「やりたいことをできるかどうか」「自分の資質や可能性を活かせるかどうか」を第一義（注1）に考えるのは当然であるが、最近の若い人の中には「仕事がおもしろくないのなら、嫌な仕事をするくらいなら、さっさと別の企業に転職したほうがいい」と考える人間が増えているという。自分に関係のあること以外にはまったく興味を示さず、会社全体としての目標達成よりも個人の目的や利益を優先させる人間も少なくないようだ。\n\n①こうした傾向について「最近の若い奴は我慢が足りない」とか「自己中心的だ」と結論づけてしまうのは簡単だ。\n\nだが、私はむしろこう考える--会社に対する「価値観」やそこに所属するための「目的」が多様化しているのだと。つまり、かつてのように組織の中で目標が一元化されえなくなったのが「今」という時代なのである。これはよい悪いとか、正しいか正しくないかという以前に、現実なのだ。\n\nであるならば、そうした状況を②嘆いてもしかたがない。むしろ組織にとって重要なのは、彼らをいかに活かしていくかということだろう。「そんな考え方は通用しない」とか「おれの言うことが正しい」と、指導者が旧来（注2）の価値観を押しつけたりしていては、若い人たちはついてこない。離れていくだけである。結果として組織の力は低下してしまう。\n\nそれならば、まずはそれぞれの目的を「許容」してはどうか。そのうえで、「共有」すべきはチームの目標であると全員の意志を統一させ、各自の役割を責任を持って果たさせるのである。そうすれば、個人のモチベーション（注3）を下げることなく、チームとしての目標達成につながっていくはずである。それは、これからの組織運営に欠かせないことだと思う。\n\n（注1）第一義に：最も重要なこととして\n\n（注2）旧来の：昔からの\n\n（注3）モチベーション：意欲"
+          "passage": "そもそも私は、組織内の人間の目標を無理やり一致させる必要はないと思っている。要は、それぞれの目標を達成することが、結果として組織としての目標達成につながればいいのだ。そのために大切なのは、組織の目標と個人の目的に接点を持たせ、双方が最大限の利益を得られるような柔軟性を持った仕組みをつくることである。\n\nラグビーでいえば、チームの目標はもちろん「勝つこと」である。しかし、チームを構成する選手には、それとは別に、それぞれの目的があるかもしれない。「自分のスキルを向上させたい」「日本代表に入るため」「プロ契約をしてもらうため」「ただ、好きだから」というように……。\n\nこうした個人の目的を無視し、ただ「勝つ」というチームの目標だけのためにプレーを強要してしまっては、チームから活力が失われてしまうだろう。\n\n（中略）\n\nたとえば、職場を選ぶ際に「やりたいことをできるかどうか」「自分の資質や可能性を活かせるかどうか」を第一義（注1）に考えるのは当然であるが、最近の若い人の中には「仕事がおもしろくないのなら、嫌な仕事をするくらいなら、さっさと別の企業に転職したほうがいい」と考える人間が増えているという。自分に関係のあること以外にはまったく興味を示さず、会社全体としての目標達成よりも個人の目的や利益を優先させる人間も少なくないようだ。\n\n①こうした傾向について「最近の若い奴は我慢が足りない」とか「自己中心的だ」と結論づけてしまうのは簡単だ。\n\nだが、私はむしろこう考える--会社に対する「価値観」やそこに所属するための「目的」が多様化しているのだと。つまり、かつてのように組織の中で目標が一元化されえなくなったのが「今」という時代なのである。これはよい悪いとか、正しいか正しくないかという以前に、現実なのだ。\n\nであるならば、そうした状況を②嘆いてもしかたがない。むしろ組織にとって重要なのは、彼らをいかに活かしていくかということだろう。「そんな考え方は通用しない」とか「おれの言うことが正しい」と、指導者が旧来（注2）の価値観を押しつけたりしていては、若い人たちはついてこない。離れていくだけである。結果として組織の力は低下してしまう。\n\nそれならば、まずはそれぞれの目的を「許容」してはどうか。そのうえで、「共有」すべきはチームの目標であると全員の意志を統一させ、各自の役割を責任を持って果たさせるのである。そうすれば、個人のモチベーション（注3）を下げることなく、チームとしての目標達成につながっていくはずである。それは、これからの組織運営に欠かせないことだと思う。\n\n（注1）第一義に：最も重要なこととして\n\n（注2）旧来の：昔からの\n\n（注3）モチベーション：意欲",
+          "explanation": "Penulis menganggap nilai dan tujuan orang terhadap perusahaan「多様化している」, dan ini adalah kenyataan zaman sekarang, bukan soal baik atau buruk.\nArti jawaban: Karena sekarang zaman di mana dalam organisasi ada orang dengan nilai dan tujuan yang beragam."
         },
         {
           "id": "n1_2021_07_bd_soal-61",
@@ -767,7 +823,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題10 次の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "そもそも私は、組織内の人間の目標を無理やり一致させる必要はないと思っている。要は、それぞれの目標を達成することが、結果として組織としての目標達成につながればいいのだ。そのために大切なのは、組織の目標と個人の目的に接点を持たせ、双方が最大限の利益を得られるような柔軟性を持った仕組みをつくることである。\n\nラグビーでいえば、チームの目標はもちろん「勝つこと」である。しかし、チームを構成する選手には、それとは別に、それぞれの目的があるかもしれない。「自分のスキルを向上させたい」「日本代表に入るため」「プロ契約をしてもらうため」「ただ、好きだから」というように……。\n\nこうした個人の目的を無視し、ただ「勝つ」というチームの目標だけのためにプレーを強要してしまっては、チームから活力が失われてしまうだろう。\n\n（中略）\n\nたとえば、職場を選ぶ際に「やりたいことをできるかどうか」「自分の資質や可能性を活かせるかどうか」を第一義（注1）に考えるのは当然であるが、最近の若い人の中には「仕事がおもしろくないのなら、嫌な仕事をするくらいなら、さっさと別の企業に転職したほうがいい」と考える人間が増えているという。自分に関係のあること以外にはまったく興味を示さず、会社全体としての目標達成よりも個人の目的や利益を優先させる人間も少なくないようだ。\n\n①こうした傾向について「最近の若い奴は我慢が足りない」とか「自己中心的だ」と結論づけてしまうのは簡単だ。\n\nだが、私はむしろこう考える--会社に対する「価値観」やそこに所属するための「目的」が多様化しているのだと。つまり、かつてのように組織の中で目標が一元化されえなくなったのが「今」という時代なのである。これはよい悪いとか、正しいか正しくないかという以前に、現実なのだ。\n\nであるならば、そうした状況を②嘆いてもしかたがない。むしろ組織にとって重要なのは、彼らをいかに活かしていくかということだろう。「そんな考え方は通用しない」とか「おれの言うことが正しい」と、指導者が旧来（注2）の価値観を押しつけたりしていては、若い人たちはついてこない。離れていくだけである。結果として組織の力は低下してしまう。\n\nそれならば、まずはそれぞれの目的を「許容」してはどうか。そのうえで、「共有」すべきはチームの目標であると全員の意志を統一させ、各自の役割を責任を持って果たさせるのである。そうすれば、個人のモチベーション（注3）を下げることなく、チームとしての目標達成につながっていくはずである。それは、これからの組織運営に欠かせないことだと思う。\n\n（注1）第一義に：最も重要なこととして\n\n（注2）旧来の：昔からの\n\n（注3）モチベーション：意欲"
+          "passage": "そもそも私は、組織内の人間の目標を無理やり一致させる必要はないと思っている。要は、それぞれの目標を達成することが、結果として組織としての目標達成につながればいいのだ。そのために大切なのは、組織の目標と個人の目的に接点を持たせ、双方が最大限の利益を得られるような柔軟性を持った仕組みをつくることである。\n\nラグビーでいえば、チームの目標はもちろん「勝つこと」である。しかし、チームを構成する選手には、それとは別に、それぞれの目的があるかもしれない。「自分のスキルを向上させたい」「日本代表に入るため」「プロ契約をしてもらうため」「ただ、好きだから」というように……。\n\nこうした個人の目的を無視し、ただ「勝つ」というチームの目標だけのためにプレーを強要してしまっては、チームから活力が失われてしまうだろう。\n\n（中略）\n\nたとえば、職場を選ぶ際に「やりたいことをできるかどうか」「自分の資質や可能性を活かせるかどうか」を第一義（注1）に考えるのは当然であるが、最近の若い人の中には「仕事がおもしろくないのなら、嫌な仕事をするくらいなら、さっさと別の企業に転職したほうがいい」と考える人間が増えているという。自分に関係のあること以外にはまったく興味を示さず、会社全体としての目標達成よりも個人の目的や利益を優先させる人間も少なくないようだ。\n\n①こうした傾向について「最近の若い奴は我慢が足りない」とか「自己中心的だ」と結論づけてしまうのは簡単だ。\n\nだが、私はむしろこう考える--会社に対する「価値観」やそこに所属するための「目的」が多様化しているのだと。つまり、かつてのように組織の中で目標が一元化されえなくなったのが「今」という時代なのである。これはよい悪いとか、正しいか正しくないかという以前に、現実なのだ。\n\nであるならば、そうした状況を②嘆いてもしかたがない。むしろ組織にとって重要なのは、彼らをいかに活かしていくかということだろう。「そんな考え方は通用しない」とか「おれの言うことが正しい」と、指導者が旧来（注2）の価値観を押しつけたりしていては、若い人たちはついてこない。離れていくだけである。結果として組織の力は低下してしまう。\n\nそれならば、まずはそれぞれの目的を「許容」してはどうか。そのうえで、「共有」すべきはチームの目標であると全員の意志を統一させ、各自の役割を責任を持って果たさせるのである。そうすれば、個人のモチベーション（注3）を下げることなく、チームとしての目標達成につながっていくはずである。それは、これからの組織運営に欠かせないことだと思う。\n\n（注1）第一義に：最も重要なこととして\n\n（注2）旧来の：昔からの\n\n（注3）モチベーション：意欲",
+          "explanation": "Teks:「まずはそれぞれの目的を『許容』…『共有』すべきはチームの目標であると全員の意志を統一させ、各自の役割を責任を持って果たさせる」.\nArti jawaban: Menerima tujuan pribadi, lalu membuat tiap orang menjalankan perannya demi tujuan tim."
         },
         {
           "id": "n1_2021_07_bd_soal-62",
@@ -780,7 +837,8 @@
           ],
           "correctIndex": 2,
           "instruction": "問題11 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "A\n\n企業の採用試験では、必ず志望動機を書いて提出する。もちろん仕事を希望する理由を書くのだが、大切な点が抜けている場合がある。「なぜ、その会社でなければならないのか」が明確に書かれていない場合だ。例えば、出版社への応募書類で、志望動機として「感動させる本が作りたい」としか書かれていなかったら、この人は出版社に入りたいだけで、その出版社に入りたいわけではないと思われてしまうだろう。他社ではなく、どうしてもその会社に入りたいという強い意志を相手に伝えることが重要だ。\n\nそのためには、まずは情報収集が欠かせない。特徴や経営方針を正しく理解したうえで、自分がその会社でどのような仕事ができるかという視点でまとめていく。そうすれば、なぜその会社なのかが明確な志望動機が書けるだろう。\n\nB\n\n就職試験において、志望動機はどのように書けばいいのか。自分の能力や経験を最大限にアピールすることが重要だと思うかもしれないが、それらを入社後にどのように生かせるかを書かなければ、説得力のある志望動機とは言えない。\n\n特に、規模や製品、経営者など、企業の特徴のようなホームページを見れば分かる情報を、ただ並べて書くだけでは、意欲は伝わらない。具体的な業務の内容に触れながら、自分の能力や経験と結びつけて説明することが必要だ。業務の内容をよく調べ、その企業で求められている能力や技術を分析して、それらの要求に自分が応じられるということをアピールするべきだ。"
+          "passage": "A\n\n企業の採用試験では、必ず志望動機を書いて提出する。もちろん仕事を希望する理由を書くのだが、大切な点が抜けている場合がある。「なぜ、その会社でなければならないのか」が明確に書かれていない場合だ。例えば、出版社への応募書類で、志望動機として「感動させる本が作りたい」としか書かれていなかったら、この人は出版社に入りたいだけで、その出版社に入りたいわけではないと思われてしまうだろう。他社ではなく、どうしてもその会社に入りたいという強い意志を相手に伝えることが重要だ。\n\nそのためには、まずは情報収集が欠かせない。特徴や経営方針を正しく理解したうえで、自分がその会社でどのような仕事ができるかという視点でまとめていく。そうすれば、なぜその会社なのかが明確な志望動機が書けるだろう。\n\nB\n\n就職試験において、志望動機はどのように書けばいいのか。自分の能力や経験を最大限にアピールすることが重要だと思うかもしれないが、それらを入社後にどのように生かせるかを書かなければ、説得力のある志望動機とは言えない。\n\n特に、規模や製品、経営者など、企業の特徴のようなホームページを見れば分かる情報を、ただ並べて書くだけでは、意欲は伝わらない。具体的な業務の内容に触れながら、自分の能力や経験と結びつけて説明することが必要だ。業務の内容をよく調べ、その企業で求められている能力や技術を分析して、それらの要求に自分が応じられるということをアピールするべきだ。",
+          "explanation": "A: masalahnya tidak jelas「なぜ、その会社でなければならないのか」. B: tanpa menyinggung「具体的な業務の内容」, motivasi tidak meyakinkan.\nArti jawaban: A menyebut alasan harus di perusahaan itu tidak tertulis; B menyebut isi pekerjaan perusahaan itu tidak tertulis."
         },
         {
           "id": "n1_2021_07_bd_soal-63",
@@ -793,7 +851,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題11 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "A\n\n企業の採用試験では、必ず志望動機を書いて提出する。もちろん仕事を希望する理由を書くのだが、大切な点が抜けている場合がある。「なぜ、その会社でなければならないのか」が明確に書かれていない場合だ。例えば、出版社への応募書類で、志望動機として「感動させる本が作りたい」としか書かれていなかったら、この人は出版社に入りたいだけで、その出版社に入りたいわけではないと思われてしまうだろう。他社ではなく、どうしてもその会社に入りたいという強い意志を相手に伝えることが重要だ。\n\nそのためには、まずは情報収集が欠かせない。特徴や経営方針を正しく理解したうえで、自分がその会社でどのような仕事ができるかという視点でまとめていく。そうすれば、なぜその会社なのかが明確な志望動機が書けるだろう。\n\nB\n\n就職試験において、志望動機はどのように書けばいいのか。自分の能力や経験を最大限にアピールすることが重要だと思うかもしれないが、それらを入社後にどのように生かせるかを書かなければ、説得力のある志望動機とは言えない。\n\n特に、規模や製品、経営者など、企業の特徴のようなホームページを見れば分かる情報を、ただ並べて書くだけでは、意欲は伝わらない。具体的な業務の内容に触れながら、自分の能力や経験と結びつけて説明することが必要だ。業務の内容をよく調べ、その企業で求められている能力や技術を分析して、それらの要求に自分が応じられるということをアピールするべきだ。"
+          "passage": "A\n\n企業の採用試験では、必ず志望動機を書いて提出する。もちろん仕事を希望する理由を書くのだが、大切な点が抜けている場合がある。「なぜ、その会社でなければならないのか」が明確に書かれていない場合だ。例えば、出版社への応募書類で、志望動機として「感動させる本が作りたい」としか書かれていなかったら、この人は出版社に入りたいだけで、その出版社に入りたいわけではないと思われてしまうだろう。他社ではなく、どうしてもその会社に入りたいという強い意志を相手に伝えることが重要だ。\n\nそのためには、まずは情報収集が欠かせない。特徴や経営方針を正しく理解したうえで、自分がその会社でどのような仕事ができるかという視点でまとめていく。そうすれば、なぜその会社なのかが明確な志望動機が書けるだろう。\n\nB\n\n就職試験において、志望動機はどのように書けばいいのか。自分の能力や経験を最大限にアピールすることが重要だと思うかもしれないが、それらを入社後にどのように生かせるかを書かなければ、説得力のある志望動機とは言えない。\n\n特に、規模や製品、経営者など、企業の特徴のようなホームページを見れば分かる情報を、ただ並べて書くだけでは、意欲は伝わらない。具体的な業務の内容に触れながら、自分の能力や経験と結びつけて説明することが必要だ。業務の内容をよく調べ、その企業で求められている能力や技術を分析して、それらの要求に自分が応じられるということをアピールするべきだ。",
+          "explanation": "A:「自分がその会社でどのような仕事ができるか」. B: tulis bagaimana kemampuan dipakai「入社後に」dan tunjukkan bahwa diri bisa memenuhi kebutuhan perusahaan. Keduanya menekankan kontribusi kepada perusahaan.\nArti jawaban: Menulis dengan memikirkan bagaimana diri bisa berkontribusi untuk perusahaan itu."
         },
         {
           "id": "n1_2021_07_bd_soal-64",
@@ -806,7 +865,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題12 次の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "人間の生存に不可欠なのは衣食住ですが、人間というのは、それだけでは生きていけない生きものです。衣食住に加えて何が必要かというと、それは自尊心です。自尊心というと、高慢さを連想して、悪いイメージを持っている人が多いようですが、私がここで言う自尊心とは、「自分には生きていくだけの価値がある」と思うこと、極端に言えば、「この世界のなかでいくらかの場所を占領し、食べものを食べ、水を飲み、空気を吸って生きていてもかまわないのだ」と思うことです。\n\nそう信じられなくなったとき、私たちは生きつづけるために必要な気力を失い、ときには命を絶つことさえあります。\n\nじつは、人間のさまざまな行動は、この自尊心の働きに支配されているのだと考えると、とてもよく理解できます。私たちに、一生にわたる自尊心の①基盤を与えてくれるのは、言うまでもなく、幼いときに育ててくれる親や、それにかわる人たちの、無条件の愛情です。幼い子どもにとっては、自分の家族が全世界ですから、そのなかで大切にしてもらえれば、自分の価値を信じるのはたやすいことです。しかし、そこで与えられるのは基盤にすぎず、保育園、幼稚園などの集団に入ると、親の愛の上に築いた自尊心はもろくも崩れてしまいます。自分にとっては絶対であった親が、世の中のたくさんの人たちの一人にすぎないのなら、その親に保証してもらった自分の値打ちも、ちっぽけなものにすぎないことになるからです。\n\nそこから、子ども自身による、自尊心回復のための戦いがはじまります。幼い子どもというのは、無邪気な会話をしているかと思うと、親の持ちものの自慢をしたり、何かを持っていない子をのけ（注1）ものにしたりといった、「子どもらしくない」と言いたくなるようなふるまいをはじめるものです。しかしこれらは、子どもなりの自尊心回復の手段なのであって、その意味ではきわめて②「子どもらしい」のです。不幸にして家庭の愛情がじゅうぶんでなかったり、「いい子」でいないと愛してもらえなかったりする子どもたちは、すべてを自力で獲得しないといけませんから、とりわけ競争での勝ち負けにこだわることになりがちです。子どもたちのそんな様子に、大人はつい眉（注2）をひそめたくなりますが、生きるために自尊心がどれほど必要かを考えれば、無理のないことだと理解できます。\n\n（注1）のけものにする：仲間はずれにする\n\n（注2）眉（まゆ）をひそめる：不愉快な気持ちを表す"
+          "passage": "人間の生存に不可欠なのは衣食住ですが、人間というのは、それだけでは生きていけない生きものです。衣食住に加えて何が必要かというと、それは自尊心です。自尊心というと、高慢さを連想して、悪いイメージを持っている人が多いようですが、私がここで言う自尊心とは、「自分には生きていくだけの価値がある」と思うこと、極端に言えば、「この世界のなかでいくらかの場所を占領し、食べものを食べ、水を飲み、空気を吸って生きていてもかまわないのだ」と思うことです。\n\nそう信じられなくなったとき、私たちは生きつづけるために必要な気力を失い、ときには命を絶つことさえあります。\n\nじつは、人間のさまざまな行動は、この自尊心の働きに支配されているのだと考えると、とてもよく理解できます。私たちに、一生にわたる自尊心の①基盤を与えてくれるのは、言うまでもなく、幼いときに育ててくれる親や、それにかわる人たちの、無条件の愛情です。幼い子どもにとっては、自分の家族が全世界ですから、そのなかで大切にしてもらえれば、自分の価値を信じるのはたやすいことです。しかし、そこで与えられるのは基盤にすぎず、保育園、幼稚園などの集団に入ると、親の愛の上に築いた自尊心はもろくも崩れてしまいます。自分にとっては絶対であった親が、世の中のたくさんの人たちの一人にすぎないのなら、その親に保証してもらった自分の値打ちも、ちっぽけなものにすぎないことになるからです。\n\nそこから、子ども自身による、自尊心回復のための戦いがはじまります。幼い子どもというのは、無邪気な会話をしているかと思うと、親の持ちものの自慢をしたり、何かを持っていない子をのけ（注1）ものにしたりといった、「子どもらしくない」と言いたくなるようなふるまいをはじめるものです。しかしこれらは、子どもなりの自尊心回復の手段なのであって、その意味ではきわめて②「子どもらしい」のです。不幸にして家庭の愛情がじゅうぶんでなかったり、「いい子」でいないと愛してもらえなかったりする子どもたちは、すべてを自力で獲得しないといけませんから、とりわけ競争での勝ち負けにこだわることになりがちです。子どもたちのそんな様子に、大人はつい眉（注2）をひそめたくなりますが、生きるために自尊心がどれほど必要かを考えれば、無理のないことだと理解できます。\n\n（注1）のけものにする：仲間はずれにする\n\n（注2）眉（まゆ）をひそめる：不愉快な気持ちを表す",
+          "explanation": "Teks:「一生にわたる自尊心の基盤を与えてくれるのは、…親や、それにかわる人たちの、無条件の愛情」.\nArti jawaban: Dengan dicintai orang tua atau orang di sekitarnya semasa kecil."
         },
         {
           "id": "n1_2021_07_bd_soal-65",
@@ -819,7 +879,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題12 次の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "人間の生存に不可欠なのは衣食住ですが、人間というのは、それだけでは生きていけない生きものです。衣食住に加えて何が必要かというと、それは自尊心です。自尊心というと、高慢さを連想して、悪いイメージを持っている人が多いようですが、私がここで言う自尊心とは、「自分には生きていくだけの価値がある」と思うこと、極端に言えば、「この世界のなかでいくらかの場所を占領し、食べものを食べ、水を飲み、空気を吸って生きていてもかまわないのだ」と思うことです。\n\nそう信じられなくなったとき、私たちは生きつづけるために必要な気力を失い、ときには命を絶つことさえあります。\n\nじつは、人間のさまざまな行動は、この自尊心の働きに支配されているのだと考えると、とてもよく理解できます。私たちに、一生にわたる自尊心の①基盤を与えてくれるのは、言うまでもなく、幼いときに育ててくれる親や、それにかわる人たちの、無条件の愛情です。幼い子どもにとっては、自分の家族が全世界ですから、そのなかで大切にしてもらえれば、自分の価値を信じるのはたやすいことです。しかし、そこで与えられるのは基盤にすぎず、保育園、幼稚園などの集団に入ると、親の愛の上に築いた自尊心はもろくも崩れてしまいます。自分にとっては絶対であった親が、世の中のたくさんの人たちの一人にすぎないのなら、その親に保証してもらった自分の値打ちも、ちっぽけなものにすぎないことになるからです。\n\nそこから、子ども自身による、自尊心回復のための戦いがはじまります。幼い子どもというのは、無邪気な会話をしているかと思うと、親の持ちものの自慢をしたり、何かを持っていない子をのけ（注1）ものにしたりといった、「子どもらしくない」と言いたくなるようなふるまいをはじめるものです。しかしこれらは、子どもなりの自尊心回復の手段なのであって、その意味ではきわめて②「子どもらしい」のです。不幸にして家庭の愛情がじゅうぶんでなかったり、「いい子」でいないと愛してもらえなかったりする子どもたちは、すべてを自力で獲得しないといけませんから、とりわけ競争での勝ち負けにこだわることになりがちです。子どもたちのそんな様子に、大人はつい眉（注2）をひそめたくなりますが、生きるために自尊心がどれほど必要かを考えれば、無理のないことだと理解できます。\n\n（注1）のけものにする：仲間はずれにする\n\n（注2）眉（まゆ）をひそめる：不愉快な気持ちを表す"
+          "passage": "人間の生存に不可欠なのは衣食住ですが、人間というのは、それだけでは生きていけない生きものです。衣食住に加えて何が必要かというと、それは自尊心です。自尊心というと、高慢さを連想して、悪いイメージを持っている人が多いようですが、私がここで言う自尊心とは、「自分には生きていくだけの価値がある」と思うこと、極端に言えば、「この世界のなかでいくらかの場所を占領し、食べものを食べ、水を飲み、空気を吸って生きていてもかまわないのだ」と思うことです。\n\nそう信じられなくなったとき、私たちは生きつづけるために必要な気力を失い、ときには命を絶つことさえあります。\n\nじつは、人間のさまざまな行動は、この自尊心の働きに支配されているのだと考えると、とてもよく理解できます。私たちに、一生にわたる自尊心の①基盤を与えてくれるのは、言うまでもなく、幼いときに育ててくれる親や、それにかわる人たちの、無条件の愛情です。幼い子どもにとっては、自分の家族が全世界ですから、そのなかで大切にしてもらえれば、自分の価値を信じるのはたやすいことです。しかし、そこで与えられるのは基盤にすぎず、保育園、幼稚園などの集団に入ると、親の愛の上に築いた自尊心はもろくも崩れてしまいます。自分にとっては絶対であった親が、世の中のたくさんの人たちの一人にすぎないのなら、その親に保証してもらった自分の値打ちも、ちっぽけなものにすぎないことになるからです。\n\nそこから、子ども自身による、自尊心回復のための戦いがはじまります。幼い子どもというのは、無邪気な会話をしているかと思うと、親の持ちものの自慢をしたり、何かを持っていない子をのけ（注1）ものにしたりといった、「子どもらしくない」と言いたくなるようなふるまいをはじめるものです。しかしこれらは、子どもなりの自尊心回復の手段なのであって、その意味ではきわめて②「子どもらしい」のです。不幸にして家庭の愛情がじゅうぶんでなかったり、「いい子」でいないと愛してもらえなかったりする子どもたちは、すべてを自力で獲得しないといけませんから、とりわけ競争での勝ち負けにこだわることになりがちです。子どもたちのそんな様子に、大人はつい眉（注2）をひそめたくなりますが、生きるために自尊心がどれほど必要かを考えれば、無理のないことだと理解できます。\n\n（注1）のけものにする：仲間はずれにする\n\n（注2）眉（まゆ）をひそめる：不愉快な気持ちを表す",
+          "explanation": "Di dalam kelompok, anak sadar orang tuanya hanyalah salah satu dari banyak orang, jadi「その親に保証してもらった自分の値打ちも、ちっぽけなものにすぎない」.\nArti jawaban: Karena ia merasa nilai dirinya yang dijamin orang tua ternyata kecil."
         },
         {
           "id": "n1_2021_07_bd_soal-66",
@@ -832,7 +893,8 @@
           ],
           "correctIndex": 3,
           "instruction": "問題12 次の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "人間の生存に不可欠なのは衣食住ですが、人間というのは、それだけでは生きていけない生きものです。衣食住に加えて何が必要かというと、それは自尊心です。自尊心というと、高慢さを連想して、悪いイメージを持っている人が多いようですが、私がここで言う自尊心とは、「自分には生きていくだけの価値がある」と思うこと、極端に言えば、「この世界のなかでいくらかの場所を占領し、食べものを食べ、水を飲み、空気を吸って生きていてもかまわないのだ」と思うことです。\n\nそう信じられなくなったとき、私たちは生きつづけるために必要な気力を失い、ときには命を絶つことさえあります。\n\nじつは、人間のさまざまな行動は、この自尊心の働きに支配されているのだと考えると、とてもよく理解できます。私たちに、一生にわたる自尊心の①基盤を与えてくれるのは、言うまでもなく、幼いときに育ててくれる親や、それにかわる人たちの、無条件の愛情です。幼い子どもにとっては、自分の家族が全世界ですから、そのなかで大切にしてもらえれば、自分の価値を信じるのはたやすいことです。しかし、そこで与えられるのは基盤にすぎず、保育園、幼稚園などの集団に入ると、親の愛の上に築いた自尊心はもろくも崩れてしまいます。自分にとっては絶対であった親が、世の中のたくさんの人たちの一人にすぎないのなら、その親に保証してもらった自分の値打ちも、ちっぽけなものにすぎないことになるからです。\n\nそこから、子ども自身による、自尊心回復のための戦いがはじまります。幼い子どもというのは、無邪気な会話をしているかと思うと、親の持ちものの自慢をしたり、何かを持っていない子をのけ（注1）ものにしたりといった、「子どもらしくない」と言いたくなるようなふるまいをはじめるものです。しかしこれらは、子どもなりの自尊心回復の手段なのであって、その意味ではきわめて②「子どもらしい」のです。不幸にして家庭の愛情がじゅうぶんでなかったり、「いい子」でいないと愛してもらえなかったりする子どもたちは、すべてを自力で獲得しないといけませんから、とりわけ競争での勝ち負けにこだわることになりがちです。子どもたちのそんな様子に、大人はつい眉（注2）をひそめたくなりますが、生きるために自尊心がどれほど必要かを考えれば、無理のないことだと理解できます。\n\n（注1）のけものにする：仲間はずれにする\n\n（注2）眉（まゆ）をひそめる：不愉快な気持ちを表す"
+          "passage": "人間の生存に不可欠なのは衣食住ですが、人間というのは、それだけでは生きていけない生きものです。衣食住に加えて何が必要かというと、それは自尊心です。自尊心というと、高慢さを連想して、悪いイメージを持っている人が多いようですが、私がここで言う自尊心とは、「自分には生きていくだけの価値がある」と思うこと、極端に言えば、「この世界のなかでいくらかの場所を占領し、食べものを食べ、水を飲み、空気を吸って生きていてもかまわないのだ」と思うことです。\n\nそう信じられなくなったとき、私たちは生きつづけるために必要な気力を失い、ときには命を絶つことさえあります。\n\nじつは、人間のさまざまな行動は、この自尊心の働きに支配されているのだと考えると、とてもよく理解できます。私たちに、一生にわたる自尊心の①基盤を与えてくれるのは、言うまでもなく、幼いときに育ててくれる親や、それにかわる人たちの、無条件の愛情です。幼い子どもにとっては、自分の家族が全世界ですから、そのなかで大切にしてもらえれば、自分の価値を信じるのはたやすいことです。しかし、そこで与えられるのは基盤にすぎず、保育園、幼稚園などの集団に入ると、親の愛の上に築いた自尊心はもろくも崩れてしまいます。自分にとっては絶対であった親が、世の中のたくさんの人たちの一人にすぎないのなら、その親に保証してもらった自分の値打ちも、ちっぽけなものにすぎないことになるからです。\n\nそこから、子ども自身による、自尊心回復のための戦いがはじまります。幼い子どもというのは、無邪気な会話をしているかと思うと、親の持ちものの自慢をしたり、何かを持っていない子をのけ（注1）ものにしたりといった、「子どもらしくない」と言いたくなるようなふるまいをはじめるものです。しかしこれらは、子どもなりの自尊心回復の手段なのであって、その意味ではきわめて②「子どもらしい」のです。不幸にして家庭の愛情がじゅうぶんでなかったり、「いい子」でいないと愛してもらえなかったりする子どもたちは、すべてを自力で獲得しないといけませんから、とりわけ競争での勝ち負けにこだわることになりがちです。子どもたちのそんな様子に、大人はつい眉（注2）をひそめたくなりますが、生きるために自尊心がどれほど必要かを考えれば、無理のないことだと理解できます。\n\n（注1）のけものにする：仲間はずれにする\n\n（注2）眉（まゆ）をひそめる：不愉快な気持ちを表す",
+          "explanation": "Tingkah yang tampak \"tidak kekanak-kanakan\" (memamerkan barang orang tua, mengucilkan teman) sebenarnya「子どもなりの自尊心回復の手段」, sehingga disebut sangat \"khas anak-anak\".\nArti jawaban: Tingkah yang tampak tidak kekanak-kanakan untuk memulihkan harga diri."
         },
         {
           "id": "n1_2021_07_bd_soal-67",
@@ -845,7 +907,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題12 次の文章を読んで、後の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "人間の生存に不可欠なのは衣食住ですが、人間というのは、それだけでは生きていけない生きものです。衣食住に加えて何が必要かというと、それは自尊心です。自尊心というと、高慢さを連想して、悪いイメージを持っている人が多いようですが、私がここで言う自尊心とは、「自分には生きていくだけの価値がある」と思うこと、極端に言えば、「この世界のなかでいくらかの場所を占領し、食べものを食べ、水を飲み、空気を吸って生きていてもかまわないのだ」と思うことです。\n\nそう信じられなくなったとき、私たちは生きつづけるために必要な気力を失い、ときには命を絶つことさえあります。\n\nじつは、人間のさまざまな行動は、この自尊心の働きに支配されているのだと考えると、とてもよく理解できます。私たちに、一生にわたる自尊心の①基盤を与えてくれるのは、言うまでもなく、幼いときに育ててくれる親や、それにかわる人たちの、無条件の愛情です。幼い子どもにとっては、自分の家族が全世界ですから、そのなかで大切にしてもらえれば、自分の価値を信じるのはたやすいことです。しかし、そこで与えられるのは基盤にすぎず、保育園、幼稚園などの集団に入ると、親の愛の上に築いた自尊心はもろくも崩れてしまいます。自分にとっては絶対であった親が、世の中のたくさんの人たちの一人にすぎないのなら、その親に保証してもらった自分の値打ちも、ちっぽけなものにすぎないことになるからです。\n\nそこから、子ども自身による、自尊心回復のための戦いがはじまります。幼い子どもというのは、無邪気な会話をしているかと思うと、親の持ちものの自慢をしたり、何かを持っていない子をのけ（注1）ものにしたりといった、「子どもらしくない」と言いたくなるようなふるまいをはじめるものです。しかしこれらは、子どもなりの自尊心回復の手段なのであって、その意味ではきわめて②「子どもらしい」のです。不幸にして家庭の愛情がじゅうぶんでなかったり、「いい子」でいないと愛してもらえなかったりする子どもたちは、すべてを自力で獲得しないといけませんから、とりわけ競争での勝ち負けにこだわることになりがちです。子どもたちのそんな様子に、大人はつい眉（注2）をひそめたくなりますが、生きるために自尊心がどれほど必要かを考えれば、無理のないことだと理解できます。\n\n（注1）のけものにする：仲間はずれにする\n\n（注2）眉（まゆ）をひそめる：不愉快な気持ちを表す"
+          "passage": "人間の生存に不可欠なのは衣食住ですが、人間というのは、それだけでは生きていけない生きものです。衣食住に加えて何が必要かというと、それは自尊心です。自尊心というと、高慢さを連想して、悪いイメージを持っている人が多いようですが、私がここで言う自尊心とは、「自分には生きていくだけの価値がある」と思うこと、極端に言えば、「この世界のなかでいくらかの場所を占領し、食べものを食べ、水を飲み、空気を吸って生きていてもかまわないのだ」と思うことです。\n\nそう信じられなくなったとき、私たちは生きつづけるために必要な気力を失い、ときには命を絶つことさえあります。\n\nじつは、人間のさまざまな行動は、この自尊心の働きに支配されているのだと考えると、とてもよく理解できます。私たちに、一生にわたる自尊心の①基盤を与えてくれるのは、言うまでもなく、幼いときに育ててくれる親や、それにかわる人たちの、無条件の愛情です。幼い子どもにとっては、自分の家族が全世界ですから、そのなかで大切にしてもらえれば、自分の価値を信じるのはたやすいことです。しかし、そこで与えられるのは基盤にすぎず、保育園、幼稚園などの集団に入ると、親の愛の上に築いた自尊心はもろくも崩れてしまいます。自分にとっては絶対であった親が、世の中のたくさんの人たちの一人にすぎないのなら、その親に保証してもらった自分の値打ちも、ちっぽけなものにすぎないことになるからです。\n\nそこから、子ども自身による、自尊心回復のための戦いがはじまります。幼い子どもというのは、無邪気な会話をしているかと思うと、親の持ちものの自慢をしたり、何かを持っていない子をのけ（注1）ものにしたりといった、「子どもらしくない」と言いたくなるようなふるまいをはじめるものです。しかしこれらは、子どもなりの自尊心回復の手段なのであって、その意味ではきわめて②「子どもらしい」のです。不幸にして家庭の愛情がじゅうぶんでなかったり、「いい子」でいないと愛してもらえなかったりする子どもたちは、すべてを自力で獲得しないといけませんから、とりわけ競争での勝ち負けにこだわることになりがちです。子どもたちのそんな様子に、大人はつい眉（注2）をひそめたくなりますが、生きるために自尊心がどれほど必要かを考えれば、無理のないことだと理解できます。\n\n（注1）のけものにする：仲間はずれにする\n\n（注2）眉（まゆ）をひそめる：不愉快な気持ちを表す",
+          "explanation": "Setelah harga diri dari kasih orang tua runtuh di dalam kelompok,「子ども自身による、自尊心回復のための戦いがはじまる」. Anak harus memperoleh kembali nilai dirinya dengan kekuatan sendiri.\nArti jawaban: Memperoleh kembali dengan kekuatan sendiri nilai diri yang dulu dijamin oleh kasih sayang orang tua."
         },
         {
           "id": "n1_2021_07_bd_soal-68",
@@ -858,7 +921,8 @@
           ],
           "correctIndex": 1,
           "instruction": "問題13 右のページは、あるオーケストラの年間セット券の案内である。下の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "【東月オーケストラ　年間セット券のご案内】\n\n東月オーケストラでは、お得に公演をお楽しみいただける年間セット券を販売しております。\n\n[年間セット券の特典]\n\n一般販売に比べ30%お得な料金です。\n\n一般販売前に1シリーズの全チケットをセットで購入可能です。\n\nお持ちのチケットの公演に来られない場合、他のシリーズの公演に振替が可能です。\n\n[年間セット券の料金表]\n\n①定期公演A：S席49000円(4900円) A席38500円(3850円) B席31500円(3150円) 学生席10500円(1050円) 公演数10\n\n②定期公演B：S席49000円(4900円) A席38500円(3850円) B席31500円(3150円) 学生席10500円(1050円) 公演数10\n\n③名曲集公演：S席39200円(4900円) A席30800円(3850円) B席25200円(3150円) 学生席8400円(1050円) 公演数8\n\n④特別公演：S席24500円(4900円) A席19250円(3850円) B席15750円(3150円) 学生席5250円(1050円) 公演数5\n\n（　）内の金額は、1公演当たりの料金となっています。\n\n①、③の会場は東風ホール、②、④の会場は星山ホールです。\n\n①〜④の日程、公演内容等の詳細はホームページをご覧ください。\n\n【チケットの振替】\n\nご希望の公演に、同ランクの席種の空席がない場合、異なる席種への振替になります。上のランクの席種に変更の場合は、1公演当たりの料金の差額をお支払いいただきます。下のランクの席種に変更の場合は差額の返金はいたしません。\n\n〈振替の方法〉\n\n1.お電話で振替元と振替先の公演をチケットオフィスにお伝えください。お電話は振替元の公演の10日前までにお願いします。その場で空席を確認いたします。\n\n2.お席が確保できた場合、振替元の公演の前日必着で振替元のチケットをチケットオフィスにご郵送ください。\n\n3.振替先のチケットは公演当日に窓口でお渡しいたします。席種の変更により差額が生じる場合は、お支払いも同時にお願いします。\n\n【お申し込み方法】\n\n下記ホームページ、郵送、FAXでお申し込みください。\n\n東月オーケストラ　チケットオフィス　〒155-8547　東月市星山3-16-5\n\n電話・FAX　081-566-2257／https://www.togetsu-orchestra.jp/ticket/"
+          "passage": "【東月オーケストラ　年間セット券のご案内】\n\n東月オーケストラでは、お得に公演をお楽しみいただける年間セット券を販売しております。\n\n[年間セット券の特典]\n\n一般販売に比べ30%お得な料金です。\n\n一般販売前に1シリーズの全チケットをセットで購入可能です。\n\nお持ちのチケットの公演に来られない場合、他のシリーズの公演に振替が可能です。\n\n[年間セット券の料金表]\n\n①定期公演A：S席49000円(4900円) A席38500円(3850円) B席31500円(3150円) 学生席10500円(1050円) 公演数10\n\n②定期公演B：S席49000円(4900円) A席38500円(3850円) B席31500円(3150円) 学生席10500円(1050円) 公演数10\n\n③名曲集公演：S席39200円(4900円) A席30800円(3850円) B席25200円(3150円) 学生席8400円(1050円) 公演数8\n\n④特別公演：S席24500円(4900円) A席19250円(3850円) B席15750円(3150円) 学生席5250円(1050円) 公演数5\n\n（　）内の金額は、1公演当たりの料金となっています。\n\n①、③の会場は東風ホール、②、④の会場は星山ホールです。\n\n①〜④の日程、公演内容等の詳細はホームページをご覧ください。\n\n【チケットの振替】\n\nご希望の公演に、同ランクの席種の空席がない場合、異なる席種への振替になります。上のランクの席種に変更の場合は、1公演当たりの料金の差額をお支払いいただきます。下のランクの席種に変更の場合は差額の返金はいたしません。\n\n〈振替の方法〉\n\n1.お電話で振替元と振替先の公演をチケットオフィスにお伝えください。お電話は振替元の公演の10日前までにお願いします。その場で空席を確認いたします。\n\n2.お席が確保できた場合、振替元の公演の前日必着で振替元のチケットをチケットオフィスにご郵送ください。\n\n3.振替先のチケットは公演当日に窓口でお渡しいたします。席種の変更により差額が生じる場合は、お支払いも同時にお願いします。\n\n【お申し込み方法】\n\n下記ホームページ、郵送、FAXでお申し込みください。\n\n東月オーケストラ　チケットオフィス　〒155-8547　東月市星山3-16-5\n\n電話・FAX　081-566-2257／https://www.togetsu-orchestra.jp/ticket/",
+          "explanation": "Seri di Gedung Hoshiyama adalah ② dan ④. Yang di bawah 40.000 yen: ② kursi A (38.500 yen, 10 pertunjukan), ② kursi B, ④ S/A/B (5 pertunjukan). Jumlah pertunjukan diutamakan, jadi pilih ② (10), lalu kelas tertinggi yang masuk anggaran adalah kursi A.\nArti jawaban: Kursi A seri ②."
         },
         {
           "id": "n1_2021_07_bd_soal-69",
@@ -871,7 +935,8 @@
           ],
           "correctIndex": 0,
           "instruction": "問題13 右のページは、あるオーケストラの年間セット券の案内である。下の問いに対する答えとして最もよいものを、１・２・３・４から一つ選びなさい。",
-          "passage": "【東月オーケストラ　年間セット券のご案内】\n\n東月オーケストラでは、お得に公演をお楽しみいただける年間セット券を販売しております。\n\n[年間セット券の特典]\n\n一般販売に比べ30%お得な料金です。\n\n一般販売前に1シリーズの全チケットをセットで購入可能です。\n\nお持ちのチケットの公演に来られない場合、他のシリーズの公演に振替が可能です。\n\n[年間セット券の料金表]\n\n①定期公演A：S席49000円(4900円) A席38500円(3850円) B席31500円(3150円) 学生席10500円(1050円) 公演数10\n\n②定期公演B：S席49000円(4900円) A席38500円(3850円) B席31500円(3150円) 学生席10500円(1050円) 公演数10\n\n③名曲集公演：S席39200円(4900円) A席30800円(3850円) B席25200円(3150円) 学生席8400円(1050円) 公演数8\n\n④特別公演：S席24500円(4900円) A席19250円(3850円) B席15750円(3150円) 学生席5250円(1050円) 公演数5\n\n（　）内の金額は、1公演当たりの料金となっています。\n\n①、③の会場は東風ホール、②、④の会場は星山ホールです。\n\n①〜④の日程、公演内容等の詳細はホームページをご覧ください。\n\n【チケットの振替】\n\nご希望の公演に、同ランクの席種の空席がない場合、異なる席種への振替になります。上のランクの席種に変更の場合は、1公演当たりの料金の差額をお支払いいただきます。下のランクの席種に変更の場合は差額の返金はいたしません。\n\n〈振替の方法〉\n\n1.お電話で振替元と振替先の公演をチケットオフィスにお伝えください。お電話は振替元の公演の10日前までにお願いします。その場で空席を確認いたします。\n\n2.お席が確保できた場合、振替元の公演の前日必着で振替元のチケットをチケットオフィスにご郵送ください。\n\n3.振替先のチケットは公演当日に窓口でお渡しいたします。席種の変更により差額が生じる場合は、お支払いも同時にお願いします。\n\n【お申し込み方法】\n\n下記ホームページ、郵送、FAXでお申し込みください。\n\n東月オーケストラ　チケットオフィス　〒155-8547　東月市星山3-16-5\n\n電話・FAX　081-566-2257／https://www.togetsu-orchestra.jp/ticket/"
+          "passage": "【東月オーケストラ　年間セット券のご案内】\n\n東月オーケストラでは、お得に公演をお楽しみいただける年間セット券を販売しております。\n\n[年間セット券の特典]\n\n一般販売に比べ30%お得な料金です。\n\n一般販売前に1シリーズの全チケットをセットで購入可能です。\n\nお持ちのチケットの公演に来られない場合、他のシリーズの公演に振替が可能です。\n\n[年間セット券の料金表]\n\n①定期公演A：S席49000円(4900円) A席38500円(3850円) B席31500円(3150円) 学生席10500円(1050円) 公演数10\n\n②定期公演B：S席49000円(4900円) A席38500円(3850円) B席31500円(3150円) 学生席10500円(1050円) 公演数10\n\n③名曲集公演：S席39200円(4900円) A席30800円(3850円) B席25200円(3150円) 学生席8400円(1050円) 公演数8\n\n④特別公演：S席24500円(4900円) A席19250円(3850円) B席15750円(3150円) 学生席5250円(1050円) 公演数5\n\n（　）内の金額は、1公演当たりの料金となっています。\n\n①、③の会場は東風ホール、②、④の会場は星山ホールです。\n\n①〜④の日程、公演内容等の詳細はホームページをご覧ください。\n\n【チケットの振替】\n\nご希望の公演に、同ランクの席種の空席がない場合、異なる席種への振替になります。上のランクの席種に変更の場合は、1公演当たりの料金の差額をお支払いいただきます。下のランクの席種に変更の場合は差額の返金はいたしません。\n\n〈振替の方法〉\n\n1.お電話で振替元と振替先の公演をチケットオフィスにお伝えください。お電話は振替元の公演の10日前までにお願いします。その場で空席を確認いたします。\n\n2.お席が確保できた場合、振替元の公演の前日必着で振替元のチケットをチケットオフィスにご郵送ください。\n\n3.振替先のチケットは公演当日に窓口でお渡しいたします。席種の変更により差額が生じる場合は、お支払いも同時にお願いします。\n\n【お申し込み方法】\n\n下記ホームページ、郵送、FAXでお申し込みください。\n\n東月オーケストラ　チケットオフィス　〒155-8547　東月市星山3-16-5\n\n電話・FAX　081-566-2257／https://www.togetsu-orchestra.jp/ticket/",
+          "explanation": "Telepon paling lambat 10 hari sebelum pertunjukan asal (23 Oktober), yaitu 13 Oktober. Tiket asal harus tiba sehari sebelumnya, 22 Oktober. Kelas kursinya sama (A ke A), jadi tidak ada selisih yang harus dibayar.\nArti jawaban: Telepon paling lambat 13 Oktober, lalu kirim tiket asal agar tiba 22 Oktober."
         }
       ]
     },
