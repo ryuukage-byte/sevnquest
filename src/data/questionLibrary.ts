@@ -13,7 +13,7 @@ import { DOKKAI_DATABASE } from './dokkai';
 import { KANJI_DATABASE } from './kanji';
 import { BUNPOU_DATABASE } from './bunpou';
 import furiganaDictRaw from './furiganaDictionary.json';
-import { isKanji } from '../utils/furiganaUtils';
+import { isKanji, readingInFilledBlank } from '../utils/furiganaUtils';
 import { splitWordReading, toHiragana, type KanjiReadingSource } from '../engine/kotobaInsight/readingSplit';
 
 export type JlptSection = 'all' | 'mojiGoi' | 'bunpou' | 'dokkai' | 'choukai' | 'tryout';
@@ -247,7 +247,23 @@ export interface AnswerRubyPart {
  * 読み 「焦っても」 → 焦[あせ] + っても; 表記 「じゅんちょう」 → 順[じゅん] 調[ちょう].
  * undefined bila kata yang ditanya belum diketahui atau tidak cocok dengan kunci.
  */
-export function answerRuby(q: Pick<UnifiedQuestionItem, 'subCategory' | 'targetWord' | 'options' | 'correctIndex'>): AnswerRubyPart[] | undefined {
+export function answerRuby(
+  q: Pick<UnifiedQuestionItem, 'subCategory' | 'targetWord' | 'options' | 'correctIndex'> & { prompt?: string },
+): AnswerRubyPart[] | undefined {
+  return kanjiGuessAnswerRuby(q) ?? blankFillAnswerRuby(q);
+}
+
+/**
+ * Soal isian berjawaban kanji (語形成: 「代表する（　）選手」 → 名): bacaannya diambil dari kalimat yang sudah
+ * diisi (名選手 → めい), bukan bacaan kanji itu sendirian (な).
+ */
+function blankFillAnswerRuby(q: Pick<UnifiedQuestionItem, 'options' | 'correctIndex'> & { prompt?: string }): AnswerRubyPart[] | undefined {
+  const answer = cleanAnswerOption(q.options[q.correctIndex] ?? '');
+  const reading = q.prompt ? readingInFilledBlank(q.prompt, answer) : undefined;
+  return reading ? [{ text: answer, reading }] : undefined;
+}
+
+function kanjiGuessAnswerRuby(q: Pick<UnifiedQuestionItem, 'subCategory' | 'targetWord' | 'options' | 'correctIndex'>): AnswerRubyPart[] | undefined {
   if (!q.targetWord) return undefined;
   const answer = cleanAnswerOption(q.options[q.correctIndex] ?? '');
   let word: string;
