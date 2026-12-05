@@ -13,7 +13,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  adminNoteFor, aggregate, buildDictIndex, buildPackBook, examLabel, extractFromExam,
+  adminNoteFor, aggregate, buildDictIndex, buildPackBook, CORE_CHAPTERS, coreWordStats, examLabel, extractFromExam,
   type DictEntry, type Exam, type Hit, type Miss,
 } from './packBuilder';
 
@@ -38,10 +38,12 @@ const packId = `kilat-${level.toLowerCase()}`;
 const dict = JSON.parse(readFileSync(join(ROOT, 'src/data/db/kotoba.json'), 'utf8')) as Record<string, DictEntry>;
 const idx = buildDictIndex(Object.values(dict));
 
-const examDir = join(ROOT, 'src/data/tryouts/official');
+// N1-N3: tryout resmi. N4/N5: belum ada tryout resmi, jadi pakai tryout latihan app + kosakata inti level dari kamus.
+const coreLevel = level === 'N4' || level === 'N5';
+const examDir = join(ROOT, coreLevel ? 'src/data/tryouts' : 'src/data/tryouts/official');
 const files = readdirSync(examDir).filter(f => f.startsWith(`${level.toLowerCase()}_`) && f.endsWith('.json')).sort();
 if (files.length === 0) {
-  console.error(`Tidak ada tryout resmi ${level} di ${examDir}.`);
+  console.error(`Tidak ada tryout ${level} di ${examDir}.`);
   process.exit(1);
 }
 
@@ -57,12 +59,17 @@ for (const f of files) {
   misses.push(...r.misses);
 }
 
-const stats = aggregate(hits);
+// Level dasar: kata hasil cocokan yang di kamus 3+ level di atas ujian hampir pasti salah cocok (mis. おきて → 掟).
+const LV = ['N5', 'N4', 'N3', 'N2', 'N1'];
+const examStats = aggregate(hits).filter(s => !coreLevel || LV.indexOf(idx.entries.get(s.id)?.jlpt ?? level) - LV.indexOf(level) < 3);
+const stats = coreLevel
+  ? [...examStats, ...coreWordStats(Object.values(dict), level, new Set(examStats.map(s => s.id)))]
+  : examStats;
 // addedAt tetap (dari ujian terbaru) agar build ulang tanpa perubahan kata tidak menaikkan content_version.
 const latest = [...examIds].sort().pop() ?? '';
 const m = latest.match(/_(\d{4})_(\d{2})$/);
-const addedAt = m ? `${m[1]}-${m[2]}-01T00:00:00.000Z` : '2026-01-01T00:00:00.000Z';
-const book = buildPackBook({ packId, level, examIds, stats, includeLowConfidence: includeLow, addedAt });
+const addedAt = m ? `${m[1]}-${m[2]}-01T00:00:00.000Z` : '2026-12-01T00:00:00.000Z';
+const book = buildPackBook({ packId, level, examIds, stats, includeLowConfidence: includeLow, addedAt, ...(coreLevel ? { chapters: CORE_CHAPTERS } : {}) });
 const itemCount = book.chapters.reduce((n, ch) => n + ch.items.length, 0);
 const meta = {
   id: packId,

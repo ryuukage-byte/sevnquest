@@ -247,12 +247,13 @@ export function usageWord(prompt: string): string {
 }
 
 export function classifyQuestion(instruction: string | undefined): QuestionKind {
-  const s = instruction ?? '';
-  if (s.includes('読み方')) return 'reading';
-  if (s.includes('漢字で書')) return 'writing';
-  if (s.includes('意味が最も近い')) return 'paraphrase';
-  if (s.includes('使い方')) return 'usage';
-  if (s.includes('入れる')) return 'context';
+  // Soal N4/N5 sering ditulis dengan hiragana dan spasi (ひらがなで どう かきますか), jadi spasi dibuang dulu.
+  const s = (instruction ?? '').replace(/[\s\u3000]/g, '');
+  if (s.includes('読み方') || s.includes('ひらがなで')) return 'reading';
+  if (s.includes('漢字で書') || s.includes('どうかきますか') || s.includes('どう書きますか')) return 'writing';
+  if (s.includes('意味が最も近い') || s.includes('おなじいみ') || s.includes('同じ意味')) return 'paraphrase';
+  if (s.includes('使い方') || s.includes('つかいかた')) return 'usage';
+  if (s.includes('入れる') || s.includes('いれますか') || s.includes('入れますか')) return 'context';
   return 'unknown';
 }
 
@@ -396,9 +397,35 @@ function weight(s: WordStat): number {
 export interface PackChapterSpec {
   minExams: number;
   maxExams?: number;
+  /** Saringan tambahan (mis. hanya kata soal/jawaban). */
+  where?: (s: WordStat) => boolean;
+  /** Label peluang muncul untuk kartu di bab ini (menimpa label dari jumlah ujian). */
+  chance?: string;
   titleId: string;
   titleJp: string;
   description: string;
+}
+
+/**
+ * Bab untuk level dasar (N4/N5): soal latihan yang tersedia sedikit, jadi kosakata inti level itu dari kamus
+ * ikut dimasukkan (exams kosong) sebagai Pelengkap.
+ */
+export const CORE_CHAPTERS: PackChapterSpec[] = [
+  { minExams: 1, where: s => s.target + s.answer > 0, chance: 'sangat tinggi', titleId: 'Wajib', titleJp: '必修', description: 'Peluang muncul sangat tinggi.' },
+  { minExams: 1, where: s => s.target + s.answer === 0, chance: 'tinggi', titleId: 'Penting', titleJp: '重要', description: 'Peluang muncul tinggi.' },
+  { minExams: 0, maxExams: 0, chance: 'sedang', titleId: 'Pelengkap', titleJp: '補充', description: 'Kosakata inti level ini. Peluang muncul sedang.' },
+];
+
+/** Kosakata inti satu level dari kamus (satu entri per tulisan kata), untuk mengisi bab Pelengkap. */
+export function coreWordStats(entries: Iterable<DictEntry>, level: string, exclude: Set<string>): WordStat[] {
+  const seenWord = new Set<string>();
+  const out: WordStat[] = [];
+  for (const e of [...entries].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    if (e.jlpt !== level || !e.word || exclude.has(e.id) || seenWord.has(e.word)) continue;
+    seenWord.add(e.word);
+    out.push({ id: e.id, exams: [], target: 0, answer: 0, distractor: 0, lowConfidence: false });
+  }
+  return out;
 }
 
 export const DEFAULT_CHAPTERS: PackChapterSpec[] = [
@@ -435,7 +462,8 @@ export function buildPackBook(input: PackBookInput) {
     .map((spec, i) => {
       const items = stats
         .filter(s => s.exams.length >= spec.minExams && (spec.maxExams === undefined || s.exams.length <= spec.maxExams))
-        .map(s => ({ id: s.id, category: 'kotoba' as const, addedAt, notes: noteFor(s) }));
+        .filter(s => !spec.where || spec.where(s))
+        .map(s => ({ id: s.id, category: 'kotoba' as const, addedAt, notes: spec.chance ? `Peluang muncul: ${spec.chance}` : noteFor(s) }));
       return {
         id: `${input.packId}_ch${i + 1}`,
         bookId: input.packId,

@@ -97,7 +97,7 @@ Sumber kata: tryout resmi di `src/data/tryouts/official/` (bagian `mojiGoi`).
 | Kilat N2 | 8 ujian (2021-07 s.d. 2024-12) | 2 pass | |
 | Kilat N3 | 10 ujian (2020-12 s.d. 2025-12) | 2 pass | |
 
-N5 dan N4 belum punya tryout resmi di repo, jadi tidak ada Kilat N5/N4 di v1. Pack tematik (Kaigo, SSW, dan lain-lain) bisa menyusul memakai mesin yang sama.
+N5 dan N4 belum punya tryout resmi di repo. Kilat N4/N5 (1 pass) disusun dari tryout latihan app (`src/data/tryouts/n4_*`, `n5_*`): kata soal/jawaban masuk bab Wajib, pengecoh masuk Penting, lalu kosakata inti level itu dari kamus melengkapi bab Pelengkap (`CORE_CHAPTERS`). Pack tematik (Kaigo, SSW, dan lain-lain) bisa menyusul memakai mesin yang sama.
 
 Jumlah kartu per pack dihitung skrip pembuat pack (bagian 9) dan ditampilkan di Toko.
 
@@ -292,7 +292,8 @@ Semua pertanyaan v0.1 sudah diputuskan (bagian 0, butir 6–10). Pertanyaan v0.2
 | Tes SQL (43 cek alur + backfill) di Postgres lokal | `supabase/tests/`, jalankan `bash supabase/tests/run_local.sh` | Lulus |
 | Pembuat isi pack + tes | `scripts/packs/packBuilder.ts`, `scripts/packs/build_pack.ts`, `scripts/packs/packBuilder.test.ts` | Selesai |
 | Lapisan murni klien + tes | `src/lib/storeCore.ts`, `src/lib/storeCore.test.ts`; `passBalance` dan `canBuyPasses` di `src/utils/access.ts` | Selesai |
-| Kilat N3/N2/N1 diunggah sebagai **draft** (hanya admin) | `packs`, `pack_contents` | Selesai, menunggu diterbitkan |
+| Kilat N3/N2/N1 diunggah sebagai **draft** (hanya admin) | `packs`, `pack_contents` | Selesai, sudah diterbitkan |
+| Kilat N4 (759 kata) dan N5 (695 kata), 1 pass | `packs`, `pack_contents` | Diterbitkan |
 | UI Toko (tab ketiga Buku Saku), detail pack + pratinjau gratis, dialog buka, Pack Saya | `src/components/store/`, `src/state/store.tsx`, `src/lib/store.ts`, `BukuSakuView.tsx` | Selesai |
 | Tambah Pass (tab Pass di Upgrade), kotak hadiah surat `pass` | `UpgradeModal.tsx`, `GiftBox.tsx`, `mailCore.ts` | Selesai |
 | Tab admin kelola pack & beri pass | `AdminPaymentsModal.tsx` | Belum (sementara lewat `upload.sql` dan `admin_grant_passes` di SQL) |
