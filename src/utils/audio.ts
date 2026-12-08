@@ -344,18 +344,92 @@ function getBestJapaneseVoice(): SpeechSynthesisVoice | null {
 
 // Chrome bisa membuang utterance yang sudah di-GC sebelum selesai bicara; simpan rujukannya.
 let activeUtterance: SpeechSynthesisUtterance | null = null;
+let fallbackAudio: HTMLAudioElement | null = null;
+let speakToken = 0; // naik tiap speakJapanese/stopSpeaking; menandai panggilan yang masih berlaku
 
-// Japanese Text-to-Speech using browser SpeechSynthesis
+// Batas waktu menunggu mesin suara bawaan mulai bicara sebelum dianggap gagal.
+const SPEECH_START_TIMEOUT_MS = 1800;
+
+function stopFallbackAudio() {
+  if (fallbackAudio) {
+    try {
+      fallbackAudio.pause();
+    } catch {
+      /* abaikan */
+    }
+    fallbackAudio.onended = null;
+    fallbackAudio.onerror = null;
+    fallbackAudio = null;
+  }
+}
+
+/**
+ * Cadangan untuk perangkat tanpa suara Jepang (banyak Android, in-app browser Instagram/WebView, dsb.):
+ * putar audio TTS online. Hanya teks Jepang yang dikirim. Resolve saat selesai atau gagal.
+ */
+function playFallbackAudio(text: string, isCurrent: () => boolean): Promise<void> {
+  return new Promise((resolve) => {
+    if (typeof window === 'undefined' || typeof Audio === 'undefined' || !isCurrent()) {
+      resolve();
+      return;
+    }
+    try {
+      stopFallbackAudio();
+      const url =
+        'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ja&q=' +
+        encodeURIComponent(text.slice(0, 200));
+      const audio = new Audio(url);
+      fallbackAudio = audio;
+      audio.onended = () => resolve();
+      audio.onerror = () => resolve();
+      audio.play().catch(() => resolve());
+    } catch {
+      resolve();
+    }
+  });
+}
+
+// Japanese Text-to-Speech using browser SpeechSynthesis, dengan cadangan audio online.
 export function speakJapanese(text: string, rate: number = 0.95): Promise<void> {
   return new Promise((resolve) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    const hasSpeech = typeof window !== 'undefined' && 'speechSynthesis' in window;
+    let utterance: SpeechSynthesisUtterance | null = null;
+    let settled = false;
+    let startTimer: number | undefined;
+    const token = ++speakToken;
+    const isCurrent = () => token === speakToken;
+
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      if (startTimer !== undefined) window.clearTimeout(startTimer);
       resolve();
+    };
+
+    const useFallback = () => {
+      if (settled) return;
+      if (startTimer !== undefined) window.clearTimeout(startTimer);
+      if (hasSpeech) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {
+          /* abaikan */
+        }
+      }
+      playFallbackAudio(text, isCurrent).then(finish);
+    };
+
+    stopFallbackAudio();
+
+    if (!hasSpeech) {
+      activeUtterance = null;
+      useFallback();
       return;
     }
 
     try {
       window.speechSynthesis.cancel(); // Stop any pending speech
-      const utterance = new SpeechSynthesisUtterance(text);
+      utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'ja-JP';
       utterance.rate = rate;
       utterance.pitch = 1.0;
@@ -366,34 +440,53 @@ export function speakJapanese(text: string, rate: number = 0.95): Promise<void> 
         utterance.voice = jaVoice;
       }
 
-      activeUtterance = utterance;
+      const current = utterance;
+      activeUtterance = current;
 
-      utterance.onend = () => resolve();
-      utterance.onerror = () => resolve();
+      current.onstart = () => {
+        if (startTimer !== undefined) window.clearTimeout(startTimer);
+      };
+      current.onend = () => finish();
+      current.onerror = (e) => {
+        // Dibatalkan oleh panggilan/penghentian lain: bukan kegagalan perangkat.
+        if (e.error === 'canceled' || e.error === 'interrupted') {
+          finish();
+          return;
+        }
+        useFallback();
+      };
 
       // Chrome sering membuang speak() yang dipanggil tepat setelah cancel(); beri jeda singkat.
       window.setTimeout(() => {
         // Sudah digantikan panggilan lain (soal berpindah / tombol ditekan lagi) atau dihentikan:
         // jangan putar teks lama, kalau tidak suara soal sebelumnya muncul di soal yang baru.
-        if (activeUtterance !== utterance) {
-          resolve();
+        if (activeUtterance !== current) {
+          finish();
           return;
         }
         try {
           window.speechSynthesis.resume();
-          window.speechSynthesis.speak(utterance);
+          window.speechSynthesis.speak(current);
+          // Tanpa suara Jepang / mesin suara diam: onstart tidak pernah terpanggil -> pakai cadangan.
+          startTimer = window.setTimeout(() => {
+            if (activeUtterance === current && !settled && !window.speechSynthesis.speaking) {
+              useFallback();
+            }
+          }, SPEECH_START_TIMEOUT_MS);
         } catch {
-          resolve();
+          useFallback();
         }
       }, 80);
     } catch {
-      resolve();
+      useFallback();
     }
   });
 }
 
 export function stopSpeaking() {
+  speakToken++;
   activeUtterance = null; // batalkan utterance yang masih menunggu jeda sebelum speak()
+  stopFallbackAudio();
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
