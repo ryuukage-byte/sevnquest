@@ -1,5 +1,5 @@
 // Pemutar urutan goresan (view-only) untuk Writing Companion: animasi hanzi-writer + diagram langkah
-// per goresan yang mudah ditiru di kertas. Tidak ada kanvas menulis: pengguna menulis di buku sendiri.
+// per goresan yang mudah ditiru di kertas, plus kertas latihan "tinta magnet" (prototipe) untuk mencoba menulis.
 
 import React, { useEffect, useRef, useState } from 'react';
 import HanziWriter from 'hanzi-writer';
@@ -7,6 +7,7 @@ import { Footprints, Loader2, Pause, Play, Repeat, RotateCcw } from 'lucide-reac
 import { fetchSingleCharStrokeData } from '../../learning/KanjiWritingCanvas';
 import { lookupKanji } from '../../../engine/writingCompanion/companion';
 import { playSound } from '../../../utils/audio';
+import { MagneticInkPad } from './MagneticInkPad';
 
 interface StrokeData {
   strokes: string[];
@@ -253,6 +254,8 @@ export const StrokeOrderPlayer: React.FC<Props> = ({ chars, soundEnabled = true 
           <p className="text-[10.5px] text-text-muted">Merah = goresan yang ditulis, titik emas = titik awal.</p>
         </section>
       )}
+
+      {char && status !== 'loading' && <MagneticInkPad char={char} data={data} soundEnabled={soundEnabled} />}
     </div>
   );
 };
