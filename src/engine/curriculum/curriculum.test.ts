@@ -207,8 +207,8 @@ test('misi hari pertama: materi terdepan, Recall ringan memberi ruang sedikit le
   assert.ok(day.kotoba.length >= 1 && day.kanji.length >= 1);
   assert.deepEqual(day.carried, []);
   assert.ok(day.notes!.includes('recall_light'));
-  // belum ada yang jatuh tempo, tetapi materi hari ini langsung memenuhi syarat Recall
-  assert.ok(day.recallTarget > 0 && day.recallTarget <= 10);
+  // belum ada yang jatuh tempo; materi hari ini baru diuji di Recall besok
+  assert.equal(day.recallTarget, 0);
   assert.equal(day.evalTarget, undefined);
 });
 

@@ -9,6 +9,7 @@ import { createDefaultBookmarkDeck, toggleBookmarkItem, toggleItemInDeck, DEFAUL
 import { playSound } from '../utils/audio';
 import { recordItemAttempt, recordItemInteraction, buildSmartRecallQueue, hasBeenRecallTested } from '../utils/mastery';
 import { recordRecallAnswer, recordRecallSession } from '../engine/recall/session';
+import { applyRecallAnswer, ensureRecallPlan, clampWeeklySize, recallOverview, type RecallPlanKind, type RecallPlanQuestion } from '../engine/recall/plan';
 import { recordStudyActivity } from '../utils/activity';
 import { safeSetItem } from '../utils/storage';
 import { getTodayLocalDate, getLocalIsoWeekId } from '../utils/time';
@@ -238,15 +239,40 @@ export function usePlayerActions({
     });
   };
 
+  // Rencana Recall (harian / mingguan): dibuat sekali per periode lalu disimpan di stats.
+  const handleEnsureRecallPlan = (kind: RecallPlanKind, weeklySize?: number) => {
+    setStats(prev => {
+      const sized = weeklySize !== undefined ? { ...prev, weeklyRecallSize: clampWeeklySize(weeklySize) } : prev;
+      return ensureRecallPlan(sized, kind, { weeklySize: sized.weeklyRecallSize });
+    });
+  };
+
+  // Satu jawaban Recall. Hasil SRS materi dicatat sekali setelah semua soal materi itu di rencana terjawab.
+  const handleRecallPlanAnswer = (kind: RecallPlanKind | 'extra', question: RecallPlanQuestion, isCorrect: boolean) => {
+    if (question.itemId) void sendScoreEvent('quiz_answer', canonicalEntityId(question.itemId), isCorrect);
+    setStats(prev => {
+      const next = applyRecallAnswer(prev, kind, question, isCorrect);
+      return next === prev ? prev : touchActiveDay(next, getTodayLocalDate());
+    });
+  };
+
   const handleCompleteRecallSession = (
     totalReviewed: number, correctCount: number, expGained: number, goldGained: number,
-    opts?: { sessionKey?: string; partial?: boolean; extra?: boolean }
+    opts?: { sessionKey?: string; partial?: boolean; extra?: boolean; weeklyBonus?: { periodKey: string; exp: number; gold: number } }
   ) => {
     handleRewardPlayer(expGained, goldGained, {
       source: opts?.extra ? 'recall_extra' : 'recall_session',
       ...(opts?.sessionKey ? { eventKey: opts.sessionKey } : {}),
       note: `${correctCount}/${totalReviewed} benar${opts?.partial ? ' (sesi ditinggalkan)' : ''}`,
     });
+    // Bonus menuntaskan Recall Mingguan: sekali per periode (Jumat pembukaannya).
+    if (opts?.weeklyBonus && !opts.partial) {
+      handleRewardPlayer(opts.weeklyBonus.exp, opts.weeklyBonus.gold, {
+        source: 'recall_weekly',
+        ref: opts.weeklyBonus.periodKey,
+        note: 'Recall Mingguan tuntas',
+      });
+    }
 
     advanceMissions('kotoba', Math.min(5, totalReviewed));
     if (correctCount > 0) {
@@ -357,7 +383,7 @@ export function usePlayerActions({
       const plan = createPlan(profile, today, curriculum, prev.itemMastery);
       return {
         ...prev,
-        guidedPlan: ensureToday(plan, curriculum, prev.itemMastery, today, { studyStats: prev.studyStats }),
+        guidedPlan: ensureToday(plan, curriculum, prev.itemMastery, today, { studyStats: prev.studyStats, dueCount: recallOverview(prev).dailyTotal }),
       };
     });
   }, []);
@@ -455,6 +481,7 @@ export function usePlayerActions({
   return {
     handleRewardPlayer, advanceMissions, handleStudyComplete, handleRecordItemInteraction, handleTowerMastery,
     handleStartRemediationRecall, handleItemReviewed, handleCompleteRecallSession,
+    handleEnsureRecallPlan, handleRecallPlanAnswer,
     handleUseMp, handleAllocateStat, handleAscendTier, handleClaimMission, handleGameOver, handleHpDamage,
     handleResetData, handleUpdateName, handleUpdateSignature, handleToggleBookmark,
     handleUpdateDecks,

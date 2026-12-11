@@ -324,6 +324,23 @@ export interface ItemMasteryRecord {
   recallCount?: number;
   /** Interaksi terakhir (jenis, asal modul, waktu) — dasar dedupe event ganda & jejak "di mana dipelajari". */
   lastInteraction?: { type: 'view' | 'writing' | 'flashcard' | 'quiz'; source?: string; at: string };
+  /** Saat ambang "sudah dipelajari" (engine/recall/learned) pertama kali terpenuhi. */
+  learnedAt?: string;
+  /** Saat materi menyelesaikan Recall pertamanya (paket 4 soal). Sesudahnya ia ikut kelompok "materi lampau". */
+  recallIntroducedAt?: string;
+  /** Hasil Recall per jenis soal (arti, menulis, yomikata, ...); dipakai memilih soal terlemah. */
+  skillStats?: Partial<Record<RecallSkill, RecallSkillStat>>;
+}
+
+/** Jenis soal Recall. kotoba/kanji: arti, menulis, yomikata, tebak bahasa Jepang. bunpou: konjugasi, membuat kalimat. */
+export type RecallSkill = 'meaning' | 'writing' | 'reading' | 'produce' | 'conjugation' | 'sentence' | 'general';
+
+export interface RecallSkillStat {
+  ok: number;
+  ng: number;
+  /** Hasil terakhir dan waktunya. */
+  lastOk: boolean;
+  lastAt: string;
 }
 
 export interface RecallQueueItem {
@@ -340,7 +357,7 @@ export interface RecallQueueItem {
   /** Hanya ada bila materi sudah punya hasil nilai nyata; materi yang baru dilatih (belum diuji) tidak diberi angka. */
   trueMasteryScore?: number;
   /** Engine/format latihan: canvas (menulis), flashcard (ingat/lupa), atau soal pilihan ganda (writing_recall, meaning, context, curated). */
-  exerciseFormat?: 'fusion' | 'conjugation' | 'listening' | 'dokkai' | 'choukai' | 'canvas' | 'writing_recall' | 'meaning' | 'context' | 'curated';
+  exerciseFormat?: 'fusion' | 'conjugation' | 'listening' | 'dokkai' | 'choukai' | 'canvas' | 'writing_recall' | 'meaning' | 'context' | 'curated' | 'reading' | 'produce' | 'sentence';
   tutorInsight?: string; // e.g. "Kamu sering salah ketika pola ini digunakan dalam konteks passive voice."
   masteryRecord?: ItemMasteryRecord;
   sampleQuestion?: Question;

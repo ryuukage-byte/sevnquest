@@ -49,7 +49,7 @@ export function MainContent(props: MainContentProps) {
     worldNavView, setWorldNavView, worldResetCount, deckResetCount, deckInitialSubTab, setDeckInitialSubTab,
     handleTabChange, handleOpenTower, handleNavigateToStore, libraryTabRequest, handleOpenLibraryTab, deckAiRequest,
     handleRewardPlayer, handleStudyComplete, handleRecordItemInteraction, handleTowerMastery,
-    handleStartRemediationRecall, handleItemReviewed, handleCompleteRecallSession, handleUseMp,
+    handleStartRemediationRecall, handleEnsureRecallPlan, handleRecallPlanAnswer, handleCompleteRecallSession, handleUseMp,
     handleClaimMission, handleGameOver, handleHpDamage, handleResetData,
     handleUpdateName, handleUpdateSignature, handleToggleBookmark, handleUpdateDecks, handleReplayOnboarding,
     handleStartGuidedPlan, handleStopGuidedPlan, handleClaimGuidedMission,
@@ -63,18 +63,18 @@ export function MainContent(props: MainContentProps) {
           {isRecallActive && (
             <ModuleBoundary label="Recall SRS" onReset={() => setIsRecallActive(false)}>
             <RecallModule
-              recallQueue={stats.recallQueue || []}
+              stats={stats}
               playerMp={stats.mp}
               playerInt={stats.int}
               onUseMp={handleUseMp}
-              onItemReviewed={handleItemReviewed}
+              onEnsurePlan={handleEnsureRecallPlan}
+              onAnswer={handleRecallPlanAnswer}
               onCompleteRecallSession={handleCompleteRecallSession}
               onExit={() => setIsRecallActive(false)}
               soundEnabled={stats.soundEnabled}
               furiganaEnabled={stats.furiganaEnabled ?? true}
               syncStatus={cloudSyncStatus}
               hasProgress={Object.values(stats.itemMastery || {}).some(hasPracticed)}
-              recallDaily={stats.recallDaily}
             />
             </ModuleBoundary>
           )}

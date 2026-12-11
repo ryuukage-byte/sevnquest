@@ -1,3 +1,4 @@
+import { recallOverview } from '../engine/recall/plan';
 import { useEffect, useCallback, type Dispatch, type SetStateAction } from 'react';
 import type { PlayerStats, Mission } from '../types/rpg';
 import { INITIAL_DAILY_MISSIONS, INITIAL_WEEKLY_MISSIONS } from '../data/missions';
@@ -39,7 +40,7 @@ export function useDailyRollover({ setStats, setDailyMissions, setWeeklyMissions
       // Misi kurikulum hari ini: disusun sekali per hari dari sisa materi (yang tertunda didahulukan).
       const plan = next.guidedPlan;
       if (plan?.status === 'active' && plan.today?.date !== today) {
-        const guidedPlan = ensureToday(plan, getCurriculum(plan.profile), next.itemMastery, today, { studyStats: next.studyStats });
+        const guidedPlan = ensureToday(plan, getCurriculum(plan.profile), next.itemMastery, today, { studyStats: next.studyStats, dueCount: recallOverview(next).dailyTotal });
         if (guidedPlan && guidedPlan !== plan) next = { ...next, guidedPlan };
       }
       return next === prev ? prev : next;

@@ -419,7 +419,7 @@ export function createPlan(
 export interface DayContext {
   /** Waktu saat ini (menentukan materi mana yang sudah jatuh tempo). */
   now?: Date;
-  /** Paksa jumlah jatuh tempo (untuk tes); bila kosong dihitung dari mastery. */
+  /** Jumlah soal Recall hari ini (rencana Recall harian); bila kosong diperkirakan dari jadwal SRS di mastery. */
   dueCount?: number;
   /** Penghitung aktivitas belajar (untuk titik awal evaluasi berkala). */
   studyStats?: { questions?: { total: number }; tryOuts?: { total: number } };
@@ -512,11 +512,9 @@ export function planDay(
   for (const c of GUIDED_CATEGORIES) {
     count[c] = gap[c] === 0 || base[c] === 0 ? 0 : Math.min(gap[c], Math.max(1, Math.round(base[c] * fit)));
   }
-  // Materi yang dipelajari hari ini langsung memenuhi syarat Recall (dibatasi jatah materi baru Recall per hari).
-  const recallTargetFor = (fresh: number) => Math.min(
-    RECALL_LIMITS.dailyCap, recallCapByTime,
-    due + Math.min(fresh, RECALL_LIMITS.newPerDay)
-  );
+  // Materi yang dipelajari hari ini baru diuji di Recall BESOK (lihat engine/recall/plan), jadi target Recall hari ini
+  // = jumlah soal rencana Recall hari ini (`due`), dibatasi waktu harian.
+  const recallTargetFor = (_fresh: number) => Math.min(RECALL_LIMITS.dailyCap, recallCapByTime, due);
   // Batas keras: materi baru + Recall tidak boleh melebihi waktu harian. Yang dikurangi lebih dulu adalah kategori
   // yang paling memakan waktu. Tiap kategori yang masih punya gap sebisa mungkin tetap mendapat satu materi; bila
   // itu pun tidak muat (Recall sedang berat), kategori termahal dilewati hari ini — minimal satu materi baru tetap ada.
