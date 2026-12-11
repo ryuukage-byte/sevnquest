@@ -23,6 +23,7 @@ import { CHOUKAI_DATABASE } from '../data/choukai';
 import { PlayerStats } from '../types/rpg';
 import { fisherYatesShuffle } from './smartRandomizer';
 import { getFusionPatternForBunpou, pickRecallVerb, buildConjugationQuestion } from '../engine/recall/bunpouEngines';
+import { stampLearnedAt } from '../engine/recall/learned';
 
 // SRS Interval progression (in days)
 const SRS_INTERVALS_DAYS = [1, 2, 4, 7, 14, 30];
@@ -99,6 +100,21 @@ const ERROR_DIAGNOSTIC_INSIGHTS: Record<ErrorType, { label: string; explanation:
  * (Accuracy + Consistency + Spaced Repetition + Contextual Dokkai/Boss Application)
  */
 export function recordItemAttempt(
+  existingRecord: ItemMasteryRecord | undefined,
+  itemId: string,
+  category: 'bunpou' | 'kotoba' | 'kanji' | 'dokkai' | 'choukai',
+  score: number,
+  totalQuestions: number,
+  detectedErrorTypes?: ErrorType[],
+  isContextualApplication: boolean = false,
+  interactionType?: 'writing' | 'flashcard' | 'quiz',
+  source?: string
+): ItemMasteryRecord {
+  const r = recordItemAttemptCore(existingRecord, itemId, category, score, totalQuestions, detectedErrorTypes, isContextualApplication, interactionType, source);
+  return stampLearnedAt(r, r.lastReviewedAt);
+}
+
+function recordItemAttemptCore(
   existingRecord: ItemMasteryRecord | undefined,
   itemId: string,
   category: 'bunpou' | 'kotoba' | 'kanji' | 'dokkai' | 'choukai',
@@ -342,6 +358,20 @@ const INTERACTION_DEDUPE_MS = 3000;
  * Record baru dari paparan/latihan memiliki bestScore 0/0 dan mastery 0: "belum ada hasil", bukan "sudah 90%".
  */
 export function recordItemInteraction(
+  existingRecord: ItemMasteryRecord | undefined,
+  itemId: string,
+  category: 'bunpou' | 'kotoba' | 'kanji' | 'dokkai' | 'choukai',
+  interactionType: 'view' | 'writing' | 'flashcard' | 'quiz',
+  success: boolean = true,
+  source?: string
+): ItemMasteryRecord {
+  const r = recordItemInteractionCore(existingRecord, itemId, category, interactionType, success, source);
+  // Event ganda mengembalikan record yang sama persis (identitas dipakai pemanggil untuk "tidak ada perubahan").
+  if (r === existingRecord) return r;
+  return stampLearnedAt(r, r.lastInteraction?.at || r.lastReviewedAt);
+}
+
+function recordItemInteractionCore(
   existingRecord: ItemMasteryRecord | undefined,
   itemId: string,
   category: 'bunpou' | 'kotoba' | 'kanji' | 'dokkai' | 'choukai',
@@ -804,7 +834,7 @@ function calculateItemTrueMastery(
 
 // Kolam pengecoh per (JLPT, jenis kata), dibangun sekali; antrean Recall dihitung ulang tiap stats berubah.
 let kotobaPools: Map<string, KotobaItem[]> | null = null;
-function getKotobaPool(key: string): KotobaItem[] {
+export function getKotobaPool(key: string): KotobaItem[] {
   if (!kotobaPools) {
     kotobaPools = new Map();
     for (const k of Object.values(KOTOBA_DATABASE)) {
@@ -818,7 +848,7 @@ function getKotobaPool(key: string): KotobaItem[] {
 }
 
 /** Pengecoh nyata: kosakata lain yang sejenis (JLPT + jenis kata sama), bukan teks statis tak terkait. */
-function pickKotobaDistractors(target: KotobaItem, count: number): KotobaItem[] {
+export function pickKotobaDistractors(target: KotobaItem, count: number): KotobaItem[] {
   const pool = getKotobaPool(`${target.jlpt}|${target.wordType}`);
   const picked: KotobaItem[] = [];
   const seenWords = new Set([target.word]);
@@ -842,7 +872,7 @@ function pickKotobaDistractors(target: KotobaItem, count: number): KotobaItem[] 
  * Level 4: Context Selection / Nuance Distractors
  * Level 5: Interactive Sentence Production (Arrange Word Scramble)
  */
-function generateAdaptiveQuestion(
+export function generateAdaptiveQuestion(
   item: RecallQueueItem,
   level: MasteryDifficultyLevel,
   engine?: 'listening' | null
@@ -1135,7 +1165,7 @@ function compareRecallPriority(a: RecallQueueItem, b: RecallQueueItem): number {
   return a.itemId < b.itemId ? -1 : a.itemId > b.itemId ? 1 : 0;
 }
 
-function resolveRecallLabels(r: ItemMasteryRecord, tm?: number): { title: string; subtitle: string } {
+export function resolveRecallLabels(r: ItemMasteryRecord, tm?: number): { title: string; subtitle: string } {
   let title = r.itemId;
   let subtitle = tm === undefined ? r.category.toUpperCase() : `${r.category.toUpperCase()} • True Mastery: ${tm}%`;
   if (r.category === 'bunpou') {
@@ -1169,10 +1199,12 @@ function resolveRecallLabels(r: ItemMasteryRecord, tm?: number): { title: string
  */
 export function buildSmartRecallQueue(
   itemMastery: Record<string, ItemMasteryRecord> = {},
-  maxItems: number = 30
+  maxItems: number = 30,
+  withQuestions: boolean = true,
+  nowDate: Date = new Date()
 ): RecallQueueItem[] {
   const records = Object.values(itemMastery);
-  const now = new Date().getTime();
+  const now = nowDate.getTime();
   const endOfTodayDate = new Date(now);
   endOfTodayDate.setHours(23, 59, 59, 999);
   const endOfToday = endOfTodayDate.getTime();
@@ -1279,9 +1311,16 @@ export function buildSmartRecallQueue(
 
   queue.sort(compareRecallPriority);
   const top = queue.slice(0, maxItems);
+  if (!withQuestions) return top;
 
   // Soal hanya dibuat untuk item yang benar-benar terpilih (bukan seluruh riwayat).
-  for (const item of top) {
+  for (const item of top) attachRecallQuestion(item);
+  return top;
+}
+
+/** Pilih engine & buat soal untuk satu item antrean (mengisi sampleQuestion / exerciseFormat / fusion). */
+export function attachRecallQuestion(item: RecallQueueItem): RecallQueueItem {
+  {
     try {
       let engine = selectRecallEngine(item);
 
@@ -1311,7 +1350,7 @@ export function buildSmartRecallQueue(
       console.warn('[SmartRecall] Failed to generate question for:', item.itemId, err);
     }
   }
-  return top;
+  return item;
 }
 
 /**

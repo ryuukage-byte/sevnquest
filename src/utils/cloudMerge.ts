@@ -1,6 +1,7 @@
 import type { PlayerStats, StageClearData, UserDeck } from '../types/rpg';
 import type { ItemMasteryRecord } from '../types/content';
 import { mergeRecallDaily } from '../engine/recall/session';
+import { mergeRecallPlans } from '../engine/recall/plan';
 import { mergeRewardState } from '../engine/reward/ledger';
 import { REWARD_LEDGER_MAX } from '../engine/reward/policy';
 import type { RewardState } from '../engine/reward/types';
@@ -90,6 +91,7 @@ export function mergeStatsCollections(
     itemMastery: mergeItemMastery(local.itemMastery, cloud.itemMastery),
     userDecks: mergeUserDecks(local.userDecks, cloud.userDecks),
     recallDaily: mergeRecallDaily(local.recallDaily, cloud.recallDaily),
+    recallPlans: mergeRecallPlans(local.recallPlans, cloud.recallPlans),
     // Kurikulum: versi yang terakhir diubah menang (termasuk penanda "dihentikan"); klaim hari yang sama di-union.
     guidedPlan: mergeGuidedPlan(local.guidedPlan, cloud.guidedPlan),
     // Penanda & riwayat reward di-union supaya klaim di satu perangkat tidak bisa diulang di perangkat lain.

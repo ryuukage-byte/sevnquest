@@ -1,6 +1,6 @@
-import { planRecallSession } from '../../engine/recall/session';
+import { recallOverview } from '../../engine/recall/plan';
 import { getTodayLocalDate } from '../../utils/time';
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { Play, Flame, ChevronRight, Compass, HelpCircle, Castle } from 'lucide-react';
 import { TOWER_ENABLED } from '../../data/featureFlags';
@@ -62,11 +62,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const isNewcomer = stats.totalExp === 0;
   const [classroomEnabled] = useState(isClassroomEnabled);
 
-  // "Due" = jatah Recall hari ini (dibatasi kuota sesi/harian/materi baru), bukan seluruh antrean.
-  const recallPlan = planRecallSession(stats.recallQueue || [], stats.recallDaily, getTodayLocalDate());
-  const recallCount = recallPlan.items.length;
-  const recallPending = (stats.recallQueue?.length || 0) - recallCount; // menunggu: kuota habis / jadwal berikutnya
-  const recallClickable = recallCount > 0 || recallPending > 0;
+  // Sisa soal rencana Recall hari ini (70% materi kemarin + 30% materi lampau) dan status Recall Mingguan.
+  const todayKey = getTodayLocalDate();
+  const recall = useMemo(
+    () => recallOverview(stats),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [stats.itemMastery, stats.userDecks, stats.recallPlans, stats.targetJlpt, todayKey],
+  );
+  const recallCount = recall.dailyRemaining;
+  const weeklyOpen = recall.weeklyAvailable;
+  const recallPending = recall.dailyTotal - recallCount; // sudah dijawab hari ini
+  const recallClickable = recallCount > 0 || recallPending > 0 || weeklyOpen;
 
   // Misi harian = misi kurikulum (Guided Learning); tanpa program aktif, baris ini mengajak menyusunnya.
   const guidedDay = stats.guidedPlan?.status === 'active' ? stats.guidedPlan.today : undefined;
@@ -125,7 +131,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
       return { eyebrow: 'FOUNDATION', title: 'Mulai Belajar Hiragana', hint: 'Buka Buku Saku: Kuil Aksara Kana Dojo', icon: Play, run: goBooks };
     }
     if (recallCount > 0 && onStartRecall) {
-      return { eyebrow: 'LANGKAH BERIKUTNYA', title: `Ulang ${recallCount} item di Recall`, hint: 'Kunci ingatan sebelum materi baru', icon: Flame, run: onStartRecall };
+      return { eyebrow: 'LANGKAH BERIKUTNYA', title: `Jawab ${recallCount} soal Recall`, hint: 'Kunci ingatan materi kemarin sebelum materi baru', icon: Flame, run: onStartRecall };
+    }
+    if (weeklyOpen && onStartRecall) {
+      return { eyebrow: 'MALAM SABTU', title: 'Recall Mingguan dibuka', hint: recall.weeklyStarted ? `Sisa ${recall.weeklyRemaining} soal` : 'Uji semua materi yang kamu tandai', icon: Flame, run: onStartRecall };
     }
     if (TOWER_ENABLED && onOpenTower) {
       return { eyebrow: 'MENARA NIHONGO', title: 'Lanjutkan Menara', hint: 'Naiki lantai berikutnya', icon: Castle, run: onOpenTower };
@@ -305,7 +314,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
             Recall Memori
           </span>
           {recallCount > 0 ? (
-            <span className="badge-wine animate-pulse whitespace-nowrap">{recallCount} due</span>
+            <span className="badge-wine animate-pulse whitespace-nowrap">{recallCount} soal</span>
+          ) : weeklyOpen ? (
+            <span className="badge-wine whitespace-nowrap">Mingguan</span>
           ) : (
             <span className="text-[10px] md:text-xs font-bold text-state-success font-mono w-full truncate">
               {recallPending > 0 ? '✓ Selesai' : '✓ Kosong'}

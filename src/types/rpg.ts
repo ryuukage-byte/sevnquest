@@ -85,6 +85,10 @@ export interface PlayerStats {
   itemMastery?: Record<string, import('./content').ItemMasteryRecord>;
   /** Penghitung kuota Recall harian (jawaban, materi baru, sesi); reset otomatis saat tanggal berganti. */
   recallDaily?: import('../engine/recall/session').RecallDaily;
+  /** Rencana Recall harian (hari ini) & mingguan (periode Jumat malam) yang sedang berjalan; lihat engine/recall/plan. */
+  recallPlans?: import('../engine/recall/plan').RecallPlans;
+  /** Jumlah soal Recall Mingguan pilihan pemain (default 100). */
+  weeklyRecallSize?: number;
   overallMasteryPercentage?: number; // True Japanese mastery (0-100%)
   languageProfile?: import('./content').LanguageProfile;
   errorHistory?: import('./content').ErrorPatternRecord[];
