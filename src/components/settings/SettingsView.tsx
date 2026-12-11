@@ -9,6 +9,7 @@ import { KeysAndDevicesPanel } from '../billing/KeysAndDevicesPanel';
 import { useAccess } from '../../state/entitlement';
 import { checkIsAdmin } from '../../lib/announcements';
 import { StoreShortcut } from '../store/StoreShortcut';
+import { AdminRecallTestPanel } from './AdminRecallTestPanel';
 
 const AdminBroadcastPanel = lazy(() =>
   import('../announcements/AdminBroadcastPanel').then(m => ({ default: m.AdminBroadcastPanel })),
@@ -138,6 +139,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <AdminBroadcastPanel />
         </Suspense>
       )}
+      {isAdmin && <AdminRecallTestPanel stats={stats} onUpdateSettings={onUpdateSettings} />}
 
       {/* Account Section */}
       <div data-tour="settings-account" className="panel panel-stitched p-4 sm:p-5 space-y-4 shadow-md">

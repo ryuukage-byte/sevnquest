@@ -187,3 +187,43 @@ test('gabung rencana lokal/cloud: periode sama -> jawaban di-union', () => {
   const newer = mergeRecallPlans({ daily: base }, { daily: { ...base, periodKey: '2026-12-11' } });
   assert.equal(newer!.daily!.periodKey, '2026-12-11');
 });
+
+import { buildRecallTestScenario } from './testScenario';
+
+test('skenario data uji admin: tiap kelompok muncul / tidak muncul sesuai aturan', () => {
+  const now = new Date();
+  const sc = buildRecallTestScenario(now);
+  const s = { itemMastery: sc.itemMastery, userDecks: sc.userDecks } as PlayerStats;
+  const plan = buildDailyRecallPlan(s, now).plan;
+  const ids = (pool: string) => new Set(plan.questions.filter(q => q.pool === pool).map(q => q.itemId));
+  const fresh = ids('fresh');
+  const recs = Object.values(sc.itemMastery);
+  const learnedOn = (daysAgo: number) => recs.filter(r => {
+    const d = new Date(r.learnedAt || r.lastReviewedAt);
+    const ref = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo);
+    return d.toDateString() === ref.toDateString();
+  });
+  // kemarin & terlewat (belum di-Recall) masuk materi kemarin
+  for (const r of [...learnedOn(1), ...learnedOn(2)].filter(r => !r.recallIntroducedAt)) assert.ok(fresh.has(r.itemId), `${r.itemId} harus materi kemarin`);
+  // hari ini & di bawah ambang tidak muncul sama sekali
+  const inPlan = new Set(plan.questions.map(q => q.itemId));
+  for (const r of learnedOn(0)) assert.ok(!inPlan.has(r.itemId), `${r.itemId} dipelajari hari ini`);
+  const under = recs.find(r => (r.writingCount || 0) < 7)!;
+  assert.ok(!inPlan.has(under.itemId));
+  // kanji ditandai tanpa latihan ikut materi kemarin
+  const markedOnly = sc.userDecks[0].items.find(it => !sc.itemMastery[it.id])!;
+  assert.ok(fresh.has(markedOnly.id));
+  // materi lampau ±30%, konjugasi & membuat kalimat ada
+  assert.ok(plan.questions.some(q => q.pool === 'past'));
+  assert.ok(plan.questions.some(q => q.skill === 'conjugation'));
+  assert.ok(plan.questions.some(q => q.skill === 'sentence'));
+  // kotoba kana tidak punya soal yomikata
+  const kana = plan.questions.filter(q => q.category === 'kotoba' && q.pool === 'fresh' && !/[一-龯]/.test(KOTOBA_DATABASE[q.itemId].word));
+  assert.ok(kana.length > 0 && kana.every(q => q.skill !== 'reading'));
+
+  // Mingguan: yang ditandai didahulukan
+  const weekly = buildWeeklyRecallPlan(s, 100, now).plan;
+  const firstPass = weekly.questions.slice(0, sc.userDecks[0].items.length).map(q => q.pool);
+  assert.ok(firstPass.includes('bookmark'));
+  assert.ok(weekly.questions.length > 20);
+});

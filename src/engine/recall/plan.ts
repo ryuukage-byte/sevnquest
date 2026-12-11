@@ -125,7 +125,13 @@ export function weeklyPeriodKey(now: Date): string {
  * Recall Mingguan bisa DIMULAI dari Jumat 18.00 sampai Minggu 23.59 (akhir pekan). Rencana yang sudah dimulai
  * boleh dilanjutkan sampai periode berikutnya dibuka.
  */
+let weeklyWindowForced = false;
+/** Khusus uji admin: anggap jendela Recall Mingguan terbuka (hanya di memori; hilang saat halaman dimuat ulang). */
+export function setWeeklyWindowForced(v: boolean): void { weeklyWindowForced = v; }
+export function isWeeklyWindowForced(): boolean { return weeklyWindowForced; }
+
 export function isWeeklyStartWindow(now: Date): boolean {
+  if (weeklyWindowForced) return true;
   const open = currentWeeklyOpening(now);
   const close = new Date(open.getFullYear(), open.getMonth(), open.getDate() + 3, 0, 0, 0, 0); // Senin 00.00
   return now.getTime() >= open.getTime() && now.getTime() < close.getTime();
