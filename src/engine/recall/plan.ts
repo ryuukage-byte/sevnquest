@@ -551,7 +551,12 @@ export function buildWeeklyRecallPlan(input: RecallMaterialInput, size: number, 
   if (questions.length > 0 && !questions.some(q => q.skill === 'conjugation')) {
     const q = randomConjugationQuestion(input.targetJlpt, verbs);
     if (q) {
-      if (questions.length >= target) questions = questions.slice(0, target - 1);
+      if (questions.length >= target) {
+        // Beri tempat: buang soal terakhir materi yang TIDAK ditandai (materi ditandai didahulukan).
+        let drop = -1;
+        for (let i = questions.length - 1; i >= 0; i--) if (questions[i].pool !== 'bookmark') { drop = i; break; }
+        questions = questions.filter((_, i) => i !== (drop >= 0 ? drop : questions.length - 1));
+      }
       const at = Math.floor(questions.length / 2);
       questions.splice(at, 0, q);
     }

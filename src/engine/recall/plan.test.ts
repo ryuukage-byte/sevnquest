@@ -221,9 +221,8 @@ test('skenario data uji admin: tiap kelompok muncul / tidak muncul sesuai aturan
   const kana = plan.questions.filter(q => q.category === 'kotoba' && q.pool === 'fresh' && !/[一-龯]/.test(KOTOBA_DATABASE[q.itemId].word));
   assert.ok(kana.length > 0 && kana.every(q => q.skill !== 'reading'));
 
-  // Mingguan: yang ditandai didahulukan
-  const weekly = buildWeeklyRecallPlan(s, 100, now).plan;
-  const firstPass = weekly.questions.slice(0, sc.userDecks[0].items.length).map(q => q.pool);
-  assert.ok(firstPass.includes('bookmark'));
-  assert.ok(weekly.questions.length > 20);
+  // Mingguan: materi ditandai didahulukan -> tetap kebagian soal walau jumlah soal paling kecil
+  const small = buildWeeklyRecallPlan(s, 10, now).plan;
+  for (const it of sc.userDecks[0].items) assert.ok(small.questions.some(q => q.itemId === it.id && q.pool === 'bookmark'), it.id);
+  assert.equal(buildWeeklyRecallPlan(s, 100, now).plan.questions.length, 100);
 });
