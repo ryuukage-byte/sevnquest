@@ -10,7 +10,10 @@ import {
   type AssignmentKind,
   type AssignmentSettings,
   type AssignmentSummary,
+  type AnyItemPayload,
   type ItemPayload,
+  type ClozeItemStat,
+  parseClozeBlankStats,
   type StartedAttempt,
   type SubmitResult,
   type SubmittedAnswer,
@@ -234,7 +237,7 @@ export interface AssignmentDraft {
   title: string;
   instructions: string;
   settings: AssignmentSettings;
-  items: { ref_id: string; payload: ItemPayload }[];
+  items: { ref_id: string; payload: AnyItemPayload }[];
   opensAt: string | null;
   dueAt: string | null;
   maxAttempts: number;
@@ -353,6 +356,11 @@ export async function teacherAssignmentReport(assignmentId: string): Promise<Cla
   if (!res.ok) return res;
   if (!res.data) return { ok: false, error: 'Data laporan tidak valid.' };
   return { ok: true, data: res.data };
+}
+
+/** Statistik per rumpang untuk tugas Isi Rumpang (guru). */
+export async function clozeBlankStats(assignmentId: string): Promise<ClassroomResult<ClozeItemStat[]>> {
+  return rpc('teacher_cloze_blank_stats', { p_assignment: assignmentId }, parseClozeBlankStats);
 }
 
 export type { OutboxEntry, SubmittedAnswer };

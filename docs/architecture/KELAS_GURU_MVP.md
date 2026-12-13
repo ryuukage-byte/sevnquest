@@ -463,3 +463,11 @@ Ruang Kelas hanya untuk akun Premium (akses Full), **guru dan siswa**.
   Link undangan `?kelas=KODE` tetap tersimpan sampai akses terbuka. Pesan server dipetakan ke
   `PREMIUM_REQUIRED_MESSAGE`.
 - Uji: `supabase/tests/classroom_premium_smoke.sql` (lokal memakai `monetization_stub.sql`).
+
+## 22. Tugas Isi Rumpang Dokkai (`kind = 'cloze'`)
+
+- Guru memilih kalimat (4 kata hilang di tengah) atau bacaan dokkai (4-8 kata dilubangi + pengecoh) dari data aplikasi; app membuat rumpangnya dan menyimpan **snapshot** per item di `assignment_items.payload`: `{kind, level, title, parts, answers, decoys}` (`parts.length = answers.length + 1`). Guru bisa mengacak ulang rumpang per soal.
+- Siswa menyeret kata dari bank ke rumpang (`ClozeTask`, memakai `ClozeBoard` yang sama dengan Arena/Dungeon). Bank diacak dengan `submissions.seed`, jadi urutan tetap sama saat pengerjaan dilanjutkan. Jawaban: `[{position, words:[teks|null], ms}]`.
+- Server menilai (`classroom_grade_cloze`, dipanggil `submit_attempt`): kata di rumpang harus persis sama; nilai = 100 x rumpang benar / total rumpang. `classroomCore.gradeClozeSubmission` mencerminkannya.
+- Laporan guru: `correct_rate` per soal (laporan biasa) + `teacher_cloze_blank_stats` (ketepatan & jawaban salah terbanyak per rumpang, hanya guru).
+- Migrasi: `supabase/migrations/20261207_classroom_cloze.sql` (uji: `supabase/tests/classroom_cloze_smoke.sql`, lewat `scripts/test_classroom_db.sh`). Harus diterapkan ke Supabase sebelum fitur dipakai.
