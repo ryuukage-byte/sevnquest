@@ -14,13 +14,14 @@ import {
   Presentation,
   Library,
   Headphones,
-  Atom
+  Atom,
+  TextCursorInput
 } from 'lucide-react';
 import { DungeonType } from '../../utils/dungeonGenerator';
 import { playSound } from '../../utils/audio';
 
 /** 'text_study' dan 'immersion' bukan DungeonType generator: masing-masing membuka modal sendiri (tanpa payload soal). */
-export type DungeonGateType = DungeonType | 'text_study' | 'immersion' | 'grammar_fusion';
+export type DungeonGateType = DungeonType | 'text_study' | 'immersion' | 'grammar_fusion' | 'cloze';
 
 interface DungeonPortalHubProps {
   onSelectDungeon: (type: DungeonGateType) => void;
@@ -121,6 +122,15 @@ const DUNGEON_GATES: DungeonGateInfo[] = [
     description: 'Lebur komponen tata bahasa ke kata dasar dan lihat 食べる berubah jadi 食べないでください.',
     expPerQuestion: 60,
     goldPerQuestion: 30,
+  },
+  {
+    type: 'cloze',
+    title: 'Dungeon Gua Rumpang',
+    accentColor: 'hover:border-border-primary',
+    icon: TextCursorInput,
+    description: 'Kalimat dan bacaan dokkai yang bolong: seret kata yang hilang kembali ke tempatnya.',
+    expPerQuestion: 30,
+    goldPerQuestion: 15,
   },
   {
     type: 'text_study',

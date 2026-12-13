@@ -9,6 +9,7 @@ import { TextStudyDungeonModal } from '../dungeon/TextStudyDungeonModal';
 import { ImmersionDungeonModal } from '../dungeon/ImmersionDungeonModal';
 import { useAccess } from '../../state/entitlement';
 import { GrammarFusionModal } from '../dungeon/fusion/GrammarFusionModal';
+import { ClozeSessionModal } from '../cloze/ClozeSessionModal';
 import { DungeonPortalHub } from '../dungeon/DungeonPortalHub';
 import { DungeonSetupModal } from '../dungeon/DungeonSetupModal';
 import { DungeonSessionRunner } from '../dungeon/DungeonSessionRunner';
@@ -68,6 +69,7 @@ export const WorldView: React.FC<WorldViewProps> = ({
   const [immersionOpen, setImmersionOpen] = useState(false);
   const { guardFeature } = useAccess();
   const [fusionOpen, setFusionOpen] = useState(false);
+  const [clozeOpen, setClozeOpen] = useState(false);
   const [activeDungeonPayload, setActiveDungeonPayload] = useState<DungeonPayload | null>(null);
 
   useEffect(() => {
@@ -87,6 +89,7 @@ export const WorldView: React.FC<WorldViewProps> = ({
       setTextStudyOpen(false);
       setImmersionOpen(false);
       setFusionOpen(false);
+      setClozeOpen(false);
       setActiveDungeonPayload(null);
     }
   }, [resetSignal]);
@@ -232,6 +235,8 @@ export const WorldView: React.FC<WorldViewProps> = ({
               setTextStudyOpen(true);
             } else if (type === 'grammar_fusion') {
               setFusionOpen(true);
+            } else if (type === 'cloze') {
+              setClozeOpen(true);
             } else if (type === 'immersion') {
               if (guardFeature('immersion', 'Imersi YouTube')) setImmersionOpen(true);
             } else if (type === 'blackboard') {
@@ -289,6 +294,17 @@ export const WorldView: React.FC<WorldViewProps> = ({
           soundEnabled={soundEnabled}
           onRewardPlayer={onRewardPlayer}
           onClose={() => setTextStudyOpen(false)}
+        />
+      )}
+
+      {clozeOpen && (
+        <ClozeSessionModal
+          variant="dungeon"
+          initialKind="dokkai"
+          soundEnabled={soundEnabled}
+          onRewardPlayer={onRewardPlayer}
+          onCompleteStudyItem={onCompleteStudyItem}
+          onClose={() => setClozeOpen(false)}
         />
       )}
 
