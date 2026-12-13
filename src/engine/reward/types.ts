@@ -22,6 +22,8 @@ export type RewardSource =
   | 'arcade_sudden_death'
   | 'arcade_conjugation_rush'
   | 'arcade_star_sentence'
+  | 'arcade_cloze'
+  | 'dungeon_cloze'
   | 'dungeon_session'
   | 'drill_session'
   | 'writing_practice'

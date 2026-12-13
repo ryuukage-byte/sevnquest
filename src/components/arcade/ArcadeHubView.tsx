@@ -12,13 +12,15 @@ import {
   Layers,
   HelpCircle,
   Castle,
-  Star
+  Star,
+  TextCursorInput
 } from 'lucide-react';
 import { KanjiSpeedRushModal } from './KanjiSpeedRushModal';
 import { SuddenDeathStreakModal } from './SuddenDeathStreakModal';
 import { KotobaGuessModal } from './KotobaGuessModal';
 import { ConjugationSpeedRushModal } from './ConjugationSpeedRushModal';
 import { StarSentenceRushModal } from './StarSentenceRushModal';
+import { ClozeSessionModal } from '../cloze/ClozeSessionModal';
 import { playSound } from '../../utils/audio';
 import { UserDeck } from '../../types/rpg';
 
@@ -51,7 +53,7 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
   onRewardPlayer,
   onCompleteStudyItem,
 }) => {
-  const [activeModal, setActiveModal] = useState<'kanji_speed' | 'sudden_death' | 'kotoba_guess' | 'conjugation_rush' | 'star_rush' | null>(null);
+  const [activeModal, setActiveModal] = useState<'kanji_speed' | 'sudden_death' | 'kotoba_guess' | 'conjugation_rush' | 'star_rush' | 'cloze' | null>(null);
 
   return (
     <div className="space-y-6">
@@ -304,6 +306,43 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
           </button>
         </motion.div>
 
+        {/* GAME 6: ISI RUMPANG DOKKAI (seret & lepas) */}
+        <motion.div
+          whileHover={{ y: -3 }}
+          className="panel panel-stitched p-5 rounded-3xl bg-surface-card border border-border-subtle hover:border-border-primary shadow-md flex flex-col justify-between space-y-4 group transition-all relative overflow-hidden"
+        >
+          <div className="space-y-3 relative z-10">
+            <div className="flex items-center justify-between gap-3">
+              <div className="w-12 h-12 rounded-2xl bg-surface-inset border border-border-subtle text-indigo flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform">
+                <TextCursorInput className="w-6 h-6" />
+              </div>
+              <span className="text-xs font-mono font-bold text-text-muted whitespace-nowrap shrink-0">Tanpa Batas Waktu</span>
+            </div>
+
+            <div>
+              <h3 className="text-base sm:text-lg font-bold font-heading text-text-primary group-hover:text-indigo transition-colors">
+                Isi Rumpang Dokkai
+              </h3>
+              <p className="text-xs text-text-secondary mt-1 leading-relaxed">
+                Seret 4 kata ke tengah kalimat yang bolong, atau lengkapi bacaan dokkai yang dilubangi.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              playSound('click', soundEnabled);
+              setActiveModal('cloze');
+            }}
+            className="w-full btn-physical-primary py-2.5 rounded-xl text-xs font-bold font-heading flex items-center justify-center gap-2 cursor-pointer relative z-10"
+          >
+            <Play className="w-3.5 h-3.5 fill-current" />
+            <span className="whitespace-nowrap">Mulai</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+        </motion.div>
+
       </div>
 
 
@@ -365,6 +404,17 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
         onRewardPlayer={onRewardPlayer}
         onCompleteStudyItem={onCompleteStudyItem}
       />
+
+      {/* MODAL 6: ISI RUMPANG DOKKAI */}
+      {activeModal === 'cloze' && (
+        <ClozeSessionModal
+          variant="arcade"
+          onClose={() => setActiveModal(null)}
+          soundEnabled={soundEnabled}
+          onRewardPlayer={onRewardPlayer}
+          onCompleteStudyItem={onCompleteStudyItem}
+        />
+      )}
 
     </div>
   );
