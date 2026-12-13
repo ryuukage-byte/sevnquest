@@ -1,9 +1,8 @@
 import React, { Suspense, useMemo, useState } from 'react';
 import { lazyWithRetry as lazy } from '../../utils/lazyWithRetry';
-import { motion } from 'motion/react';
 import confetti from 'canvas-confetti';
 import {
-  BookOpen, PenTool, Layers, Brain, CheckCircle2, Trophy, Clock, Settings2, Play, AlertTriangle, Compass, ClipboardCheck, Info,
+  BookOpen, PenTool, Layers, Brain, CheckCircle2, Trophy, Clock, Settings2, Play, AlertTriangle, Compass, ClipboardCheck, Info, Swords, ChevronRight,
 } from 'lucide-react';
 import type { PlayerStats, UserDeck, DeckItemCategory } from '../../types/rpg';
 import type { BunpouItem } from '../../types/content';
@@ -13,6 +12,10 @@ import {
   dayProgress, planOverview, itemState, isLearned, GUIDED_REWARDS, EVALUATION_EVERY_DAYS, type MissionProgress,
 } from '../../engine/curriculum/curriculum';
 import { getCurriculum } from '../../engine/curriculum/sources';
+import {
+  buildDailyRoute, dailyDungeonFloors, dailyDungeonKey, type RouteStage, type RouteStageId,
+} from '../../engine/curriculum/route';
+import type { DungeonPayload } from '../../utils/dungeonGenerator';
 import { KOTOBA_DATABASE } from '../../data/kotoba';
 import { KANJI_DATABASE } from '../../data/kanji';
 import { BUNPOU_DATABASE } from '../../data/bunpou';
@@ -25,6 +28,7 @@ import { GuidedSetupWizard } from './GuidedSetupWizard';
 const DeckFlashcardRunner = lazy(() => import('../deck/DeckFlashcardRunner').then(m => ({ default: m.DeckFlashcardRunner })));
 const DeckWritingRunner = lazy(() => import('../deck/DeckWritingRunner').then(m => ({ default: m.DeckWritingRunner })));
 const UniversalEntityModal = lazy(() => import('../modals/UniversalEntityModal').then(m => ({ default: m.UniversalEntityModal })));
+const DungeonSessionRunner = lazy(() => import('../dungeon/DungeonSessionRunner').then(m => ({ default: m.DungeonSessionRunner })));
 const BunpouDetailModal = lazy(() => import('../library/BunpouDetailModal').then(m => ({ default: m.BunpouDetailModal })));
 
 type StudyModule = 'bunpou' | 'kotoba' | 'kanji' | 'dokkai' | 'choukai' | 'boss' | 'questions' | 'tryOuts';
@@ -59,6 +63,24 @@ const MISSION_META: Record<GuidedMissionKey, { title: string; unit: string; colo
   recall: { title: 'Recall', unit: 'jawaban', color: 'var(--color-choukai)', Icon: Brain },
   evaluasi: { title: 'Evaluasi Mingguan', unit: 'soal', color: 'var(--color-dokkai)', Icon: ClipboardCheck },
 };
+
+/** Tampilan tiap tahap rute harian. `category` = materi yang chip-nya ditampilkan saat tahap dibuka. */
+const STAGE_META: Record<RouteStageId, {
+  title: string; step: string; unit: string; color: string; Icon: typeof BookOpen; category?: GuidedCategory;
+}> = {
+  kotoba_kenali: { title: 'Kenali Kosakata', step: 'Belajar', unit: 'kosakata', color: 'var(--color-kotoba)', Icon: BookOpen, category: 'kotoba' },
+  kotoba_tulis: { title: 'Tulis Kosakata', step: 'Menulis', unit: 'kosakata ditulis', color: 'var(--color-kotoba)', Icon: PenTool, category: 'kotoba' },
+  kanji_tulis: { title: 'Tulis Kanji', step: 'Menulis', unit: 'kanji', color: 'var(--color-kanji)', Icon: PenTool, category: 'kanji' },
+  bunpou_pola: { title: 'Pahami Pola', step: 'Belajar', unit: 'pola kalimat', color: 'var(--color-bunpou)', Icon: Layers, category: 'bunpou' },
+  dungeon: { title: 'Dungeon Harian', step: 'Uji', unit: 'lantai', color: 'var(--color-state-danger)', Icon: Swords },
+  recall: { title: 'Recall', step: 'Ulang', unit: 'jawaban', color: 'var(--color-choukai)', Icon: Brain },
+  evaluasi: { title: 'Evaluasi Mingguan', step: 'Boss', unit: 'soal', color: 'var(--color-dokkai)', Icon: ClipboardCheck },
+};
+
+function readDungeonDone(date: string | undefined): boolean {
+  if (!date || typeof window === 'undefined') return false;
+  try { return window.localStorage.getItem(dailyDungeonKey(date)) === '1'; } catch { return false; }
+}
 
 const isCategory = (key: GuidedMissionKey): key is GuidedCategory => key === 'kotoba' || key === 'kanji' || key === 'bunpou';
 
@@ -115,6 +137,10 @@ export const GuidedMissionsPanel: React.FC<GuidedMissionsPanelProps> = ({
   const [runner, setRunner] = useState<Runner>(null);
   const [inspect, setInspect] = useState<{ id: string; category: 'kotoba' | 'kanji' } | null>(null);
   const [bunpouItem, setBunpouItem] = useState<BunpouItem | null>(null);
+  /** Tahap rute yang sedang dibuka; null = ikuti tahap "sekarang", '' = semua tertutup. */
+  const [openStage, setOpenStage] = useState<RouteStageId | '' | null>(null);
+  const [dungeonPayload, setDungeonPayload] = useState<DungeonPayload | null>(null);
+  const [dungeonDoneDate, setDungeonDoneDate] = useState<string | null>(null);
 
   const curriculum = useMemo(
     () => (plan ? getCurriculum(plan.profile) : undefined),
@@ -149,6 +175,88 @@ export const GuidedMissionsPanel: React.FC<GuidedMissionsPanelProps> = ({
     : curriculum.levels[0];
   const dueNow = Math.max(0, (day?.recallTarget || 0) - Math.min(10, (day?.kotoba.length || 0) + (day?.kanji.length || 0) + (day?.bunpou.length || 0)));
   const levelFrom = plan.profile.currentLevel === 'PEMULA' ? 'Pemula' : plan.profile.currentLevel;
+
+  const dungeonDone = Boolean(day && (dungeonDoneDate === day.date || readDungeonDone(day.date)));
+  const route = day && progress ? buildDailyRoute(day, progress.missions, mastery, dungeonDone) : undefined;
+  const missionByKey = new Map((progress?.missions || []).map(m => [m.key, m] as const));
+  const dungeonFloors = day ? dailyDungeonFloors(day) : 0;
+  const currentStageId = route && route.currentIndex >= 0 ? route.stages[route.currentIndex].id : undefined;
+  const openStageId = openStage === null ? currentStageId : openStage;
+
+  const stageDescription = (stage: RouteStage): string => {
+    switch (stage.id) {
+      case 'kotoba_kenali': return `Buka kartu ${stage.total} kosakata baru: arti, bacaan, dan contoh kalimatnya.`;
+      case 'kotoba_tulis': return 'Tulis ulang kosakata tadi di kanvas supaya bentuk dan bacaannya menempel.';
+      case 'kanji_tulis': return `Tulis ${stage.total} kanji di kanvas mengikuti urutan goresan, lalu cek cara bacanya.`;
+      case 'bunpou_pola': return `Pelajari ${stage.total} pola kalimat: makna, cara sambung, dan contohnya.`;
+      case 'dungeon': return `Uji ${dungeonFloors} soal campuran dari materi hari ini. Tahap ini tuntas saat kamu mencapai lantai terakhir.`;
+      case 'recall': return `${stage.total} jawaban: ${dueNow} materi jatuh tempo diulang + materi baru hari ini. Setiap jawaban menentukan jadwal ulang berikutnya.`;
+      case 'evaluasi': return `Uji kemampuanmu di soal level ${plan.profile.targetLevel}. Muncul tiap ${EVALUATION_EVERY_DAYS} hari; selesai setelah ${stage.total} soal latihan atau satu simulasi ujian di Library → Soal.`;
+    }
+  };
+
+  const renderChips = (category: GuidedCategory, ids: string[], byWriting = false) => {
+    const carried = new Set(day?.carried || []);
+    return (
+      <div className="flex flex-wrap gap-1.5">
+        {ids.map(id => {
+          const s = itemState(mastery?.[id]);
+          const label = itemLabel(category, id);
+          const checked = byWriting ? (mastery?.[id]?.writingCount || 0) > 0 : s === 'dipelajari' || s === 'dikuasai';
+          return (
+            <button
+              key={id}
+              onClick={() => openItem(category, id)}
+              title={`${label.sub} — ${STATE_LABEL[s]}${carried.has(id) ? ' (tertunda)' : ''}`}
+              className="px-2 py-1 rounded-lg bg-surface-inset border border-border-subtle text-xs text-text-primary hover:bg-surface-elevated transition-colors flex items-center gap-1 max-w-full"
+              style={byWriting ? (checked ? stateStyle('dipelajari') : {}) : stateStyle(s)}
+            >
+              {checked && <CheckCircle2 className="w-3 h-3 shrink-0" />}
+              <span className="font-bold truncate">{label.main}</span>
+              {carried.has(id) && !checked && (
+                <span className="text-[9px] font-mono" style={{ color: 'var(--color-bunpou)' }}>tunda</span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    );
+  };
+
+  const openKotobaWriting = () => {
+    if (!day || day.kotoba.length === 0) return;
+    const pending = day.kotoba.filter(id => !((mastery?.[id]?.writingCount || 0) > 0));
+    playSound('click', soundEnabled);
+    setRunner({ mode: 'writing', deck: virtualDeck('kotoba', pending.length > 0 ? pending : day.kotoba, day.date) });
+  };
+
+  const dailyDungeonDeck = (): UserDeck | null => {
+    if (!day) return null;
+    const now = new Date().toISOString();
+    const items = (['kotoba', 'kanji', 'bunpou'] as const).flatMap(c => day[c].map(id => ({ id, category: c, addedAt: now })));
+    if (items.length === 0) return null;
+    return { id: `guided_dungeon_${day.date}`, title: 'Dungeon Harian', type: 'mixed', createdAt: now, updatedAt: now, items };
+  };
+
+  const openDailyDungeon = async () => {
+    const deck = dailyDungeonDeck();
+    if (!deck || dungeonFloors === 0) return;
+    playSound('click', soundEnabled);
+    const { generateDungeonSession } = await import('../../utils/dungeonGenerator');
+    setDungeonPayload(generateDungeonSession({
+      type: 'quiz', levelCategory: 'all', floorCount: dungeonFloors, mode: 'standard',
+      deckId: deck.id, deckTitle: deck.title, sourceType: 'deck',
+    }, [deck]));
+  };
+
+  // Dungeon melapor lewat onCompleteStudyItem saat lantai terakhir dicapai (itemId `dungeon_*`).
+  const handleDungeonComplete: GuidedMissionsPanelProps['onCompleteStudyItem'] = (moduleId, exp, gold, itemId, ...rest) => {
+    if (day && itemId?.startsWith('dungeon_')) {
+      try { window.localStorage.setItem(dailyDungeonKey(day.date), '1'); } catch { /* penyimpanan opsional */ }
+      setDungeonDoneDate(day.date);
+    }
+    return onCompleteStudyItem(moduleId, exp, gold, itemId, ...rest);
+  };
 
   const handleClaim = (key: GuidedMissionKey) => {
     playSound('coin', soundEnabled);
@@ -260,17 +368,6 @@ export const GuidedMissionsPanel: React.FC<GuidedMissionsPanelProps> = ({
         </div>
       </div>
 
-      {/* Status hari ini */}
-      {progress && (
-        <div className="p-3 sm:p-3.5 rounded-2xl bg-surface-inset border border-border-subtle flex items-center justify-between text-xs text-text-secondary shadow-inner">
-          <div className="flex items-center gap-1.5">
-            <Clock className="w-4 h-4 text-gold" />
-            <span>Perkiraan hari ini: <strong className="text-text-primary font-mono font-bold">±{Math.round(progress.estimatedMinutes)} menit</strong></span>
-          </div>
-          <span className="text-gold font-mono font-bold">{progress.doneCount} / {progress.totalCount} misi</span>
-        </div>
-      )}
-
       {(day?.notes || []).map(note => (
         <div key={note} className="p-3 rounded-2xl border border-border-subtle bg-surface-card flex items-start gap-2 text-xs text-text-secondary">
           <Info className="w-4 h-4 shrink-0 mt-0.5 text-gold" />
@@ -307,142 +404,186 @@ export const GuidedMissionsPanel: React.FC<GuidedMissionsPanelProps> = ({
         </div>
       )}
 
-      {/* Misi */}
-      {progress?.missions.map(m => {
-        const meta = MISSION_META[m.key];
-        const percent = Math.min(100, Math.round((m.done / m.total) * 100));
-        const reward = GUIDED_REWARDS[m.key];
-        const carried = new Set(day?.carried || []);
-        return (
-          <motion.div
-            key={m.key}
-            whileHover={{ y: -1 }}
-            className={`panel panel-stitched p-4 sm:p-5 border border-border-subtle shadow-md space-y-3 ${m.claimed ? 'opacity-70' : ''}`}
-          >
-            <div className="flex items-start justify-between gap-3 relative z-10">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="p-2 rounded-xl bg-surface-inset border border-border-subtle shrink-0" style={{ color: meta.color }}>
-                  <meta.Icon className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-bold text-text-primary font-heading">{meta.title}</h3>
-                  <p className="text-xs text-text-secondary">
-                    {m.key === 'recall'
-                      ? `${m.total} jawaban: ${dueNow} materi jatuh tempo diulang + materi baru hari ini.`
-                      : m.key === 'evaluasi'
-                        ? `Uji kemampuanmu di soal level ${plan.profile.targetLevel}: kosakata, kanji, tata bahasa, dan bacaan.`
-                        : `${m.total} ${meta.unit} dari materi inti ${levelsLabel}.`}
-                  </p>
-                </div>
-              </div>
-              <span className="text-[11px] font-mono font-bold text-gold shrink-0">+{reward.exp} EXP</span>
-            </div>
-
-            <div className="space-y-1 relative z-10">
-              <div className="flex justify-between text-[11px] font-mono text-text-muted">
-                <span>{m.done} / {m.total} {meta.unit}</span>
-                <span className={m.complete ? 'text-gold font-bold' : ''}>
-                  {m.complete ? 'Selesai' : m.key === 'evaluasi' ? `${m.total - m.done} soal lagi` : `±${m.minutesLeft} menit lagi`}
-                </span>
-              </div>
-              <div className="skeuo-progress-track">
-                <div className={`skeuo-progress-bar ${m.complete ? 'completed' : ''}`} style={{ width: `${percent}%`, transition: 'width 0.4s ease' }} />
-              </div>
-            </div>
-
-            {isCategory(m.key) && (
-              <div className="flex flex-wrap gap-1.5 relative z-10">
-                {m.ids.map(id => {
-                  const s = itemState(mastery?.[id]);
-                  const label = itemLabel(m.key as GuidedCategory, id);
-                  return (
-                    <button
-                      key={id}
-                      onClick={() => openItem(m.key as GuidedCategory, id)}
-                      title={`${label.sub} — ${STATE_LABEL[s]}${carried.has(id) ? ' (tertunda)' : ''}`}
-                      className="px-2 py-1 rounded-lg bg-surface-inset border border-border-subtle text-xs text-text-primary hover:bg-surface-elevated transition-colors flex items-center gap-1 max-w-full"
-                      style={stateStyle(s)}
-                    >
-                      {(s === 'dipelajari' || s === 'dikuasai') && <CheckCircle2 className="w-3 h-3 shrink-0" />}
-                      <span className="font-bold truncate">{label.main}</span>
-                      {carried.has(id) && s !== 'dipelajari' && s !== 'dikuasai' && (
-                        <span className="text-[9px] font-mono" style={{ color: 'var(--color-bunpou)' }}>tunda</span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
-            {m.key === 'evaluasi' && (
-              <p className="text-[11px] text-text-muted relative z-10">
-                Muncul tiap {EVALUATION_EVERY_DAYS} hari. Selesai setelah {m.total} soal latihan atau satu simulasi ujian di Library → Soal.
-                Hasilnya menunjukkan apakah materi yang kamu pelajari sudah bisa dipakai menjawab soal, bukan hanya dihafal.
+      {/* Rute hari ini: misi disusun menjadi tahap berurutan (daftar tugas harian) */}
+      {progress && route && route.stages.length > 0 && (
+        <div className="panel panel-stitched relative overflow-hidden p-4 sm:p-5 border border-border-subtle shadow-md">
+          <div className="skeuo-grain" />
+          <div className="relative z-[2] flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[10px] font-mono tracking-widest text-text-muted uppercase">Rute hari ini</p>
+              <h3 className="text-base sm:text-lg font-bold font-heading text-text-primary">
+                Tahap {Math.min(route.stages.length, route.completeCount + (route.currentIndex >= 0 ? 1 : 0))}
+                <span className="text-xs font-mono font-normal text-text-secondary"> / {route.stages.length}</span>
+              </h3>
+              <p className="text-[11px] text-text-muted flex items-center gap-1">
+                <Clock className="w-3 h-3 text-gold" /> ±{Math.round(progress.estimatedMinutes)} menit · {progress.doneCount}/{progress.totalCount} misi inti
               </p>
-            )}
-
-            {m.key === 'recall' && (
-              <p className="text-[11px] text-text-muted relative z-10">
-                Target Recall mengikuti jumlah materi yang jatuh tempo, bukan jatah waktu tetap. Setiap jawaban dinilai sistem
-                (soal arti/konteks, kanvas menulis, konjugasi, susun pola) dan hasilnya menentukan jadwal ulang berikutnya.
-              </p>
-            )}
-
-            <div className="flex flex-wrap items-center gap-2 relative z-10">
-              {m.key === 'kotoba' && (
-                <>
-                  <button onClick={() => openRunner(m, 'flashcard')} className="btn-physical-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
-                    <Play className="w-3.5 h-3.5" /> {m.complete ? 'Ulangi Kartu' : 'Pelajari'}
-                  </button>
-                  <button onClick={() => openRunner(m, 'writing')} className="btn-physical-secondary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
-                    <PenTool className="w-3.5 h-3.5" /> Latihan Menulis
-                  </button>
-                </>
-              )}
-              {m.key === 'kanji' && (
-                <>
-                  <button onClick={() => openRunner(m, 'writing')} className="btn-physical-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
-                    <PenTool className="w-3.5 h-3.5" /> {m.complete ? 'Tulis Lagi' : 'Tulis di Kanvas'}
-                  </button>
-                  <button onClick={() => openRunner(m, 'flashcard')} className="btn-physical-secondary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
-                    <BookOpen className="w-3.5 h-3.5" /> Kartu Bacaan
-                  </button>
-                </>
-              )}
-              {m.key === 'bunpou' && (
-                <>
-                  <button onClick={() => openNextBunpou(m)} className="btn-physical-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
-                    <Play className="w-3.5 h-3.5" /> {m.complete ? 'Buka Pola' : 'Pelajari Pola'}
-                  </button>
-                  <button onClick={() => openRunner(m, 'flashcard')} className="btn-physical-secondary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
-                    <BookOpen className="w-3.5 h-3.5" /> Kartu Pola
-                  </button>
-                </>
-              )}
-              {m.key === 'evaluasi' && (
-                <button onClick={onOpenQuestions} className="btn-physical-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
-                  <ClipboardCheck className="w-3.5 h-3.5" /> Kerjakan Soal
-                </button>
-              )}
-              {m.key === 'recall' && (
-                <button onClick={onStartRecall} className="btn-physical-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
-                  <Brain className="w-3.5 h-3.5" /> Mulai Recall
-                </button>
-              )}
-
-              <div className="ml-auto">
-                {m.claimed ? (
-                  <button disabled className="skeuo-btn-claimed"><CheckCircle2 className="w-3.5 h-3.5" /> Terklaim</button>
-                ) : m.complete ? (
-                  <button onClick={() => handleClaim(m.key)} className="btn-cta animate-pulse flex items-center justify-center gap-1.5 py-2 px-4 text-xs">
-                    <Trophy className="w-4 h-4" /> KLAIM
-                  </button>
-                ) : null}
-              </div>
             </div>
-          </motion.div>
-        );
-      })}
+            <div className="flex items-center gap-1 pt-1 shrink-0" aria-hidden>
+              {route.stages.map(s => (
+                <span
+                  key={s.id}
+                  className="w-2 h-2 rounded-full border"
+                  style={s.complete
+                    ? { background: 'var(--color-gold-base)', borderColor: 'var(--color-gold-base)' }
+                    : s.status === 'current'
+                      ? { borderColor: 'var(--color-gold-base)' }
+                      : { borderColor: 'var(--thread)' }}
+                />
+              ))}
+            </div>
+          </div>
+
+          <ol className="relative z-[2] mt-4">
+            {route.stages.map((stage, i) => {
+              const meta = STAGE_META[stage.id];
+              const isLast = i === route.stages.length - 1;
+              const isOpen = openStageId === stage.id;
+              const m = stage.missionKey ? missionByKey.get(stage.missionKey) : undefined;
+              const reward = stage.missionKey ? GUIDED_REWARDS[stage.missionKey] : undefined;
+              const percent = Math.min(100, Math.round((stage.done / Math.max(1, stage.total)) * 100));
+              const claimable = Boolean(m && m.complete && !m.claimed);
+              return (
+                <li key={stage.id} className={`relative pl-12 ${isLast ? '' : 'pb-4'}`}>
+                  {!isLast && (
+                    <span
+                      aria-hidden
+                      className="absolute left-[19px] top-10 bottom-0 border-l-2 border-dashed"
+                      style={{ borderColor: stage.complete ? 'var(--color-gold-base)' : 'var(--thread)' }}
+                    />
+                  )}
+                  <span
+                    aria-hidden
+                    className="absolute left-0 top-0 w-10 h-10 rounded-full border-2 flex items-center justify-center bg-surface-inset shadow-inner"
+                    style={stage.complete
+                      ? { borderColor: 'var(--color-gold-base)', color: 'var(--color-gold-base)' }
+                      : stage.status === 'current'
+                        ? { borderColor: meta.color, color: meta.color }
+                        : { borderColor: 'var(--thread)', borderStyle: 'dashed', color: 'var(--color-text-muted)' }}
+                  >
+                    {stage.complete ? <CheckCircle2 className="w-5 h-5" /> : <meta.Icon className="w-4 h-4" />}
+                  </span>
+
+                  <div
+                    className={`rounded-2xl border transition-colors ${isOpen ? 'bg-surface-card border-border-subtle shadow-md' : 'border-transparent'} ${stage.status === 'next' && !isOpen ? 'opacity-75' : ''}`}
+                  >
+                    <div className="flex items-center gap-2 px-2.5 py-2">
+                      <button
+                        type="button"
+                        onClick={() => { setOpenStage(isOpen ? '' : stage.id); playSound('click', soundEnabled); }}
+                        aria-expanded={isOpen}
+                        className="flex-1 min-w-0 text-left"
+                      >
+                        <p className="text-[10px] font-mono uppercase tracking-wider text-text-muted">
+                          Tahap {i + 1} · {meta.step}
+                          {stage.status === 'current' && <span className="text-gold font-bold"> · sekarang</span>}
+                        </p>
+                        <p className={`text-sm font-bold font-heading ${stage.complete ? 'text-text-secondary' : 'text-text-primary'}`}>
+                          {meta.title}
+                          <span className="ml-1.5 text-[11px] font-mono font-normal text-text-muted">
+                            {stage.id === 'dungeon' ? (stage.complete ? 'tuntas' : `${dungeonFloors} lantai`) : `${stage.done}/${stage.total}`}
+                          </span>
+                        </p>
+                      </button>
+                      {claimable ? (
+                        <button onClick={() => handleClaim(m!.key)} className="btn-cta animate-pulse !w-auto flex items-center justify-center gap-1 py-1.5 px-3 text-[11px] shrink-0">
+                          <Trophy className="w-3.5 h-3.5" /> KLAIM
+                        </button>
+                      ) : m?.claimed ? (
+                        <span className="rpg-badge-status shrink-0 text-[10px]">Terklaim</span>
+                      ) : stage.bonus ? (
+                        <span className="rpg-badge shrink-0 text-[10px]">Bonus</span>
+                      ) : reward ? (
+                        <span className="text-[11px] font-mono font-bold text-gold shrink-0">+{reward.exp} EXP</span>
+                      ) : null}
+                    </div>
+
+                    {isOpen && (
+                      <div className="px-2.5 pb-3 space-y-3 border-t border-dashed" style={{ borderColor: 'var(--thread)' }}>
+                        <p className="text-xs text-text-secondary pt-2.5">{stageDescription(stage)}</p>
+
+                        {stage.id !== 'dungeon' && (
+                          <div className="space-y-1">
+                            <div className="flex justify-between text-[11px] font-mono text-text-muted">
+                              <span>{stage.done} / {stage.total} {meta.unit}</span>
+                              <span className={stage.complete ? 'text-gold font-bold' : ''}>
+                                {stage.complete ? 'Selesai' : m && m.key !== 'evaluasi' ? `±${m.minutesLeft} menit lagi` : `${stage.total - stage.done} lagi`}
+                              </span>
+                            </div>
+                            <div className="skeuo-progress-track">
+                              <div className={`skeuo-progress-bar ${stage.complete ? 'completed' : ''}`} style={{ width: `${percent}%`, transition: 'width 0.4s ease' }} />
+                            </div>
+                          </div>
+                        )}
+
+                        {meta.category && day && renderChips(meta.category, day[meta.category], stage.id === 'kotoba_tulis')}
+
+                        <div className="flex flex-wrap items-center gap-2">
+                          {stage.id === 'kotoba_kenali' && m && (
+                            <button onClick={() => openRunner(m, 'flashcard')} className="btn-physical-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                              <Play className="w-3.5 h-3.5" /> {stage.complete ? 'Ulangi Kartu' : 'Mulai Kenali'}
+                            </button>
+                          )}
+                          {stage.id === 'kotoba_tulis' && (
+                            <button onClick={openKotobaWriting} className="btn-physical-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                              <PenTool className="w-3.5 h-3.5" /> {stage.complete ? 'Tulis Lagi' : 'Mulai Menulis'}
+                            </button>
+                          )}
+                          {stage.id === 'kanji_tulis' && m && (
+                            <>
+                              <button onClick={() => openRunner(m, 'writing')} className="btn-physical-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                                <PenTool className="w-3.5 h-3.5" /> {stage.complete ? 'Tulis Lagi' : 'Tulis di Kanvas'}
+                              </button>
+                              <button onClick={() => openRunner(m, 'flashcard')} className="btn-physical-secondary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                                <BookOpen className="w-3.5 h-3.5" /> Kartu Bacaan
+                              </button>
+                            </>
+                          )}
+                          {stage.id === 'bunpou_pola' && m && (
+                            <>
+                              <button onClick={() => openNextBunpou(m)} className="btn-physical-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                                <Play className="w-3.5 h-3.5" /> {stage.complete ? 'Buka Pola' : 'Pelajari Pola'}
+                              </button>
+                              <button onClick={() => openRunner(m, 'flashcard')} className="btn-physical-secondary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                                <BookOpen className="w-3.5 h-3.5" /> Kartu Pola
+                              </button>
+                            </>
+                          )}
+                          {stage.id === 'dungeon' && (
+                            <button onClick={openDailyDungeon} className="btn-physical-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                              <Swords className="w-3.5 h-3.5" /> {stage.complete ? 'Masuk Lagi' : 'Masuk Dungeon'}
+                            </button>
+                          )}
+                          {stage.id === 'recall' && (
+                            <button onClick={onStartRecall} className="btn-physical-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                              <Brain className="w-3.5 h-3.5" /> Mulai Recall
+                            </button>
+                          )}
+                          {stage.id === 'evaluasi' && (
+                            <button onClick={onOpenQuestions} className="btn-physical-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                              <ClipboardCheck className="w-3.5 h-3.5" /> Kerjakan Soal
+                            </button>
+                          )}
+                          {stage.status === 'current' && i + 1 < route.stages.length && (
+                            <span className="text-[10px] text-text-muted ml-auto flex items-center gap-1">
+                              Lanjut: {STAGE_META[route.stages[i + 1].id].title} <ChevronRight className="w-3 h-3" />
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+
+          <p className="relative z-[2] text-[10px] text-text-muted mt-3">
+            Urutan ini saran guru: kenali dulu, lalu tulis, uji di dungeon, dan kunci lewat Recall. Semua tahap tetap bisa dibuka kapan saja.
+            Tahap <span className="font-bold">Bonus</span> tidak memengaruhi klaim misi.
+          </p>
+        </div>
+      )}
 
       {/* Keterangan status materi */}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[10px] text-text-muted">
@@ -486,6 +627,22 @@ export const GuidedMissionsPanel: React.FC<GuidedMissionsPanelProps> = ({
             onReward={onRewardPlayer}
             onCompleteStudyItem={onCompleteStudyItem}
             soundEnabled={soundEnabled}
+          />
+        )}
+        {dungeonPayload && (
+          <DungeonSessionRunner
+            payload={dungeonPayload}
+            onClose={() => setDungeonPayload(null)}
+            onRestart={async (cfg) => {
+              const deck = dailyDungeonDeck();
+              if (!deck) return;
+              const { generateDungeonSession } = await import('../../utils/dungeonGenerator');
+              setDungeonPayload(generateDungeonSession(cfg, [deck]));
+            }}
+            onRewardPlayer={onRewardPlayer}
+            onCompleteStudyItem={handleDungeonComplete}
+            soundEnabled={soundEnabled}
+            userDecks={stats.userDecks}
           />
         )}
         {inspect && (
