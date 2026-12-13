@@ -65,6 +65,7 @@ export const GUIDED_REWARDS: Readonly<Record<GuidedMissionKey, { exp: number; go
   kotoba: { exp: 75, gold: 50 },
   kanji: { exp: 100, gold: 70 },
   bunpou: { exp: 80, gold: 60 },
+  dungeon: { exp: 90, gold: 70 },
   recall: { exp: 120, gold: 100 },
   evaluasi: { exp: 150, gold: 120 },
 };
@@ -626,6 +627,16 @@ export function dayProgress(
       minutesLeft: Math.ceil((ids.length - done) * learnMinutes[key]),
     });
   }
+  const dungeonFloors = dailyDungeonFloors(day);
+  if (dungeonFloors > 0) {
+    // Dungeon Harian: satu sesi kuis campuran dari materi baru hari ini, tuntas saat lantai terakhir dicapai.
+    const done = day.dungeonDone ? 1 : 0;
+    estimated += dungeonFloors * MINUTES_PER_RECALL;
+    missions.push({
+      key: 'dungeon', ids: [], done, total: 1, complete: done >= 1, claimed: Boolean(day.claimed.dungeon),
+      minutesLeft: done ? 0 : Math.ceil(dungeonFloors * MINUTES_PER_RECALL),
+    });
+  }
   if (day.recallTarget > 0) {
     const answered = normalizeRecallDaily(recallDaily, day.date).answered;
     const done = Math.min(day.recallTarget, answered);
@@ -743,6 +754,19 @@ export function markClaimed(plan: GuidedPlan, key: GuidedMissionKey, date: strin
   return { ...plan, today: { ...plan.today, claimed: { ...plan.today.claimed, [key]: true } }, updatedAt: nowIso };
 }
 
+/** Tandai Dungeon Harian hari `date` sudah ditamatkan. */
+export function markDungeonDone(plan: GuidedPlan, date: string, nowIso: string = new Date().toISOString()): GuidedPlan {
+  if (!plan.today || plan.today.date !== date || plan.today.dungeonDone) return plan;
+  return { ...plan, today: { ...plan.today, dungeonDone: true }, updatedAt: nowIso };
+}
+
+/** Jumlah lantai Dungeon Harian: cukup untuk menguji materi hari ini tanpa terlalu panjang. */
+export const DAILY_DUNGEON_MAX_FLOORS = 10;
+
+export function dailyDungeonFloors(day: Pick<GuidedDay, 'kotoba' | 'kanji' | 'bunpou'>): number {
+  return Math.min(DAILY_DUNGEON_MAX_FLOORS, day.kotoba.length + day.kanji.length + day.bunpou.length);
+}
+
 /** Gabungan lokal ↔ cloud: plan yang terakhir diubah menang; klaim hari yang sama di-union. */
 export function mergeGuidedPlan(a: GuidedPlan | undefined, b: GuidedPlan | undefined): GuidedPlan | undefined {
   if (!a) return b;
@@ -752,7 +776,8 @@ export function mergeGuidedPlan(a: GuidedPlan | undefined, b: GuidedPlan | undef
     winner.createdAt === other.createdAt && winner.today && other.today && winner.today.date === other.today.date
   ) {
     const claimed = { ...other.today.claimed, ...winner.today.claimed };
-    return { ...winner, today: { ...winner.today, claimed } };
+    const dungeonDone = Boolean(winner.today.dungeonDone || other.today.dungeonDone) || undefined;
+    return { ...winner, today: { ...winner.today, claimed, ...(dungeonDone ? { dungeonDone } : {}) } };
   }
   return winner;
 }
