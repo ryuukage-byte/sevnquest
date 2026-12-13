@@ -20,6 +20,11 @@ interface Props {
   videoId: string;
   captions: CaptionState;
   sentenceRecall?: SentenceRecallHooks;
+  /**
+   * Geser waktu lirik (ms): positif = lirik muncul lebih lambat. Dipakai untuk lirik LRCLIB yang
+   * waktunya mengikuti versi audio, sedangkan MV sering punya intro.
+   */
+  offsetMs?: number;
 }
 
 const NO_LINES: LyricLine[] = [];
@@ -34,7 +39,7 @@ function loadView(): LyricView {
   }
 }
 
-export const ImmersionStage: React.FC<Props> = ({ videoId, captions, sentenceRecall }) => {
+export const ImmersionStage: React.FC<Props> = ({ videoId, captions, sentenceRecall, offsetMs = 0 }) => {
   const lines = captions.status === 'ready' ? captions.lines : NO_LINES;
   const analysis = useMemo(() => analyzeCaptionLines(lines), [lines]);
   const { saved, toggle } = useSavedWords();
@@ -73,16 +78,17 @@ export const ImmersionStage: React.FC<Props> = ({ videoId, captions, sentenceRec
   useEffect(() => {
     const control = controlRef.current;
     if (!control) return;
-    const next = pauseEachLine && playing ? nextPause(lines, control.getTimeMs()) : null;
+    const next = pauseEachLine && playing ? nextPause(lines, control.getTimeMs() - offsetMs) : null;
     armedIdxRef.current = next?.index ?? -1;
-    control.setPauseAt(next?.ms ?? null);
-  }, [pauseEachLine, playing, playedIdx, lines]);
+    control.setPauseAt(next ? next.ms + offsetMs : null);
+  }, [pauseEachLine, playing, playedIdx, lines, offsetMs]);
 
   useEffect(() => {
     if (playing) setHoldIdx(null);
   }, [playing]);
 
-  const handleTime = (ms: number) => {
+  const handleTime = (videoMs: number) => {
+    const ms = videoMs - offsetMs; // waktu pada skala lirik
     timeStore.set(ms);
     const idx = activeLineIndex(lines, ms);
     setPlayedIdx(prev => (prev === idx ? prev : idx));
@@ -92,7 +98,7 @@ export const ImmersionStage: React.FC<Props> = ({ videoId, captions, sentenceRec
     const line = lines[index];
     if (!line) return;
     setHoldIdx(null);
-    controlRef.current?.seekToMs(line.startMs);
+    controlRef.current?.seekToMs(line.startMs + offsetMs);
   };
 
   const cycleRate = () => {
@@ -159,7 +165,7 @@ export const ImmersionStage: React.FC<Props> = ({ videoId, captions, sentenceRec
                       showFurigana={showFurigana}
                       view={view}
                       glosses={glosses}
-                      onSeek={ms => controlRef.current?.seekToMs(ms)}
+                      onSeek={ms => controlRef.current?.seekToMs(ms + offsetMs)}
                       followWords={!focusedWords.estimated}
                       className={view === 'word' ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'}
                     />
@@ -246,6 +252,9 @@ export const ImmersionStage: React.FC<Props> = ({ videoId, captions, sentenceRec
           {captions.status === 'ready' && captions.kind === 'template' && (
             <p className="text-[11px] text-text-muted text-center">Data dari JSON yang kamu muat. Teks dan terjemahan sesuai isi JSON, bukan dari YouTube.</p>
           )}
+          {captions.status === 'ready' && captions.kind === 'lrclib' && (
+            <p className="text-[11px] text-text-muted text-center">Lirik dari LRCLIB. Waktunya mengikuti versi audio lagu: kalau tidak pas dengan video, geser dengan tombol Waktu lirik.</p>
+          )}
           {captions.status === 'ready' && captions.kind === 'auto' && (
             <p className="text-[11px] text-text-muted text-center">Subtitle dibuat otomatis oleh YouTube, jadi bisa ada salah dengar.</p>
           )}
@@ -290,7 +299,7 @@ export const ImmersionStage: React.FC<Props> = ({ videoId, captions, sentenceRec
         saved={saved}
         currentVideoId={videoId}
         onJump={jump}
-        onSeekMs={ms => controlRef.current?.seekToMs(ms)}
+        onSeekMs={ms => controlRef.current?.seekToMs(ms + offsetMs)}
         onRemoveSaved={toggle}
       />
     </div>

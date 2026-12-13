@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'motion/react';
 import { X, Headphones, Music, Clapperboard, ChevronRight, ChevronLeft, Play, Bot } from 'lucide-react';
@@ -9,6 +9,11 @@ import { ImmersionTemplatePanel } from './ImmersionTemplatePanel';
 import type { ImmersionTemplate } from '../../engine/textStudy/immersionTemplate';
 import type { CaptionState, LyricLine, SubDungeon } from './immersionTypes';
 import { authHeaders } from '../../lib/billing';
+import { LyricsSourcePanel, type LyricsMeta } from './LyricsSourcePanel';
+import {
+  LyricsFetchError, cachedTranslations, fetchLyrics, loadOffset, saveOffset, translateLyrics,
+  type LyricsCandidate, type LyricsResult,
+} from '../../lib/lyricsClient';
 
 interface Props {
   onClose: () => void;
@@ -50,6 +55,19 @@ const CAPTION_ERRORS: Record<string, string> = {
   entitlement_unavailable: 'Status paket belum bisa dicek. Coba lagi sebentar lagi.',
 };
 
+const AUTO_TR_KEY = 'sevnquest.immersion.autoTranslate.v1';
+
+type CaptionBody = { kind: 'manual' | 'auto'; lines: LyricLine[] };
+
+async function fetchCaptions(videoId: string, signal: AbortSignal): Promise<CaptionBody> {
+  const res = await fetch(`/api/captions?v=${videoId}`, { signal, headers: await authHeaders() });
+  const body = await res.json().catch(() => null);
+  if (!res.ok) throw new Error(CAPTION_ERRORS[body?.error] ?? 'Subtitle gagal diambil.');
+  return body as CaptionBody;
+}
+
+const toMeta = (r: LyricsResult): LyricsMeta => ({ id: r.id, track: r.track, artist: r.artist, query: r.query, candidates: r.candidates });
+
 export const ImmersionDungeonModal: React.FC<Props> = ({ onClose, soundEnabled = true, initialVideoId, initialTemplate, sentenceRecall, transcriptComingSoon }) => {
   const [sub, setSub] = useState<SubDungeon | null>(initialVideoId ? 'video' : null);
   const [input, setInput] = useState(initialVideoId ? `https://youtu.be/${initialVideoId}` : '');
@@ -60,11 +78,31 @@ export const ImmersionDungeonModal: React.FC<Props> = ({ onClose, soundEnabled =
   const [fetched, setFetched] = useState<LyricLine[] | null>(null);
   const [template, setTemplate] = useState<ImmersionTemplate | null>(initialTemplate ?? null);
   const [showAi, setShowAi] = useState(false);
+  // Ruang Musik: lirik LRCLIB, geser waktu, dan terjemahan otomatis.
+  const [lyricsMeta, setLyricsMeta] = useState<LyricsMeta | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [lyricsBusy, setLyricsBusy] = useState(false);
+  const [offsetMs, setOffsetMs] = useState(0);
+  const [autoTranslate, setAutoTranslate] = useState(() => {
+    try {
+      return localStorage.getItem(AUTO_TR_KEY) !== 'off';
+    } catch {
+      return true;
+    }
+  });
+  const [translations, setTranslations] = useState<(string | null)[] | null>(null);
+  const [trStatus, setTrStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
+  const [trError, setTrError] = useState('');
 
   const click = () => playSound('click', soundEnabled);
   const current = SUB_DUNGEONS.find(s => s.id === sub);
 
+  const isMusic = sub === 'music';
+
   useEffect(() => {
+    setLyricsMeta(null);
+    setSearchQuery('');
+    setOffsetMs(videoId ? loadOffset(videoId) : 0);
     if (!videoId) {
       setCaptions({ status: 'idle' });
       setFetched(null);
@@ -81,23 +119,120 @@ export const ImmersionDungeonModal: React.FC<Props> = ({ onClose, soundEnabled =
     }
     const ctrl = new AbortController();
     setCaptions({ status: 'loading' });
-    authHeaders()
-      .then(headers => fetch(`/api/captions?v=${videoId}`, { signal: ctrl.signal, headers }))
-      .then(async res => {
-        const body = await res.json();
-        if (!res.ok) throw new Error(CAPTION_ERRORS[body?.error] ?? 'Subtitle gagal diambil.');
-        return body as { kind: 'manual' | 'auto'; lines: LyricLine[] };
-      })
-      .then(body => {
-        setFetched(body.lines);
-        setCaptions({ status: 'ready', lines: body.lines, kind: body.kind });
+    // Urutan sumber. Ruang Musik: subtitle manual YouTube > lirik LRCLIB > subtitle otomatis
+    // (subtitle otomatis untuk lagu sering salah dengar). Ruang Video: subtitle YouTube saja.
+    (async () => {
+      let cap: CaptionBody | null = null;
+      let capError: unknown = null;
+      try {
+        cap = await fetchCaptions(videoId, ctrl.signal);
+      } catch (err) {
+        capError = err;
+      }
+      if (ctrl.signal.aborted) return;
+      if (cap && (cap.kind === 'manual' || !isMusic)) {
+        setFetched(cap.lines);
+        setCaptions({ status: 'ready', lines: cap.lines, kind: cap.kind });
+        return;
+      }
+      if (isMusic) {
+        try {
+          const lr = await fetchLyrics({ v: videoId }, ctrl.signal);
+          if (ctrl.signal.aborted) return;
+          setLyricsMeta(toMeta(lr));
+          setSearchQuery(lr.query);
+          setFetched(lr.lines);
+          setCaptions({ status: 'ready', lines: lr.lines, kind: 'lrclib' });
+          return;
+        } catch (err) {
+          if (ctrl.signal.aborted) return;
+          if (err instanceof LyricsFetchError) setSearchQuery(err.query);
+          if (!cap) {
+            setCaptions({ status: 'error', message: err instanceof Error ? err.message : 'Lirik gagal diambil.' });
+            return;
+          }
+        }
+      }
+      if (cap) {
+        setFetched(cap.lines);
+        setCaptions({ status: 'ready', lines: cap.lines, kind: cap.kind });
+        return;
+      }
+      setCaptions({ status: 'error', message: capError instanceof Error && capError.message ? capError.message : 'Subtitle gagal diambil.' });
+    })();
+    return () => ctrl.abort();
+  }, [videoId, template, transcriptComingSoon, initialVideoId, isMusic]);
+
+  /** Ganti lirik dengan hasil pencarian / pilihan versi lain dari LRCLIB. */
+  const loadLyrics = async (params: { q?: string; id?: number }) => {
+    setLyricsBusy(true);
+    try {
+      const lr = await fetchLyrics(params);
+      setLyricsMeta(prev => {
+        const next = toMeta(lr);
+        // memilih versi lain: pertahankan daftar kandidat dari pencarian sebelumnya
+        if (params.id && prev) {
+          const others = prev.candidates.filter(c => c.id !== lr.id);
+          next.candidates = prev.id !== lr.id ? [...others, { id: prev.id, track: prev.track, artist: prev.artist, durationSec: 0 }] : others;
+        }
+        if (!next.query && prev) next.query = prev.query;
+        return next;
+      });
+      setFetched(lr.lines);
+      setCaptions({ status: 'ready', lines: lr.lines, kind: 'lrclib' });
+    } catch (err) {
+      setCaptions({ status: 'error', message: err instanceof Error ? err.message : 'Lirik gagal diambil.' });
+    } finally {
+      setLyricsBusy(false);
+    }
+  };
+
+  const changeOffset = (ms: number) => {
+    const clamped = Math.max(-60_000, Math.min(60_000, ms));
+    setOffsetMs(clamped);
+    if (videoId) saveOffset(videoId, clamped);
+  };
+
+  const changeAutoTranslate = (on: boolean) => {
+    setAutoTranslate(on);
+    try {
+      localStorage.setItem(AUTO_TR_KEY, on ? 'on' : 'off');
+    } catch { /* diblokir: berlaku selama sesi */ }
+  };
+
+  // Terjemahan otomatis untuk lirik tanpa terjemahan (bukan template JSON, yang sudah membawanya).
+  const readyLines = captions.status === 'ready' && captions.kind !== 'template' ? captions.lines : null;
+  useEffect(() => {
+    setTranslations(null);
+    setTrStatus('idle');
+    if (!isMusic || !autoTranslate || !readyLines || readyLines.length === 0) return;
+    const texts = readyLines.map(l => l.text);
+    const cached = cachedTranslations(texts);
+    setTranslations(cached);
+    if (cached.every((t, i) => t || !texts[i].trim())) {
+      setTrStatus('done');
+      return;
+    }
+    const ctrl = new AbortController();
+    setTrStatus('loading');
+    translateLyrics(texts, ctrl.signal)
+      .then(tr => {
+        if (ctrl.signal.aborted) return;
+        setTranslations(tr);
+        setTrStatus('done');
       })
       .catch(err => {
         if (ctrl.signal.aborted) return;
-        setCaptions({ status: 'error', message: err instanceof Error && err.message ? err.message : 'Subtitle gagal diambil.' });
+        setTrStatus('error');
+        setTrError(err instanceof Error ? err.message : 'Terjemahan otomatis gagal.');
       });
     return () => ctrl.abort();
-  }, [videoId, template, transcriptComingSoon, initialVideoId]);
+  }, [readyLines, autoTranslate, isMusic]);
+
+  const stageCaptions = useMemo<CaptionState>(() => {
+    if (captions.status !== 'ready' || !translations) return captions;
+    return { ...captions, lines: captions.lines.map((l, i) => (l.translation || !translations[i] ? l : { ...l, translation: translations[i]! })) };
+  }, [captions, translations]);
 
   const backToChoice = () => {
     click();
@@ -218,11 +353,27 @@ export const ImmersionDungeonModal: React.FC<Props> = ({ onClose, soundEnabled =
                 {showAi && <ImmersionTemplatePanel videoId={videoId} fetchedLines={fetched} onLoad={loadTemplate} />}
               </div>
 
-              {videoId && <ImmersionStage videoId={videoId} captions={captions}
+              {videoId && isMusic && captions.status !== 'loading' && (!template || template.videoId !== videoId) && (
+                <LyricsSourcePanel
+                  meta={captions.status === 'ready' && captions.kind === 'lrclib' ? lyricsMeta : null}
+                  initialQuery={searchQuery}
+                  busy={lyricsBusy}
+                  offsetMs={offsetMs}
+                  onOffset={changeOffset}
+                  onSearch={q => loadLyrics({ q })}
+                  onPick={(c: LyricsCandidate) => loadLyrics({ id: c.id, q: lyricsMeta?.query })}
+                  autoTranslate={autoTranslate}
+                  onAutoTranslate={changeAutoTranslate}
+                  translateStatus={trStatus}
+                  translateError={trError}
+                />
+              )}
+
+              {videoId && <ImmersionStage videoId={videoId} captions={stageCaptions} offsetMs={offsetMs}
                 sentenceRecall={sentenceRecall && initialTemplate && template === initialTemplate && videoId === initialTemplate.videoId ? sentenceRecall : undefined} />}
 
               <p className="text-[11px] text-text-muted leading-relaxed">
-                Pemutar memakai embed resmi YouTube. Subtitle diambil dari YouTube dan hanya ditampilkan untukmu, tidak disimpan di server.
+                Pemutar memakai embed resmi YouTube. Subtitle diambil dari YouTube, lirik lagu dari LRCLIB; keduanya hanya ditampilkan untukmu, tidak disimpan di server.
               </p>
             </div>
           )}
