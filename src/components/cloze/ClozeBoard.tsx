@@ -8,7 +8,8 @@
 // ==============================================================================
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Hand } from 'lucide-react';
+import { Hand, Check, X } from 'lucide-react';
+import { RubyText } from '../learning/RubyText';
 import { ViewportPortal } from '../ui/ViewportPortal';
 import { autoPlace, clearBlank, placeWord, remainingWords } from '../../engine/cloze/board';
 import type { ClozeExercise, ClozeGrade, ClozePlacements } from '../../engine/cloze/types';
@@ -21,7 +22,11 @@ interface ClozeBoardProps {
   grade?: ClozeGrade | null;
   /** Bunyi klik/taruh (opsional). */
   onTick?: () => void;
+  /** Tampilkan furigana di atas kanji (teks, kata di bank, dan kata yang diseret). */
+  furigana?: boolean;
 }
+
+const KANJI_NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 
 interface DragView {
   wordId: string;
@@ -44,7 +49,7 @@ function scrollParent(el: HTMLElement | null): HTMLElement | null {
   return null;
 }
 
-export const ClozeBoard: React.FC<ClozeBoardProps> = ({ exercise, placements, onChange, grade, onTick }) => {
+export const ClozeBoard: React.FC<ClozeBoardProps> = ({ exercise, placements, onChange, grade, onTick, furigana = false }) => {
   const locked = !!grade;
   const rootRef = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState<DragView | null>(null);
@@ -174,7 +179,7 @@ export const ClozeBoard: React.FC<ClozeBoardProps> = ({ exercise, placements, on
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(wordId); }
   };
 
-  const chipBase = 'inline-flex items-center justify-center px-3 py-1.5 rounded-xl border font-jp font-bold text-base sm:text-lg leading-tight select-none whitespace-nowrap';
+  const word = (text: string) => <RubyText text={text} showFurigana={furigana} />;
 
   const renderChip = (wordId: string, extra: string) => (
     <button
@@ -186,10 +191,10 @@ export const ClozeBoard: React.FC<ClozeBoardProps> = ({ exercise, placements, on
       onPointerDown={e => startPress(e, wordId)}
       onKeyDown={e => onKey(e, wordId)}
       onClick={e => e.preventDefault()}
-      className={`${chipBase} ${extra} ${drag?.wordId === wordId ? 'opacity-30' : ''} ${locked ? '' : 'cursor-grab active:cursor-grabbing'}`}
+      className={`cloze-tile font-jp text-[1.1rem] sm:text-xl leading-tight select-none whitespace-nowrap ${extra} ${drag?.wordId === wordId ? 'opacity-30' : ''} ${locked ? '' : 'cursor-grab active:cursor-grabbing'}`}
       style={{ touchAction: 'none' }}
     >
-      {wordText.get(wordId)}
+      <span className="relative z-[1]">{word(wordText.get(wordId) ?? '')}</span>
     </button>
   );
 
@@ -197,37 +202,41 @@ export const ClozeBoard: React.FC<ClozeBoardProps> = ({ exercise, placements, on
 
   return (
     <div ref={rootRef} className="space-y-4">
-      {/* KALIMAT / BACAAN */}
-      <div className="relative overflow-hidden rounded-2xl bg-surface-inset border border-border-subtle">
+      {/* KALIMAT / BACAAN — kertas washi berjahit sashiko */}
+      <div className="cloze-paper">
         <div className="skeuo-grain" />
-        <div className="relative z-[2] p-4 sm:p-5">
-          <p lang="ja" className="font-jp text-base sm:text-lg text-text-primary leading-[2.6] sm:leading-[2.8] break-words whitespace-pre-wrap">
+        <div className="relative z-[2] px-4 py-5 sm:px-7 sm:py-6">
+          <p
+            lang="ja"
+            className="font-jp text-[1.15rem] sm:text-[1.3rem] text-text-primary break-words whitespace-pre-wrap"
+            style={{ lineHeight: furigana ? 3.1 : 2.7 }}
+          >
             {exercise.segments.map((seg, idx) => {
-              if (seg.blank === undefined) return <React.Fragment key={idx}>{seg.text}</React.Fragment>;
+              if (seg.blank === undefined) {
+                return <React.Fragment key={idx}>{furigana ? <RubyText text={seg.text} showFurigana /> : seg.text}</React.Fragment>;
+              }
               const i = seg.blank;
               const wid = blankWord(i);
               const verdict = grade?.perBlank[i] ?? null;
               const isOver = overBlank === i && !!drag;
-              const state =
-                verdict === true ? 'border-state-success bg-state-success/15 text-state-success'
-                : verdict === false ? 'border-state-danger bg-state-danger/15 text-state-danger'
-                : 'border-border-primary bg-surface-elevated text-text-primary';
               return (
-                <span key={idx} className="inline-flex flex-col items-center align-middle mx-0.5">
+                <span key={idx} className="inline-flex flex-col items-center align-middle mx-1 relative">
                   <span
                     data-blank-index={i}
                     aria-label={`Rumpang ${i + 1}`}
-                    className={`inline-flex items-center justify-center min-w-[3.4em] min-h-[2.4rem] rounded-xl transition-colors ${
-                      wid
-                        ? ''
-                        : `border-2 border-dashed ${isOver ? 'border-gold bg-gold/15' : 'border-[color:var(--thread,var(--color-border-primary))] bg-surface-card/60'}`
-                    }`}
+                    className={`cloze-slot ${wid ? 'is-filled' : ''} ${isOver ? 'is-over' : ''}`}
                   >
-                    {wid ? renderChip(wid, `${state} shadow-sm ${isOver ? 'ring-2 ring-gold' : ''}`)
-                      : <span className="text-[10px] font-mono font-bold text-text-muted">{i + 1}</span>}
+                    {wid
+                      ? renderChip(wid, `${verdict === true ? 'is-ok' : verdict === false ? 'is-bad' : ''} ${isOver ? 'is-lifted' : ''}`)
+                      : <span className="cloze-slot-no" lang="ja">{KANJI_NUM[i] ?? i + 1}</span>}
                   </span>
+                  {verdict !== null && (
+                    <span className={`cloze-stamp ${verdict ? 'is-ok' : 'is-bad'}`} aria-hidden>
+                      {verdict ? <Check className="w-3 h-3" strokeWidth={3} /> : <X className="w-3 h-3" strokeWidth={3} />}
+                    </span>
+                  )}
                   {verdict === false && (
-                    <span lang="ja" className="font-jp text-[11px] leading-none mt-0.5 text-state-success font-bold">{exercise.answers[i]}</span>
+                    <span lang="ja" className="font-jp text-xs leading-none mt-1 text-state-success font-bold">{word(exercise.answers[i])}</span>
                   )}
                 </span>
               );
@@ -236,28 +245,23 @@ export const ClozeBoard: React.FC<ClozeBoardProps> = ({ exercise, placements, on
         </div>
       </div>
 
-      {/* BANK KATA — menempel di dasar area gulir supaya selalu terlihat saat bacaan panjang digulir */}
+      {/* BANK KATA — nampan cekung, menempel di dasar area gulir supaya selalu terlihat */}
       <div className="sticky bottom-0 z-[5] -mx-4 sm:-mx-6 px-4 sm:px-6 pt-2 pb-3 bg-surface-card border-t border-border-subtle">
-      <div
-        data-bank-zone
-        className={`relative overflow-hidden rounded-2xl border-2 border-dashed transition-colors ${
-          overBank && drag ? 'border-gold bg-gold/10' : 'border-border-subtle bg-surface-card'
-        }`}
-      >
-        <div className="skeuo-grain" />
-        <div className="relative z-[2] p-3 sm:p-4 max-h-[34dvh] overflow-y-auto overscroll-contain">
-          <div className="flex items-center gap-1.5 mb-2 text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted">
-            <Hand className="w-3.5 h-3.5" />
-            <span>{locked ? 'Kata tersedia' : 'Seret kata ke rumpang · atau ketuk'}</span>
-          </div>
-          <div className="flex flex-wrap gap-2 min-h-[2.75rem] items-center">
-            {bankWords.map(w => renderChip(w.id, 'bg-surface-elevated border-border-primary text-text-primary shadow-sm hover:border-gold'))}
-            {bankWords.length === 0 && (
-              <span className="text-xs text-text-muted">Semua kata sudah terpakai. Seret kata kembali ke sini untuk melepasnya.</span>
-            )}
+        <div data-bank-zone className={`cloze-tray ${overBank && drag ? 'is-over' : ''}`}>
+          <div className="skeuo-grain" />
+          <div className="relative z-[2] p-3 sm:p-4 max-h-[34dvh] overflow-y-auto overscroll-contain">
+            <div className="flex items-center gap-1.5 mb-2.5 text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted">
+              <Hand className="w-3.5 h-3.5" />
+              <span>{locked ? 'Kata tersedia' : 'Seret kata ke rumpang · atau ketuk'}</span>
+            </div>
+            <div className="flex flex-wrap gap-2.5 min-h-[2.9rem] items-center">
+              {bankWords.map(w => renderChip(w.id, ''))}
+              {bankWords.length === 0 && (
+                <span className="text-xs text-text-muted">Semua kata sudah terpakai. Seret kata kembali ke sini untuk melepasnya.</span>
+              )}
+            </div>
           </div>
         </div>
-      </div>
       </div>
 
       {/* KATA "HANTU" YANG MENGIKUTI JARI */}
@@ -265,11 +269,11 @@ export const ClozeBoard: React.FC<ClozeBoardProps> = ({ exercise, placements, on
         <ViewportPortal lockScroll={false}>
           <div
             aria-hidden
-            className={`${chipBase} fixed z-[9990] pointer-events-none bg-surface-elevated border-gold text-text-primary shadow-2xl ring-2 ring-gold/60 scale-105`}
+            className="cloze-tile is-lifted font-jp text-[1.1rem] sm:text-xl leading-tight select-none whitespace-nowrap fixed z-[9990] pointer-events-none"
             style={{ left: drag.x, top: drag.y, minWidth: drag.w, minHeight: drag.h }}
             lang="ja"
           >
-            {wordText.get(drag.wordId)}
+            <span className="relative z-[1]">{word(wordText.get(drag.wordId) ?? '')}</span>
           </div>
         </ViewportPortal>
       )}

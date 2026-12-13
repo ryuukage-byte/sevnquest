@@ -7,7 +7,7 @@
 
 import React, { useMemo, useRef, useState } from 'react';
 import {
-  X, Check, RotateCcw, ArrowRight, Volume2, Trophy, BookOpenCheck, TextCursorInput, Swords, Layers,
+  X, Check, RotateCcw, ArrowRight, Volume2, Trophy, BookOpenCheck, TextCursorInput, Swords, Layers, Eye, EyeOff,
 } from 'lucide-react';
 import { ViewportPortal } from '../ui/ViewportPortal';
 import { ClozeBoard } from './ClozeBoard';
@@ -21,6 +21,8 @@ import { emptyPlacements, gradePlacements, isComplete } from '../../engine/cloze
 import type { ClozeExercise, ClozeGrade, ClozeKind, ClozePlacements } from '../../engine/cloze/types';
 
 export type ClozeVariant = 'arcade' | 'dungeon';
+
+const FURIGANA_KEY = 'sq_cloze_furigana';
 
 interface Props {
   variant: ClozeVariant;
@@ -98,6 +100,17 @@ export const ClozeSessionModal: React.FC<Props> = ({
   const [records, setRecords] = useState<RoundRecord[]>([]);
   const [claimed, setClaimed] = useState(false);
   const runKey = useRef('');
+  // Furigana: pilihan pemain disimpan; bawaan aktif supaya pemula tidak terhambat.
+  const [furigana, setFurigana] = useState<boolean>(() => {
+    try { return window.localStorage.getItem(FURIGANA_KEY) !== '0'; } catch { return true; }
+  });
+  const toggleFurigana = () => {
+    tick();
+    setFurigana(v => {
+      try { window.localStorage.setItem(FURIGANA_KEY, v ? '0' : '1'); } catch { /* abaikan */ }
+      return !v;
+    });
+  };
   const tick = () => playSound('click', soundEnabled);
 
   const available = useMemo(() => countAvailable(kind), [kind]);
@@ -171,19 +184,37 @@ export const ClozeSessionModal: React.FC<Props> = ({
           <div className="skeuo-grain" />
           {/* HEADER */}
           <div className="relative z-[2] p-4 sm:px-6 border-b border-border-subtle flex items-center justify-between gap-3 bg-surface-elevated/70">
-            <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center gap-2.5 min-w-0 flex-1">
               <div className="w-9 h-9 rounded-2xl bg-surface-inset border border-border-subtle flex items-center justify-center text-gold shadow-inner shrink-0">
                 <TitleIcon className="w-5 h-5" />
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <h3 className="font-heading font-bold text-base sm:text-lg text-text-primary leading-tight truncate">{heading}</h3>
-                <p className="text-xs text-text-secondary truncate">
-                  {phase === 'playing' && current
-                    ? `${KINDS[kind].label} · soal ${roundIdx + 1}/${rounds.length} · ${current.level}`
-                    : '穴埋め · seret kata ke tempatnya'}
-                </p>
+                {phase === 'playing' && current ? (
+                  <div className="flex items-center gap-2 mt-1.5">
+                    <div className="flex items-center gap-1 flex-1 max-w-[180px]" aria-label={`Soal ${roundIdx + 1} dari ${rounds.length}`}>
+                      {rounds.map((_, i) => (
+                        <span key={i} className={`cloze-stitch ${i < records.length ? 'is-done' : i === roundIdx ? 'is-now' : ''}`} />
+                      ))}
+                    </div>
+                    <span className="text-[11px] font-mono font-bold text-text-muted whitespace-nowrap">{roundIdx + 1}/{rounds.length}</span>
+                  </div>
+                ) : (
+                  <p className="text-xs text-text-secondary truncate">穴埋め · seret kata ke tempatnya</p>
+                )}
               </div>
             </div>
+            <button
+              type="button"
+              onClick={toggleFurigana}
+              aria-pressed={furigana}
+              title="Tampilkan / sembunyikan furigana"
+              aria-label="Furigana"
+              className={`ui-chip px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold font-heading flex items-center gap-1.5 cursor-pointer shrink-0 ${furigana ? 'is-active' : ''}`}
+            >
+              {furigana ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+              <span className="hidden sm:inline">Furigana</span>
+            </button>
             <button type="button" onClick={onClose} aria-label="Tutup" className="btn-physical-secondary w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer p-0 shrink-0">
               <X className="w-5 h-5" />
             </button>
@@ -245,12 +276,15 @@ export const ClozeSessionModal: React.FC<Props> = ({
 
             {phase === 'playing' && current && (
               <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2 text-[11px] font-mono font-bold text-text-muted">
-                  <span className="truncate">{current.kind === 'dokkai' ? current.title : current.sourceLabel}</span>
-                  <span className="shrink-0">{placements.filter(Boolean).length}/{current.answers.length} terisi</span>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="rpg-badge-reward shrink-0">{current.level}</span>
+                    <span className="text-[11px] font-mono font-bold text-text-muted truncate">{current.kind === 'dokkai' ? current.title : current.sourceLabel}</span>
+                  </div>
+                  <span className="rpg-badge shrink-0">{placements.filter(Boolean).length}/{current.answers.length} terisi</span>
                 </div>
 
-                <ClozeBoard exercise={current} placements={placements} onChange={setPlacements} grade={grade} onTick={tick} />
+                <ClozeBoard exercise={current} placements={placements} onChange={setPlacements} grade={grade} onTick={tick} furigana={furigana} />
 
               </div>
             )}

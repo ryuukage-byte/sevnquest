@@ -2840,3 +2840,122 @@ html:not(.ui-a):not(.ui-b) .btn-cta:active:not(:disabled) {
     color: var(--color-text-secondary);
   }
 }
+
+/* ==========================================================================
+   ISI RUMPANG DOKKAI (穴埋め) — washi + sashiko, tanpa gradient.
+   Kertas berjahit, rumpang = lubang bertinta, kata = ubin bertepi benang, bank = nampan cekung.
+   ========================================================================== */
+.cloze-paper {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 20px;
+  box-shadow: inset 0 2px 8px var(--neu-d);
+}
+.cloze-paper::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed var(--thread);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.cloze-tray {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface-inset);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 20px;
+  box-shadow: inset 3px 3px 8px var(--neu-d), inset -2px -2px 6px var(--neu-l);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.cloze-tray.is-over { border-color: var(--gold); background: rgba(240, 190, 82, 0.1); }
+
+.cloze-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.4em;
+  min-height: 2.9rem;
+  border-radius: 14px;
+  background: var(--color-surface-inset);
+  border: 2px dashed var(--thread);
+  box-shadow: inset 2px 2px 5px var(--neu-d);
+  transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.12s ease;
+}
+.cloze-slot.is-over {
+  border-color: var(--gold);
+  background: rgba(240, 190, 82, 0.14);
+  transform: scale(1.04);
+}
+.cloze-slot.is-filled { border-style: solid; border-color: transparent; background: transparent; box-shadow: none; padding: 0; }
+.cloze-slot-no {
+  font-family: var(--font-heading, serif);
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  opacity: 0.75;
+}
+
+.cloze-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.35rem 1rem;
+  border-radius: 14px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-primary);
+  color: var(--text-primary);
+  font-weight: 700;
+  box-shadow: 3px 3px 7px var(--neu-d), -2px -2px 5px var(--neu-l);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+.cloze-tile::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed var(--thread);
+  border-radius: 10px;
+  pointer-events: none;
+}
+.cloze-tile:not(:disabled):hover { border-color: var(--gold); }
+.cloze-tile:not(:disabled):active { transform: translateY(1px); box-shadow: 1px 1px 3px var(--neu-d); }
+.cloze-tile.is-lifted { transform: translateY(-3px) rotate(-1.5deg); border-color: var(--gold); box-shadow: 8px 10px 22px var(--neu-d), 0 0 0 2px rgba(240, 190, 82, 0.55); }
+.cloze-tile.is-ok { border-color: var(--color-state-success); background: color-mix(in srgb, var(--color-state-success) 16%, var(--color-surface-elevated)); }
+.cloze-tile.is-bad { border-color: var(--color-state-danger); background: color-mix(in srgb, var(--color-state-danger) 14%, var(--color-surface-elevated)); }
+
+/* Progres sesi: deretan jahitan */
+.cloze-stitch {
+  height: 6px;
+  flex: 1 1 0;
+  max-width: 28px;
+  border-radius: 9999px;
+  border: 1px dashed var(--thread);
+  background: transparent;
+}
+.cloze-stitch.is-done { background: var(--color-gold-base); border-style: solid; border-color: var(--color-gold-base); }
+.cloze-stitch.is-now { border-style: solid; border-color: var(--color-gold-base); }
+
+/* Stempel hasil (○ / ✕) di atas rumpang */
+.cloze-stamp {
+  position: absolute;
+  top: -0.55rem;
+  right: -0.45rem;
+  z-index: 3;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 1px 3px var(--neu-d);
+}
+.cloze-stamp.is-ok { background: var(--color-state-success); }
+.cloze-stamp.is-bad { background: var(--color-state-danger); }
