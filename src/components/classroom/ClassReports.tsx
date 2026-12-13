@@ -3,6 +3,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, BarChart3, Clock, EyeOff, PenLine, RefreshCw } from 'lucide-react';
 import {
   type AssignmentReport,
+  type ClozeItemStat,
+  type ClozePayload,
   type ClassOverview,
   ACTIVITY_LABEL,
   FOCUS_FLAG_THRESHOLD,
@@ -18,7 +20,7 @@ import {
   formatDuration,
   summarizeReport,
 } from '../../lib/classroomCore';
-import { setStudentGrade, teacherAssignmentReport, teacherClassOverview } from '../../lib/classroom';
+import { clozeBlankStats, setStudentGrade, teacherAssignmentReport, teacherClassOverview } from '../../lib/classroom';
 import { useBackButton } from '../../hooks/useBackButton';
 import { ErrorNote, INPUT, InfoNote, STITCH_CARD, ScreenShell, SecondaryButton, Spinner, formatDate } from './ClassroomUi';
 
@@ -123,6 +125,7 @@ export function AssignmentReportScreen({
   const [report, setReport] = useState<AssignmentReport | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showAllItems, setShowAllItems] = useState(false);
+  const [blankStats, setBlankStats] = useState<Map<number, ClozeItemStat>>(new Map());
 
   useBackButton(true, () => { onClose(); }, 'classroom_report');
 
@@ -134,6 +137,15 @@ export function AssignmentReportScreen({
   useEffect(() => { void load(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [assignmentId]);
 
   const summary = useMemo(() => (report ? summarizeReport(report) : null), [report]);
+  const isCloze = report?.assignment.kind === 'cloze';
+  useEffect(() => {
+    if (!isCloze) return;
+    let alive = true;
+    void clozeBlankStats(assignmentId).then(res => {
+      if (alive && res.ok) setBlankStats(new Map(res.data.map(x => [x.position, x])));
+    });
+    return () => { alive = false; };
+  }, [isCloze, assignmentId, report]);
   const students = useMemo(() => report?.students.slice().sort((a, b) =>
     (a.studentNo ?? '￿').localeCompare(b.studentNo ?? '￿', 'id', { numeric: true }) || a.displayName.localeCompare(b.displayName, 'id')) ?? [], [report]);
 
@@ -202,11 +214,19 @@ export function AssignmentReportScreen({
                 return (
                   <li key={i.position} className={`${STITCH_CARD} px-3 py-2.5 space-y-1.5`}>
                     <div className="flex items-center gap-3">
-                      <span className="min-w-0 flex-1 text-sm font-bold text-text-primary truncate" lang="ja">
-                        {expectedAnswerText(kind, i.payload, kind === 'kanji_write' ? null : 'id_jp')}
-                      </span>
+                      {kind === 'cloze' ? (
+                        <span className="min-w-0 flex-1 text-sm font-bold text-text-primary line-clamp-2" lang="ja">
+                          {(i.payload as unknown as ClozePayload).parts.map((part, n, arr) => (
+                            <React.Fragment key={n}>{part}{n < arr.length - 1 && <span className="text-gold">【{(i.payload as unknown as ClozePayload).answers[n]}】</span>}</React.Fragment>
+                          ))}
+                        </span>
+                      ) : (
+                        <span className="min-w-0 flex-1 text-sm font-bold text-text-primary truncate" lang="ja">
+                          {expectedAnswerText(kind, i.payload, kind === 'kanji_write' ? null : 'id_jp')}
+                        </span>
+                      )}
                       <span className={`text-xs font-mono font-bold shrink-0 ${pct == null ? 'text-text-muted' : scoreTone(pct)}`}>
-                        {pct == null ? 'belum dijawab' : `${pct}% ${kind === 'kanji_write' ? 'skor' : kind === 'custom' ? 'rata-rata' : 'benar'}`}
+                        {pct == null ? 'belum dijawab' : `${pct}% ${kind === 'kanji_write' ? 'skor' : kind === 'custom' || kind === 'cloze' ? 'rata-rata' : 'benar'}`}
                       </span>
                     </div>
                     {pct != null && (
@@ -214,7 +234,21 @@ export function AssignmentReportScreen({
                         <div className={`h-full ${pct >= 80 ? 'bg-emerald-500' : pct >= 60 ? 'bg-gold' : 'bg-wine-accent'}`} style={{ width: `${pct}%` }} />
                       </div>
                     )}
-                    {i.topWrong.length > 0 && (
+                    {kind === 'cloze' && (blankStats.get(i.position)?.blanks.length ?? 0) > 0 && (
+                      <ul className="grid gap-1 pt-1" aria-label="Ketepatan per rumpang">
+                        {blankStats.get(i.position)!.blanks.map(b => (
+                          <li key={b.index} className="text-[11px] text-text-secondary flex flex-wrap items-baseline gap-x-2">
+                            <span className="font-mono font-bold text-text-primary">{b.index + 1}.</span>
+                            <span lang="ja" className="font-bold text-text-primary">{b.answer}</span>
+                            <span className={`font-mono font-bold ${b.rate == null ? 'text-text-muted' : scoreTone(Math.round(b.rate * 100))}`}>
+                              {b.rate == null ? '–' : `${Math.round(b.rate * 100)}%`}
+                            </span>
+                            {b.topWrong.length > 0 && <span>salah: {b.topWrong.map(w => `"${w.answer}" (${w.count})`).join(', ')}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {kind !== 'cloze' && i.topWrong.length > 0 && (
                       <div className="text-[11px] text-text-secondary">
                         Jawaban salah: {i.topWrong.map(w => `"${w.answer}" (${w.count})`).join(', ')}
                       </div>

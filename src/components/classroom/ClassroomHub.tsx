@@ -2,7 +2,7 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import {
   Archive, ArchiveRestore, BarChart3, ChevronRight, ClipboardList, Lock, LogOut, PenLine, Plus, QrCode, RefreshCw,
-  School, Unlock, UserMinus, UserPlus, Users,
+  School, TextCursorInput, Unlock, UserMinus, UserPlus, Users,
 } from 'lucide-react';
 import {
   describeAssignment,
@@ -47,6 +47,8 @@ const AssignmentRunner = lazy(() => import('./AssignmentRunner').then(m => ({ de
 const ClassOverviewTable = lazy(() => import('./ClassReports').then(m => ({ default: m.ClassOverviewTable })));
 const AssignmentReportScreen = lazy(() => import('./ClassReports').then(m => ({ default: m.AssignmentReportScreen })));
 const ChecklistTask = lazy(() => import('./ChecklistTask').then(m => ({ default: m.ChecklistTask })));
+const ClozeTask = lazy(() => import('./ClozeTask').then(m => ({ default: m.ClozeTask })));
+const ClozeAssignmentEditor = lazy(() => import('./ClozeAssignmentEditor').then(m => ({ default: m.ClozeAssignmentEditor })));
 const AssignmentEditor = lazy(() => import('./AssignmentEditor').then(m => ({ default: m.AssignmentEditor })));
 
 type View = { type: 'list' } | { type: 'teach'; id: string } | { type: 'study'; id: string };
@@ -343,7 +345,7 @@ function TeacherClassView({
   const [assignments, setAssignments] = useState<AssignmentSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [editing, setEditing] = useState<AssignmentSummary | 'new' | null>(null);
+  const [editing, setEditing] = useState<AssignmentSummary | 'new' | 'new_cloze' | null>(null);
 
   const loadMembers = useCallback(async () => {
     const res = await listMembers(cls.id);
@@ -458,6 +460,11 @@ function TeacherClassView({
                 <PenLine className="w-4 h-4" /> Buat tugas
               </SecondaryButton>
             )}
+            {!archived && (
+              <SecondaryButton className="w-full py-3 text-sm" onClick={() => { playSound('open_modal', soundEnabled); setEditing('new_cloze'); }}>
+                <TextCursorInput className="w-4 h-4" /> Buat tugas Isi Rumpang Dokkai
+              </SecondaryButton>
+            )}
             {assignments.length === 0 && (
               <InfoNote>Belum ada tugas. Buat kuis kosakata, kuis kanji, atau tugas menulis kanji/kana yang dinilai otomatis.</InfoNote>
             )}
@@ -484,7 +491,18 @@ function TeacherClassView({
           />
         </Suspense>
       )}
-      {editing && (
+      {editing && (editing === 'new_cloze' || (editing !== 'new' && editing.kind === 'cloze')) && (
+        <Suspense fallback={null}>
+          <ClozeAssignmentEditor
+            classId={cls.id}
+            existing={editing === 'new_cloze' ? null : editing}
+            soundEnabled={soundEnabled}
+            onClose={() => setEditing(null)}
+            onChanged={() => { void loadAssignments(); onChanged(); }}
+          />
+        </Suspense>
+      )}
+      {editing && !(editing === 'new_cloze' || (editing !== 'new' && editing.kind === 'cloze')) && (
         <Suspense fallback={null}>
           <AssignmentEditor
             classId={cls.id}
@@ -572,7 +590,7 @@ function StudentClassView({ cls, notice, soundEnabled, onReward, onLeave }: {
             <div key={a.id} className="space-y-1.5">
               <AssignmentRow a={a}
                 onClick={startable ? () => { playSound('open_modal', soundEnabled); setRunning(a); } : undefined} />
-              {canSave && (
+              {canSave && a.kind !== 'cloze' && (
                 <div className="flex justify-end"><SaveToShelfButton assignmentId={a.id} className={cls.name} soundEnabled={soundEnabled} /></div>
               )}
             </div>
@@ -590,7 +608,20 @@ function StudentClassView({ cls, notice, soundEnabled, onReward, onLeave }: {
           />
         </Suspense>
       )}
-      {running && (
+      {running && running.kind === 'cloze' && (
+        <Suspense fallback={null}>
+          <ClozeTask
+            summary={running}
+            className={cls.name}
+            classLevel={cls.level}
+            soundEnabled={soundEnabled}
+            onReward={onReward}
+            onClose={() => setRunning(null)}
+            onFinished={() => void load()}
+          />
+        </Suspense>
+      )}
+      {running && running.kind !== 'cloze' && (
         <Suspense fallback={null}>
           <AssignmentRunner
             summary={running}

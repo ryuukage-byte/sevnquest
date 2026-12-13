@@ -10,12 +10,12 @@
 
 // ----------------------------------------------------------------------------- Tipe
 
-export type AssignmentKind = 'kotoba_quiz' | 'kanji_quiz' | 'kanji_write' | 'custom' | 'checklist';
+export type AssignmentKind = 'kotoba_quiz' | 'kanji_quiz' | 'kanji_write' | 'custom' | 'checklist' | 'cloze';
 export type QuizDirection = 'jp_id' | 'id_jp' | 'kanji_reading';
 export type AnswerMode = 'choice' | 'typed';
 export type ResultVisibility = 'score' | 'score_and_answers';
 
-export const ASSIGNMENT_KINDS: readonly AssignmentKind[] = ['kotoba_quiz', 'kanji_quiz', 'kanji_write', 'custom', 'checklist'];
+export const ASSIGNMENT_KINDS: readonly AssignmentKind[] = ['kotoba_quiz', 'kanji_quiz', 'kanji_write', 'custom', 'checklist', 'cloze'];
 export const QUIZ_DIRECTIONS: readonly QuizDirection[] = ['jp_id', 'id_jp', 'kanji_reading'];
 
 export interface QuizSettings {
@@ -63,7 +63,13 @@ export interface ChecklistSettings {
   showResultToStudent: ResultVisibility;
 }
 
-export type AssignmentSettings = QuizSettings | WriteSettings | CustomSettings | ChecklistSettings;
+/** Tugas Isi Rumpang Dokkai (cermin classroom_normalize_settings 'cloze'): soal ada di snapshot item. */
+export interface ClozeSettings {
+  kind: 'cloze';
+  showResultToStudent: ResultVisibility;
+}
+
+export type AssignmentSettings = QuizSettings | WriteSettings | CustomSettings | ChecklistSettings | ClozeSettings;
 
 export interface KotobaPayload {
   word: string;
@@ -82,7 +88,22 @@ export interface KanjiPayload {
   jlpt?: string;
 }
 
+/**
+ * Snapshot satu soal rumpang. Teks utuh = parts[0] answers[0] parts[1] ... answers[n-1] parts[n]
+ * (parts selalu satu lebih banyak dari answers). decoys = kata pengecoh di bank kata (bacaan).
+ */
+export interface ClozePayload {
+  kind: 'sentence' | 'dokkai';
+  level?: string;
+  title?: string;
+  parts: string[];
+  answers: string[];
+  decoys?: string[];
+}
+
 export type ItemPayload = KotobaPayload | KanjiPayload;
+/** Semua jenis snapshot item, termasuk soal rumpang (tipe terpisah agar kode kosakata/kanji tidak terganggu). */
+export type AnyItemPayload = ItemPayload | ClozePayload;
 
 export interface AssignmentItem<P extends ItemPayload = ItemPayload> {
   position: number;
@@ -107,6 +128,13 @@ export interface WriteAnswer {
   ms?: number;
 }
 
+/** Jawaban satu soal rumpang: kata yang ditaruh di tiap rumpang (null = kosong), sejajar dengan payload.answers. */
+export interface ClozeAnswer {
+  position: number;
+  words: (string | null)[];
+  ms?: number;
+}
+
 export type SubmittedAnswer = QuizAnswer | WriteAnswer;
 
 export interface QuizItemResult {
@@ -125,6 +153,16 @@ export interface WriteItemResult {
   score: number;
 }
 
+/** Hasil satu soal rumpang (tanpa kunci 'correct': nilai item = score 0..1). */
+export interface ClozeItemResult {
+  position: number;
+  hits: number;
+  total: number;
+  score: number;
+  words: (string | null)[];
+  blanks: boolean[];
+}
+
 export type ItemResult = QuizItemResult | WriteItemResult;
 
 // ----------------------------------------------------------------------------- Batas (sama dengan RPC)
@@ -136,6 +174,11 @@ export const CLASSROOM_LIMITS = {
   minItems: 1,
   maxItems: 50,
   maxPayloadBytes: 2048,
+  maxClozePayloadBytes: 4096,
+  maxClozeBlanks: 8,
+  maxClozeWordLength: 30,
+  maxClozeTextLength: 800,
+  maxClozeDecoys: 4,
   maxAttempts: 10,
   maxSecondsPerQuestion: 120,
   defaultSecondsPerQuestion: 20,
@@ -335,6 +378,67 @@ export function dedupeAnswers<A extends { position: number }>(answers: readonly 
   return byPos;
 }
 
+/** Kata di rumpang dibandingkan persis; satu jawaban per posisi (yang pertama dipakai). Cermin classroom_grade_cloze. */
+export function gradeClozeItem(payload: ClozePayload, answer: ClozeAnswer | undefined): ClozeItemResult {
+  const total = payload.answers.length;
+  const words = payload.answers.map((_, i) => {
+    const w = answer?.words?.[i];
+    return typeof w === 'string' ? w.slice(0, 60) : null;
+  });
+  const blanks = payload.answers.map((a, i) => words[i] !== null && words[i] === a);
+  const hits = blanks.filter(Boolean).length;
+  return { position: -1, hits, total, score: total > 0 ? roundHalfAway(hits / total, 3) : 0, words, blanks };
+}
+
+export function gradeClozeSubmission(
+  items: readonly { position: number; payload: unknown }[],
+  answers: readonly unknown[],
+): { score: number; itemResults: ClozeItemResult[] } {
+  const ordered = items.slice().sort((a, b) => a.position - b.position);
+  const byPos = dedupeAnswers(answers as readonly ClozeAnswer[]);
+  let hits = 0;
+  let total = 0;
+  const itemResults: ClozeItemResult[] = [];
+  for (const item of ordered) {
+    const r = gradeClozeItem(item.payload as ClozePayload, byPos.get(item.position));
+    r.position = item.position;
+    hits += r.hits;
+    total += r.total;
+    itemResults.push(r);
+  }
+  return { score: total > 0 ? roundHalfAway((hits / total) * 100, 2) : 0, itemResults };
+}
+
+/** Cermin classroom_valid_cloze_payload; null bila valid, selain itu pesan untuk guru. */
+export function validateClozePayload(p: unknown): string | null {
+  const L = CLASSROOM_LIMITS;
+  const c = p as Partial<ClozePayload> | null;
+  if (!c || typeof c !== 'object' || (c.kind !== 'sentence' && c.kind !== 'dokkai')) return 'jenis soal tidak dikenal';
+  if (!Array.isArray(c.parts) || !Array.isArray(c.answers)) return 'bagian soal tidak lengkap';
+  if (c.answers.length < 1 || c.answers.length > L.maxClozeBlanks) return `jumlah rumpang harus 1-${L.maxClozeBlanks}`;
+  if (c.parts.length !== c.answers.length + 1) return 'jumlah bagian teks tidak cocok dengan rumpang';
+  let len = 0;
+  for (const t of c.parts) {
+    if (typeof t !== 'string' || [...t].length > 700) return 'bagian teks tidak valid';
+    len += [...t].length;
+  }
+  for (const a of c.answers) {
+    if (typeof a !== 'string' || [...a].length < 1 || [...a].length > L.maxClozeWordLength) return 'kata jawaban tidak valid';
+    len += [...a].length;
+  }
+  if (len > L.maxClozeTextLength) return 'teks terlalu panjang';
+  if (c.decoys !== undefined) {
+    if (!Array.isArray(c.decoys) || c.decoys.length > L.maxClozeDecoys) return 'pengecoh terlalu banyak';
+    if (c.decoys.some(d => typeof d !== 'string' || [...d].length < 1 || [...d].length > L.maxClozeWordLength)) return 'pengecoh tidak valid';
+  }
+  return null;
+}
+
+/** Teks utuh soal rumpang. */
+export function clozeFullText(p: ClozePayload): string {
+  return p.parts.map((t, i) => t + (p.answers[i] ?? '')).join('');
+}
+
 export interface GradeResult {
   /** 0..100, dua desimal. */
   score: number;
@@ -347,6 +451,7 @@ export function gradeSubmission(
   items: readonly AssignmentItem[],
   answers: readonly SubmittedAnswer[],
 ): GradeResult {
+  if (settings.kind === 'cloze') return gradeClozeSubmission(items, answers) as unknown as GradeResult;
   if (settings.kind === 'custom') return gradeCustomSubmission(settings, items, answers);
   if (settings.kind === 'checklist') return gradeCustomSubmission(legacyToCustom(settings), items, answers);
   const ordered = items.slice().sort((a, b) => a.position - b.position);
@@ -394,6 +499,7 @@ export function normalizeSettings(kind: AssignmentKind, raw: Partial<Record<stri
     const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN;
     return Number.isFinite(n) ? Math.round(n) : def;
   };
+  if (kind === 'cloze') return { kind, showResultToStudent: show };
   if (kind === 'custom') return normalizeCustom(s);
   if (kind === 'checklist') return normalizeChecklist(s);
   if (kind === 'kanji_write') {
@@ -420,17 +526,20 @@ function byteLength(value: unknown): number {
  * Validasi daftar item sebelum dikirim ke save_assignment (cermin validasi RPC).
  * Mengembalikan pesan error berbahasa Indonesia, atau null bila valid.
  */
-export function validateItems(kind: AssignmentKind, items: readonly { ref_id: string; payload: ItemPayload }[]): string | null {
+export function validateItems(kind: AssignmentKind, items: readonly { ref_id: string; payload: AnyItemPayload }[]): string | null {
   if (items.length < CLASSROOM_LIMITS.minItems || items.length > CLASSROOM_LIMITS.maxItems) {
     return `Tugas harus berisi ${CLASSROOM_LIMITS.minItems} sampai ${CLASSROOM_LIMITS.maxItems} item.`;
   }
   for (let i = 0; i < items.length; i++) {
     const { ref_id, payload } = items[i];
     const n = i + 1;
-    if (!payload || typeof payload !== 'object' || !ref_id || ref_id.length > 80 || byteLength(payload) > CLASSROOM_LIMITS.maxPayloadBytes) {
+    const maxBytes = kind === 'cloze' ? CLASSROOM_LIMITS.maxClozePayloadBytes : CLASSROOM_LIMITS.maxPayloadBytes;
+    if (!payload || typeof payload !== 'object' || !ref_id || ref_id.length > 80 || byteLength(payload) > maxBytes) {
       return `Item ke-${n} tidak valid.`;
     }
-    if (kind === 'kotoba_quiz') {
+    if (kind === 'cloze') {
+      if (validateClozePayload(payload)) return `Item rumpang ke-${n} tidak valid.`;
+    } else if (kind === 'kotoba_quiz') {
       const p = payload as KotobaPayload;
       if (!p.word || !p.reading || !p.meaningId) return `Item kosakata ke-${n} harus punya word, reading, meaningId.`;
     } else {
@@ -691,6 +800,7 @@ export function classroomError(err: { code?: string; message?: string } | null |
 }
 
 export const ASSIGNMENT_KIND_LABEL: Record<AssignmentKind, string> = {
+  cloze: 'Isi Rumpang Dokkai',
   checklist: 'Tugas',
   custom: 'Tugas kustom',
   kotoba_quiz: 'Hafalan kosakata',
@@ -729,7 +839,9 @@ export function fromLocalInput(value: string | null | undefined): string | null 
 }
 
 /** Item cocok untuk jenis tugas? (dipakai saat guru mengganti jenis tugas) */
-export function itemFitsKind(kind: AssignmentKind, item: { ref_id: string; payload: ItemPayload }): boolean {
+export function itemFitsKind(kind: AssignmentKind, item: { ref_id: string; payload: AnyItemPayload }): boolean {
+  if ('parts' in item.payload) return kind === 'cloze';
+  if (kind === 'cloze') return false;
   const isKotoba = typeof (item.payload as KotobaPayload).word === 'string';
   if (kind === 'kotoba_quiz') return isKotoba;
   if (isKotoba) return false;
@@ -838,7 +950,8 @@ export function classroomRewardInputs(itemCount: number, score: number): { total
 }
 
 /** Teks jawaban benar untuk layar hasil. */
-export function expectedAnswerText(kind: AssignmentKind, payload: ItemPayload, dir: string | null): string {
+export function expectedAnswerText(kind: AssignmentKind, payload: AnyItemPayload, dir: string | null): string {
+  if ('parts' in payload) return (payload as ClozePayload).answers.join(' / ');
   if ('word' in payload && typeof (payload as KotobaPayload).word === 'string') {
     const p = payload as KotobaPayload;
     if (dir === 'jp_id') return p.meaningId;
@@ -972,6 +1085,29 @@ export function parseAssignmentReport(data: unknown): AssignmentReport | null {
         topWrong: rows(r.top_wrong).map(w => ({ answer: str(w.answer), count: int(w.count) })).filter(w => w.answer),
       })),
   };
+}
+
+/** Statistik satu rumpang untuk laporan guru (dari teacher_cloze_blank_stats). */
+export interface ClozeBlankStat {
+  index: number;
+  answer: string;
+  answered: number;
+  rate: number | null;
+  topWrong: { answer: string; count: number }[];
+}
+export interface ClozeItemStat { position: number; blanks: ClozeBlankStat[] }
+
+export function parseClozeBlankStats(data: unknown): ClozeItemStat[] {
+  return rows(data).map(r => ({
+    position: int(r.position),
+    blanks: rows(r.blanks).map(b => ({
+      index: int(b.index),
+      answer: str(b.answer),
+      answered: int(b.answered),
+      rate: b.rate == null ? null : Math.max(0, Math.min(1, Number(b.rate) || 0)),
+      topWrong: rows(b.top_wrong).map(w => ({ answer: str(w.answer), count: int(w.count) })).filter(w => w.answer),
+    })),
+  }));
 }
 
 export interface ReportSummary {
@@ -1127,6 +1263,10 @@ export function legacyToCustom(settings: AssignmentSettings): CustomSettings {
       kind: 'custom', content: settings.content, showResultToStudent: settings.showResultToStudent,
       steps: quiz ? [{ type: 'quiz', directions: quiz.directions, answerMode: quiz.answerMode, secondsPerQuestion: quiz.secondsPerQuestion }] : [],
     };
+  }
+  if (settings.kind === 'cloze') {
+    // Tugas rumpang tidak punya langkah kuis/menulis; runner & editornya sendiri (ClozeTask).
+    return { kind: 'custom', content: 'kotoba', steps: [], showResultToStudent: settings.showResultToStudent };
   }
   if (settings.kind === 'kanji_write') {
     return { kind: 'custom', content: 'kanji', steps: [{ type: 'write', repetitions: settings.repetitions }], showResultToStudent: settings.showResultToStudent };

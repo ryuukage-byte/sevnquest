@@ -26,6 +26,8 @@ PSQL=("${RUN[@]}" "$PGBIN/psql" -h "$WORK" -p 54329 -U postgres -d postgres -v O
 "${PSQL[@]}" -f "$ROOT/supabase/migrations/20261204_classroom_checklist.sql"   # idempoten
 "${PSQL[@]}" -f "$ROOT/supabase/migrations/20261205_classroom_premium.sql"
 "${PSQL[@]}" -f "$ROOT/supabase/migrations/20261205_classroom_premium.sql"   # idempoten
+"${PSQL[@]}" -f "$ROOT/supabase/migrations/20261207_classroom_cloze.sql"
+"${PSQL[@]}" -f "$ROOT/supabase/migrations/20261207_classroom_cloze.sql"   # idempoten
 "${PSQL[@]}" -f "$ROOT/supabase/tests/classroom_test.sql"
 # Uji asap (dipakai saat deploy ke Supabase sungguhan) di database bersih: migrasi + uji + bersih, lalu rollback.
 "${PSQL[@]}" -c "create database smoke"
@@ -33,7 +35,7 @@ PSQL_SMOKE=("${RUN[@]}" "$PGBIN/psql" -h "$WORK" -p 54329 -U postgres -d smoke -
 "${PSQL_SMOKE[@]}" -f "$ROOT/supabase/tests/supabase_shim.sql"
 "${PSQL_SMOKE[@]}" -f "$ROOT/supabase/tests/monetization_stub.sql"
 "${PSQL_SMOKE[@]}" -c "alter table auth.users add column if not exists aud text, add column if not exists role text, add column if not exists email text"
-{ echo "begin;"; cat "$ROOT/supabase/migrations/20261201_classroom.sql" "$ROOT/supabase/migrations/20261202_classroom_custom.sql" "$ROOT/supabase/tests/classroom_live_smoke.sql" "$ROOT/supabase/tests/classroom_custom_live_smoke.sql" "$ROOT/supabase/migrations/20261203_classroom_student_items.sql" "$ROOT/supabase/tests/classroom_student_items_smoke.sql" "$ROOT/supabase/migrations/20261204_classroom_checklist.sql" "$ROOT/supabase/tests/classroom_checklist_smoke.sql" "$ROOT/supabase/migrations/20261205_classroom_premium.sql" "$ROOT/supabase/tests/classroom_premium_smoke.sql"; echo "rollback;"; } > "$WORK/smoke.sql"
+{ echo "begin;"; cat "$ROOT/supabase/migrations/20261201_classroom.sql" "$ROOT/supabase/migrations/20261202_classroom_custom.sql" "$ROOT/supabase/tests/classroom_live_smoke.sql" "$ROOT/supabase/tests/classroom_custom_live_smoke.sql" "$ROOT/supabase/migrations/20261203_classroom_student_items.sql" "$ROOT/supabase/tests/classroom_student_items_smoke.sql" "$ROOT/supabase/migrations/20261204_classroom_checklist.sql" "$ROOT/supabase/tests/classroom_checklist_smoke.sql" "$ROOT/supabase/migrations/20261205_classroom_premium.sql" "$ROOT/supabase/tests/classroom_premium_smoke.sql" "$ROOT/supabase/migrations/20261207_classroom_cloze.sql" "$ROOT/supabase/tests/classroom_cloze_smoke.sql"; echo "rollback;"; } > "$WORK/smoke.sql"
 chmod 644 "$WORK/smoke.sql"
 "${PSQL_SMOKE[@]}" -f "$WORK/smoke.sql"
 echo "classroom db tests: OK"
