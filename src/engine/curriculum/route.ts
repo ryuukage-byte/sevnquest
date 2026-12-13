@@ -2,8 +2,8 @@
 // RUTE HARIAN — misi harian disusun menjadi alur bertahap (seperti daftar tugas guru).
 // Murni (tanpa React). Semua kemajuan diturunkan dari data yang sudah ada:
 //  - misi inti (kotoba/kanji/bunpou/recall/evaluasi) dari `dayProgress`,
-//  - tahap tambahan "Tulis Kosakata" dari `writingCount` materi hari ini,
-//  - tahap "Dungeon Harian" dari penanda selesai per tanggal (disimpan pemanggil).
+//  - misi inti Dungeon Harian dari `day.dungeonDone` (tersinkron bersama rencana),
+//  - tahap tambahan "Tulis Kosakata" dari `writingCount` materi hari ini.
 // Tahap tambahan bersifat BONUS: tidak mengubah syarat klaim maupun "misi hari ini selesai".
 // ==============================================================================
 
@@ -40,20 +40,12 @@ export interface DailyRoute {
   currentIndex: number;
 }
 
-/** Jumlah lantai Dungeon Harian: cukup untuk menguji materi hari ini tanpa terlalu panjang. */
-export const DAILY_DUNGEON_MAX_FLOORS = 10;
-
 type Mastery = Record<string, ItemMasteryRecord> | undefined;
-
-export function dailyDungeonFloors(day: Pick<GuidedDay, 'kotoba' | 'kanji' | 'bunpou'>): number {
-  return Math.min(DAILY_DUNGEON_MAX_FLOORS, day.kotoba.length + day.kanji.length + day.bunpou.length);
-}
 
 export function buildDailyRoute(
   day: Pick<GuidedDay, 'kotoba' | 'kanji' | 'bunpou'>,
   missions: MissionProgress[],
-  mastery: Mastery,
-  dungeonDone: boolean
+  mastery: Mastery
 ): DailyRoute {
   const byKey = new Map(missions.map(m => [m.key, m] as const));
   const raw: Omit<RouteStage, 'status'>[] = [];
@@ -70,10 +62,7 @@ export function buildDailyRoute(
   }
   fromMission('kanji_tulis', 'kanji');
   fromMission('bunpou_pola', 'bunpou');
-  const floors = dailyDungeonFloors(day);
-  if (floors > 0) {
-    raw.push({ id: 'dungeon', bonus: true, done: dungeonDone ? 1 : 0, total: 1, complete: dungeonDone });
-  }
+  fromMission('dungeon', 'dungeon');
   fromMission('recall', 'recall');
   fromMission('evaluasi', 'evaluasi');
 
@@ -84,6 +73,3 @@ export function buildDailyRoute(
   }));
   return { stages, completeCount: raw.filter(s => s.complete).length, currentIndex };
 }
-
-/** Kunci penyimpanan lokal penanda "Dungeon Harian selesai" untuk satu tanggal. */
-export const dailyDungeonKey = (date: string) => `sevnquest_daily_dungeon_${date}`;

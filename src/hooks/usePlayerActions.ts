@@ -31,7 +31,7 @@ import { KOTOBA_DATABASE } from '../data/kotoba';
 import { KANJI_DATABASE } from '../data/kanji';
 import { BUNPOU_DATABASE } from '../data/bunpou';
 import type { TabType } from '../components/layout/BottomNavigation';
-import { createPlan, ensureToday, markClaimed, dayProgress, GUIDED_REWARDS } from '../engine/curriculum/curriculum';
+import { createPlan, ensureToday, markClaimed, markDungeonDone, dayProgress, GUIDED_REWARDS } from '../engine/curriculum/curriculum';
 import { getCurriculum } from '../engine/curriculum/sources';
 import type { GuidedMissionKey, GuidedProfile } from '../engine/curriculum/types';
 
@@ -410,6 +410,11 @@ export function usePlayerActions({
     setStats(prev => (prev.guidedPlan ? { ...prev, guidedPlan: markClaimed(prev.guidedPlan, key, day.date) } : prev));
   };
 
+  // Dungeon Harian ditamatkan: status disimpan di rencana (ikut sinkron cloud) agar misinya bisa diklaim.
+  const handleCompleteGuidedDungeon = useCallback((date: string) => {
+    setStats(prev => (prev.guidedPlan ? { ...prev, guidedPlan: markDungeonDone(prev.guidedPlan, date) } : prev));
+  }, []);
+
   // Reset Progress
   const handleGameOver = () => {
     playSound('wrong', stats.soundEnabled);
@@ -485,6 +490,6 @@ export function usePlayerActions({
     handleUseMp, handleAllocateStat, handleAscendTier, handleClaimMission, handleGameOver, handleHpDamage,
     handleResetData, handleUpdateName, handleUpdateSignature, handleToggleBookmark,
     handleUpdateDecks,
-    handleStartGuidedPlan, handleStopGuidedPlan, handleClaimGuidedMission,
+    handleStartGuidedPlan, handleStopGuidedPlan, handleClaimGuidedMission, handleCompleteGuidedDungeon,
   };
 }
