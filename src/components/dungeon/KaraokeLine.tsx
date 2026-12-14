@@ -1,6 +1,7 @@
-import React, { useCallback, useSyncExternalStore } from 'react';
+import React, { useCallback, useMemo, useSyncExternalStore } from 'react';
 import { activeWordIndex, type TimedWord } from '../../engine/textStudy/wordTiming';
 import { RubyText } from '../learning/RubyText';
+import { lineWordReadings } from '../../utils/furiganaUtils';
 
 /** Penyimpanan waktu pemutar: hanya pelanggan yang indeks katanya berubah yang dirender ulang. */
 export interface TimeStore {
@@ -56,6 +57,8 @@ export const KaraokeLine: React.FC<Props> = ({ words, store, showFurigana, view 
     store.subscribe,
     useCallback(() => (followWords ? activeWordIndex(words, store.get()) : -1), [words, store, followWords])
   );
+  // Furigana dihitung dari seluruh baris: kata yang dirender terpisah tetap dibaca sesuai kalimatnya (の間 → あいだ).
+  const readings = useMemo(() => (showFurigana ? lineWordReadings(words.map(w => w.text)) : []), [words, showFurigana]);
   // Tanpa waktu kata yang akurat: anggap semua kata "sudah lewat" (terang) dan tidak ada kartu aktif.
   const activeIdx = followWords ? trackedIdx : words.length;
 
@@ -72,7 +75,7 @@ export const KaraokeLine: React.FC<Props> = ({ words, store, showFurigana, view 
             }`}
           >
             <span className={tone(i, activeIdx)}>
-              <RubyText japanese={w.text} showFurigana={showFurigana} />
+              <RubyText japanese={w.text} reading={readings[i]} showFurigana={showFurigana} />
             </span>
             {glosses && (
               <span className="mt-0.5 text-[11px] leading-tight text-text-secondary text-center line-clamp-2 min-h-[1.5em]">{glosses[i] ?? ''}</span>
@@ -87,7 +90,7 @@ export const KaraokeLine: React.FC<Props> = ({ words, store, showFurigana, view 
     <span className={className}>
       {words.map((w, i) => (
         <span key={i} className={tone(i, activeIdx)}>
-          <RubyText japanese={w.text} showFurigana={showFurigana} />
+          <RubyText japanese={w.text} reading={readings[i]} showFurigana={showFurigana} />
         </span>
       ))}
     </span>

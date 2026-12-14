@@ -523,6 +523,22 @@ function autoAnnotateFurigana(text: string, excludeKanji?: Set<string>): RubySeg
       }
     }
 
+    // の間 sebagai kata benda "antara/selama" dibaca あいだ (二人の間, 夏休みの間), bukan ま/かん, juga bila
+    // langsung disusul kata lain tanpa partikel seperti dalam lirik (二人の間通り過ぎた). 間に合う tetap ま;
+    // kata kamus yang dimulai dengan 間 (間違い, 間もなく) didahulukan.
+    if (
+      text[i] === '間' &&
+      !excludeKanji?.has('間') &&
+      i > 0 &&
+      text[i - 1] === 'の' &&
+      !text.startsWith('間に合', i) &&
+      (matchWordAt(text, i, excludeKanji)?.word.length ?? 0) < 2
+    ) {
+      segments.push({ text: '間', ruby: 'あいだ', isKanji: true });
+      i++;
+      continue;
+    }
+
     // Penggolong setelah angka (3人, 5分, 三人, 十分前). Kata kamus yang dimulai di sini (時間, 年生) didahulukan.
     if (isKanji(text[i]) && !excludeKanji?.has(text[i]) && i > 0 && (matchWordAt(text, i, excludeKanji)?.word.length ?? 0) < 2) {
       const prev = text[i - 1];
@@ -847,6 +863,47 @@ function alignKanjiReadings(
  * Universal helper that returns ruby segments for any Japanese text,
  * whether an explicit reading string is provided or auto-annotated.
  */
+/**
+ * Bacaan kana tiap kata sebuah baris, dihitung dari anotasi seluruh baris agar kata yang dirender terpisah
+ * (lirik karaoke per kata) tetap memakai konteks kalimatnya: 「の」「間」 → あいだ, bukan ま dari 間 berdiri sendiri.
+ * undefined untuk kata tanpa kanji, atau bila segmen kanji melintasi batas kata (bacaannya tak bisa dipisah).
+ */
+export function lineWordReadings(words: string[]): (string | undefined)[] {
+  const line = words.join('');
+  const segs = autoAnnotateFurigana(line);
+  const bounds: number[] = [];
+  let acc = 0;
+  for (const w of words) bounds.push((acc += w.length));
+  const out: (string | undefined)[] = words.map(() => '');
+  let pos = 0;
+  let wi = 0;
+  for (const seg of segs) {
+    const start = pos;
+    const end = pos + seg.text.length;
+    pos = end;
+    while (wi < words.length && bounds[wi] <= start) wi++;
+    if (wi >= words.length) break;
+    if (seg.isKanji) {
+      if (end > bounds[wi] || !seg.ruby) {
+        // Kata majemuk melintasi batas kata, atau tanpa bacaan: biarkan kata ini dianotasi sendiri.
+        for (let k = wi; k < words.length && (k === wi || bounds[k - 1] < end); k++) out[k] = undefined;
+        continue;
+      }
+      if (out[wi] !== undefined) out[wi] += seg.ruby;
+      continue;
+    }
+    // Teks kana bisa melintasi beberapa kata: bagi per batas kata.
+    let cur = start;
+    while (cur < end && wi < words.length) {
+      const stop = Math.min(end, bounds[wi]);
+      if (out[wi] !== undefined) out[wi] += line.slice(cur, stop);
+      cur = stop;
+      if (cur >= bounds[wi]) wi++;
+    }
+  }
+  return out.map((r, i) => (r && r !== words[i] && Array.from(words[i]).some(c => isKanji(c)) ? r : undefined));
+}
+
 export function getFuriganaSegments(
   japanese: string,
   reading?: string,
