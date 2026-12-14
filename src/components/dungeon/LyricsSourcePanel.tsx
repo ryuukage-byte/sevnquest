@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Search, Minus, Plus, Timer, Languages } from 'lucide-react';
+import { Search, Minus, Plus, Timer, Languages, ChevronDown } from 'lucide-react';
 import type { LyricsCandidate } from '../../lib/lyricsClient';
 import { formatMs } from '../../utils/youtube';
 
@@ -35,6 +35,10 @@ export const LyricsSourcePanel: React.FC<Props> = ({
 }) => {
   const [query, setQuery] = useState(initialQuery);
   useEffect(() => setQuery(initialQuery), [initialQuery]);
+  // Begitu lirik ketemu panel dilipat jadi satu baris, supaya video dan lirik tetap muat di layar.
+  const [open, setOpen] = useState(!meta);
+  const metaId = meta?.id ?? null;
+  useEffect(() => setOpen(metaId === null), [metaId]);
 
   const submit = () => {
     if (query.trim() && !busy) onSearch(query.trim());
@@ -47,12 +51,34 @@ export const LyricsSourcePanel: React.FC<Props> = ({
       <div className="skeuo-grain" />
       <div className="relative z-[2] space-y-3">
         {meta && (
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="rpg-badge">LRCLIB</span>
-            <span className="font-heading font-bold text-text-primary truncate">{meta.track}</span>
-            <span className="text-text-secondary truncate">{meta.artist}</span>
+          <div className="flex items-center gap-2 text-xs min-w-0">
+            <span className="rpg-badge shrink-0">LRCLIB</span>
+            <span className="min-w-0 truncate">
+              <span className="font-heading font-bold text-text-primary">{meta.track}</span>
+              <span className="text-text-secondary"> · {meta.artist}</span>
+            </span>
+            {!open && (
+              <span className="ml-auto flex items-center gap-1 shrink-0">
+                <button type="button" onClick={() => onOffset(offsetMs - 500)} className="ui-chip w-7 h-7 p-0 flex items-center justify-center cursor-pointer" aria-label="Lirik lebih awal 0,5 detik">
+                  <Minus className="w-3 h-3" />
+                </button>
+                <span className="font-mono text-[11px] text-text-primary min-w-10 text-center" title="Waktu lirik">{sign}{(Math.abs(offsetMs) / 1000).toFixed(1)}s</span>
+                <button type="button" onClick={() => onOffset(offsetMs + 500)} className="ui-chip w-7 h-7 p-0 flex items-center justify-center cursor-pointer" aria-label="Lirik lebih lambat 0,5 detik">
+                  <Plus className="w-3 h-3" />
+                </button>
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => setOpen(v => !v)}
+              aria-expanded={open}
+              className={`ui-chip px-2.5 py-1 text-[11px] font-heading font-bold cursor-pointer flex items-center gap-1 shrink-0 ${open ? 'is-active ml-auto' : ''}`}
+            >
+              Atur <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
+            </button>
           </div>
         )}
+        {(open || !meta) && (<>
 
         <div className="flex gap-2">
           <input
@@ -122,6 +148,7 @@ export const LyricsSourcePanel: React.FC<Props> = ({
         {autoTranslate && (
           <p className="text-[11px] text-text-muted">Terjemahan mesin (Google Translate), bisa kurang pas untuk lirik puitis. Untuk terjemahan yang lebih rapi, pakai Prompt AI &amp; JSON.</p>
         )}
+        </>)}
       </div>
     </div>
   );

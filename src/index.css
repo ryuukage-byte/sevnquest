@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+/* HP mendatar (layar pendek): dipakai Ruang Musik untuk menaruh video dan lirik berdampingan. */
+@custom-variant short-landscape (@media (orientation: landscape) and (max-height: 500px));
 
 /* ==========================================================================
    SEVNQUEST — DESIGN SYSTEM

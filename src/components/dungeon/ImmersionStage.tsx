@@ -33,9 +33,9 @@ const VIEW_KEY = 'sevnquest.immersion.view.v1';
 
 function loadView(): LyricView {
   try {
-    return localStorage.getItem(VIEW_KEY) === 'sentence' ? 'sentence' : 'word';
+    return localStorage.getItem(VIEW_KEY) === 'word' ? 'word' : 'sentence';
   } catch {
-    return 'word';
+    return 'sentence';
   }
 }
 
@@ -115,6 +115,7 @@ export const ImmersionStage: React.FC<Props> = ({ videoId, captions, sentenceRec
   );
   const savedIds = useMemo(() => new Set(saved.map(w => w.id)), [saved]);
   const canStep = lines.length > 0;
+  const nextLine = focused ? lines[focused.index + 1] ?? null : null;
   const hasTranslation = useMemo(() => lines.some(l => l.translation), [lines]);
 
   const saveWord = (w: NonNullable<typeof focused>['words'][number], line: NonNullable<typeof focused>): SavedWord => ({
@@ -133,31 +134,31 @@ export const ImmersionStage: React.FC<Props> = ({ videoId, captions, sentenceRec
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22rem] gap-4 items-start">
-      <div className="space-y-4 min-w-0">
-        <div className="aspect-video w-full rounded-3xl overflow-hidden border border-border-subtle bg-black shadow-md">
+      <div className="space-y-3 lg:space-y-4 min-w-0 short-landscape:grid short-landscape:grid-cols-2 short-landscape:gap-3 short-landscape:space-y-0 short-landscape:items-start">
+        {/* Di laptop tinggi video dibatasi (~1/3 layar) agar kotak lirik terlihat bersamaan dengan video. */}
+        <div className="aspect-video w-full mx-auto lg:max-w-[calc(34dvh*16/9)] short-landscape:sticky short-landscape:top-0 rounded-3xl overflow-hidden border border-border-subtle bg-black shadow-md">
           <YouTubePlayer key={videoId} videoId={videoId} onTime={handleTime} onPlayingChange={setPlaying}
             onBoundaryPause={() => setHoldIdx(armedIdxRef.current >= 0 ? armedIdxRef.current : null)}
             controlRef={controlRef}
           />
         </div>
 
-        <div className="panel panel-stitched rounded-3xl bg-surface-card border border-border-subtle shadow-md p-4 sm:p-5 space-y-4">
-          <div className="bg-surface-inset border border-border-subtle rounded-2xl shadow-inner p-4 min-h-36 space-y-3">
+        <div className="panel panel-stitched rounded-3xl bg-surface-card border border-border-subtle shadow-md p-3 sm:p-4 space-y-3">
+          <div className="bg-surface-inset border border-border-subtle rounded-2xl shadow-inner px-3 py-3 sm:p-4 min-h-36 space-y-3">
             {!focused ? (
               <p className="text-sm text-text-secondary text-center py-8">
                 {captions.status === 'ready' ? 'Putar videonya, atau pilih sebuah baris di transkrip.' : 'Kalimat yang sedang diputar akan tampil di sini.'}
               </p>
             ) : (
               <>
-                <div className="flex items-center justify-between text-[11px] font-mono text-text-muted">
-                  <span>Baris {focused.index + 1}/{lines.length}</span>
+                <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-text-muted whitespace-nowrap">
+                  <span>{focused.index + 1}/{lines.length} · {formatMs(focused.startMs)}</span>
                   <div className="flex items-center gap-1.5">
-                    <button type="button" onClick={() => changeView('sentence')} className={`ui-chip px-2.5 py-1 text-[10px] font-heading font-bold cursor-pointer ${view === 'sentence' ? 'is-active' : ''}`}>Per kalimat</button>
+                    <button type="button" onClick={() => changeView('sentence')} className={`ui-chip px-2.5 py-1 text-[10px] font-heading font-bold cursor-pointer ${view === 'sentence' ? 'is-active' : ''}`}>Kalimat</button>
                     <button type="button" onClick={() => changeView('word')} className={`ui-chip px-2.5 py-1 text-[10px] font-heading font-bold cursor-pointer ${view === 'word' ? 'is-active' : ''}`}>Per kotoba</button>
-                    <span className="ml-1">{formatMs(focused.startMs)}</span>
                   </div>
                 </div>
-                <div className="text-center">
+                <div className={`text-center ${view === 'sentence' ? 'leading-[1.9] break-keep' : ''}`}>
                   {focusedWords && (
                     <KaraokeLine
                       words={focusedWords.words}
@@ -167,12 +168,23 @@ export const ImmersionStage: React.FC<Props> = ({ videoId, captions, sentenceRec
                       glosses={glosses}
                       onSeek={ms => controlRef.current?.seekToMs(ms + offsetMs)}
                       followWords={!focusedWords.estimated}
-                      className={view === 'word' ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'}
+                      className={view === 'word' ? 'text-lg sm:text-2xl' : 'text-[1.4rem] sm:text-3xl font-medium'}
                     />
                   )}
                 </div>
                 {showTranslation && lines[focused.index].translation && (
-                  <p className="text-sm text-text-secondary text-center leading-relaxed">{lines[focused.index].translation}</p>
+                  <p className="text-base sm:text-lg text-text-primary/90 text-center leading-snug text-balance">{lines[focused.index].translation}</p>
+                )}
+                {nextLine && (
+                  <button
+                    type="button"
+                    onClick={() => jump(focused.index + 1)}
+                    className="block w-full pt-2 border-t border-dashed border-border-subtle text-center cursor-pointer"
+                    aria-label="Loncat ke baris berikutnya"
+                  >
+                    <span className="block text-[10px] font-mono uppercase tracking-wider text-text-muted">Berikutnya</span>
+                    <span className="block text-sm sm:text-base text-text-muted truncate">{nextLine.text}</span>
+                  </button>
                 )}
                 {sentenceRecall && (() => {
                   const sid = choukaiSentenceId(videoId, lines[focused.index].startMs);
@@ -200,7 +212,48 @@ export const ImmersionStage: React.FC<Props> = ({ videoId, captions, sentenceRec
                   <p className="text-[10px] text-text-muted text-center">Subtitle ini hanya membawa waktu per kalimat, jadi sorotan mengikuti kalimat, bukan kata.</p>
                 )}
 
-                {showWords && (
+              </>
+            )}
+          </div>
+
+          {captions.status === 'ready' && captions.kind === 'template' && (
+            <p className="text-[11px] text-text-muted text-center">Data dari JSON yang kamu muat. Teks dan terjemahan sesuai isi JSON, bukan dari YouTube.</p>
+          )}
+          {captions.status === 'ready' && captions.kind === 'lrclib' && (
+            <p className="text-[11px] text-text-muted text-center">Lirik dari LRCLIB. Waktunya mengikuti versi audio lagu: kalau tidak pas dengan video, geser dengan tombol Waktu lirik.</p>
+          )}
+          {captions.status === 'ready' && captions.kind === 'auto' && (
+            <p className="text-[11px] text-text-muted text-center">Subtitle dibuat otomatis oleh YouTube, jadi bisa ada salah dengar.</p>
+          )}
+
+          <div className="flex items-center justify-center gap-2 sm:gap-3">
+            <button type="button" aria-label="Ulang baris ini" disabled={activeIdx < 0} onClick={() => jump(activeIdx)} className={iconBtn}>
+              <RotateCcw className="w-4 h-4" />
+            </button>
+            <button type="button" aria-label="Baris sebelumnya" disabled={!canStep || activeIdx <= 0} onClick={() => jump(activeIdx - 1)} className={iconBtn}>
+              <SkipBack className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => controlRef.current?.togglePlay()}
+              className="btn-physical-primary h-11 px-6 rounded-2xl flex items-center gap-2 font-heading font-black text-sm cursor-pointer"
+            >
+              {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+              <span>{playing ? 'Jeda' : 'Putar'}</span>
+            </button>
+            <button type="button" aria-label="Baris berikutnya" disabled={!canStep || activeIdx >= lines.length - 1} onClick={() => jump(activeIdx + 1)} className={iconBtn}>
+              <SkipForward className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button type="button" onClick={cycleRate} className={chip(RATES[rateIdx] !== 1)}>Kecepatan {RATES[rateIdx]}×</button>
+            <button type="button" onClick={() => setShowFurigana(v => !v)} className={chip(showFurigana)}>Furigana</button>
+            <button type="button" onClick={() => setShowWords(v => !v)} className={chip(showWords)}>Arti kata</button>
+            {hasTranslation && <button type="button" onClick={() => setShowTranslation(v => !v)} className={chip(showTranslation)}>Terjemahan</button>}
+            <button type="button" onClick={() => setPauseEachLine(v => !v)} className={chip(pauseEachLine)}>Jeda tiap baris</button>
+          </div>
+                {focused && showWords && (
                   <div className="space-y-3 pt-3 border-t border-border-subtle">
                     {focused.words.length === 0 && focused.grammar.length === 0 && (
                       <p className="text-sm text-text-secondary text-center">Tidak ada kotoba atau pola di baris ini yang dikenali database.</p>
@@ -245,47 +298,6 @@ export const ImmersionStage: React.FC<Props> = ({ videoId, captions, sentenceRec
                     )}
                   </div>
                 )}
-              </>
-            )}
-          </div>
-
-          {captions.status === 'ready' && captions.kind === 'template' && (
-            <p className="text-[11px] text-text-muted text-center">Data dari JSON yang kamu muat. Teks dan terjemahan sesuai isi JSON, bukan dari YouTube.</p>
-          )}
-          {captions.status === 'ready' && captions.kind === 'lrclib' && (
-            <p className="text-[11px] text-text-muted text-center">Lirik dari LRCLIB. Waktunya mengikuti versi audio lagu: kalau tidak pas dengan video, geser dengan tombol Waktu lirik.</p>
-          )}
-          {captions.status === 'ready' && captions.kind === 'auto' && (
-            <p className="text-[11px] text-text-muted text-center">Subtitle dibuat otomatis oleh YouTube, jadi bisa ada salah dengar.</p>
-          )}
-
-          <div className="flex items-center justify-center gap-2 sm:gap-3">
-            <button type="button" aria-label="Ulang baris ini" disabled={activeIdx < 0} onClick={() => jump(activeIdx)} className={iconBtn}>
-              <RotateCcw className="w-4 h-4" />
-            </button>
-            <button type="button" aria-label="Baris sebelumnya" disabled={!canStep || activeIdx <= 0} onClick={() => jump(activeIdx - 1)} className={iconBtn}>
-              <SkipBack className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => controlRef.current?.togglePlay()}
-              className="btn-physical-primary h-11 px-6 rounded-2xl flex items-center gap-2 font-heading font-black text-sm cursor-pointer"
-            >
-              {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-              <span>{playing ? 'Jeda' : 'Putar'}</span>
-            </button>
-            <button type="button" aria-label="Baris berikutnya" disabled={!canStep || activeIdx >= lines.length - 1} onClick={() => jump(activeIdx + 1)} className={iconBtn}>
-              <SkipForward className="w-4 h-4" />
-            </button>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <button type="button" onClick={cycleRate} className={chip(RATES[rateIdx] !== 1)}>Kecepatan {RATES[rateIdx]}×</button>
-            <button type="button" onClick={() => setShowFurigana(v => !v)} className={chip(showFurigana)}>Furigana</button>
-            <button type="button" onClick={() => setShowWords(v => !v)} className={chip(showWords)}>Arti kata</button>
-            {hasTranslation && <button type="button" onClick={() => setShowTranslation(v => !v)} className={chip(showTranslation)}>Terjemahan</button>}
-            <button type="button" onClick={() => setPauseEachLine(v => !v)} className={chip(pauseEachLine)}>Jeda tiap baris</button>
-          </div>
         </div>
       </div>
 

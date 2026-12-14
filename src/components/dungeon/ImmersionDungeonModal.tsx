@@ -315,41 +315,63 @@ export const ImmersionDungeonModal: React.FC<Props> = ({ onClose, soundEnabled =
           {current && (
             <div className="space-y-4">
               <div className="space-y-3">
-                <button type="button" onClick={backToChoice} className="flex items-center gap-1 text-xs font-bold text-text-secondary hover:text-text-primary cursor-pointer">
-                  <ChevronLeft className="w-4 h-4" /> Pilih ruang lain
-                </button>
+                {!videoId && (
+                  <button type="button" onClick={backToChoice} className="flex items-center gap-1 text-xs font-bold text-text-secondary hover:text-text-primary cursor-pointer">
+                    <ChevronLeft className="w-4 h-4" /> Pilih ruang lain
+                  </button>
+                )}
 
                 {!videoId && <p className="text-sm text-text-secondary">{current.description}</p>}
 
+                {/* Setelah video dimuat semua kendali muat di satu baris, agar video dan lirik dapat ruang. */}
                 <div className="flex gap-2">
+                  {videoId && (
+                    <button type="button" onClick={backToChoice} aria-label="Pilih ruang lain" title="Pilih ruang lain"
+                      className="btn-physical-secondary w-11 shrink-0 rounded-2xl flex items-center justify-center cursor-pointer p-0">
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                  )}
                   <input
                     type="text"
                     value={input}
                     onChange={e => setInput(e.target.value)}
                     onKeyDown={e => { if (e.key === 'Enter' && input.trim()) handleLoad(); }}
                     placeholder={current.placeholder}
-                    className="flex-1 min-w-0 px-4 py-3 bg-surface-inset border border-border-subtle rounded-2xl text-sm font-body text-text-primary placeholder:text-text-muted focus:outline-hidden focus:border-border-primary shadow-inner"
+                    className={`flex-1 min-w-0 px-4 ${videoId ? 'py-2.5' : 'py-3'} bg-surface-inset border border-border-subtle rounded-2xl text-sm font-body text-text-primary placeholder:text-text-muted focus:outline-hidden focus:border-border-primary shadow-inner`}
                   />
                   <button
                     type="button"
                     disabled={!input.trim()}
                     onClick={handleLoad}
-                    className="btn-physical-primary shrink-0 flex items-center gap-2 px-5 py-3 rounded-2xl font-heading font-black text-sm select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    className={`btn-physical-primary shrink-0 flex items-center gap-2 ${videoId ? 'px-3 sm:px-5' : 'px-5'} py-2.5 rounded-2xl font-heading font-black text-sm select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed`}
                   >
                     <Play className="w-4 h-4 text-gold" />
-                    <span>Putar</span>
+                    <span className={videoId ? 'hidden sm:inline' : ''}>Putar</span>
                   </button>
+                  {videoId && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAi(v => !v)}
+                      aria-label="Prompt AI & JSON"
+                      title="Prompt AI & JSON"
+                      className={`ui-chip shrink-0 px-3 text-xs font-heading font-bold cursor-pointer flex items-center gap-1.5 ${showAi ? 'is-active' : ''}`}
+                    >
+                      <Bot className="w-4 h-4" /><span className="hidden sm:inline">Prompt AI &amp; JSON</span>
+                    </button>
+                  )}
                 </div>
 
                 {error && <p className="text-xs text-crimson font-medium">Link YouTube tidak dikenali. Coba salin ulang dari tombol Bagikan.</p>}
 
-                <button
-                  type="button"
-                  onClick={() => setShowAi(v => !v)}
-                  className={`ui-chip px-3 py-1.5 text-xs font-heading font-bold cursor-pointer flex items-center gap-1.5 ${showAi ? 'is-active' : ''}`}
-                >
-                  <Bot className="w-3.5 h-3.5" /> Prompt AI &amp; JSON
-                </button>
+                {!videoId && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAi(v => !v)}
+                    className={`ui-chip px-3 py-1.5 text-xs font-heading font-bold cursor-pointer flex items-center gap-1.5 ${showAi ? 'is-active' : ''}`}
+                  >
+                    <Bot className="w-3.5 h-3.5" /> Prompt AI &amp; JSON
+                  </button>
+                )}
                 {showAi && <ImmersionTemplatePanel videoId={videoId} fetchedLines={fetched} onLoad={loadTemplate} />}
               </div>
 
