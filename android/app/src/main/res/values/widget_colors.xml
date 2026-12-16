@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_paper">#F1E8D4</color>
+    <color name="widget_edge">#CDBB93</color>
+    <color name="widget_thread">#B59A5B</color>
+    <color name="widget_text">#2A2418</color>
+    <color name="widget_text_muted">#6B5F47</color>
+    <color name="widget_gold">#8A5E0C</color>
+    <color name="widget_done">#4F7A3A</color>
+</resources>

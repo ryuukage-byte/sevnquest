@@ -23,6 +23,7 @@ import { isClassroomEnabled } from '../../lib/classroomLaunch';
 import type { RewardHandler } from '../../engine/reward/types';
 import type { StudyCompleteHandler } from '../classroom/ShelfContext';
 import { StoreShortcut } from '../store/StoreShortcut';
+import { HomeWidgets } from './HomeWidgets';
 
 export interface HomeViewProps {
   stats: PlayerStats;
@@ -369,6 +370,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       </div>
       </div>
+
+      {/* 3b. WIDGET: kosakata hari ini, tugas, streak (bisa diatur) */}
+      <HomeWidgets stats={stats} onNavigateTab={onNavigateTab} onStartRecall={onStartRecall} />
 
       {/* 4. SEARCH: pencarian fitur */}
       <div data-tour="castle-search" className="panel p-0 overflow-visible">

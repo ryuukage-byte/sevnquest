@@ -28,6 +28,7 @@ import { useDailyRollover } from './hooks/useDailyRollover';
 import { useTheme } from './hooks/useTheme';
 import { usePersistence } from './hooks/usePersistence';
 import { useCloudSync } from './hooks/useCloudSync';
+import { useWidgetSync } from './hooks/useWidgetSync';
 import { usePlayerActions } from './hooks/usePlayerActions';
 import { EntitlementProvider } from './state/entitlement';
 import { ExpiryBanner } from './components/billing/ExpiryBanner';
@@ -87,6 +88,8 @@ export default function App() {
   });
 
   useDailyRollover({ setStats, setDailyMissions, setWeeklyMissions });
+  // Android: kirim ringkasan kosakata/tugas/streak ke widget layar utama (tidak berbuat apa-apa di web).
+  useWidgetSync(stats, isAuthenticated);
   useTheme(stats.theme);
   usePersistence({
     stats, stageProgress, dailyMissions, weeklyMissions,

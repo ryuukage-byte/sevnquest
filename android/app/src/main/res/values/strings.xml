@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SevnQuest</string>
+    <string name="title_activity_main">SevnQuest</string>
+    <string name="package_name">com.sevnquest.app</string>
+    <string name="custom_url_scheme">com.sevnquest.app</string>
+    <string name="widget_title">SevnQuest</string>
+    <string name="widget_description">Kosakata hari ini, tugas, dan streak</string>
+</resources>
