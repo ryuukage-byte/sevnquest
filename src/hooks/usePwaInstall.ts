@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { playSound } from '../utils/audio';
+import { isAndroidWidgetHost } from '../lib/widgetBridge';
 
 type PwaWindow = Window & { __pwaInstallPrompt?: any };
 
@@ -11,6 +12,8 @@ const readGlobalPrompt = (): any => {
 
 const detectStandalone = (): boolean => {
   if (typeof window === 'undefined') return false;
+  // Di dalam aplikasi Android (Capacitor) tidak perlu mengajak memasang aplikasi lagi.
+  if (isAndroidWidgetHost()) return true;
   return (
     window.matchMedia('(display-mode: standalone)').matches ||
     (window.navigator as any).standalone === true ||

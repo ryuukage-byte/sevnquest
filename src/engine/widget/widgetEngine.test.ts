@@ -88,3 +88,27 @@ test('buildTodayTasks: rencana aktif menurunkan misi dari mastery, Recall tidak 
   assert.equal(t.tasks.filter(x => x.key === 'recall').length, 1);
   assert.equal(t.tasks[0].total, 3);
 });
+
+import { buildWidgetSnapshot } from './widgetSnapshot';
+
+test('buildWidgetSnapshot: hormati pengaturan, kata dari db, tugas dari rencana', () => {
+  const settings = normalizeWidgetSettings({ wordCount: 2, level: 'N5', enabled: { streak: false } });
+  const snap = buildWidgetSnapshot(
+    { guidedPlan: undefined, targetJlpt: undefined, streakDays: 7, totalExp: 1234.6, level: 3 } as never,
+    settings, { dailyTotal: 10, dailyRemaining: 4 }, '2026-12-16', DB,
+  );
+  assert.equal(snap.v, 1);
+  assert.equal(snap.date, '2026-12-16');
+  assert.equal(snap.words.length, 2);
+  assert.deepEqual(Object.keys(snap.words[0]).sort(), ['m', 'r', 'w']);
+  assert.deepEqual(snap.show, { kosakata: true, tugas: true, streak: false });
+  assert.deepEqual([snap.streak, snap.exp, snap.level], [7, 1235, 3]);
+  assert.deepEqual(snap.tasks, [{ l: 'Recall Memori', d: 6, t: 10 }]);
+  assert.deepEqual([snap.taskDone, snap.taskTotal], [0, 1]);
+  // db belum dimuat → tanpa kata; widget tugas dimatikan → tanpa tugas
+  const bare = buildWidgetSnapshot({ streakDays: 0, totalExp: 0, level: 1 } as never,
+    normalizeWidgetSettings({ enabled: { tugas: false } }), { dailyTotal: 5, dailyRemaining: 5 }, '2026-12-16', null);
+  assert.deepEqual([bare.words, bare.tasks, bare.taskTotal], [[], [], 0]);
+  // aman di-JSON-kan
+  assert.deepEqual(JSON.parse(JSON.stringify(snap)), snap);
+});

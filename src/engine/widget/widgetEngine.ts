@@ -42,6 +42,8 @@ export const DEFAULT_WIDGET_SETTINGS: WidgetSettings = {
 };
 
 export const STORAGE_KEY_WIDGETS = 'sevnquest.homeWidgets.v1';
+/** Dipancarkan di window setiap kali pengaturan widget berubah (agar widget layar utama ikut diperbarui). */
+export const WIDGET_SETTINGS_EVENT = 'sevnquest:widget-settings';
 
 /** Terima data apa pun (localStorage rusak / versi lama) → pengaturan valid. */
 export function normalizeWidgetSettings(raw: unknown): WidgetSettings {

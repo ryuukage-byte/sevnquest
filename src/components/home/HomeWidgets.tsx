@@ -6,7 +6,7 @@ import { getTodayLocalDate } from '../../utils/time';
 import { playSound, speakJapanese } from '../../utils/audio';
 import { recallOverview } from '../../engine/recall/plan';
 import {
-  WIDGET_IDS, WIDGET_LABEL, WIDGET_LEVELS, WORD_COUNT_MAX, WORD_COUNT_MIN,
+  WIDGET_IDS, WIDGET_LABEL, WIDGET_SETTINGS_EVENT, WIDGET_LEVELS, WORD_COUNT_MAX, WORD_COUNT_MIN,
   buildTodayTasks, loadWidgetSettings, pickDailyWords, saveWidgetSettings,
   type TaskTarget, type WidgetId, type WidgetSettings,
 } from '../../engine/widget/widgetEngine';
@@ -201,6 +201,7 @@ export const HomeWidgets: React.FC<HomeWidgetsProps> = ({ stats, onNavigateTab, 
   const update = useCallback((next: WidgetSettings) => {
     setSettings(next);
     saveWidgetSettings(next);
+    window.dispatchEvent(new Event(WIDGET_SETTINGS_EVENT));
   }, []);
 
   const needsDb = settings.enabled.kosakata;
