@@ -1,7 +1,7 @@
 // Furigana otomatis (kamus + aturan): kasus yang pernah salah dibaca di Bank Soal.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getFuriganaSegments, readingInFilledBlank } from './furiganaUtils';
+import { getFuriganaSegments, lineWordReadings, readingInFilledBlank } from './furiganaUtils';
 import { answerRuby, getQuestionLibrary } from '../data/questionLibrary';
 
 /** 漢字[かな] untuk kanji, teks biasa untuk sisanya. */
@@ -61,4 +61,20 @@ test('bacaan jawaban soal isian (語形成) diambil dari kalimatnya', () => {
   const q = getQuestionLibrary().find(x => x.id === 'to_n2_2024_12_mg_n2_2024_12_mg_soal-11');
   assert.ok(q, 'soal 名選手 ada di Bank Soal');
   assert.deepEqual(answerRuby(q!), [{ text: '名', reading: 'めい' }]);
+});
+
+test('の間 dibaca あいだ, bukan ま/かん (lirik 二人の間通り過ぎた風は)', () => {
+  const rubyOf = (text: string) => getFuriganaSegments(text).find(s => s.text === '間')?.ruby;
+  assert.equal(rubyOf('二人の間通り過ぎた風は'), 'あいだ');
+  assert.equal(rubyOf('夏休みの間に'), 'あいだ');
+  assert.equal(rubyOf('間に合う'), 'ま');
+  assert.ok(getFuriganaSegments('の間違い').some(s => s.text === '間違'));
+});
+
+test('lineWordReadings: kata karaoke yang dirender terpisah memakai konteks barisnya', () => {
+  assert.deepEqual(lineWordReadings(['二人', 'の', '間', '通り', '過ぎた', '風', 'は']), [
+    'ふたり', undefined, 'あいだ', 'とおり', 'すぎた', 'かぜ', undefined,
+  ]);
+  // Kata majemuk terbelah batas kata: bacaan dilepas, kata dianotasi sendiri.
+  assert.deepEqual(lineWordReadings(['二', '人の']), [undefined, undefined]);
 });
