@@ -40,6 +40,9 @@ interface WorldViewProps {
     total?: number
   ) => void;
   itemMastery?: Record<string, ItemMasteryRecord>;
+  /** Untuk Scrabble Kana (arcade): nama pemain dan pintu masuk login. */
+  playerName?: string;
+  onOpenAuth?: () => void;
 }
 
 export const WorldView: React.FC<WorldViewProps> = ({
@@ -56,6 +59,8 @@ export const WorldView: React.FC<WorldViewProps> = ({
   itemMastery = {},
   navView,
   onNavViewChange,
+  playerName,
+  onOpenAuth,
 }) => {
   // 3 Modes: arcade (default), dungeon, tower
   const [worldMode, setWorldMode] = useState<'arcade' | 'dungeon' | 'tower'>(() => {
@@ -224,6 +229,8 @@ export const WorldView: React.FC<WorldViewProps> = ({
           towerLocked={!TOWER_ENABLED}
           onRewardPlayer={onRewardPlayer}
           onCompleteStudyItem={onCompleteStudyItem}
+          playerName={playerName}
+          onOpenAuth={onOpenAuth}
         />
       )}
 
