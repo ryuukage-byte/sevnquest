@@ -17,7 +17,10 @@
 --   oleh supabase/tests/scrabble_golden_cases.json.
 --
 -- Batas: 10 permainan berjalan/menunggu per pemain.
--- File ini idempoten; aman dijalankan ulang. BELUM diterapkan ke proyek live.
+-- File ini idempoten; aman dijalankan ulang.
+-- STATUS: DITERAPKAN 2026-12-18 ke proyek iokhdhqnpslpwsxspvaj atas persetujuan pemilik (migrasi 'scrabble').
+-- Kamus (20261208b) diterapkan terpisah sebagai 'scrabble_words_1'..'scrabble_words_5'; isinya sudah diverifikasi
+-- sama persis dengan src/data/db/scrabble_words.json (15.301 kata, checksum per huruf awal).
 -- ============================================================================
 
 -- --------------------------------------------------------------------------- Tabel
