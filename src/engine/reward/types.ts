@@ -23,6 +23,7 @@ export type RewardSource =
   | 'arcade_conjugation_rush'
   | 'arcade_star_sentence'
   | 'arcade_cloze'
+  | 'arcade_crossword'
   | 'dungeon_cloze'
   | 'dungeon_session'
   | 'drill_session'
