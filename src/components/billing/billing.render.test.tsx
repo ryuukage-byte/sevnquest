@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { UpgradeModal, claimUnlocked, CLAIM_DELAY_MIN } from './UpgradeModal';
+import { UpgradeModal, OrderView, claimUnlocked, CLAIM_DELAY_MIN } from './UpgradeModal';
+import type { PaymentOrder } from '../../lib/billing';
 import { LockedOverlay, withLevelGate } from './AccessGate';
 import { sortMonthlyDonors } from './DonorBoard';
 import { parseEntitlement, BASIC_ENTITLEMENT } from '../../utils/access';
@@ -113,4 +114,32 @@ test('lapor "sudah bayar" baru terbuka setelah 5 menit, atau bila sudah diklaim/
   assert.equal(claimUnlocked({ ...order, status: 'expired' }, t0), true);
   assert.equal(claimUnlocked({ ...order, expires_at: new Date(t0 - 1).toISOString() }, t0), true);
   assert.equal(claimUnlocked({ ...order, status: 'paid' }, t0 + 99 * 60_000), false);
+});
+
+test('pesanan dibatalkan tetap bisa dilapori (pembeli bisa sudah membayar sebelum membatalkan)', () => {
+  const t0 = Date.parse('2026-12-14T15:54:00Z');
+  const order = { status: 'cancelled' as const, created_at: new Date(t0).toISOString(), expires_at: new Date(t0 + 24 * 3600_000).toISOString() };
+  assert.equal(claimUnlocked(order, t0), true);
+  assert.equal(claimUnlocked({ ...order, status: 'rejected' }, t0 + 99 * 60_000), false);
+});
+
+test('OrderView pesanan dibatalkan: formulir bukti bayar tampil, QRIS dan tombol batal tidak', () => {
+  const html = renderToStaticMarkup(
+    <OrderView
+      order={{
+        id: 'o1', order_code: 'SQ-DE5232', user_id: 'u1', tier_code: 'monthly', period_months: 0, base_price_idr: 17000,
+        unique_code: 3, amount_idr: 17003, status: 'cancelled', paid_at_reported: null, proof_path: null, reject_reason: null,
+        verified_at: null, created_at: '2026-12-14T15:54:00Z', expires_at: '2026-12-15T15:54:00Z', as_gift: false,
+      } satisfies PaymentOrder}
+      userId="u1"
+      soundEnabled={false}
+      onUpdated={noop}
+      onCancelled={noop}
+    />,
+  );
+  assert.match(html, /Dibatalkan/);
+  assert.match(html, /Kirim bukti bayar/);
+  assert.match(html, /type="file"/);
+  assert.doesNotMatch(html, /Batalkan pesanan/);
+  assert.doesNotMatch(html, /Bayar tepat sejumlah/);
 });
