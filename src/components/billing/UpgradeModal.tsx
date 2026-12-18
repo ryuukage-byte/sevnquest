@@ -785,9 +785,12 @@ const OrderKey: React.FC<{ orderId: string }> = ({ orderId }) => {
 /** Menit tunggu sebelum pembeli boleh melapor "sudah bayar" (mencegah klaim sebelum benar-benar membayar). */
 export const CLAIM_DELAY_MIN = 5;
 
-/** Kapan formulir lapor pembayaran boleh dibuka: sudah pernah klaim, pesanan kedaluwarsa, atau lewat CLAIM_DELAY_MIN. */
+/**
+ * Kapan formulir lapor pembayaran boleh dibuka: sudah pernah klaim, pesanan kedaluwarsa atau dibatalkan
+ * (pembeli bisa saja sudah membayar sebelum membatalkan), atau lewat CLAIM_DELAY_MIN.
+ */
 export function claimUnlocked(order: Pick<PaymentOrder, 'status' | 'created_at' | 'expires_at'>, now = Date.now()): boolean {
-  if (order.status === 'claimed' || order.status === 'expired') return true;
+  if (order.status === 'claimed' || order.status === 'expired' || order.status === 'cancelled') return true;
   if (order.status !== 'pending') return false;
   if (Date.parse(order.expires_at) < now) return true;
   const created = Date.parse(order.created_at);
@@ -836,7 +839,7 @@ export const OrderView: React.FC<{
   }, [order.id, order.status]);
 
   const expired = order.status === 'pending' && Date.parse(order.expires_at) < Date.now();
-  const canClaim = order.status === 'pending' || order.status === 'claimed' || order.status === 'expired';
+  const canClaim = order.status === 'pending' || order.status === 'claimed' || order.status === 'expired' || order.status === 'cancelled';
   const unlocked = claimUnlocked(order, now);
   const minutesLeft = Math.max(1, Math.ceil((Date.parse(order.created_at) + CLAIM_DELAY_MIN * 60_000 - now) / 60_000));
   const hasProof = !!file || !!order.proof_path;
@@ -899,6 +902,47 @@ export const OrderView: React.FC<{
       setBusy(false);
     }
   };
+
+  const claimForm = (
+    <div className="rounded-2xl border border-border-subtle bg-surface-inset p-4 space-y-3">
+      {error && <p className="text-xs text-rose-400">{error}</p>}
+      <label className="block space-y-1">
+        <span className="text-[11px] font-bold text-text-secondary">Jam bayar</span>
+        <input
+          type="datetime-local"
+          value={paidAt}
+          onChange={e => setPaidAt(e.target.value)}
+          className="w-full bg-surface-card border border-border-subtle rounded-xl px-3 py-2 text-xs text-text-primary"
+        />
+      </label>
+      <label className="block space-y-1">
+        <span className="text-[11px] font-bold text-text-secondary">Screenshot bukti bayar (wajib, maks. 3 MB)</span>
+        <span className="flex items-center gap-2 px-3 py-2 rounded-xl border border-dashed border-border-subtle text-xs text-text-muted cursor-pointer">
+          <Upload className="w-4 h-4" />
+          <span className="truncate">{file ? file.name : order.proof_path ? 'Bukti sudah terunggah (pilih untuk mengganti)' : 'Pilih gambar'}</span>
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            className="hidden"
+            onChange={e => setFile(e.target.files?.[0] || null)}
+          />
+        </span>
+      </label>
+      <button
+        disabled={busy || !hasProof}
+        onClick={submitClaim}
+        className="btn-cta w-full py-3 text-xs font-heading font-black flex items-center justify-center gap-2 disabled:opacity-50"
+      >
+        {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
+        {order.status === 'claimed' ? 'Perbarui laporan' : 'Kirim bukti bayar'}
+      </button>
+      {order.status === 'pending' && (
+        <button type="button" disabled={busy} onClick={() => setClaimOpen(false)} className="w-full text-[11px] text-text-muted">
+          Tutup
+        </button>
+      )}
+    </div>
+  );
 
   return (
     <div className="space-y-4">
@@ -988,46 +1032,20 @@ export const OrderView: React.FC<{
             </div>
           )}
 
-          {canClaim && unlocked && (claimOpen || order.status !== 'pending') && (
-            <div className="rounded-2xl border border-border-subtle bg-surface-inset p-4 space-y-3">
-              {error && <p className="text-xs text-rose-400">{error}</p>}
-              <label className="block space-y-1">
-                <span className="text-[11px] font-bold text-text-secondary">Jam bayar</span>
-                <input
-                  type="datetime-local"
-                  value={paidAt}
-                  onChange={e => setPaidAt(e.target.value)}
-                  className="w-full bg-surface-card border border-border-subtle rounded-xl px-3 py-2 text-xs text-text-primary"
-                />
-              </label>
-              <label className="block space-y-1">
-                <span className="text-[11px] font-bold text-text-secondary">Screenshot bukti bayar (wajib, maks. 3 MB)</span>
-                <span className="flex items-center gap-2 px-3 py-2 rounded-xl border border-dashed border-border-subtle text-xs text-text-muted cursor-pointer">
-                  <Upload className="w-4 h-4" />
-                  <span className="truncate">{file ? file.name : order.proof_path ? 'Bukti sudah terunggah (pilih untuk mengganti)' : 'Pilih gambar'}</span>
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp"
-                    className="hidden"
-                    onChange={e => setFile(e.target.files?.[0] || null)}
-                  />
-                </span>
-              </label>
-              <button
-                disabled={busy || !hasProof}
-                onClick={submitClaim}
-                className="btn-cta w-full py-3 text-xs font-heading font-black flex items-center justify-center gap-2 disabled:opacity-50"
-              >
-                {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
-                {order.status === 'claimed' ? 'Perbarui laporan' : 'Kirim bukti bayar'}
-              </button>
-              {order.status === 'pending' && (
-                <button type="button" disabled={busy} onClick={() => setClaimOpen(false)} className="w-full text-[11px] text-text-muted">
-                  Tutup
-                </button>
-              )}
-            </div>
-          )}
+          {canClaim && unlocked && (claimOpen || order.status !== 'pending') && claimForm}
+        </>
+      )}
+
+      {order.status === 'cancelled' && (
+        <>
+          <div className="p-3.5 rounded-2xl border border-border-subtle bg-surface-inset text-xs text-text-secondary space-y-1">
+            <p>
+              Pesanan ini dibatalkan. Bila kamu sudah terlanjur membayar {formatIdr(order.amount_idr)}, kirim screenshot bukti bayar
+              di bawah supaya admin bisa mencatat donasimu.
+            </p>
+            <p className="text-text-muted">Belum membayar? Tidak perlu berbuat apa-apa; buat pesanan baru bila ingin berdonasi.</p>
+          </div>
+          {claimForm}
         </>
       )}
     </div>

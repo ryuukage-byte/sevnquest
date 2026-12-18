@@ -201,7 +201,7 @@ Tabel baru di Supabase (semua dengan RLS):
 
 RPC (`SECURITY DEFINER`, mengikuti pola `upsert_leaderboard_entry`):
 - `create_payment_order(tier_code, period_months)`: hitung nominal unik, batasi maksimal 3 order `pending` per pengguna.
-- `submit_payment_claim(order_id, paid_at, proof_path)`.
+- `submit_payment_claim(order_id, paid_at, proof_path)`: boleh untuk order `pending`, `claimed`, `expired`, dan `cancelled` (pembeli bisa sudah membayar sebelum membatalkan); bukti bayar wajib.
 - `approve_payment(order_id)` dan `reject_payment(order_id, reason)`: cek pengguna ada di `admins`. Approve menambah atau memperpanjang `user_subscriptions` dalam satu transaksi.
 - `get_my_entitlement()`: kembalikan tier akses, tier donatur, dan tanggal kedaluwarsa.
 
