@@ -129,6 +129,8 @@ export function MainContent(props: MainContentProps) {
                       onCompleteStudyItem={handleStudyComplete}
                       onTowerMastery={handleTowerMastery}
                       itemMastery={stats.itemMastery || {}}
+                      playerName={stats.playerName}
+                      onOpenAuth={() => setIsAuthModalOpen(true)}
                     />
                   </ModuleBoundary>
                 )}
