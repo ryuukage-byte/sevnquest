@@ -412,7 +412,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'arcade',
     title: 'Arena Arcade (game kilat)',
     group: 'latihan',
-    keywords: ['arcade', 'arena', 'game', 'main', 'mainan', 'permainan', 'speed rush', 'sudden death', 'kotoba guess', 'altar konjugasi', 'susun bintang', 'rekor', 'skor tertinggi', 'cepat'],
+    keywords: ['arcade', 'arena', 'game', 'main', 'mainan', 'permainan', 'speed rush', 'sudden death', 'kotoba guess', 'altar konjugasi', 'susun bintang', 'tts', 'teka teki silang', 'crossword', 'rekor', 'skor tertinggi', 'cepat'],
     text: 'Arena Arcade di World berisi game kilat untuk melatih kecepatan dan akurasi.',
     sections: [
       { title: 'Daftar game', items: [
@@ -421,6 +421,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
         'Kotoba Guess Relay: tebak arti kata dari suaranya.',
         'Altar Konjugasi Kilat: ubah kata kerja ke bentuk yang diminta dalam 60 detik.',
         'Susun Bintang Kilat: susun kalimat dan temukan kata di posisi ★ dalam 60 detik.',
+        'TTS Kana: teka-teki silang; isi bacaan kana dari petunjuk arti kata, mendatar dan menurun.',
       ] },
     ],
     actions: [{ label: 'Tunjukkan Arena Arcade', command: { type: 'guide_tour', tour: 'arcade' } }],

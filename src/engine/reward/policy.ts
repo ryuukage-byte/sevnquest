@@ -71,6 +71,8 @@ export const REWARD_POLICY: Readonly<Record<RewardSource, RewardPolicy>> = {
   arcade_star_sentence: { scope: 'none', family: 'arcade' },
   // Isi Rumpang Dokkai: reward per sesi (eventKey = ID sesi), dibatasi lewat total harian keluarganya.
   arcade_cloze: { scope: 'none', family: 'arcade' },
+  // TTS Kana: reward per kata terjawab, dibatasi lewat total harian keluarganya.
+  arcade_crossword: { scope: 'none', family: 'arcade' },
   dungeon_cloze: { scope: 'none', family: 'dungeon' },
   // Dungeon: reward agregat per sesi (eventKey = ID sesi); total harian dibatasi.
   dungeon_session: { scope: 'none', family: 'dungeon' },
