@@ -34,7 +34,7 @@ import {
   MIN_POOL_SIZE,
   type WordCategoryId,
 } from '../../utils/wordTypeFilter';
-import { pickUniqueDistractors } from '../../utils/quizOptions';
+import { pickUniqueDistractors, sampleCandidates } from '../../utils/quizOptions';
 
 interface SuddenDeathStreakModalProps {
   isOpen: boolean;
@@ -169,8 +169,7 @@ export const SuddenDeathStreakModal: React.FC<SuddenDeathStreakModalProps> = ({
     const isMeaningQuestion = Math.random() > 0.35 || !targetItem.reading;
     
     // Pengecoh diambil dari kolam teracak; teks opsi dijaga unik di bawah (tanpa dua jawaban kembar).
-    const distractors: any[] = [...filteredPool.slice(0, randomIndex), ...filteredPool.slice(randomIndex + 1)]
-      .sort(() => Math.random() - 0.5);
+    const distractors: any[] = sampleCandidates(filteredPool, randomIndex);
 
     if (isMeaningQuestion) {
       const correctText = targetItem.meaningId || targetItem.meaningEn || 'Arti';

@@ -34,7 +34,7 @@ import {
   MIN_POOL_SIZE,
   type WordCategoryId,
 } from '../../utils/wordTypeFilter';
-import { pickUniqueDistractors } from '../../utils/quizOptions';
+import { pickUniqueDistractors, sampleCandidates } from '../../utils/quizOptions';
 
 interface KotobaGuessModalProps {
   isOpen: boolean;
@@ -183,8 +183,7 @@ export const KotobaGuessModal: React.FC<KotobaGuessModalProps> = ({
 
     const distractors = pickUniqueDistractors(
       correctMeaning,
-      [...filteredPool.slice(0, randomIndex), ...filteredPool.slice(randomIndex + 1)]
-        .sort(() => Math.random() - 0.5)
+      sampleCandidates(filteredPool, randomIndex)
         .map(k => k.meaningId || k.meaningEn),
       3
     );
