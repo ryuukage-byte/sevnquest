@@ -5,8 +5,6 @@
 --   tetapi donasi tidak tercatat. Kini pemain bisa melampirkan bukti bayar; pesanan kembali ke 'claimed'
 --   untuk diverifikasi admin. Bukti bayar tetap wajib (proof_required), jadi pembatalan tidak bisa
 --   dipakai untuk mengklaim tanpa membayar.
---   Bila nominal uniknya sudah dipakai pesanan terbuka lain, klaim ditolak dengan amount_in_use agar notifikasi
---   pembayaran tidak pernah cocok dengan dua pesanan; pemain bisa mengulang setelah pesanan lain itu selesai.
 -- Idempoten.
 -- ============================================================================
 
@@ -26,17 +24,12 @@ begin
   ) then
     raise exception 'proof_required';
   end if;
-  begin
-    update payment_orders
-       set status = 'claimed',
-           paid_at_reported = coalesce(p_paid_at, now()),
-           proof_path = coalesce(p_proof_path, proof_path)
-     where id = p_order_id and user_id = auth.uid() and status in ('pending', 'claimed', 'expired', 'cancelled')
-    returning * into v_order;
-  exception when unique_violation then
-    -- Nominal pesanan batal dilepas dan bisa sudah dipakai pesanan terbuka lain (payment_orders_open_amount_uidx).
-    raise exception 'amount_in_use';
-  end;
+  update payment_orders
+     set status = 'claimed',
+         paid_at_reported = coalesce(p_paid_at, now()),
+         proof_path = coalesce(p_proof_path, proof_path)
+   where id = p_order_id and user_id = auth.uid() and status in ('pending', 'claimed', 'expired', 'cancelled')
+  returning * into v_order;
   if v_order.id is null then raise exception 'order_not_claimable'; end if;
 
   -- Surat tidak boleh menggagalkan klaim.

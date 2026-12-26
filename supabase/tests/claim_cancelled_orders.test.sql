@@ -1,4 +1,4 @@
--- Klaim pesanan yang dibatalkan (20261218_claim_cancelled_orders.sql). Jalankan lewat run_local.sh.
+-- Klaim pesanan yang dibatalkan (20261218_claim_cancelled_orders.sql, 20261226_claim_amount_in_use.sql). Jalankan lewat run_local.sh.
 \set ON_ERROR_STOP 1
 begin;
 insert into auth.users (id) values ('00000000-0000-0000-0000-00000000000a'), ('00000000-0000-0000-0000-00000000000b');
