@@ -34,6 +34,7 @@ import {
   MIN_POOL_SIZE,
   type WordCategoryId,
 } from '../../utils/wordTypeFilter';
+import { pickUniqueDistractors, sampleCandidates } from '../../utils/quizOptions';
 
 interface KotobaGuessModalProps {
   isOpen: boolean;
@@ -173,22 +174,20 @@ export const KotobaGuessModal: React.FC<KotobaGuessModalProps> = ({
   const canStart = filteredPool.length >= MIN_POOL_SIZE;
 
   // Generate word question
-  const generateWord = useCallback((): GuessWord | null => {
+  const generateWordOnce = useCallback((): GuessWord | null => {
     if (!filteredPool || filteredPool.length < 4) return null;
 
     const randomIndex = Math.floor(Math.random() * filteredPool.length);
     const target = filteredPool[randomIndex];
     const correctMeaning = target.meaningId || target.meaningEn || 'Arti';
 
-    const distractors: string[] = [];
-    const used = new Set<number>([randomIndex]);
-    while (distractors.length < 3 && distractors.length < filteredPool.length - 1) {
-      const idx = Math.floor(Math.random() * filteredPool.length);
-      if (!used.has(idx)) {
-        used.add(idx);
-        distractors.push(filteredPool[idx].meaningId || filteredPool[idx].meaningEn || 'Lainnya');
-      }
-    }
+    const distractors = pickUniqueDistractors(
+      correctMeaning,
+      sampleCandidates(filteredPool, randomIndex)
+        .map(k => k.meaningId || k.meaningEn),
+      3
+    );
+    if (distractors.length < 3) return null;
 
     const options = [correctMeaning, ...distractors].sort(() => Math.random() - 0.5);
 
@@ -201,6 +200,15 @@ export const KotobaGuessModal: React.FC<KotobaGuessModalProps> = ({
       correctIndex: options.indexOf(correctMeaning)
     };
   }, [filteredPool]);
+
+  // Coba beberapa kali: satu target bisa gagal kalau kolam tidak punya 3 pengecoh yang unik.
+  const generateWord = useCallback((): GuessWord | null => {
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const q = generateWordOnce();
+      if (q) return q;
+    }
+    return null;
+  }, [generateWordOnce]);
 
   // Reset state whenever modal is opened
   useEffect(() => {

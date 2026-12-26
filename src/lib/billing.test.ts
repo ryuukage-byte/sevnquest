@@ -10,6 +10,7 @@ test('billingErrorMessage: halaman error HTML tidak ditampilkan mentah', () => {
 
 test('billingErrorMessage: kode RPC diterjemahkan', () => {
   assert.match(billingErrorMessage({ message: 'too_many_pending' }), /3 pesanan/);
+  assert.match(billingErrorMessage({ message: 'amount_in_use' }), /dipakai pesanan lain/);
   assert.match(billingErrorMessage({ message: 'invalid_amount' }), /minimal Rp 5\.000/);
   assert.match(billingErrorMessage(new Error('Failed to fetch')), /koneksi/);
 });
