@@ -1,11 +1,13 @@
-import React, { lazy, Suspense, useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { useMailStatus } from '../../lib/mail';
 import { playSound } from '../../utils/audio';
+import { lazyWithRetry as lazy } from '../../utils/lazyWithRetry';
+import { OverlaySkeleton } from '../common/Skeleton';
 import type { PostOfficeView } from './PostOffice';
 import { MailboxIdle } from './MailScenes';
 import { CASTLE_TILE, CASTLE_TILE_LABEL } from '../home/castleTile';
 
-const PostOffice = lazy(() => import('./PostOffice').then(m => ({ default: m.PostOffice })));
+const PostOffice = lazy(() => import('./PostOffice').then(m => ({ default: m.PostOffice })), { fullData: false });
 
 interface MailboxCardProps {
   playerName: string;
@@ -58,7 +60,7 @@ export const MailboxCard: React.FC<MailboxCardProps> = ({ playerName, soundEnabl
       </button>
 
       {openView && (
-        <Suspense fallback={null}>
+        <Suspense fallback={<OverlaySkeleton label="Kotak Pos" />}>
           <PostOffice
             initialView={openView}
             playerName={playerName}

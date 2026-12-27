@@ -17,11 +17,11 @@ import type { Dispatch, SetStateAction } from 'react';
 // Modul berat di-lazy-load: tidak ikut chunk awal (kode + dataset tryout, hanzi-writer, dst.).
 // Semuanya berada di dalam <ModuleBoundary> yang menyediakan Suspense + ErrorBoundary per modul.
 const WorldView = lazy(() => import('../components/map/WorldView').then(m => ({ default: m.WorldView })));
-const SettingsView = lazy(() => import('../components/settings/SettingsView').then(m => ({ default: m.SettingsView })));
+const SettingsView = lazy(() => import('../components/settings/SettingsView').then(m => ({ default: m.SettingsView })), { fullData: false });
 const RecallModule = lazy(() => import('../components/learning/RecallModule').then(m => ({ default: m.RecallModule })));
 const LibraryView = lazy(() => import('../components/library/LibraryView').then(m => ({ default: m.LibraryView })));
 const BukuSakuView = lazy(() => import('../components/deck/BukuSakuView').then(m => ({ default: m.BukuSakuView })));
-const LeaderboardView = lazy(() => import('../components/leaderboard/LeaderboardView').then(m => ({ default: m.LeaderboardView })));
+const LeaderboardView = lazy(() => import('../components/leaderboard/LeaderboardView').then(m => ({ default: m.LeaderboardView })), { fullData: false });
 
 type Nav = ReturnType<typeof useAppNavigation>;
 type Actions = ReturnType<typeof usePlayerActions>;
@@ -61,7 +61,7 @@ export function MainContent(props: MainContentProps) {
         {/* Main Content Area */}
         <main className="flex-1 max-w-4xl lg:max-w-6xl xl:max-w-7xl w-full mx-auto px-3.5 sm:px-4 py-4 sm:py-5">
           {isRecallActive && (
-            <ModuleBoundary label="Recall SRS" onReset={() => setIsRecallActive(false)}>
+            <ModuleBoundary label="Recall SRS" skeleton="quiz" onReset={() => setIsRecallActive(false)}>
             <RecallModule
               stats={stats}
               playerMp={stats.mp}
@@ -114,7 +114,7 @@ export function MainContent(props: MainContentProps) {
               >
                 <FreezeWhenHidden active={activeTab === 'maps'}>
                 {visitedTabs.has('maps') && (
-                  <ModuleBoundary label="World">
+                  <ModuleBoundary label="World" skeleton="grid">
                     <WorldView
                       resetSignal={worldResetCount}
                       navView={worldNavView}
@@ -204,7 +204,7 @@ export function MainContent(props: MainContentProps) {
               >
                 <FreezeWhenHidden active={activeTab === 'library'}>
                 {visitedTabs.has('library') && (
-                  <ModuleBoundary label="Perpustakaan">
+                  <ModuleBoundary label="Perpustakaan" skeleton="library">
                   <LibraryView
                     tabRequest={libraryTabRequest}
                     soundEnabled={stats.soundEnabled}
@@ -229,7 +229,7 @@ export function MainContent(props: MainContentProps) {
               >
                 <FreezeWhenHidden active={activeTab === 'deck'}>
                 {visitedTabs.has('deck') && (
-                  <ModuleBoundary label="Buku Saku">
+                  <ModuleBoundary label="Buku Saku" skeleton="shelf">
                   <BukuSakuView
                     userDecks={stats.userDecks}
                     resetSignal={deckResetCount}

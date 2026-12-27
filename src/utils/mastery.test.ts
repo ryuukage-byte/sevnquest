@@ -1,5 +1,7 @@
 import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
+import '../data/kanjiQuestions'; // pasang bank soal (di aplikasi: ensureFullData)
+import '../data/bunpouQuestions';
 import { recordItemAttempt, recordItemInteraction } from './mastery';
 
 // Tes karakterisasi mastery/SRS (EXP_ECONOMY & DATA_MODEL §2). Waktu dimock agar interval dapat dihitung.

@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import '../../data/kanjiQuestions'; // pasang bank soal (di aplikasi: ensureFullData)
+import '../../data/bunpouQuestions';
 import type { ItemMasteryRecord } from '../../types/content';
 import type { PlayerStats } from '../../types/rpg';
 import { recordItemInteraction } from '../../utils/mastery';

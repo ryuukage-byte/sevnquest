@@ -2250,6 +2250,21 @@ button, a, input, select, textarea, [role="button"] {
   animation: bootSplashSlide 1.2s ease-in-out infinite;
 }
 
+/* Kerangka halaman (src/components/common/Skeleton.tsx): balok polos berdenyut lembut, tanpa gradient. */
+@keyframes bonePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.bone {
+  border-radius: 10px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+  animation: bonePulse 1.6s ease-in-out infinite;
+}
+.theme-light .bone {
+  background: var(--color-surface-inset);
+}
+
 /* Hormati preferensi pengguna: kurangi gerak (vestibular / kenyamanan). */
 @media (prefers-reduced-motion: reduce) {
   *,

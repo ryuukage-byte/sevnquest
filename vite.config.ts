@@ -1,7 +1,14 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import fs from 'fs';
 import path from 'path';
 import {defineConfig, loadEnv, type Plugin} from 'vite';
+import {splitKotobaEntries} from './src/data/kotobaSplit';
+
+const KOTOBA_JSON = path.resolve(__dirname, 'src/data/db/kotoba.json');
+const KOTOBA_DETAILS_MODULE = path.resolve(__dirname, 'src/data/kotobaDetails.ts');
+const KOTOBA_CORE_ID = '\0sevn-kotoba-core';
+const KOTOBA_DETAIL_ID = '\0sevn-kotoba-detail';
 
 // Pecah bundle supaya (1) kode aplikasi yang sering berubah tidak ikut meng-invalidasi cache
 // dependency & dataset besar (JSON puluhan MB), dan (2) browser mengunduh potongan secara paralel.
@@ -19,12 +26,38 @@ function manualChunks(id: string): string | undefined {
     return 'vendor';
   }
 
+  if (id === KOTOBA_CORE_ID) return 'data-kotoba';
+  if (id === KOTOBA_DETAIL_ID) return 'data-kotoba-detail';
   const json = normalized.match(/\/src\/data\/db\/([^/]+)\.json/);
   if (json) return `data-${json[1].replace(/_/g, '-')}`;
   if (normalized.includes('/src/data/tryouts/')) return 'data-tryouts';
   if (normalized.includes('/src/data/furiganaDictionary.json')) return 'data-furigana';
   if (normalized.includes('/src/data/world/') && normalized.endsWith('.json')) return 'data-world';
   return undefined;
+}
+
+// Kamus kotoba (±11 MB) dipecah: setiap impor `db/kotoba.json` menerima bagian INTI (field jalur boot) sebagai satu
+// modul bersama, kecuali src/data/kotobaDetails.ts yang menerima bagian DETAIL (contoh kalimat, kolokasi, definisi)
+// dan menggabungkannya ke objek inti setelah aplikasi tampil (src/data/fullData.ts). Tes (tsx) tidak memakai plugin
+// ini dan selalu melihat JSON utuh.
+function kotobaSplit(): Plugin {
+  const asModule = (data: unknown) => `export default JSON.parse(${JSON.stringify(JSON.stringify(data))});`;
+  return {
+    name: 'sevn-kotoba-split',
+    enforce: 'pre',
+    async resolveId(source, importer, options) {
+      if (!importer || !source.endsWith('/kotoba.json')) return null;
+      const resolved = await this.resolve(source, importer, {...options, skipSelf: true});
+      if (!resolved || path.normalize(resolved.id) !== KOTOBA_JSON) return null;
+      return path.normalize(importer.split('?')[0]) === KOTOBA_DETAILS_MODULE ? KOTOBA_DETAIL_ID : KOTOBA_CORE_ID;
+    },
+    load(id) {
+      if (id !== KOTOBA_CORE_ID && id !== KOTOBA_DETAIL_ID) return null;
+      this.addWatchFile(KOTOBA_JSON);
+      const {core, detail} = splitKotobaEntries(JSON.parse(fs.readFileSync(KOTOBA_JSON, 'utf8')));
+      return {code: asModule(id === KOTOBA_CORE_ID ? core : detail), map: {mappings: ''}};
+    },
+  };
 }
 
 // Di dev, /api/deck-topic memakai handler yang sama dengan fungsi Vercel (api/deck-topic.ts).
@@ -100,7 +133,9 @@ export default defineConfig(({mode}) => {
 
   return {
     base: './',
-    plugins: [react(), tailwindcss(), deckAiDevApi(env), captionsDevApi(), lyricsDevApi()],
+    plugins: [kotobaSplit(), react(), tailwindcss(), deckAiDevApi(env), captionsDevApi(), lyricsDevApi()],
+    // JSON.parse('...') jauh lebih cepat dibaca mesin JS daripada literal objek berukuran MB.
+    json: {stringify: true},
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {

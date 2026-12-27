@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import '../data/kanjiQuestions'; // pasang bank soal (di aplikasi: ensureFullData)
+import '../data/bunpouQuestions';
 import { recordItemAttempt, recordItemInteraction, buildSmartRecallQueue, selectRecallEngine } from './mastery';
 import { KOTOBA_DATABASE } from '../data/kotoba';
 import { KANJI_DATABASE } from '../data/kanji';

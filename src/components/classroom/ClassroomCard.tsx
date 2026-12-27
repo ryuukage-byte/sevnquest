@@ -1,6 +1,8 @@
-import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { Lock, School } from 'lucide-react';
 import { useAccess } from '../../state/entitlement';
+import { lazyWithRetry as lazy } from '../../utils/lazyWithRetry';
+import { OverlaySkeleton } from '../common/Skeleton';
 import { useClassroomStatus } from '../../lib/classroom';
 import { clearPendingJoinCode, peekPendingJoinCode } from '../../lib/classroomLaunch';
 import { playSound } from '../../utils/audio';
@@ -100,7 +102,7 @@ export const ClassroomCard: React.FC<ClassroomCardProps> = ({ playerName, soundE
 
       {open && premium && (
         <ShelfProvider value={{ decks: userDecks, onUpdateDecks, onCompleteStudyItem, onReward: onRewardPlayer, playerLevel, playerTierIndex, soundEnabled }}>
-        <Suspense fallback={null}>
+        <Suspense fallback={<OverlaySkeleton label="Ruang Kelas" />}>
           <ClassroomHub
             playerName={playerName}
             soundEnabled={soundEnabled}
