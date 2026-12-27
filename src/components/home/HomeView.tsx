@@ -375,7 +375,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <FeatureSearch onSelect={handleFeatureSelect} />
       </div>
 
-      {/* 5. KELAS (bila aktif) + KOTAK POS + DONASI + KOMUNITAS: ubin kecil */}
+      {/* 5. KELAS (bila aktif) + KOTAK POS + DONASI + GRUP CHAT: ubin kecil */}
       <div data-tour="castle-tiles" className={`grid ${classroomEnabled ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'} gap-2.5 sm:gap-3 md:gap-4`}>
         {classroomEnabled && (
           <ClassroomCard playerName={stats.playerName || ''} soundEnabled={stats.soundEnabled} onOpenAuth={onOpenAuth} onRewardPlayer={onRewardPlayer}
@@ -384,7 +384,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         )}
         <MailboxCard playerName={stats.playerName || ''} soundEnabled={stats.soundEnabled} onOpenAuth={onOpenAuth} />
         <SupportCard soundEnabled={stats.soundEnabled} />
-        <CommunityCard soundEnabled={stats.soundEnabled} />
+        <CommunityCard playerName={stats.playerName || ''} soundEnabled={stats.soundEnabled} onOpenAuth={onOpenAuth} />
       </div>
 
       {/* 6. TOKO PACK (hanya bila monetisasi tampil) */}

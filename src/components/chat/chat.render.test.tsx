@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ChatMessageItem } from './ChatMessageItem';
+import type { ChatMessage } from '../../lib/groupChatCore';
+
+const base: ChatMessage = { id: 1, name: 'Ana', body: '<b>hai</b>', createdAt: '', mine: false, isAdmin: false, authorId: null, reply: null };
+const render = (m: Partial<ChatMessage>, viewerIsAdmin = false) => renderToStaticMarkup(
+  <ChatMessageItem message={{ ...base, ...m }} grouped={false} viewerIsAdmin={viewerIsAdmin} selected onSelect={() => {}} onAction={() => {}} />,
+);
+
+test('pesan orang lain: bisa dilaporkan & disembunyikan, tidak bisa dihapus; HTML tidak dijalankan', () => {
+  const html = render({});
+  assert.ok(html.includes('Laporkan') && html.includes('Sembunyikan') && !html.includes('Hapus') && !html.includes('Bisukan'));
+  assert.ok(html.includes('&lt;b&gt;'));
+});
+
+test('pesan sendiri: bisa dihapus, tidak bisa dilaporkan', () => {
+  const html = render({ mine: true });
+  assert.ok(html.includes('Hapus') && !html.includes('Laporkan'));
+});
+
+test('admin: bisa menghapus dan membisukan', () => {
+  const html = render({ authorId: 'u1' }, true);
+  assert.ok(html.includes('Hapus') && html.includes('Bisukan 24 jam'));
+});

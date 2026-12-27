@@ -119,7 +119,7 @@ yang menetap, termasuk animasi dengan `fill-mode: forwards/both`. Animasi singka
 | Naga pemandu | `z-[44]`/`z-[45]` | `DragonMascot` |
 | Modal halaman | `z-50` | Auth, PWA, Panduan Lantai, mulai ujian |
 | Admin pembayaran | `z-[60]` | `AdminPaymentsModal` |
-| Modal materi / runner | `z-[80]` | Kotoba/Kanji/Bunpou detail, Dungeon, Buku Saku preset, layar Kelas (`ClassroomHub`) |
+| Modal materi / runner | `z-[80]` | Kotoba/Kanji/Bunpou detail, Dungeon, Buku Saku preset, layar Kelas (`ClassroomHub`), Grup Chat (`GroupChatModal`) |
 | Gerbang materi terkunci | `z-[85]` | `LockedOverlay` (menggantikan modal materi, bisa bersarang di modal materi) |
 | Modal bersarang | `z-[90]` | `UniversalEntityModal`, pemilih di Blackboard, tetas telur naga, dialog Kelas (gabung/buat/bagikan/konfirmasi), layar checklist tugas siswa (`ChecklistTask`) |
 | Sheet di atas modal bersarang | `z-[95]` | `ConjugationSheet` |

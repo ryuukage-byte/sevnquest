@@ -145,10 +145,10 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
   },
   {
     id: 'komunitas',
-    title: 'Komunitas',
+    title: 'Grup Chat (komunitas)',
     group: 'akun',
-    keywords: ['komunitas', 'community', 'grup', 'group', 'discord', 'telegram', 'whatsapp', 'wa', 'forum', 'teman belajar'],
-    text: 'Grup komunitas SevnQuest segera hadir; ubinnya sudah ada di Castle. Sementara itu, kamu bisa menghubungi admin lewat Kotak Pos.',
+    keywords: ['komunitas', 'community', 'grup chat', 'group chat', 'chat', 'ngobrol', 'obrolan', 'grup', 'group', 'discord', 'telegram', 'whatsapp', 'wa', 'forum', 'teman belajar'],
+    text: 'Grup Chat adalah ruang ngobrol bersama khusus akun Premium (akses Full). Buka lewat ubin Grup Chat di Castle. Ketuk sebuah pesan untuk membalas, melaporkan, atau menyembunyikan pengirimnya. Semua pesan dihapus otomatis tiap pukul 00.00 WIB. Untuk menghubungi admin, pakai Kotak Pos.',
     actions: [{ label: 'Tunjukkan Kotak Pos', command: { type: 'guide_tour', tour: 'kotak-pos' } }],
     related: ['kotak-pos'],
   },

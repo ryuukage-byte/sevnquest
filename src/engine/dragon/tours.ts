@@ -135,12 +135,12 @@ export const TOURS: Record<TourId, DragonTour> = {
       {
         chapter: 'Castle',
         selector: '[data-tour="castle-tiles"]',
-        label: 'Kotak Pos, Donasi, Komunitas',
+        label: 'Kotak Pos, Donasi, Grup Chat',
         text: 'Tiga ubin ini:',
         points: [
           'Kotak Pos: tulis surat ke admin dan baca balasannya (perlu login).',
           'Donasi: ketuk untuk membuka QRIS dan mendukung SevnQuest. Dukungan juga membuka tier naga.',
-          'Komunitas: grup belajar bersama, segera hadir.',
+          'Grup Chat: ngobrol dengan sesama anggota Premium (akses Full).',
         ],
         action: { kind: 'info' },
       },
