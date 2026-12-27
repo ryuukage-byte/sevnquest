@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chatErrorText, dayLabel, mergeLatest, parseChatPage, prependOlder, type ChatMessage } from './groupChatCore';
 
-const msg = (id: number): ChatMessage => ({ id, name: 'A', body: String(id), createdAt: '', mine: false, isAdmin: false, authorId: null, reply: null });
+const msg = (id: number): ChatMessage => ({ id, name: 'A', body: String(id), createdAt: '', mine: false, isAdmin: false, authorId: null, reply: null, invite: null });
 const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => msg(a + i));
 const ids = (f: { messages: ChatMessage[] }) => f.messages.map(m => m.id);
 
@@ -33,6 +33,15 @@ test('parseChatPage tahan data rusak', () => {
   assert.equal(p.messages.length, 1);
   assert.equal(p.messages[0].reply, null);
   assert.equal(p.hasMore, true);
+});
+
+test('parseChatPage: ajakan game', () => {
+  const parse = (invite: unknown) => parseChatPage({ messages: [{ id: 1, body: 'x', invite }] }).messages[0].invite;
+  assert.deepEqual(parse({ kind: 'scrabble', status: 'waiting', code: 'ABC234', opponent: null, game_id: null }),
+    { kind: 'scrabble', status: 'waiting', code: 'ABC234', opponent: null, gameId: null });
+  assert.equal(parse({ kind: 'scrabble', status: 'aneh' })?.status, 'gone');
+  assert.equal(parse({ kind: 'lain' }), null);
+  assert.equal(parse(null), null);
 });
 
 test('chatErrorText menerjemahkan kode server', () => {

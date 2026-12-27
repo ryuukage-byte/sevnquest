@@ -114,6 +114,12 @@ export const exchangeScrabbleTiles = (id: string, chars: string) =>
   rpc<ScrabbleView>('scrabble_exchange', { p_game: id, p_chars: chars });
 export const resignScrabbleGame = (id: string) => rpc<ScrabbleView | { deleted: true }>('scrabble_resign', { p_game: id });
 
+/** Cari lawan. Panggil berulang selama mencari; `start` true hanya pada panggilan pertama. */
+export const findScrabbleMatch = (name: string, start: boolean) =>
+  rpc<ScrabbleView | { searching: true }>('scrabble_find_match', { p_name: name, p_start: start });
+/** Berhenti mencari; mengembalikan permainan bila ternyata sudah dipasangkan. */
+export const cancelScrabbleMatch = () => rpc<ScrabbleView | { searching: false }>('scrabble_cancel_match', {});
+
 /** Daftar permainanku (RLS: hanya yang aku ikuti), terbaru dulu. */
 export async function listMyScrabbleGames(): Promise<ScrabbleGame[]> {
   const { data, error } = await supabase

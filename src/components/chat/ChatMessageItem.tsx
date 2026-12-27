@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { EyeOff, Flag, Reply, ShieldCheck, Trash2, VolumeX } from 'lucide-react';
-import { timeLabel, type ChatMessage } from '../../lib/groupChatCore';
+import { EyeOff, Flag, Gamepad2, Reply, ShieldCheck, Trash2, VolumeX } from 'lucide-react';
+import { timeLabel, type ChatInvite, type ChatMessage } from '../../lib/groupChatCore';
 
 export type ChatAction = 'reply' | 'report' | 'hide' | 'delete' | 'mute';
 
@@ -12,6 +12,18 @@ interface Props {
   selected: boolean;
   onSelect: (id: number | null) => void;
   onAction: (action: ChatAction, message: ChatMessage) => void;
+  onPlay: (invite: ChatInvite) => void;
+  playBusy?: boolean;
+}
+
+function inviteState(i: ChatInvite): { text: string; button: string | null } {
+  const mine = i.gameId !== null;
+  switch (i.status) {
+    case 'waiting': return { text: 'Menunggu lawan', button: mine ? 'Buka permainan' : 'Gabung main' };
+    case 'active': return { text: i.opponent ? `Sudah dimulai · lawan ${i.opponent}` : 'Sudah dimulai', button: mine ? 'Lanjut main' : null };
+    case 'finished': return { text: 'Permainan selesai', button: mine ? 'Lihat hasil' : null };
+    default: return { text: 'Ajakan dibatalkan', button: null };
+  }
 }
 
 const ACTIONS: Record<ChatAction, { label: string; confirm?: string; Icon: typeof Reply }> = {
@@ -23,7 +35,7 @@ const ACTIONS: Record<ChatAction, { label: string; confirm?: string; Icon: typeo
 };
 
 /** Satu gelembung pesan. Ketuk untuk membuka tindakan; tindakan berisiko butuh ketukan kedua. */
-export const ChatMessageItem: React.FC<Props> = React.memo(({ message: m, grouped, viewerIsAdmin, selected, onSelect, onAction }) => {
+export const ChatMessageItem: React.FC<Props> = React.memo(({ message: m, grouped, viewerIsAdmin, selected, onSelect, onAction, onPlay, playBusy }) => {
   const [confirming, setConfirming] = useState<ChatAction | null>(null);
   const actionsRef = useRef<HTMLDivElement>(null);
   // Pesan terbawah: tombol tindakan bisa jatuh di bawah batas gulir.
@@ -32,6 +44,8 @@ export const ChatMessageItem: React.FC<Props> = React.memo(({ message: m, groupe
   if (!m.mine && !m.isAdmin) actions.push('report', 'hide');
   if (m.mine || viewerIsAdmin) actions.push('delete');
   if (viewerIsAdmin && !m.mine && !m.isAdmin && m.authorId) actions.push('mute');
+
+  const invite = m.invite ? inviteState(m.invite) : null;
 
   return (
     <div className={`flex flex-col ${m.mine ? 'items-end' : 'items-start'} ${grouped ? 'mt-1' : 'mt-3'}`}>
@@ -55,9 +69,18 @@ export const ChatMessageItem: React.FC<Props> = React.memo(({ message: m, groupe
             <span className="line-clamp-2 [overflow-wrap:anywhere]">{m.reply.body}</span>
           </span>
         )}
-        <span className="block text-sm leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">{m.body}</span>
+        <span className="block text-sm leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">
+          {invite && <Gamepad2 className="inline w-4 h-4 mr-1.5 -mt-0.5 text-gold" aria-hidden="true" />}{m.body}
+        </span>
+        {invite && <span className="block text-xs text-text-secondary">{invite.text}</span>}
         <span className="block text-right text-[10px] text-text-muted mt-0.5">{timeLabel(m.createdAt)}</span>
       </button>
+      {invite?.button && m.invite && (
+        <button type="button" disabled={playBusy} onClick={() => onPlay(m.invite!)}
+          className="btn-physical-primary mt-1.5 !px-4 min-h-10 rounded-xl text-xs font-bold disabled:opacity-50">
+          <Gamepad2 className="w-4 h-4" /> {invite.button}
+        </button>
+      )}
       {selected && (
         <div ref={actionsRef} className={`flex flex-wrap gap-1.5 mt-1.5 ${m.mine ? 'justify-end' : ''}`}>
           {actions.map(a => {

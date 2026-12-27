@@ -2,6 +2,17 @@
 
 export const CHAT_MAX_LENGTH = 500;
 
+export interface ChatInvite {
+  kind: 'scrabble';
+  /** 'gone' = permainan dibatalkan. */
+  status: 'waiting' | 'active' | 'finished' | 'gone';
+  /** Kode gabung, hanya selama menunggu lawan. */
+  code: string | null;
+  opponent: string | null;
+  /** Hanya terisi bila pemanggil ikut bermain. */
+  gameId: string | null;
+}
+
 export interface ChatMessage {
   id: number;
   name: string;
@@ -12,6 +23,7 @@ export interface ChatMessage {
   /** Hanya terisi untuk admin (dipakai untuk membisukan). */
   authorId: string | null;
   reply: { name: string; body: string } | null;
+  invite: ChatInvite | null;
 }
 
 export interface ChatPage {
@@ -39,6 +51,13 @@ const obj = (v: unknown): Row => (v && typeof v === 'object' && !Array.isArray(v
 const arr = (v: unknown): Row[] => (Array.isArray(v) ? v.map(obj) : []);
 const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 
+function parseInvite(raw: unknown): ChatInvite | null {
+  const r = obj(raw);
+  if (r.kind !== 'scrabble') return null;
+  const status = r.status === 'waiting' || r.status === 'active' || r.status === 'finished' ? r.status : 'gone';
+  return { kind: 'scrabble', status, code: str(r.code) || null, opponent: str(r.opponent) || null, gameId: str(r.game_id) || null };
+}
+
 function parseMessage(r: Row): ChatMessage | null {
   const id = Number(r.id);
   if (!Number.isFinite(id) || id <= 0 || typeof r.body !== 'string') return null;
@@ -52,6 +71,7 @@ function parseMessage(r: Row): ChatMessage | null {
     isAdmin: r.is_admin === true,
     authorId: str(r.author_id) || null,
     reply: typeof reply.body === 'string' ? { name: str(reply.name) || 'Pelajar', body: reply.body } : null,
+    invite: parseInvite(r.invite),
   };
 }
 
@@ -109,6 +129,8 @@ const ERROR_TEXT: Record<string, string> = {
   not_found: 'Pesan itu sudah tidak ada.',
   is_admin: 'Tindakan ini tidak berlaku untuk admin.',
   forbidden: 'Khusus admin.',
+  invite_closed: 'Permainan itu sudah tidak menunggu lawan.',
+  invite_recent: 'Ajakan untuk permainan ini baru saja dikirim. Tunggu 2 menit untuk mengajak lagi.',
 };
 
 export function chatErrorText(err: { code?: string; message?: string } | null | undefined): string {
