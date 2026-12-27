@@ -10,7 +10,7 @@
 --   Kamus memang ada di aplikasi klien; karena itu permainan ini tidak memberi EXP/Gold atau peringkat.
 -- Waktu dan urutan dihitung server. Semua akses lewat RPC; hanya quiz_rooms terbaca (anggota) untuk Realtime.
 -- Butuh: 20261227_group_chat.sql, 20261228_game_invites.sql. Idempoten.
--- STATUS: BELUM diterapkan ke proyek live.
+-- STATUS: DITERAPKAN 2026-12-27 ke proyek iokhdhqnpslpwsxspvaj atas persetujuan pemilik (migrasi 'kotoba_quiz').
 -- ============================================================================
 
 create table if not exists public.quiz_rooms (
