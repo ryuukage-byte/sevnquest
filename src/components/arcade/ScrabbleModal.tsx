@@ -8,6 +8,7 @@ import {
 } from '../../lib/scrabble';
 import { ErrorNote, InfoNote, INPUT, LABEL, ScreenShell, Spinner, STITCH_CARD } from '../classroom/ClassroomUi';
 import { ScrabbleGameScreen } from './ScrabbleGameScreen';
+import { ScrabbleMatchmaking } from './ScrabbleMatchmaking';
 
 interface Props {
   onClose: () => void;
@@ -117,10 +118,12 @@ export const ScrabbleModal: React.FC<Props> = ({ onClose, playerName, onOpenAuth
                 onChange={(e) => setName(e.target.value)} />
             </div>
 
+            <ScrabbleMatchmaking getName={cleanName} disabled={busy} onMatched={setActive} />
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className={`${STITCH_CARD} p-3 space-y-2`}>
                 <div className={LABEL}>Permainan baru</div>
-                <p className="text-xs text-text-secondary">Kamu mendapat kode undangan untuk dikirim ke teman.</p>
+                <p className="text-xs text-text-secondary">Main dengan teman: kirim kodenya, atau ajak anggota di Grup Chat.</p>
                 <button type="button" disabled={busy} onClick={() => act(() => createScrabbleGame(cleanName()))}
                   className="btn-physical-primary px-4 py-2.5 rounded-xl text-xs font-bold font-heading inline-flex items-center gap-2 disabled:opacity-50">
                   <Plus className="w-4 h-4" /> Buat permainan

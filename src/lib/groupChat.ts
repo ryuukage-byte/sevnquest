@@ -16,6 +16,8 @@ async function rpc(fn: string, args: Record<string, unknown> = {}): Promise<unkn
 export const fetchChat = async (before: number | null = null): Promise<ChatPage> => parseChatPage(await rpc('chat_fetch', { p_before: before }));
 export const sendChat = (body: string, name: string, replyTo: number | null) =>
   rpc('chat_send', { p_body: body, p_name: name, p_reply_to: replyTo });
+/** Kirim kartu ajakan untuk permainan Scrabble yang masih menunggu lawan. */
+export const inviteToChat = (gameId: string, name: string) => rpc('chat_invite', { p_game: gameId, p_name: name });
 export const deleteChat = (id: number) => rpc('chat_delete', { p_id: id });
 export const reportChat = (id: number) => rpc('chat_report', { p_id: id });
 export const blockChatAuthor = (id: number) => rpc('chat_block', { p_id: id });

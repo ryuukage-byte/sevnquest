@@ -1,15 +1,20 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowLeft, Send, ShieldCheck, Users, X } from 'lucide-react';
+import React, { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowLeft, Gamepad2, Send, ShieldCheck, Users, X } from 'lucide-react';
 import { ViewportPortal } from '../ui/ViewportPortal';
 import { playSound } from '../../utils/audio';
+import { lazyWithRetry as lazy } from '../../utils/lazyWithRetry';
+import { createScrabbleGame, getScrabbleGame, joinScrabbleGame, type ScrabbleView } from '../../lib/scrabble';
+import { OverlaySkeleton } from '../common/Skeleton';
 import {
-  blockChatAuthor, deleteChat, fetchChat, muteChatUser, reportChat, sendChat, subscribeChat, unblockAllChat,
+  blockChatAuthor, deleteChat, fetchChat, inviteToChat, muteChatUser, reportChat, sendChat, subscribeChat, unblockAllChat,
 } from '../../lib/groupChat';
 import {
-  CHAT_MAX_LENGTH, dayKey, dayLabel, mergeLatest, prependOlder, timeLabel, type ChatFeed, type ChatMessage,
+  CHAT_MAX_LENGTH, dayKey, dayLabel, mergeLatest, prependOlder, timeLabel, type ChatFeed, type ChatInvite, type ChatMessage,
 } from '../../lib/groupChatCore';
 import { ChatMessageItem, type ChatAction } from './ChatMessageItem';
 import { ChatAdminPanel } from './ChatAdminPanel';
+
+const ScrabbleGameScreen = lazy(() => import('../arcade/ScrabbleGameScreen').then(m => ({ default: m.ScrabbleGameScreen })), { fullData: false });
 
 /** Cadangan bila Realtime tidak tersedia. */
 const POLL_MS = 15_000;
@@ -34,6 +39,8 @@ export const GroupChatModal: React.FC<Props> = ({ playerName, soundEnabled = tru
   const [loadingOlder, setLoadingOlder] = useState(false);
   const [adminView, setAdminView] = useState(false);
   const [newBelow, setNewBelow] = useState(false);
+  const [game, setGame] = useState<ScrabbleView | null>(null);
+  const [gameBusy, setGameBusy] = useState(false);
 
   const scroller = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -73,11 +80,13 @@ export const GroupChatModal: React.FC<Props> = ({ playerName, soundEnabled = tru
     return () => { stop(); window.clearInterval(timer); document.removeEventListener('visibilitychange', ifVisible); };
   }, [refresh]);
 
+  const gameOpen = game !== null;
   useEffect(() => {
+    if (gameOpen) return; // Escape tidak boleh menutup chat di belakang permainan
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !e.isComposing) onClose(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  }, [onClose, gameOpen]);
 
   useLayoutEffect(() => {
     const el = scroller.current;
@@ -158,6 +167,41 @@ export const GroupChatModal: React.FC<Props> = ({ playerName, soundEnabled = tru
     }
   }, [refresh]);
 
+  const play = useCallback(async (invite: ChatInvite) => {
+    setGameBusy(true);
+    setNotice(null);
+    try {
+      if (invite.gameId) setGame(await getScrabbleGame(invite.gameId));
+      else if (invite.code) setGame(await joinScrabbleGame(invite.code, playerName || 'Pemain'));
+    } catch (e) {
+      await refresh(); // kartu mungkin sudah diambil orang lain
+      setError((e as Error).message);
+    } finally {
+      setGameBusy(false);
+    }
+  }, [playerName, refresh]);
+
+  const invitePlay = async () => {
+    setGameBusy(true);
+    setNotice(null);
+    try {
+      // Pakai lagi ajakanku yang masih terbuka supaya permainan tidak menumpuk. Permainan yang belum pernah diajak ke
+      // sini tidak dipakai: kodenya mungkin sudah dikirim ke teman tertentu.
+      const mine = feed.messages.find(m => m.mine && m.invite?.status === 'waiting' && m.invite.gameId);
+      const id = mine?.invite?.gameId ?? (await createScrabbleGame(playerName || 'Pemain')).id;
+      await inviteToChat(id, playerName);
+      atBottom.current = true;
+      await refresh();
+      setNotice('Ajakan terkirim. Kartunya berubah begitu ada yang bergabung.');
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setGameBusy(false);
+    }
+  };
+
+  const closeGame = () => { setGame(null); void refresh(); };
+
   const unblock = async () => {
     try { await unblockAllChat(); setNotice(null); await refresh(); } catch (e) { setError((e as Error).message); }
   };
@@ -191,7 +235,7 @@ export const GroupChatModal: React.FC<Props> = ({ playerName, soundEnabled = tru
               )}
               <div className="flex-1 min-w-0">
                 <h2 className="text-base font-bold font-heading text-text-primary truncate">{adminView ? 'Moderasi Chat' : 'Grup Chat'}</h2>
-                {!adminView && <p className="text-[11px] text-text-secondary truncate">Khusus Premium · pesan dihapus tiap pukul 00.00 WIB</p>}
+                {!adminView && <p className="text-[11px] text-text-secondary truncate">Premium · direset tiap 00.00 WIB</p>}
               </div>
               {meta.isAdmin && !adminView && (
                 <button type="button" onClick={() => setAdminView(true)} className="btn btn-pill text-xs" aria-label="Moderasi" title="Moderasi"><ShieldCheck className="w-4 h-4" /></button>
@@ -225,7 +269,7 @@ export const GroupChatModal: React.FC<Props> = ({ playerName, soundEnabled = tru
                             <span className="flex-1 border-t border-dashed border-thread" />{dayLabel(m.createdAt)}<span className="flex-1 border-t border-dashed border-thread" />
                           </div>
                         )}
-                        <ChatMessageItem message={m} grouped={grouped} viewerIsAdmin={meta.isAdmin} selected={selected === m.id} onSelect={setSelected} onAction={act} />
+                        <ChatMessageItem message={m} grouped={grouped} viewerIsAdmin={meta.isAdmin} selected={selected === m.id} onSelect={setSelected} onAction={act} onPlay={play} playBusy={gameBusy} />
                       </React.Fragment>
                     );
                   })}
@@ -259,6 +303,9 @@ export const GroupChatModal: React.FC<Props> = ({ playerName, soundEnabled = tru
                       </div>
                     )}
                     <div className="flex items-end gap-2">
+                      <button type="button" onClick={() => void invitePlay()} disabled={gameBusy} aria-label="Ajak main Scrabble Kana" title="Ajak main Scrabble Kana" className="btn-physical-secondary !px-3 min-h-11 rounded-2xl shrink-0 disabled:opacity-50">
+                        <Gamepad2 className="w-5 h-5" />
+                      </button>
                       <textarea
                         ref={input}
                         value={text}
@@ -285,6 +332,12 @@ export const GroupChatModal: React.FC<Props> = ({ playerName, soundEnabled = tru
           </div>
         </div>
       </div>
+      {/* Di luar latar chat: klik di permainan tidak boleh ikut menutup chat. */}
+      {game && (
+        <Suspense fallback={<OverlaySkeleton label="Scrabble Kana" />}>
+          <ScrabbleGameScreen initial={game} onBack={closeGame} onClose={closeGame} />
+        </Suspense>
+      )}
     </ViewportPortal>
   );
 };

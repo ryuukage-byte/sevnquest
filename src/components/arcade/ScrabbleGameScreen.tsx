@@ -10,6 +10,7 @@ import {
   type ScrabbleMove, type ScrabbleView,
 } from '../../lib/scrabble';
 import { ScrabbleBoard } from './ScrabbleBoard';
+import { InviteToChatButton } from './InviteToChatButton';
 import { DialogShell, ErrorNote, InfoNote, ScreenShell, STITCH_CARD } from '../classroom/ClassroomUi';
 
 interface Pending extends Placement { rackIdx: number }
@@ -210,6 +211,7 @@ export const ScrabbleGameScreen: React.FC<Props> = ({ initial, onBack, onClose }
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copied ? 'Tersalin' : 'Salin kode'}
               </button>
+              <InviteToChatButton gameId={view.id} playerName={view.p1_name} />
             </div>
           )}
 
