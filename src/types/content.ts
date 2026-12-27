@@ -246,6 +246,8 @@ export interface KotobaItem {
     | 'expression' | 'prefix' | 'suffix' | 'auxiliary';
   kanjiComponents: string[];
   etymology?: string; // Asal-usul kanji/makna (opsional, hanya untuk kata terpilih)
+  /** Penanda build: contoh kalimat ada di bagian detail yang dimuat belakangan (lihat data/kotobaSplit.ts). */
+  hasExample?: boolean;
   exampleSentence?: {
     japanese: string;
     reading: string;

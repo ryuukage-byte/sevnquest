@@ -31,6 +31,7 @@ import { RubyText } from '../learning/RubyText';
 import { AnswerKeyText } from './AnswerRuby';
 import { calculateQuizReward } from '../../utils/rewards';
 import { smartSample } from '../../utils/smartRandomizer';
+import { PageSkeleton } from '../common/Skeleton';
 
 const DungeonBattleModule = lazy(() => import('../dungeon/DungeonBattleModule').then(m => ({ default: m.DungeonBattleModule })));
 const INSIGHT_USAGE_KEY = 'sevnquest_insight_usage';
@@ -443,7 +444,7 @@ export const QuestionLibraryView: React.FC<QuestionLibraryViewProps> = ({
   if (activeDungeonTryout) {
     return (
       <div className="space-y-4 animate-fade-in">
-        <Suspense fallback={<div className="panel panel-stitched p-12 text-center text-text-muted font-mono">Memuat Simulator Ujian...</div>}>
+        <Suspense fallback={<PageSkeleton label="Simulator Ujian" variant="quiz" />}>
           <DungeonBattleModule
             tryOutData={activeDungeonTryout}
             onComplete={(score, total, exp, gold, tryoutId) => {

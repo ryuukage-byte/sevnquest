@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import '../data/kanjiQuestions'; // pasang bank soal (di aplikasi: ensureFullData)
+import '../data/bunpouQuestions';
 import { isValidChoiceSet, pickUniqueDistractors, sampleCandidates } from './quizOptions';
 
 test('pengecoh unik, tidak kosong, dan berbeda dari jawaban', () => {

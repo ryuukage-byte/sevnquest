@@ -1,4 +1,5 @@
 import { createElement, lazy, type ComponentType, type LazyExoticComponent } from 'react';
+import { ensureFullData } from '../data/fullData';
 
 const RETRY_DELAYS_MS = [400, 1500];
 const AUTO_RELOAD_KEY = 'sevn_pwa_auto_retry';
@@ -68,14 +69,17 @@ async function loadWithRetry<T>(factory: () => Promise<T>): Promise<T> {
 /**
  * Pengganti React.lazy untuk chunk yang dimuat dinamis: mencoba ulang saat jaringan tersendat,
  * memuat ulang halaman sekali bila chunk sudah tidak ada, dan bisa dipulihkan lewat ErrorBoundary.
+ * Modul baru diimpor setelah data lengkap (detail kotoba, bank soal) siap — lihat data/fullData.ts. Layar yang
+ * tidak membaca contoh kalimat/soal boleh melewatinya dengan `fullData: false`.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function lazyWithRetry<T extends ComponentType<any>>(
   factory: () => Promise<{ default: T }>,
+  { fullData = true }: { fullData?: boolean } = {},
 ): ComponentType<React.ComponentProps<T>> {
   const make = (): LazyExoticComponent<T> =>
     lazy(() =>
-      loadWithRetry(factory).catch((err) => {
+      loadWithRetry(fullData ? () => ensureFullData().then(factory) : factory).catch((err) => {
         failedResets.add(() => {
           Current = make();
         });

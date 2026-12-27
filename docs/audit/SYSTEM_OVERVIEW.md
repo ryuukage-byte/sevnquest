@@ -66,7 +66,9 @@ flowchart TD
 - **Offline**: PWA menyimpan aset statis; konten dibundel di JS (chunk besar) sehingga banyak fitur jalan offline; Supabase tidak di-cache.
 
 ## 4. Boot, auth & sinkron ✅
-1. `main.tsx` render `BootSplash`, lalu `import('./App.tsx')` (retry bila gagal).
+1. `main.tsx` render `BootSplash`, lalu `import('./App.tsx')` (retry bila gagal). Pemain yang sudah login melihat kerangka Beranda
+   (`common/Skeleton`), tamu melihat layar logo. Jalur boot hanya memuat materi inti; detail kotoba & bank soal dimuat di latar
+   belakang (`data/fullData.ts`) dan ditunggu oleh layar `lazyWithRetry`.
 2. `loadInitialStats()` → parse localStorage → canonicalize → `applyLevelFromExp`.
 3. `useCloudSync`: `getSession` + `onAuthStateChange`; sekali per user `handleCloudSync` (retry 1× setelah 2 dtk), gerbang `cloudHydrated` mencegah autosave menimpa cloud sebelum rekonsiliasi.
 4. Tamu (tanpa login) tetap bermain penuh secara lokal; leaderboard/skor mingguan hanya untuk yang login.

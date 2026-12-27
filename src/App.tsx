@@ -26,6 +26,7 @@ import { useToast } from './hooks/useToast';
 import { useAppNavigation } from './hooks/useAppNavigation';
 import { useDailyRollover } from './hooks/useDailyRollover';
 import { useTheme } from './hooks/useTheme';
+import { useBackgroundFullData } from './data/fullData';
 import { usePersistence } from './hooks/usePersistence';
 import { useCloudSync } from './hooks/useCloudSync';
 import { usePlayerActions } from './hooks/usePlayerActions';
@@ -40,7 +41,7 @@ import { DRAGON_ENABLED, TOWER_ENABLED } from './data/featureFlags';
 import type { AppCommand } from './engine/dragon/intent';
 
 // Naga Pemandu di-lazy-load: tidak menambah chunk awal.
-const DragonMascot = lazyWithRetry(() => import('./components/dragon/DragonMascot').then(m => ({ default: m.DragonMascot })));
+const DragonMascot = lazyWithRetry(() => import('./components/dragon/DragonMascot').then(m => ({ default: m.DragonMascot })), { fullData: false });
 
 export default function App() {
   // State inti (diinisialisasi dari localStorage lewat state/loadPlayerState.ts)
@@ -88,6 +89,7 @@ export default function App() {
 
   useDailyRollover({ setStats, setDailyMissions, setWeeklyMissions });
   useTheme(stats.theme);
+  useBackgroundFullData(authChecked && isAuthenticated);
   usePersistence({
     stats, stageProgress, dailyMissions, weeklyMissions,
     statsRef, stageProgressRef, dailyMissionsRef, weeklyMissionsRef, showToast,

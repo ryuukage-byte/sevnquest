@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import '../data/kanjiQuestions'; // pasang bank soal (di aplikasi: ensureFullData)
+import '../data/bunpouQuestions';
 import { KANJI_DATABASE } from '../data/kanji';
 import { isKanaItem, kanaRomaji, kanaScript } from './kanaQuiz';
 import { isValidChoiceSet, pickUniqueDistractors } from './quizOptions';

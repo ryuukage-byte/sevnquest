@@ -8,8 +8,8 @@ import {
 import { fetchEntitlement } from '../lib/billing';
 import { safeGetItem, safeSetItem } from '../utils/storage';
 
-const UpgradeModal = lazy(() => import('../components/billing/UpgradeModal').then(m => ({ default: m.UpgradeModal })));
-const AdminPaymentsModal = lazy(() => import('../components/billing/AdminPaymentsModal').then(m => ({ default: m.AdminPaymentsModal })));
+const UpgradeModal = lazy(() => import('../components/billing/UpgradeModal').then(m => ({ default: m.UpgradeModal })), { fullData: false });
+const AdminPaymentsModal = lazy(() => import('../components/billing/AdminPaymentsModal').then(m => ({ default: m.AdminPaymentsModal })), { fullData: false });
 
 const CACHE_KEY = 'sevnquest_entitlement_cache';
 const REFRESH_MIN_INTERVAL_MS = 5 * 60 * 1000;
@@ -158,7 +158,7 @@ export function EntitlementProvider({ userId, isAuthenticated, soundEnabled = tr
     <EntitlementContext.Provider value={value}>
       {children}
       {upgradeRequest && (
-        <ModuleBoundary label="Upgrade" onReset={() => setUpgradeRequest(null)}>
+        <ModuleBoundary label="Upgrade" skeleton="overlay" onReset={() => setUpgradeRequest(null)}>
           <UpgradeModal
             request={upgradeRequest}
             userId={userId || null}
@@ -170,7 +170,7 @@ export function EntitlementProvider({ userId, isAuthenticated, soundEnabled = tr
         </ModuleBoundary>
       )}
       {adminOpen && entitlement.isAdmin && (
-        <ModuleBoundary label="Admin Pembayaran" onReset={() => setAdminOpen(false)}>
+        <ModuleBoundary label="Admin Pembayaran" skeleton="overlay" onReset={() => setAdminOpen(false)}>
           <AdminPaymentsModal onClose={() => setAdminOpen(false)} soundEnabled={soundEnabled} />
         </ModuleBoundary>
       )}

@@ -1,3 +1,14 @@
+import { AppShellSkeleton } from './Skeleton';
+
+/** Ada sesi login tersimpan (kunci bawaan Supabase)? Tamu akan melihat layar masuk, jadi tidak perlu kerangka Beranda. */
+function hasStoredSession(): boolean {
+  try {
+    return Object.keys(localStorage).some(k => k.startsWith('sb-') && k.endsWith('-auth-token'));
+  } catch {
+    return false;
+  }
+}
+
 interface BootSplashProps {
   /** true bila modul utama gagal dimuat (jaringan putus / chunk basi setelah deploy). */
   failed?: boolean;
@@ -7,8 +18,10 @@ interface BootSplashProps {
 /**
  * Layar pembuka ringan yang dirender SEGERA oleh main.tsx, sebelum chunk aplikasi + dataset
  * (beberapa MB) selesai diunduh. Tanpa gambar/font eksternal agar tampil di jaringan lambat.
+ * Pemain yang sudah masuk melihat kerangka Beranda; tamu dan keadaan gagal memakai layar logo.
  */
 export function BootSplash({ failed = false, onRetry }: BootSplashProps) {
+  if (!failed && hasStoredSession()) return <AppShellSkeleton />;
   return (
     <div
       role="status"
