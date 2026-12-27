@@ -191,7 +191,7 @@ export const GroupChatModal: React.FC<Props> = ({ playerName, soundEnabled = tru
               )}
               <div className="flex-1 min-w-0">
                 <h2 className="text-base font-bold font-heading text-text-primary truncate">{adminView ? 'Moderasi Chat' : 'Grup Chat'}</h2>
-                {!adminView && <p className="text-[11px] text-text-secondary truncate">Ngobrol bareng sesama anggota Premium</p>}
+                {!adminView && <p className="text-[11px] text-text-secondary truncate">Khusus Premium · pesan dihapus tiap pukul 00.00 WIB</p>}
               </div>
               {meta.isAdmin && !adminView && (
                 <button type="button" onClick={() => setAdminView(true)} className="btn btn-pill text-xs" aria-label="Moderasi" title="Moderasi"><ShieldCheck className="w-4 h-4" /></button>
@@ -211,7 +211,7 @@ export const GroupChatModal: React.FC<Props> = ({ playerName, soundEnabled = tru
                   )}
                   {!loaded && <p role="status" className="text-xs text-text-muted text-center py-10">Memuat pesan...</p>}
                   {loaded && !error && messages.length === 0 && (
-                    <p className="text-sm text-text-secondary text-center py-10">Belum ada pesan. Mulai dengan memperkenalkan dirimu.</p>
+                    <p className="text-sm text-text-secondary text-center py-10">Belum ada pesan hari ini. Mulai obrolannya.</p>
                   )}
                   {messages.map((m, i) => {
                     const prev = messages[i - 1];

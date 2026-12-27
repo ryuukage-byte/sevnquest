@@ -9,6 +9,7 @@
 -- - Klien biasa tidak pernah menerima user_id penulis; hanya nama, 'mine', dan 'is_admin'.
 -- - Realtime hanya menyiarkan chat_pulse (penghitung, tanpa isi). Klien lalu memanggil chat_fetch, yang
 --   memeriksa akses lagi. Jadi pengguna tanpa Premium tidak bisa menyadap isi chat lewat Realtime.
+-- Umur pesan: chat dikosongkan tiap pukul 00.00 WIB (chat_purge, dipanggil saat chat dibaca/ditulis, tanpa cron).
 -- Moderasi: hapus (penulis/admin), lapor, sembunyikan penulis (per pengguna), bisukan (admin).
 -- Galat: 'premium_required' atau 'chat:<kode>'.
 -- Idempoten.
@@ -26,6 +27,7 @@ create table if not exists public.chat_messages (
   created_at timestamptz not null default now()
 );
 create index if not exists chat_messages_user_idx on public.chat_messages (user_id, created_at desc);
+create index if not exists chat_messages_created_idx on public.chat_messages (created_at);
 create index if not exists chat_messages_reply_idx on public.chat_messages (reply_to) where reply_to is not null;
 
 create table if not exists public.chat_reads (
@@ -129,6 +131,27 @@ end;
 $$;
 revoke all on function public.chat_require_admin() from public, anon, authenticated;
 
+-- --------------------------------------------------------------------------- Reset harian
+
+create or replace function public.chat_day_start()
+returns timestamptz language sql stable set search_path = public as $$
+  select date_trunc('day', now() at time zone 'Asia/Jakarta') at time zone 'Asia/Jakarta'
+$$;
+revoke all on function public.chat_day_start() from public, anon, authenticated;
+
+-- Hapus pesan sebelum hari ini (WIB). Laporan terbuka tetap ada sampai admin menanganinya; yang selesai dibuang setelah 7 hari.
+create or replace function public.chat_purge()
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  -- Cek dulu: DELETE tanpa baris pun memicu denyut, dan denyut memicu chat_fetch lagi di semua klien.
+  if exists (select 1 from chat_messages where created_at < chat_day_start()) then
+    delete from chat_messages where created_at < chat_day_start();
+  end if;
+  delete from chat_reports where resolved_at < now() - interval '7 days';
+end;
+$$;
+revoke all on function public.chat_purge() from public, anon, authenticated;
+
 -- --------------------------------------------------------------------------- Pemain
 
 -- Lencana ubin. Tidak melempar untuk akun tanpa Premium.
@@ -145,7 +168,7 @@ begin
   if v_last is not null then
     select count(*) into v_unread from (
       select 1 from chat_messages m
-       where m.id > v_last and m.user_id <> v_uid
+       where m.id > v_last and m.user_id <> v_uid and m.created_at >= chat_day_start()
          and not exists (select 1 from chat_blocks b where b.user_id = v_uid and b.blocked_id = m.user_id)
        limit 100) t;
   end if;
@@ -163,6 +186,7 @@ declare
   v_rows  jsonb;
   v_more  boolean;
 begin
+  perform chat_purge();
   with page as (
     select m.* from chat_messages m
      where (p_before is null or m.id < p_before)
@@ -205,6 +229,7 @@ begin
   if v_body = '' then raise exception 'chat:empty'; end if;
   if char_length(v_body) > 500 then raise exception 'chat:too_long'; end if;
   if v_name = '' then v_name := 'Pelajar'; end if;
+  perform chat_purge();
   -- Kunci per pengguna supaya batas kecepatan tidak bisa dilewati dengan permintaan paralel.
   perform pg_advisory_xact_lock(hashtext('chat_send'), hashtext(v_uid::text));
   if exists (select 1 from chat_mutes where user_id = v_uid and until > now()) then raise exception 'chat:muted'; end if;

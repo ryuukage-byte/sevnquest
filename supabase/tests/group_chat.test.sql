@@ -81,15 +81,32 @@ select pg_temp.as_user('0a');
 select chat_send('p' || i) from generate_series(1, 5) i;
 select pg_temp.expect_err($$select chat_send('p6')$$, 'chat:too_fast');
 reset role;
-insert into chat_messages (user_id, name, body, created_at)
-  select '00000000-0000-0000-0000-00000000000b', 'Budi', 'm' || i, now() - interval '1 day' from generate_series(1, 60) i;
+insert into chat_messages (user_id, name, body)
+  select '00000000-0000-0000-0000-00000000000b', 'Budi', 'm' || i from generate_series(1, 60) i;
 set local role authenticated;
 select pg_temp.check(jsonb_array_length(chat_fetch()->'messages') = 50 and (chat_fetch()->>'has_more')::boolean, 'halaman 50 + has_more');
 select pg_temp.check(chat_fetch()#>>'{messages,49,body}' = 'm60', 'urut lama ke baru');
 select pg_temp.check(jsonb_array_length(chat_fetch((chat_fetch()#>>'{messages,0,id}')::bigint)->'messages') = 16
   and not (chat_fetch((chat_fetch()#>>'{messages,0,id}')::bigint)->>'has_more')::boolean, 'halaman lama');
 
+-- 5b. reset harian 00.00 WIB
+reset role;
+select pg_temp.check(to_char(chat_day_start() at time zone 'Asia/Jakarta', 'HH24:MI:SS') = '00:00:00' and chat_day_start() <= now()
+  and chat_day_start() > now() - interval '1 day', 'awal hari = 00.00 WIB');
+create temp table _r as select rev from chat_pulse;
+select chat_purge();
+select pg_temp.check((select rev from chat_pulse) = (select rev from _r), 'tanpa pesan lama: tidak ada denyut');
+select pg_temp.check((select count(*) from chat_messages) = 66, 'pesan hari ini tidak terhapus');
+update chat_messages set created_at = chat_day_start() - interval '1 second' where body <> 'm60';
+set local role authenticated;
+select pg_temp.as_user('0b');
+select pg_temp.check(jsonb_array_length(chat_fetch()->'messages') = 1 and chat_fetch()#>>'{messages,0,body}' = 'm60', 'pesan kemarin hilang');
+reset role;
+select pg_temp.check((select count(*) from chat_messages) = 1, 'benar-benar terhapus dari tabel');
+set local role authenticated;
+
 -- 6. denyut realtime tanpa isi; akses habis menutup chat
+select pg_temp.as_user('0a');
 select pg_temp.check((select rev from chat_pulse) > 0, 'denyut naik');
 select pg_temp.expect_err($$update chat_pulse set rev = 0$$, 'permission denied for table chat_pulse');
 reset role;
