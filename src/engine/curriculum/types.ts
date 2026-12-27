@@ -10,7 +10,7 @@ export type JlptLevel = 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
 export type StartLevel = 'PEMULA' | 'N5' | 'N4' | 'N3' | 'N2';
 export type GuidedCategory = 'kotoba' | 'kanji' | 'bunpou';
 export type GuidedFocus = 'balanced' | GuidedCategory;
-export type GuidedMissionKey = GuidedCategory | 'recall' | 'evaluasi';
+export type GuidedMissionKey = GuidedCategory | 'dungeon' | 'recall' | 'evaluasi';
 
 /**
  * Tiga jenis program yang TIDAK sama:
@@ -55,6 +55,8 @@ export interface GuidedDay {
   evalTarget?: number;
   /** Penghitung soal/simulasi saat hari dimulai; kemajuan evaluasi = selisih terhadap nilai ini. */
   evalBaseline?: { questions: number; tryOuts: number };
+  /** Dungeon Harian (kuis campuran materi hari ini) sudah ditamatkan sampai lantai terakhir. */
+  dungeonDone?: boolean;
   claimed: Partial<Record<GuidedMissionKey, boolean>>;
 }
 

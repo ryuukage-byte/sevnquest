@@ -52,7 +52,7 @@ export function MainContent(props: MainContentProps) {
     handleStartRemediationRecall, handleEnsureRecallPlan, handleRecallPlanAnswer, handleCompleteRecallSession, handleUseMp,
     handleClaimMission, handleGameOver, handleHpDamage, handleResetData,
     handleUpdateName, handleUpdateSignature, handleToggleBookmark, handleUpdateDecks, handleReplayOnboarding,
-    handleStartGuidedPlan, handleStopGuidedPlan, handleClaimGuidedMission,
+    handleStartGuidedPlan, handleStopGuidedPlan, handleClaimGuidedMission, handleCompleteGuidedDungeon,
     isAuthenticated, setIsAuthenticated, cloudSyncStatus, lastSyncedAt, saveToCloud,
   } = props;
 
@@ -161,6 +161,7 @@ export function MainContent(props: MainContentProps) {
                       onStartPlan: handleStartGuidedPlan,
                       onStopPlan: handleStopGuidedPlan,
                       onClaim: handleClaimGuidedMission,
+                      onCompleteDungeon: handleCompleteGuidedDungeon,
                       onStartRecall: () => setIsRecallActive(true),
                       onExplore: () => handleTabChange('library'),
                       onOpenQuestions: () => handleOpenLibraryTab('soal'),

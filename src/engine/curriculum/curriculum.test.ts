@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   buildCurriculum, analyzePlan, reviewsPerItem, levelsForProfile, targetOptionsFor, arrangeKotoba, isCoreKotoba,
   createPlan, planDay, ensureToday, dayProgress, planOverview, itemState, isLearned, markClaimed, mergeGuidedPlan,
-  dayIndexOf, normalizeProfile, countRecallDue, EVALUATION_QUESTIONS,
+  dayIndexOf, normalizeProfile, countRecallDue, EVALUATION_QUESTIONS, markDungeonDone, dailyDungeonFloors, GUIDED_REWARDS,
 } from './curriculum';
 import { getCurriculum, getFoundation } from './sources';
 import type { CurriculumSources, GuidedProfile } from './types';
@@ -317,6 +317,29 @@ test('misi Recall selesai dari jawaban Recall HARI ITU; klaim hanya sekali', () 
   assert.equal(plan.today!.claimed.recall, true);
   assert.equal(markClaimed(plan, 'recall', '2026-10-13', 'd'), plan);
   assert.equal(markClaimed(plan, 'kotoba', '2026-10-14', 'd'), plan, 'tanggal lain diabaikan');
+});
+
+test('misi Dungeon Harian: wajib saat ada materi baru, selesai lewat penanda hari itu, ikut gabungan cloud', () => {
+  const c = curr();
+  let plan = ensureToday(createPlan(profile({ durationDays: 14, minutesPerDay: 20 }), '2026-10-13', c, {}, 'a'), c, {}, '2026-10-13', {}, 'b')!;
+  const day = plan.today!;
+  assert.ok(dailyDungeonFloors(day) > 0);
+  const dungeonOf = (p: typeof plan) => dayProgress(p.today!, {}, undefined).missions.find(m => m.key === 'dungeon')!;
+  assert.equal(dungeonOf(plan).complete, false);
+  assert.ok(GUIDED_REWARDS.dungeon.exp > 0);
+
+  assert.equal(markDungeonDone(plan, '2026-10-12', 'c'), plan, 'tanggal lain diabaikan');
+  const done = markDungeonDone(plan, '2026-10-13', 'c');
+  assert.equal(dungeonOf(done).complete, true);
+  assert.equal(markDungeonDone(done, '2026-10-13', 'd'), done);
+
+  // Perangkat lain mengklaim misi lain belakangan: status dungeon tetap bertahan saat digabung.
+  const other = markClaimed(plan, 'kotoba', '2026-10-13', 'z');
+  assert.equal(mergeGuidedPlan(done, other)!.today!.dungeonDone, true);
+
+  // Tanpa materi baru tidak ada dungeon.
+  plan = { ...plan, today: { ...day, kotoba: [], kanji: [], bunpou: [] } };
+  assert.equal(dayProgress(plan.today!, {}, undefined).missions.some(m => m.key === 'dungeon'), false);
 });
 
 test('ringkasan program: cakupan, retensi, penguasaan, dan laju terhadap sasaran', () => {

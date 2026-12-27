@@ -9,11 +9,11 @@ import type { BunpouItem } from '../../types/content';
 import type { RewardHandler, RewardMeta, StudyCompleteResult } from '../../engine/reward/types';
 import type { DayNote, GuidedCategory, GuidedItemState, GuidedMissionKey, GuidedProfile } from '../../engine/curriculum/types';
 import {
-  dayProgress, planOverview, itemState, isLearned, GUIDED_REWARDS, EVALUATION_EVERY_DAYS, type MissionProgress,
+  dayProgress, planOverview, itemState, isLearned, GUIDED_REWARDS, EVALUATION_EVERY_DAYS, dailyDungeonFloors, type MissionProgress,
 } from '../../engine/curriculum/curriculum';
 import { getCurriculum } from '../../engine/curriculum/sources';
 import {
-  buildDailyRoute, dailyDungeonFloors, dailyDungeonKey, type RouteStage, type RouteStageId,
+  buildDailyRoute, type RouteStage, type RouteStageId,
 } from '../../engine/curriculum/route';
 import type { DungeonPayload } from '../../utils/dungeonGenerator';
 import { KOTOBA_DATABASE } from '../../data/kotoba';
@@ -39,6 +39,8 @@ export interface GuidedMissionsPanelProps {
   onStartPlan: (profile: GuidedProfile) => void;
   onStopPlan: () => void;
   onClaim: (key: GuidedMissionKey) => void;
+  /** Dungeon Harian untuk tanggal `date` ditamatkan sampai lantai terakhir. */
+  onCompleteDungeon: (date: string) => void;
   onStartRecall: () => void;
   onExplore: () => void;
   /** Buka bank soal (Library → Soal) untuk evaluasi berkala. */
@@ -60,6 +62,7 @@ const MISSION_META: Record<GuidedMissionKey, { title: string; unit: string; colo
   kotoba: { title: 'Kotoba Baru', unit: 'kosakata', color: 'var(--color-kotoba)', Icon: BookOpen },
   kanji: { title: 'Kanji Baru', unit: 'kanji', color: 'var(--color-kanji)', Icon: PenTool },
   bunpou: { title: 'Bunpou Baru', unit: 'pola kalimat', color: 'var(--color-bunpou)', Icon: Layers },
+  dungeon: { title: 'Dungeon Harian', unit: 'sesi', color: 'var(--color-state-danger)', Icon: Swords },
   recall: { title: 'Recall', unit: 'jawaban', color: 'var(--color-choukai)', Icon: Brain },
   evaluasi: { title: 'Evaluasi Mingguan', unit: 'soal', color: 'var(--color-dokkai)', Icon: ClipboardCheck },
 };
@@ -77,10 +80,6 @@ const STAGE_META: Record<RouteStageId, {
   evaluasi: { title: 'Evaluasi Mingguan', step: 'Boss', unit: 'soal', color: 'var(--color-dokkai)', Icon: ClipboardCheck },
 };
 
-function readDungeonDone(date: string | undefined): boolean {
-  if (!date || typeof window === 'undefined') return false;
-  try { return window.localStorage.getItem(dailyDungeonKey(date)) === '1'; } catch { return false; }
-}
 
 const isCategory = (key: GuidedMissionKey): key is GuidedCategory => key === 'kotoba' || key === 'kanji' || key === 'bunpou';
 
@@ -128,7 +127,7 @@ function virtualDeck(category: GuidedCategory, ids: string[], date: string): Use
 type Runner = { mode: 'flashcard' | 'writing'; deck: UserDeck } | null;
 
 export const GuidedMissionsPanel: React.FC<GuidedMissionsPanelProps> = ({
-  stats, soundEnabled = true, onStartPlan, onStopPlan, onClaim, onStartRecall, onExplore, onOpenQuestions,
+  stats, soundEnabled = true, onStartPlan, onStopPlan, onClaim, onCompleteDungeon, onStartRecall, onExplore, onOpenQuestions,
   onRewardPlayer, onCompleteStudyItem, onRecordInteraction, onToggleBookmark, onUpdateDecks,
 }) => {
   const plan = stats.guidedPlan?.status === 'active' ? stats.guidedPlan : undefined;
@@ -140,7 +139,6 @@ export const GuidedMissionsPanel: React.FC<GuidedMissionsPanelProps> = ({
   /** Tahap rute yang sedang dibuka; null = ikuti tahap "sekarang", '' = semua tertutup. */
   const [openStage, setOpenStage] = useState<RouteStageId | '' | null>(null);
   const [dungeonPayload, setDungeonPayload] = useState<DungeonPayload | null>(null);
-  const [dungeonDoneDate, setDungeonDoneDate] = useState<string | null>(null);
 
   const curriculum = useMemo(
     () => (plan ? getCurriculum(plan.profile) : undefined),
@@ -176,8 +174,7 @@ export const GuidedMissionsPanel: React.FC<GuidedMissionsPanelProps> = ({
   const dueNow = Math.max(0, (day?.recallTarget || 0) - Math.min(10, (day?.kotoba.length || 0) + (day?.kanji.length || 0) + (day?.bunpou.length || 0)));
   const levelFrom = plan.profile.currentLevel === 'PEMULA' ? 'Pemula' : plan.profile.currentLevel;
 
-  const dungeonDone = Boolean(day && (dungeonDoneDate === day.date || readDungeonDone(day.date)));
-  const route = day && progress ? buildDailyRoute(day, progress.missions, mastery, dungeonDone) : undefined;
+  const route = day && progress ? buildDailyRoute(day, progress.missions, mastery) : undefined;
   const missionByKey = new Map((progress?.missions || []).map(m => [m.key, m] as const));
   const dungeonFloors = day ? dailyDungeonFloors(day) : 0;
   const currentStageId = route && route.currentIndex >= 0 ? route.stages[route.currentIndex].id : undefined;
@@ -189,7 +186,7 @@ export const GuidedMissionsPanel: React.FC<GuidedMissionsPanelProps> = ({
       case 'kotoba_tulis': return 'Tulis ulang kosakata tadi di kanvas supaya bentuk dan bacaannya menempel.';
       case 'kanji_tulis': return `Tulis ${stage.total} kanji di kanvas mengikuti urutan goresan, lalu cek cara bacanya.`;
       case 'bunpou_pola': return `Pelajari ${stage.total} pola kalimat: makna, cara sambung, dan contohnya.`;
-      case 'dungeon': return `Uji ${dungeonFloors} soal campuran dari materi hari ini. Tahap ini tuntas saat kamu mencapai lantai terakhir.`;
+      case 'dungeon': return `Uji ${dungeonFloors} soal campuran dari materi hari ini. Misi tuntas saat kamu mencapai lantai terakhir, lalu klaim hadiahnya.`;
       case 'recall': return `${stage.total} jawaban: ${dueNow} materi jatuh tempo diulang + materi baru hari ini. Setiap jawaban menentukan jadwal ulang berikutnya.`;
       case 'evaluasi': return `Uji kemampuanmu di soal level ${plan.profile.targetLevel}. Muncul tiap ${EVALUATION_EVERY_DAYS} hari; selesai setelah ${stage.total} soal latihan atau satu simulasi ujian di Library → Soal.`;
     }
@@ -251,10 +248,7 @@ export const GuidedMissionsPanel: React.FC<GuidedMissionsPanelProps> = ({
 
   // Dungeon melapor lewat onCompleteStudyItem saat lantai terakhir dicapai (itemId `dungeon_*`).
   const handleDungeonComplete: GuidedMissionsPanelProps['onCompleteStudyItem'] = (moduleId, exp, gold, itemId, ...rest) => {
-    if (day && itemId?.startsWith('dungeon_')) {
-      try { window.localStorage.setItem(dailyDungeonKey(day.date), '1'); } catch { /* penyimpanan opsional */ }
-      setDungeonDoneDate(day.date);
-    }
+    if (day && itemId?.startsWith('dungeon_')) onCompleteDungeon(day.date);
     return onCompleteStudyItem(moduleId, exp, gold, itemId, ...rest);
   };
 
@@ -579,7 +573,7 @@ export const GuidedMissionsPanel: React.FC<GuidedMissionsPanelProps> = ({
           </ol>
 
           <p className="relative z-[2] text-[10px] text-text-muted mt-3">
-            Urutan ini saran guru: kenali dulu, lalu tulis, uji di dungeon, dan kunci lewat Recall. Semua tahap tetap bisa dibuka kapan saja.
+            Urutan ini hanya saran: kenali dulu, lalu tulis, uji di dungeon, dan kunci lewat Recall. Semua tahap bebas dikerjakan dengan urutan apa pun.
             Tahap <span className="font-bold">Bonus</span> tidak memengaruhi klaim misi.
           </p>
         </div>
