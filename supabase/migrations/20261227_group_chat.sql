@@ -13,7 +13,7 @@
 -- Moderasi: hapus (penulis/admin), lapor, sembunyikan penulis (per pengguna), bisukan (admin).
 -- Galat: 'premium_required' atau 'chat:<kode>'.
 -- Idempoten.
--- STATUS: BELUM diterapkan ke proyek live.
+-- STATUS: DITERAPKAN 2026-12-27 ke proyek iokhdhqnpslpwsxspvaj atas persetujuan pemilik (migrasi 'group_chat').
 -- ============================================================================
 
 -- --------------------------------------------------------------------------- Tabel
