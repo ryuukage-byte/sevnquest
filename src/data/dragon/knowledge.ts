@@ -148,7 +148,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     title: 'Grup Chat (komunitas)',
     group: 'akun',
     keywords: ['komunitas', 'community', 'grup chat', 'group chat', 'chat', 'ngobrol', 'obrolan', 'grup', 'group', 'discord', 'telegram', 'whatsapp', 'wa', 'forum', 'teman belajar'],
-    text: 'Grup Chat adalah ruang ngobrol bersama khusus akun Premium (akses Full). Buka lewat ubin Grup Chat di Castle. Ketuk sebuah pesan untuk membalas, melaporkan, atau menyembunyikan pengirimnya. Tombol gamepad di samping kolom pesan mengirim ajakan main Scrabble Kana. Semua pesan dihapus otomatis tiap pukul 00.00 WIB. Untuk menghubungi admin, pakai Kotak Pos.',
+    text: 'Grup Chat adalah ruang ngobrol bersama khusus akun Premium (akses Full). Buka lewat ubin Grup Chat di Castle. Ketuk sebuah pesan untuk membalas, melaporkan, atau menyembunyikan pengirimnya. Tombol gamepad di samping kolom pesan mengajak main Cerdas Cermat Kotoba atau Scrabble Kana. Semua pesan dihapus otomatis tiap pukul 00.00 WIB. Untuk menghubungi admin, pakai Kotak Pos.',
     actions: [{ label: 'Tunjukkan Kotak Pos', command: { type: 'guide_tour', tour: 'kotak-pos' } }],
     related: ['kotak-pos'],
   },
@@ -412,7 +412,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'arcade',
     title: 'Arena Arcade (game kilat)',
     group: 'latihan',
-    keywords: ['arcade', 'arena', 'game', 'main', 'mainan', 'permainan', 'speed rush', 'sudden death', 'kotoba guess', 'altar konjugasi', 'susun bintang', 'rekor', 'skor tertinggi', 'cepat'],
+    keywords: ['arcade', 'arena', 'game', 'main', 'mainan', 'permainan', 'speed rush', 'sudden death', 'kotoba guess', 'altar konjugasi', 'susun bintang', 'rekor', 'skor tertinggi', 'cepat', 'mabar', 'cerdas cermat', 'scrabble'],
     text: 'Arena Arcade di World berisi game kilat untuk melatih kecepatan dan akurasi.',
     sections: [
       { title: 'Daftar game', items: [
@@ -421,6 +421,8 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
         'Kotoba Guess Relay: tebak arti kata dari suaranya.',
         'Altar Konjugasi Kilat: ubah kata kerja ke bentuk yang diminta dalam 60 detik.',
         'Susun Bintang Kilat: susun kalimat dan temukan kata di posisi ★ dalam 60 detik.',
+        'Scrabble Kana: susun kata hiragana melawan satu pemain lain, giliran bergantian.',
+        'Cerdas Cermat Kotoba: 2 sampai 8 pemain adu cepat menulis kotoba dari artinya.',
       ] },
     ],
     actions: [{ label: 'Tunjukkan Arena Arcade', command: { type: 'guide_tour', tour: 'arcade' } }],

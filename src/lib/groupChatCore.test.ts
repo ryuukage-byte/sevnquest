@@ -38,8 +38,9 @@ test('parseChatPage tahan data rusak', () => {
 test('parseChatPage: ajakan game', () => {
   const parse = (invite: unknown) => parseChatPage({ messages: [{ id: 1, body: 'x', invite }] }).messages[0].invite;
   assert.deepEqual(parse({ kind: 'scrabble', status: 'waiting', code: 'ABC234', opponent: null, game_id: null }),
-    { kind: 'scrabble', status: 'waiting', code: 'ABC234', opponent: null, gameId: null });
+    { kind: 'scrabble', status: 'waiting', code: 'ABC234', opponent: null, players: 0, gameId: null });
   assert.equal(parse({ kind: 'scrabble', status: 'aneh' })?.status, 'gone');
+  assert.equal(parse({ kind: 'quiz', status: 'waiting', players: 3 })?.players, 3);
   assert.equal(parse({ kind: 'lain' }), null);
   assert.equal(parse(null), null);
 });

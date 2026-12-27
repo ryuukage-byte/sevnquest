@@ -3,12 +3,15 @@
 export const CHAT_MAX_LENGTH = 500;
 
 export interface ChatInvite {
-  kind: 'scrabble';
+  kind: 'scrabble' | 'quiz';
   /** 'gone' = permainan dibatalkan. */
   status: 'waiting' | 'active' | 'finished' | 'gone';
   /** Kode gabung, hanya selama menunggu lawan. */
   code: string | null;
+  /** Scrabble: nama lawan. */
   opponent: string | null;
+  /** Cerdas Cermat: jumlah pemain di ruang. */
+  players: number;
   /** Hanya terisi bila pemanggil ikut bermain. */
   gameId: string | null;
 }
@@ -53,9 +56,9 @@ const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 
 function parseInvite(raw: unknown): ChatInvite | null {
   const r = obj(raw);
-  if (r.kind !== 'scrabble') return null;
+  if (r.kind !== 'scrabble' && r.kind !== 'quiz') return null;
   const status = r.status === 'waiting' || r.status === 'active' || r.status === 'finished' ? r.status : 'gone';
-  return { kind: 'scrabble', status, code: str(r.code) || null, opponent: str(r.opponent) || null, gameId: str(r.game_id) || null };
+  return { kind: r.kind, status, code: str(r.code) || null, opponent: str(r.opponent) || null, players: Number(r.players) || 0, gameId: str(r.game_id) || null };
 }
 
 function parseMessage(r: Row): ChatMessage | null {
