@@ -14,7 +14,8 @@ import {
   Castle,
   Star,
   TextCursorInput,
-  Grid3x3
+  Grid3x3,
+  BellRing
 } from 'lucide-react';
 import { KanjiSpeedRushModal } from './KanjiSpeedRushModal';
 import { SuddenDeathStreakModal } from './SuddenDeathStreakModal';
@@ -23,6 +24,7 @@ import { ConjugationSpeedRushModal } from './ConjugationSpeedRushModal';
 import { StarSentenceRushModal } from './StarSentenceRushModal';
 import { ClozeSessionModal } from '../cloze/ClozeSessionModal';
 import { ScrabbleModal } from './ScrabbleModal';
+import { QuizModal } from './quiz/QuizModal';
 import { playSound } from '../../utils/audio';
 import { UserDeck } from '../../types/rpg';
 
@@ -35,7 +37,7 @@ interface ArcadeHubViewProps {
   /** Tower ditutup (dalam pengembangan): banner tetap tampil tetapi tombolnya nonaktif. */
   towerLocked?: boolean;
   onRewardPlayer?: (exp: number, gold: number) => void;
-  /** Nama pemain (untuk Scrabble Kana) dan pintu masuk login. */
+  /** Nama pemain (untuk Scrabble Kana & Cerdas Cermat) dan pintu masuk login. */
   playerName?: string;
   onOpenAuth?: () => void;
   onCompleteStudyItem?: (
@@ -60,7 +62,7 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
   onOpenAuth,
   onCompleteStudyItem,
 }) => {
-  const [activeModal, setActiveModal] = useState<'kanji_speed' | 'sudden_death' | 'kotoba_guess' | 'conjugation_rush' | 'star_rush' | 'cloze' | 'scrabble' | null>(null);
+  const [activeModal, setActiveModal] = useState<'kanji_speed' | 'sudden_death' | 'kotoba_guess' | 'conjugation_rush' | 'star_rush' | 'cloze' | 'scrabble' | 'quiz' | null>(null);
 
   return (
     <div className="space-y-6">
@@ -387,6 +389,43 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
           </button>
         </motion.div>
 
+        {/* GAME 8: CERDAS CERMAT KOTOBA (2-8 pemain, serentak) */}
+        <motion.div
+          whileHover={{ y: -3 }}
+          className="panel panel-stitched p-5 rounded-3xl bg-surface-card border border-border-subtle hover:border-border-primary shadow-md flex flex-col justify-between space-y-4 group transition-all relative overflow-hidden"
+        >
+          <div className="space-y-3 relative z-10">
+            <div className="flex items-center justify-between gap-3">
+              <div className="w-12 h-12 rounded-2xl bg-surface-inset border border-border-subtle text-gold flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform">
+                <BellRing className="w-6 h-6" />
+              </div>
+              <span className="text-xs font-mono font-bold text-text-muted whitespace-nowrap shrink-0">2-8 Pemain · Online</span>
+            </div>
+
+            <div>
+              <h3 className="text-base sm:text-lg font-bold font-heading text-text-primary group-hover:text-gold transition-colors">
+                Cerdas Cermat Kotoba
+              </h3>
+              <p className="text-xs text-text-secondary mt-1 leading-relaxed">
+                Arti kata muncul bersamaan di semua layar. Adu cepat menulis kotobanya; yang tercepat dapat poin terbanyak.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              playSound('click', soundEnabled);
+              setActiveModal('quiz');
+            }}
+            className="w-full btn-physical-primary py-2.5 rounded-xl text-xs font-bold font-heading flex items-center justify-center gap-2 cursor-pointer relative z-10"
+          >
+            <Play className="w-3.5 h-3.5 fill-current" />
+            <span className="whitespace-nowrap">Main</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+        </motion.div>
+
       </div>
 
 
@@ -457,6 +496,16 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
           soundEnabled={soundEnabled}
           onRewardPlayer={onRewardPlayer}
           onCompleteStudyItem={onCompleteStudyItem}
+        />
+      )}
+
+      {/* MODAL 8: CERDAS CERMAT KOTOBA */}
+      {activeModal === 'quiz' && (
+        <QuizModal
+          onClose={() => setActiveModal(null)}
+          playerName={playerName}
+          soundEnabled={soundEnabled}
+          onOpenAuth={onOpenAuth}
         />
       )}
 

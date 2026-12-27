@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { Check, MessagesSquare } from 'lucide-react';
 import { useAccess } from '../../state/entitlement';
-import { inviteToChat } from '../../lib/groupChat';
 
 /** Kirim ajakan permainan yang masih menunggu lawan ke Grup Chat (khusus Premium; server memeriksa ulang). */
-export const InviteToChatButton: React.FC<{ gameId: string; playerName: string }> = ({ gameId, playerName }) => {
+export const InviteToChatButton: React.FC<{ send: () => Promise<unknown>; sentNote: string }> = ({ send, sentNote }) => {
   const { canUseFeature, entitlement, guardFeature } = useAccess();
   const [state, setState] = useState<'idle' | 'busy' | 'sent'>('idle');
   const [error, setError] = useState<string | null>(null);
@@ -14,7 +13,7 @@ export const InviteToChatButton: React.FC<{ gameId: string; playerName: string }
     setState('busy');
     setError(null);
     try {
-      await inviteToChat(gameId, playerName);
+      await send();
       setState('sent');
     } catch (e) {
       setError((e as Error).message);
@@ -29,7 +28,7 @@ export const InviteToChatButton: React.FC<{ gameId: string; playerName: string }
         {state === 'sent' ? <Check className="w-4 h-4" /> : <MessagesSquare className="w-4 h-4" />}
         {state === 'sent' ? 'Ajakan terkirim' : 'Ajak di Grup Chat'}
       </button>
-      {state === 'sent' && <p role="status" className="text-xs text-text-secondary">Permainan dimulai begitu ada anggota yang bergabung.</p>}
+      {state === 'sent' && <p role="status" className="text-xs text-text-secondary">{sentNote}</p>}
       {error && <p role="alert" className="text-xs text-wine-accent">{error}</p>}
     </div>
   );

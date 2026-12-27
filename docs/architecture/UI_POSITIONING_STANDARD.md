@@ -123,7 +123,7 @@ yang menetap, termasuk animasi dengan `fill-mode: forwards/both`. Animasi singka
 | Gerbang materi terkunci | `z-[85]` | `LockedOverlay` (menggantikan modal materi, bisa bersarang di modal materi) |
 | Modal bersarang | `z-[90]` | `UniversalEntityModal`, pemilih di Blackboard, tetas telur naga, dialog Kelas (gabung/buat/bagikan/konfirmasi), layar checklist tugas siswa (`ChecklistTask`) |
 | Sheet di atas modal bersarang | `z-[95]` | `ConjugationSheet` |
-| Arcade / editor deck layar penuh | `z-[100]` | Arcade, Create/Add Deck, profil pemain, editor tugas Kelas (`AssignmentEditor`), mode yang dibuka dari checklist (arcade, runner kuis) |
+| Arcade / editor deck layar penuh | `z-[100]` | Arcade (termasuk Scrabble Kana dan Cerdas Cermat Kotoba, juga saat dibuka dari Grup Chat), Create/Add Deck, profil pemain, editor tugas Kelas (`AssignmentEditor`), mode yang dibuka dari checklist (arcade, runner kuis) |
 | Dialog dari layar penuh z-[100] | `z-[110]` | Pemilih item, AI Task Maker & konfirmasi di editor tugas Kelas |
 | Overlay sistem global | `z-[9950]`–`z-[9999]` | Donasi/Upgrade 9950, Kotak Pos/QRIS 9960, Pengumuman 9970, Panduan 9980, Tur 9985, Bookmark/Runner deck 9999 |
 

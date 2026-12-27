@@ -27,8 +27,9 @@ test('admin: bisa menghapus dan membisukan', () => {
 });
 
 test('kartu ajakan: tombol sesuai status dan keikutsertaan', () => {
-  const inv = { kind: 'scrabble' as const, status: 'waiting' as const, code: 'ABC234', opponent: null, gameId: null };
+  const inv = { kind: 'scrabble' as const, status: 'waiting' as const, code: 'ABC234', opponent: null, players: 0, gameId: null };
   assert.ok(render({ invite: inv }).includes('Gabung main'));
+  assert.ok(render({ invite: { ...inv, kind: 'quiz', players: 3 } }).includes('3/8'));
   assert.ok(render({ mine: true, invite: { ...inv, gameId: 'g' } }).includes('Buka permainan'));
   const started = render({ invite: { ...inv, status: 'active', code: null, opponent: 'Budi' } });
   assert.ok(started.includes('lawan Budi') && !started.includes('Gabung main') && !started.includes('Lanjut main'));

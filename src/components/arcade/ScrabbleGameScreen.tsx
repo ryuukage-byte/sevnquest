@@ -9,6 +9,7 @@ import {
   playScrabbleMove, resignScrabbleGame, scrabbleErrorText, subscribeScrabbleGame,
   type ScrabbleMove, type ScrabbleView,
 } from '../../lib/scrabble';
+import { inviteToChat } from '../../lib/groupChat';
 import { ScrabbleBoard } from './ScrabbleBoard';
 import { InviteToChatButton } from './InviteToChatButton';
 import { DialogShell, ErrorNote, InfoNote, ScreenShell, STITCH_CARD } from '../classroom/ClassroomUi';
@@ -211,7 +212,7 @@ export const ScrabbleGameScreen: React.FC<Props> = ({ initial, onBack, onClose }
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copied ? 'Tersalin' : 'Salin kode'}
               </button>
-              <InviteToChatButton gameId={view.id} playerName={view.p1_name} />
+              <InviteToChatButton send={() => inviteToChat(view.id, view.p1_name)} sentNote="Permainan dimulai begitu ada anggota yang bergabung." />
             </div>
           )}
 

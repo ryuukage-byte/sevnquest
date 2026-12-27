@@ -4,6 +4,8 @@ import { ViewportPortal } from '../ui/ViewportPortal';
 import { playSound } from '../../utils/audio';
 import { lazyWithRetry as lazy } from '../../utils/lazyWithRetry';
 import { createScrabbleGame, getScrabbleGame, joinScrabbleGame, type ScrabbleView } from '../../lib/scrabble';
+import { getQuiz, joinQuiz, type QuizState } from '../../lib/kotobaQuiz';
+import { DialogShell } from '../classroom/ClassroomUi';
 import { OverlaySkeleton } from '../common/Skeleton';
 import {
   blockChatAuthor, deleteChat, fetchChat, inviteToChat, muteChatUser, reportChat, sendChat, subscribeChat, unblockAllChat,
@@ -15,6 +17,7 @@ import { ChatMessageItem, type ChatAction } from './ChatMessageItem';
 import { ChatAdminPanel } from './ChatAdminPanel';
 
 const ScrabbleGameScreen = lazy(() => import('../arcade/ScrabbleGameScreen').then(m => ({ default: m.ScrabbleGameScreen })), { fullData: false });
+const QuizModal = lazy(() => import('../arcade/quiz/QuizModal').then(m => ({ default: m.QuizModal })), { fullData: false });
 
 /** Cadangan bila Realtime tidak tersedia. */
 const POLL_MS = 15_000;
@@ -40,6 +43,9 @@ export const GroupChatModal: React.FC<Props> = ({ playerName, soundEnabled = tru
   const [adminView, setAdminView] = useState(false);
   const [newBelow, setNewBelow] = useState(false);
   const [game, setGame] = useState<ScrabbleView | null>(null);
+  /** 'lobby' = lobi Cerdas Cermat; QuizState = langsung masuk ruang dari kartu ajakan. */
+  const [quiz, setQuiz] = useState<QuizState | 'lobby' | null>(null);
+  const [pickGame, setPickGame] = useState(false);
   const [gameBusy, setGameBusy] = useState(false);
 
   const scroller = useRef<HTMLDivElement>(null);
@@ -80,7 +86,7 @@ export const GroupChatModal: React.FC<Props> = ({ playerName, soundEnabled = tru
     return () => { stop(); window.clearInterval(timer); document.removeEventListener('visibilitychange', ifVisible); };
   }, [refresh]);
 
-  const gameOpen = game !== null;
+  const gameOpen = game !== null || quiz !== null || pickGame;
   useEffect(() => {
     if (gameOpen) return; // Escape tidak boleh menutup chat di belakang permainan
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !e.isComposing) onClose(); };
@@ -171,7 +177,10 @@ export const GroupChatModal: React.FC<Props> = ({ playerName, soundEnabled = tru
     setGameBusy(true);
     setNotice(null);
     try {
-      if (invite.gameId) setGame(await getScrabbleGame(invite.gameId));
+      if (invite.kind === 'quiz') {
+        if (invite.gameId) setQuiz(await getQuiz(invite.gameId));
+        else if (invite.code) setQuiz(await joinQuiz(invite.code, playerName || 'Pemain'));
+      } else if (invite.gameId) setGame(await getScrabbleGame(invite.gameId));
       else if (invite.code) setGame(await joinScrabbleGame(invite.code, playerName || 'Pemain'));
     } catch (e) {
       await refresh(); // kartu mungkin sudah diambil orang lain
@@ -182,12 +191,13 @@ export const GroupChatModal: React.FC<Props> = ({ playerName, soundEnabled = tru
   }, [playerName, refresh]);
 
   const invitePlay = async () => {
+    setPickGame(false);
     setGameBusy(true);
     setNotice(null);
     try {
       // Pakai lagi ajakanku yang masih terbuka supaya permainan tidak menumpuk. Permainan yang belum pernah diajak ke
       // sini tidak dipakai: kodenya mungkin sudah dikirim ke teman tertentu.
-      const mine = feed.messages.find(m => m.mine && m.invite?.status === 'waiting' && m.invite.gameId);
+      const mine = feed.messages.find(m => m.mine && m.invite?.kind === 'scrabble' && m.invite.status === 'waiting' && m.invite.gameId);
       const id = mine?.invite?.gameId ?? (await createScrabbleGame(playerName || 'Pemain')).id;
       await inviteToChat(id, playerName);
       atBottom.current = true;
@@ -200,7 +210,7 @@ export const GroupChatModal: React.FC<Props> = ({ playerName, soundEnabled = tru
     }
   };
 
-  const closeGame = () => { setGame(null); void refresh(); };
+  const closeGame = () => { setGame(null); setQuiz(null); void refresh(); };
 
   const unblock = async () => {
     try { await unblockAllChat(); setNotice(null); await refresh(); } catch (e) { setError((e as Error).message); }
@@ -303,7 +313,7 @@ export const GroupChatModal: React.FC<Props> = ({ playerName, soundEnabled = tru
                       </div>
                     )}
                     <div className="flex items-end gap-2">
-                      <button type="button" onClick={() => void invitePlay()} disabled={gameBusy} aria-label="Ajak main Scrabble Kana" title="Ajak main Scrabble Kana" className="btn-physical-secondary !px-3 min-h-11 rounded-2xl shrink-0 disabled:opacity-50">
+                      <button type="button" onClick={() => setPickGame(true)} disabled={gameBusy} aria-label="Ajak main game" title="Ajak main game" className="btn-physical-secondary !px-3 min-h-11 rounded-2xl shrink-0 disabled:opacity-50">
                         <Gamepad2 className="w-5 h-5" />
                       </button>
                       <textarea
@@ -337,6 +347,18 @@ export const GroupChatModal: React.FC<Props> = ({ playerName, soundEnabled = tru
         <Suspense fallback={<OverlaySkeleton label="Scrabble Kana" />}>
           <ScrabbleGameScreen initial={game} onBack={closeGame} onClose={closeGame} />
         </Suspense>
+      )}
+      {quiz && (
+        <Suspense fallback={<OverlaySkeleton label="Cerdas Cermat Kotoba" />}>
+          <QuizModal onClose={closeGame} playerName={playerName} soundEnabled={soundEnabled} initial={quiz === 'lobby' ? undefined : quiz} />
+        </Suspense>
+      )}
+      {pickGame && (
+        <DialogShell z="z-[90]" titleId="chat-game-title" title="Ajak main apa?" icon={Gamepad2} onClose={() => setPickGame(false)}>
+          <button type="button" onClick={() => { setPickGame(false); setQuiz('lobby'); }} className="btn-physical-primary w-full min-h-12 rounded-xl text-sm font-bold">Cerdas Cermat Kotoba (2-8 pemain)</button>
+          <button type="button" onClick={() => void invitePlay()} className="btn-physical-secondary w-full min-h-12 rounded-xl text-sm font-bold">Scrabble Kana (2 pemain)</button>
+          <p className="text-xs text-text-secondary">Cerdas Cermat: buat ruangnya dulu, lalu ketuk "Ajak di Grup Chat". Scrabble: ajakannya langsung terkirim.</p>
+        </DialogShell>
       )}
     </ViewportPortal>
   );

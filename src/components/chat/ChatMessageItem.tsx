@@ -19,7 +19,7 @@ interface Props {
 function inviteState(i: ChatInvite): { text: string; button: string | null } {
   const mine = i.gameId !== null;
   switch (i.status) {
-    case 'waiting': return { text: 'Menunggu lawan', button: mine ? 'Buka permainan' : 'Gabung main' };
+    case 'waiting': return { text: i.kind === 'quiz' ? `Menunggu pemain · ${i.players}/8` : 'Menunggu lawan', button: mine ? 'Buka permainan' : 'Gabung main' };
     case 'active': return { text: i.opponent ? `Sudah dimulai · lawan ${i.opponent}` : 'Sudah dimulai', button: mine ? 'Lanjut main' : null };
     case 'finished': return { text: 'Permainan selesai', button: mine ? 'Lihat hasil' : null };
     default: return { text: 'Ajakan dibatalkan', button: null };
