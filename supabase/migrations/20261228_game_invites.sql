@@ -8,7 +8,7 @@
 --   terlihat dalam 20 detik terakhir yang dipasangkan, jadi tidak dapat lawan yang sudah pergi.
 --   Orang yang saling menyembunyikan di Grup Chat tidak dipasangkan.
 -- Butuh: 20261208_scrabble.sql, 20261227_group_chat.sql. Idempoten.
--- STATUS: BELUM diterapkan ke proyek live.
+-- STATUS: SUDAH diterapkan ke proyek live (2026-12-27) atas persetujuan pemilik.
 -- ============================================================================
 
 -- --------------------------------------------------------------------------- Ajakan di Grup Chat
